@@ -38,7 +38,8 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 - Status:         alleen op main
 - Mag op de site: nee
 - Speler ziet:    De macro "MH Smart Buff" (Druid, Priest, Mage) geeft een speler met een laag level de hoogste rank die op die speler werkt. In een gevecht altijd je hoogste rank.
-                  (Nog niet getest door Rob; de levelgrens is afgeleid.)
+                  Met mouseover aan doen de buff-toetsen van het toetsenblok dat ook voor de speler onder je muis: Druid Shift-X en Shift-Z, Priest en Mage Shift-X (alleen de oude indeling, niet 12 x 4).
+                  (De macro werkte 16 keer in Robs log; de toetsen zijn nog niet getest. De levelgrens past bij het log, de rand is niet gemeten.)
 - Knoplabels:     FSBUFF_SW (schakelaar in Quiet helpers, standaard uit)
 - Commando's:     /mh smartbuff
 - Spel:           Forever

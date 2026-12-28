@@ -315,12 +315,17 @@ ev:SetScript("OnEvent", function(_, e, unit, a2, a3, a4)
 		if Secret(spellID) or not BY_ID[spellID] or not BY_ID[spellID].others then
 			return
 		end
-		local me = UnitName("player")
+		-- 28 Dec 2026: Forever gives the whole name here, first name + surname (GEMETEN, foreverRankLimit: 16 casts, all
+		-- with a space). Only the first name was compared, so a shield on yourself by name was "someone else".
+		local me, _, whole = UnitName("player"), nil, nil
+		if ns.ForeverNamesOf then
+			_, _, whole = ns.ForeverNamesOf("player")
+		end
 		if Secret(a2) then
 			Note(BY_ID[spellID].name .. ": the target's name is secret, MH cannot tell if it was you")
 			return
 		end
-		sentSelf[spellID] = (a2 == nil or a2 == "" or a2 == me) and GetTime() or nil
+		sentSelf[spellID] = (a2 == nil or a2 == "" or a2 == me or (whole and whole[a2])) and GetTime() or nil
 		return
 	end
 	if e == "UNIT_SPELLCAST_SUCCEEDED" then

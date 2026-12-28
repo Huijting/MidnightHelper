@@ -59,7 +59,11 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 ## 28 dec (Smart Buff kiest zelf de rank) — FOREVER, Druid, Priest of Mage, `/reload` is genoeg
       ❌ NOG NIET GOED (28 dec, gemeten in Robs log): rank 3 was "too low" bij level 19, 17 en 15. Rob: "level 14, 15 en 22, en ze kregen allemaal een buff." De log zei niet bij wie het wél lukte. Die is nu hersteld.
       👀 Tweede log, 28 dec: zes keer gelukt met rank 4, maar weer zonder level. Rob: "Ik heb er een paar gebuffed, maar ik weet alleen niet welk level ze waren." Oorzaak waarschijnlijk de achternaam; het logboek is aangepast.
-- [ ] NIEUWE METING, na `/reload`: geef met de knop MH Smart Buff een buff aan een paar spelers van verschillend level, vooral tussen 10 en 25, en één keer aan jezelf. Je hoeft geen levels te onthouden. Doe daarna nog een `/reload`. Dan lezen wij de echte grens.
+      ✅ Derde log, 28 dec (gemeten door Sparring 28-12): 16 keer gelukt, met level erbij. Rank 3 werkte op level 15, rank 4 op 23 en hoger. De regel van MH past daarbij. De "too low" van 21:05 kwam van Shift-Z (Thorns), niet van MH Smart Buff.
+- [ ] BUFF-TOETSEN, Druid, `/reload` is genoeg, mouseover aan: zet je muis op een speler met een laag level en druk Shift-Z (Thorns), daarna Shift-X (Mark of the Wild). Krijgt hij ze allebei, zonder "Target is too low level"?
+- [ ] Zelfde toetsen vanuit Bear, Cat of Travel Form: je gaat uit de vorm en hij krijgt de buff. Haal je muis weg en druk nog eens: je gaat terug in de vorm, zoals eerst.
+- [ ] Geef daarna jezelf Thorns en Mark of the Wild (muis op niemand). Jij krijgt je hoogste rank.
+- [ ] Lukt het bij iemand niet? Typ `/mh smartbuff`: bij "block key" staat welke rank de toets nu heeft. Doe daarna `/reload`, dan lezen wij het na.
 - [ ] Krijg je "Target is too low level"? Houd je muis op die speler en druk nog eens, buiten een gevecht. MH kiest dan een lagere rank. Lukt het de tweede keer (of de derde)? `/mh smartbuff` zegt bij "learned" wat MH geleerd heeft.
 - [ ] EERST DE MACRO: tandwiel, Quiet helpers, "Smart Buff macro" aan. Het macrovenster gaat open op het tweede tabblad (met de naam van je character): sleep "MH Smart Buff" naar een knop op je balk. Stond hij al aan, dan hoeft dit niet: de knop werkt door.
 - [ ] Zoek een speler met een laag level (voor je Druid met rank 4: iemand onder level 20). Zet je muis op die speler of klik hem aan, en druk één keer. Krijgt die Mark of the Wild, zonder "Target is too low level"?

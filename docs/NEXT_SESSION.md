@@ -22,7 +22,7 @@
 - GEMETEN: Wowhead Forever: Ravage 435% + 42, Shred 200% + 32, beide 60 Energy. Robs client zegt 435% + 183 en 50 Energy; waarom is niet gemeten.
 - **2. Vraagteken GEBOUWD.** GEMETEN: MH gaf bij elke EditMacro het vraagteken (134400) mee en schreef zo over Robs keuze heen. Nu gaat het plaatje van de buff mee; Smart Bless krijgt het plaatje van de gekozen zegen, zonder keuze
   Blessing of Might. Een bestaande macro komt na `/reload` vanzelf goed (als de schakelaar aan staat). Bekend: gaat je muis van iemand af, dan blijft het zegen-plaatje staan tot de volgende speler. Een eigen plaatje kiezen wordt nog steeds overschreven.
-- **3. Smart Buff-rank: NIET GOED, OPEN.** Robs log spreekt "learn level - 10" tegen: rank 3 (level 20) was "too low" bij level 19, 17 en 15. Rob: *"level 14, 15 en 22, en ze kregen allemaal een buff."* Maar bij elke "worked" ontbraken level en
+- **3. Smart Buff-rank: eerst tegengesproken, later die avond PAST DE GRENS WEL (zie "Robs derde log" hieronder).** Robs eerste log spreekt "learn level - 10" tegen: rank 3 (level 20) was "too low" bij level 19, 17 en 15. Rob: *"level 14, 15 en 22, en ze kregen allemaal een buff."* Maar bij elke "worked" ontbraken level en
   unit, dus de log bewijst de echte grens niet. `LEVEL_GAP` is daarom NIET veranderd. Waarom ze ontbraken is niet bewezen: de naam die het spel bij de cast geeft paste bij niemand; Blizzards documentatie zegt dat die naam soms geheim is.
 - **Logboek hersteld**: per druk nu altijd wie en welk level (zeker via de naam, anders wie de macro zou kiezen, en dat staat erbij als gok), welke knop op de balk het was (MH-macro bij naam, andere alleen de soort), en de rank die op dat moment
   in de macro stond. Is `macroRank` anders dan `rank`, dan kwam de druk van een andere toets. Oude regels zonder `by` zijn van vóór 28 dec en tellen niet mee.
@@ -34,7 +34,18 @@
 - **Leren van "too low" GEBOUWD** (voorstel van Sparring 28-12, NIET Robs woorden): tot de volgende `/reload` kiest MH voor dat level en lager een lagere rank dan de rank die te hoog was. De tweede druk werkt dan. Alleen als `by` = "name" en het level leesbaar is;
   nooit van een gok, een voornaam of twee casts door elkaar. Een zekere "worked" haalt het weer weg. In een gevecht verandert de macro niet. `/mh smartbuff` toont wat geleerd is, en waarom een "too low" niets leerde. `LEVEL_GAP` is niet veranderd.
   Klopt de achternaam-verklaring niet, dan leert MH dus niets, maar het logboek zegt dan waarom. Offline: 5073 controles goed. In het spel nog niet gezien; `/reload` is genoeg.
-- **OPEN, zelfde soort fout, NIETS veranderd**: `ForeverShield.lua` vergelijkt de naam bij de cast met alleen je voornaam. Klopt de verklaring hierboven, dan herkent MH een Power Word: Shield op jezelf niet als je jezelf als doelwit hebt (AFGELEID).
+- **Robs derde log (21:08 tot 21:47), gemeten door Sparring 28-12**: 16 keer gebuft, alle 16 "name", met level, "worked", spatie ja, streepje nee. De achternaam-verklaring is dus GEMETEN. Rank 3 werkte op level 15, rank 4 op 23, 25, 29 en hoger.
+  Dat past bij `LEVEL_GAP` = 10; de rand zelf (10 en 20) is niet gemeten. De drie oude "too low" (rank 3 op 19, 17 en 15) blijven onverklaard; het zekere succes op 15 spreekt er een tegen.
+- **De "too low" van 21:05 was Thorns (Shift-Z), niet Mark of the Wild.** De toets had geen rank. MH schreef hem ten onrechte op rank 3 van Mark of the Wild. GEBOUWD: alleen een fout gehoord en een andere knop dan MH Smart Buff = "which spell is not
+  known", zonder spell en rank. Thorns wordt nu ook gevolgd; elke regel heeft een veld `spell`, en leren van "too low" gaat per spell.
+- **De rank ook op de buff-toetsen van het blok GEBOUWD** (advies van Sparring 28-12, NIET Robs woorden; zijn *"ja graag"* ging over Mark of the Wild). Alleen met mouseover aan: Druid Shift-X (Mark of the Wild) en Shift-Z (Thorns), beide indelingen; Priest en Mage
+  Shift-X (Power Word: Fortitude, Arcane Intellect) in de oude indeling. In 12 x 4 staat die buff bij Priest en Mage niet op een toets maar los in blok D: daar kan MH geen rank kiezen, MH Smart Buff wel.
+  Alleen de vriend onder de muis krijgt de lagere rank; je doelwit, jijzelf en de knop MHBuff houden de hoogste. Zelfde keuze als Smart Buff (`ns.ForeverBuffLow`), ook als Smart Buff uit staat.
+- Veilig (AFGELEID uit de code, offline getest): er wordt alleen geschreven als de rank verandert, nooit in een gevecht, alleen in macro's die er al zijn, en niet zolang het macrovenster open is. Twee seconden zonder vriend onder de muis, of het begin van een
+  gevecht: terug naar de hoogste rank. Past het niet in 255 tekens, dan gaat de rank weg en niet de weg terug naar de vorm. Dat is van de zes geteste talen alleen zo bij Russisch, Druid Shift-X met Gift of the Wild. How you play leest nog steeds de tekst zonder rank.
+- NIET gedaan: de groepsversies (Gift of the Wild, Prayer of Fortitude, Arcane Brilliance) krijgen geen lagere rank. Zien wat er gekozen is: `/mh smartbuff`, regels "block key".
+- **`ForeverShield.lua` GEREPAREERD**: herkent bij de cast nu ook je hele naam, dus Power Word: Shield op jezelf als doelwit telt als jouw schild. Alleen het namenlijstje is offline getest.
+- Offline voor dit alles: 59866 controles (blok, 6 talen, 3 classes, level 1-60) en 5122 (Smart Buff) goed. In het spel nog niet gezien; `/reload` is genoeg, geen Undo + Place.
 - Offline: 456 controles (Ravage, 8 talen, 2 indelingen) en 4262 (Smart Buff) goed; class_check 0 fout, 0 nakijken. Smart Bless' plaatje is niet los getest. In het spel alleen Ravage op toets 3 gezien (zie boven). `/reload` is genoeg, geen Undo + Place.
 - Voor de volgende release: de class-teksten van de Druid zijn veranderd, dus eerst een controleronde.
 
@@ -56,7 +67,7 @@
 - **GEBOUWD** in `ForeverSmartBuff.lua`, `/reload` is genoeg. De macro noemt de hoogste rank die werkt op de vriend onder de muis, anders op het doelwit. Hoogste rank = alleen de naam, zoals eerst; lager = `Naam(Rank N)` in de
   woorden van de client. Eén rank tegelijk is genoeg: de muis gaat voor het doelwit. Tien keer per seconde (buiten een gevecht, alleen met de schakelaar aan) kijkt MH of de muis weg is; er wordt alleen geschreven als de rank verandert.
 - Begin van een gevecht: terug naar de hoogste rank. Een foutmelding is beter dan stil een zwakke buff op een hoge speler. Level onleesbaar of -1: hoogste rank. De schakelaar blijft standaard UIT; uitleg in 8 talen (vertalingen van ons).
-- 🔴 **Tegengesproken door Robs log, zelfde dag: zie de sectie over Ravage hierboven, punt 3. De rank staat NIET op goed.**
+- **Robs derde log past bij de grens (rank 3 op 15, rank 4 op 23 en hoger); de rand is niet gemeten. Zie de sectie over Ravage hierboven, "Robs derde log".**
 - **De grens "learn level - 10" is AFGELEID** (oude Classic-regel; geen bron voor Forever gevonden, ook geen DB2-veld). Mark of the Wild rank 1-7 werkt dan vanaf level 1/1/10/20/30/40/50. Daarom houdt MH de laatste 40 keer bij in
   `ns.db.foreverRankLimit`: rank, level van de ander, "worked" of "too low", geen namen. Ook met de schakelaar uit, en ook bij een losse spell of een toets van het blok. Klopt de grens niet: `LEVEL_GAP` aanpassen.
 - GEMETEN: de levels van alle 18 ranks (DB2 1.60.1.71619 SpellLevels = `ForeverTrainerData.lua`); de foutmelding is `SPELL_FAILED_LOWLEVEL`, "Target is too low level"; `Naam(Rank N)` zonder spatie is wat Blizzards eigen code in een macro zet
@@ -64,7 +75,7 @@
   (7 talen, 3 classes, level 1-60), langste macro 254 van 255 tekens.
 - **Volgens spelers (niet gemeten)** kiest het spel zelf een lagere rank bij een LOSSE spell op de balk, en niet bij een macro (us.forums 2423628, 20 nov). Andere spelers spreken het tegen. De meting hierboven beslist het: staat er "worked (asked for ...)"
   of een lagere rank dan de hoogste, dan is het zo.
-- NIET gedaan: het toetsenblok (Shift-Z e.d.) geeft nog de hoogste rank; dat komt pas als dit werkt. In het spel is nog niets gezien.
+- Het toetsenblok (Shift-X, Shift-Z) doet het sinds dezelfde avond ook, zie de sectie over Ravage hierboven.
 
 ## ▶▶▶ 28 dec (Bouwchat 28-12) — oordeel naast het dobbelvenster (Forever, NA 6.2.0, alleen op main)
 - Robs idee 2, via Sparring 28-12: *"Hulp bij loot rolls. Bij het dobbelvenster staat dan 'beter dan wat je draagt' of 'niet voor jouw class'. MH kan spullen al vergelijken, dus dit lijkt me

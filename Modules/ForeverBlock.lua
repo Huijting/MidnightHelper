@@ -466,6 +466,31 @@ local function WithMouseover(cond, english)
 	return ("[@mouseover,%s,nodead][] "):format(kind)
 end
 
+--- 28 Dec 2026 (Rob on Mark of the Wild: "automatisch de goede rank"; on these keys: Sparring 28-12's advice after his
+--- "too low" with Shift-Z): the buffs of ns.ForeverRankBuffs() name a LOWER rank for the friend under the mouse when your
+--- highest is too high for him ("[@mouseover,help,nodead] Thorns(Rank 2); Thorns"). Only that clause: your target and you
+--- keep the highest rank. Written by RankRefresh below, out of a fight. rankOn: only while a macro is really written, so
+--- the other readers of a key's text (How you play, the key list) never see a rank.
+local rankLow = {} -- English name -> "Thorns(Rank 2)" for the friend under the mouse now; empty = your highest
+local rankOn, rankSuppressed = false, false
+local rankNoRoom = {} -- key -> true: the lower rank did not fit in 255
+local function LowRank(english)
+	return rankOn and not rankSuppressed and english and MO_HELP[english] and MouseoverOn() and rankLow[english] or nil
+end
+
+--- One /cast clause: condition + spell, with the mouseover part, and the lower rank in that part when there is one.
+local function MouseClause(cond, english, spell)
+	local low = LowRank(english)
+	if not low then
+		return WithMouseover(cond, english) .. spell
+	end
+	local inner = cond:match("^%[(.-)%]%s*$")
+	if inner and inner ~= "" then
+		return ("[@mouseover,help,nodead,%s] %s; [%s] %s"):format(inner, low, inner, spell)
+	end
+	return ("[@mouseover,help,nodead] %s; %s"):format(low, spell)
+end
+
 --- 24 Nov 2026 (Rob's Warlock: Immolate on 3 as the fallback, and still "New for your key block: Immolate -> Shift 2";
 --- Rob: "Waarom krijg ik deze, terwijl die ook al op 3 gezet wordt?"). A spell that a key holds as a FALLBACK (a later
 --- entry of its list, because the first is not learned yet) is not put on its own key too. Once the real one is learned
@@ -871,29 +896,34 @@ local function FormBuffBody(cls, key, def)
 		formBuffWhy[key] = "no animal form on your form bar: the normal macro"
 		return nil
 	end
-	local a, aId, b, bId, cond
+	local a, aId, b, bId, bEn, cond
 	if def.pair then
 		a, aId = First(def.pair.first)
-		b, bId = First(def.pair.second)
+		b, bId, bEn = First(def.pair.second)
 		cond = def.pair.cond:match("^%[(.-)%]")
 	else
-		b, bId = FirstFor(cls, key, def.base)
+		b, bId, bEn = FirstFor(cls, key, def.base)
 	end
 	if not (a or b) then
 		return nil
 	end
 	if not b then
-		b, bId, a, aId = a, aId, nil, nil
+		b, bId, bEn, a, aId = a, aId, nil, nil, nil
 	end
+	local low = LowRank(bEn) -- 28 Dec 2026: a lower rank for the friend under the mouse; the button keeps the highest
 	local guard = cls.formGuard and not def.open and FormGuardOn() and cls.baseGuard and cls.baseGuard:match("^%[no(.-)%]$")
-	local function lines(btn)
+	local function lines(btn, lowName)
 		local mo = "@mouseover,help,nodead"
 		local rest = btn and "" or "[]"
 		local t = {}
 		if a then
 			t[1] = "[" .. mo .. "," .. cond .. "]" .. (btn and "" or "[" .. cond .. "]") .. " " .. a
 		end
-		t[#t + 1] = "[" .. mo .. "]" .. rest .. " " .. b
+		if lowName then
+			t[#t + 1] = "[" .. mo .. "] " .. lowName .. (btn and "" or "; " .. b)
+		else
+			t[#t + 1] = "[" .. mo .. "]" .. rest .. " " .. b
+		end
 		return (btn and "\n/click " .. btn .. (def.formBuff ~= "LeftButton" and " " .. def.formBuff or "") or "")
 			.. "\n/cancelform [nocombat," .. mo .. "," .. short .. "]"
 			.. (guard and "\n/stopmacro [" .. guard .. "]" or "") .. "\n/cast " .. table.concat(t, "; ")
@@ -902,16 +932,22 @@ local function FormBuffBody(cls, key, def)
 	local base = (a and "[" .. (ng and ng .. "," or "") .. cond .. "] " .. a .. "; " or "") .. (ng and "[" .. ng .. "] " or "") .. b
 	local ids = a and { aId, bId } or { bId }
 	local btn = BuffButton(def.formBuff, base, exact, names)
-	if btn then
-		local cast = lines(btn)
+	-- The lower rank may cost the [group] picture, never the way back into the form: no room = the highest rank, as before.
+	for try = low and 1 or 2, btn and 2 or 0 do
+		local cast = lines(btn, try == 1 and low or nil)
 		for _, tip in ipairs({ a and "#showtooltip [" .. cond .. "] " .. a .. "; " .. b or "#showtooltip " .. b, "#showtooltip " .. b }) do
 			if #tip + #cast <= MACRO_MAX then
 				formBuffWhy[key] = "from an animal form, and back"
+				rankNoRoom[key] = rankNoRoom[key] or (low and try == 2) or nil
 				return tip .. cast, ids, ids[1]
 			end
 		end
 	end
-	local cast = "#showtooltip" .. lines(nil)
+	local cast = "#showtooltip" .. lines(nil, low)
+	if low and #cast > MACRO_MAX then
+		cast = "#showtooltip" .. lines(nil)
+		rankNoRoom[key] = true
+	end
 	if #cast <= MACRO_MAX then
 		formBuffWhy[key] = "from an animal form, not back: " .. (btn and "too long for a macro (255)" or buffBtnWhy)
 		return cast, ids, ids[1]
@@ -936,6 +972,17 @@ local shortSaid, lastDropped = {}, {}
 local function Body(cls, key)
 	local body, ids, show = BodyRaw(cls, key)
 	local dropped
+	if body and #body > MACRO_MAX and rankOn and next(rankLow) then
+		-- 28 Dec 2026: first without the picture; still too long = without the lower rank, and then as always
+		tipSuppressed = true
+		body, ids, show = BodyRaw(cls, key)
+		tipSuppressed = false
+		if body and #body > MACRO_MAX then
+			rankSuppressed = true
+			body, ids, show = BodyRaw(cls, key)
+			rankNoRoom[key] = true
+		end
+	end
 	if body and #body > MACRO_MAX then
 		tipSuppressed = true
 		body, ids, show = BodyRaw(cls, key)
@@ -952,7 +999,7 @@ local function Body(cls, key)
 		seqSuppressed = false
 		dropped = "sequence"
 	end
-	tipSuppressed = false
+	tipSuppressed, rankSuppressed = false, false
 	-- release check 2 N4/N5: remembered here, said by ForeverEnsureMacro (only when a macro is really written), once per
 	-- key AND kind
 	lastDropped[key] = dropped
@@ -1041,7 +1088,7 @@ BodyRaw = function(cls, key)
 			parts[#parts + 1] = WithMouseover(G(b and (def.pair.cond .. " ") or ""), aEn) .. use(a, aId)
 		end
 		if b then
-			parts[#parts + 1] = WithMouseover(G(""), bEn) .. use(b, bId)
+			parts[#parts + 1] = MouseClause(G(""), bEn, use(b, bId))
 		end
 		if #parts == 0 then
 			return nil
@@ -1055,7 +1102,7 @@ BodyRaw = function(cls, key)
 	end
 	local allName, allId, allEn = FirstFor(cls, key, def.all)
 	if allName then
-		return "#showtooltip\n/cast " .. WithMouseover("", allEn) .. use(allName, allId, allEn), ids, show
+		return "#showtooltip\n/cast " .. MouseClause("", allEn, use(allName, allId, allEn)), ids, show
 	end
 	-- 27 Nov 2026 (Rob: "als ik in beervorm ben, [ben ik] veel te snel geneigd om op 2 te drukken ... en dan ga ik uit
 	-- beervorm" → "akkoord"): with cls.formGuard (the Druid), a caster spell gets the base guard ALWAYS, also before a
@@ -1169,7 +1216,7 @@ BodyRaw = function(cls, key)
 		-- That 0x20 means "does not break Stealth" is AFGELEID (the server's flag names), matching those four.
 		local free = def.guardFree and baseEn and def.guardFree[baseEn]
 		local guard = (guarded and not def.open and not free and cls.baseGuard) and (cls.baseGuard .. " ") or ""
-		clauses[#clauses + 1] = WithMouseover(guard, baseEn) .. use(base, baseId, baseEn)
+		clauses[#clauses + 1] = MouseClause(guard, baseEn, use(base, baseId, baseEn))
 		baseOpen = (guard == "")
 	end
 	if #clauses == 0 then
@@ -1316,6 +1363,18 @@ ns.ForeverMacroBody = function(key)
 	return Body(ClassTable(), key)
 end
 
+--- The text as it is written into the macro: with a lower rank for the friend under the mouse (rankLow).
+local function WrittenBody(cls, key)
+	rankOn, rankNoRoom[key] = true, nil
+	local ok, body, ids, show = pcall(Body, cls, key)
+	rankOn, rankSuppressed = false, false
+	if not ok then
+		tipSuppressed, moSuppressed, seqSuppressed = false, false, false
+		return Body(cls, key)
+	end
+	return body, ids, show
+end
+
 --- /mh formbuff: what the buff keys do from an animal form, and why (CLAUDE.md: a module that can be silent needs this).
 function ns.ForeverFormBuffReport()
 	local out = {}
@@ -1347,7 +1406,7 @@ function ns.ForeverFormBuffReport()
 	for key, def in pairs(cls and cls.keys or {}) do
 		if def.formBuff then
 			n = n + 1
-			local body = Body(cls, key)
+			local body = WrittenBody(cls, key)
 			local idx = ns.ForeverOwnMacro and ns.ForeverOwnMacro(key)
 			local has = idx and GetMacroBody and GetMacroBody(idx)
 			out[#out + 1] = key .. ": " .. tostring(formBuffWhy[key] or "spell not learned") .. "; the macro in the game: "
@@ -1457,7 +1516,7 @@ function ns.ForeverEnsureMacro(key)
 	if InCombatLockdown and InCombatLockdown() then
 		return nil, "in combat"
 	end
-	local body = Body(ClassTable(), key)
+	local body = WrittenBody(ClassTable(), key)
 	if not body then
 		return nil, "nothing known for " .. tostring(key)
 	end
@@ -1578,6 +1637,139 @@ local function RefreshExisting()
 	if ns.ForeverBlockSwapInPlace then
 		pcall(ns.ForeverBlockSwapInPlace)
 	end
+end
+
+--------------------------------------------------------------------------------
+-- 28 Dec 2026: the right rank on the buff keys (see rankLow above; the choice itself is ForeverSmartBuff.lua).
+-- Often enough and not more: a look ten times a second, a write only when a friend under the mouse needs another rank
+-- than the macro holds, and only in the macros of those keys. Two seconds with nobody there = back to your highest rank.
+-- The start of a fight does that at once (the last moment EditMacro is allowed). Not while the macro window is open.
+--------------------------------------------------------------------------------
+local RANK_KEEP = 2
+local rankSeen, rankLeft, rankFight, rankWrites, rankLast = nil, nil, false, 0, "none this session"
+
+--- The buff on this key that can have a lower rank (English name), or nil.
+local function RankSpell(cls, key, def)
+	local _, en
+	if def.pair then
+		_, _, en = First(def.pair.second)
+	else
+		_, _, en = FirstFor(cls, key, def.all or def.base)
+	end
+	for _, b in ipairs(ns.ForeverRankBuffs and ns.ForeverRankBuffs() or {}) do
+		if b == en then
+			return en
+		end
+	end
+	return nil
+end
+
+local function RankWrite(low)
+	local changed, any = {}, false
+	for _, en in ipairs(ns.ForeverRankBuffs() or {}) do
+		if rankLow[en] ~= low[en] then
+			changed[en], any = true, true
+		end
+		rankLow[en] = low[en]
+	end
+	local cls = any and ClassTable()
+	for key, def in pairs(cls and cls.keys or {}) do
+		local en = RankSpell(cls, key, def)
+		if en and changed[en] and OwnMacro(key) then
+			ns.ForeverEnsureMacro(key)
+			rankWrites = rankWrites + 1
+		end
+	end
+end
+
+local function RankRefresh()
+	if not (ns.ForeverRankBuffs and ns.ForeverRankBuffs() and ns.ForeverMouseFriend) then
+		return
+	end
+	if InCombatLockdown and InCombatLockdown() then
+		rankSeen = nil
+		return
+	end
+	if rankFight or not MouseoverOn() then
+		rankSeen = nil
+		if next(rankLow) then
+			RankWrite({})
+		end
+		return
+	end
+	if MacroFrame and MacroFrame.IsShown and MacroFrame:IsShown() then
+		return
+	end
+	local friend, level, count = ns.ForeverMouseFriend()
+	if not friend then
+		rankSeen = nil
+		rankLeft = rankLeft or GetTime()
+		if next(rankLow) and GetTime() - rankLeft >= RANK_KEEP then
+			RankWrite({})
+		end
+		return
+	end
+	rankLeft = nil
+	local seen = tostring(level) .. "|" .. tostring(count)
+	if seen == rankSeen then
+		return
+	end
+	rankSeen = seen
+	local low = {}
+	for _, en in ipairs(ns.ForeverRankBuffs()) do
+		local name, reason = ns.ForeverBuffLow(en, level)
+		low[en] = name
+		if name then
+			rankLast = ("level %s: %s (%s) %s"):format(tostring(level), en, date and date("%H:%M:%S") or "", reason)
+		end
+	end
+	RankWrite(low)
+end
+
+local rankEv, rankWait = CreateFrame("Frame"), 0
+for _, e in ipairs({ "UPDATE_MOUSEOVER_UNIT", "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "PLAYER_ENTERING_WORLD",
+	"SPELLS_CHANGED", "SPELL_TEXT_UPDATE" }) do
+	pcall(rankEv.RegisterEvent, rankEv, e)
+end
+rankEv:SetScript("OnEvent", function(_, event)
+	if event == "PLAYER_REGEN_DISABLED" then
+		rankFight = true
+	elseif event == "PLAYER_REGEN_ENABLED" then
+		rankFight = false
+	elseif event == "PLAYER_ENTERING_WORLD" then
+		rankFight = (InCombatLockdown and InCombatLockdown()) and true or false
+	end
+	if event ~= "UPDATE_MOUSEOVER_UNIT" then
+		rankSeen = nil -- a new rank, or the client's rank words are there: choose again
+	end
+	RankRefresh()
+end)
+rankEv:SetScript("OnUpdate", function(_, elapsed)
+	rankWait = rankWait + (tonumber(elapsed) or 0)
+	if rankWait >= 0.1 then
+		rankWait = 0
+		RankRefresh()
+	end
+end)
+
+--- For /mh smartbuff: which key names which rank now, and why.
+function ns.ForeverBlockRankReport()
+	local out = {}
+	local cls = ClassTable()
+	for key, def in pairs(cls and cls.keys or {}) do
+		local en = RankSpell(cls, key, def)
+		if en then
+			out[#out + 1] = ("block key %s (%s): %s%s"):format(key, en, not OwnMacro(key) and "no macro on this character"
+				or not MouseoverOn() and "mouseover is off: always your highest rank"
+				or rankLow[en] and "for the friend under the mouse " .. rankLow[en] or "your highest rank",
+				rankNoRoom[key] and " (the lower rank did not fit in the macro: your highest)" or "")
+		end
+	end
+	table.sort(out)
+	if #out > 0 then
+		out[#out + 1] = ("block keys, last lower rank: %s; %d macro checks this session"):format(rankLast, rankWrites)
+	end
+	return out
 end
 
 --- 2 Dec 2026 (macro plan step 4): put the right thing on every block place that holds the same key in another form

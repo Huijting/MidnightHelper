@@ -29,10 +29,14 @@ local _, ns = ...
 	    than a weak buff that lands without a word on a high player.
 	  - The limit "spell level - 10" is the old Classic rule: AFGELEID, no source for Forever (mh-research, 28 Dec). So MH
 	    keeps what really happens in ns.db.foreverRankLimit (rank, their level, worked or "too low"); /mh smartbuff shows it.
-	    🔴 Rob's first log SPEAKS AGAINST it: rank 3 (learned at 20) was "too low" with a level 19, 17 and 15 under the
-	    mouse. But every "worked" had no level, so the real limit is still not known: LEVEL_GAP stays until a clean log.
+	    Rob's third log (28 Dec, 16 casts, every receiver sure by name) FITS it: rank 3 (learned at 20) worked on level 15,
+	    rank 4 (learned at 30) on 23, 25, 29 and higher. The edge itself (10 and 20) is not measured. Three older "too low"
+	    lines (rank 3 on 19, 17 and 15, receiver only guessed) stay unexplained; the sure 15 contradicts one of them.
 	  - So MH also learns, until the next /reload: "too low" for rank R on a friend of level L = a lower rank than R for
 	    level L and below. Only when the name with the cast says for sure who it was for. The next press then works.
+	  - The key block's buff keys (Druid Shift-X and Shift-Z, Priest and Mage Shift-X, with mouseover on) use the same choice
+	    for the friend under the mouse (ns.ForeverBuffLow, read by ForeverBlock.lua). So Thorns is heard and learned here
+	    too: Rob's "too low" on a level 11 that evening came from Shift-Z, and MH wrote it down as Mark of the Wild rank 3.
 	  - Spell levels: GEMETEN, DB2 wowf 1.60.1.71619 SpellLevels = the learn levels in ForeverTrainerData.lua (all 18 ranks).
 	  - Player posts say a loose spell on the bar takes the right rank by itself and a macro does not (us 2423628): not
 	    measured; the same log settles it, because it hears every road (UNIT_SPELLCAST_SUCCEEDED names the rank).
@@ -49,10 +53,12 @@ local MACRO = "MH Smart Buff"
 local BUFF = { MAGE = "Arcane Intellect", PRIEST = "Power Word: Fortitude", DRUID = "Mark of the Wild" }
 
 local written, writtenIcon, why = nil, nil, "not written yet"
-local LEVEL_GAP = 10 -- a rank works from its own level minus this (AFGELEID, see the header)
+local TRACKED = { MAGE = { "Arcane Intellect" }, PRIEST = { "Power Word: Fortitude" }, DRUID = { "Mark of the Wild", "Thorns" } }
+local LEVEL_GAP = 10 -- a rank works from its own level minus this (fits Rob's log; the edge is not measured, see the header)
 local LOG_MAX = 40
 local topId -- the highest rank you know (read again on every event, not on every tick)
-local learned = {} -- this session only: rank -> { level = the highest level the game called "too low", at }
+local learned = {} -- this session only: spell -> rank -> { level = the highest level the game called "too low", at }
+local learnCount = 0 -- goes up with every change of `learned` (the block's keys then choose again)
 local learnNote -- why the last "too low" taught nothing, for /mh smartbuff
 
 local function On()
@@ -124,15 +130,18 @@ local function RankLevel(id)
 	return rankLevel[id]
 end
 
+--- Which rank of which buff is this id: number, all ids of that buff, its English name. nil = not a buff MH follows.
 local function RankIndex(id)
-	local english = ClassBuff()
-	local ids = english and ns.FOREVER_SPELL_IDS and ns.FOREVER_SPELL_IDS[english]
-	for i, v in ipairs(ids or {}) do
-		if v == id then
-			return i, ids
+	local _, cls = ClassBuff()
+	for _, english in ipairs(TRACKED[cls] or {}) do
+		local ids = ns.FOREVER_SPELL_IDS and ns.FOREVER_SPELL_IDS[english]
+		for i, v in ipairs(ids or {}) do
+			if v == id then
+				return i, ids, english
+			end
 		end
 	end
-	return nil, ids
+	return nil
 end
 
 --- A friend who can get the buff: what [help,nodead] asks. An unreadable "dead" counts as alive.
@@ -157,13 +166,70 @@ local function LevelOf(unit)
 end
 
 --- The learned rank that rules out rank i for this level, or nil. A rank that is too high rules out every higher one too.
-local function TooHigh(i, level)
+local function TooHigh(english, i, level)
+	local known = learned[english] or {}
 	for r = 1, i do
-		if learned[r] and level <= learned[r].level then
+		if known[r] and level <= known[r].level then
 			return r
 		end
 	end
 	return nil
+end
+
+--- The rank of a buff for a friend of this level: spell id, reason. `top` = the highest rank you know.
+local function ChooseRank(top, level)
+	local n, ids, english = RankIndex(top)
+	for i = n or 0, 1, -1 do
+		local need = RankLevel(ids[i])
+		if not need then
+			break
+		elseif i == 1 or (need - LEVEL_GAP <= level and not TooHigh(english, i, level)) then
+			local r = i < n and RankLevel(ids[i + 1]) - LEVEL_GAP <= level and TooHigh(english, i + 1, level)
+			if r then
+				return ids[i], ("learned: the game said \"too low\" for rank %d at level %d (%s)")
+					:format(r, learned[english][r].level, learned[english][r].at)
+			elseif i == n then
+				return top, ("your highest rank (%d) works from level %d"):format(i, math.max(1, need - LEVEL_GAP))
+			end
+			return ids[i], ("rank %d works from level %d, rank %d only from level %d (learn level - %d)")
+				:format(i, math.max(1, need - LEVEL_GAP), i + 1, RankLevel(ids[i + 1]) - LEVEL_GAP, LEVEL_GAP)
+		end
+	end
+	return top, "rank levels unknown: your highest rank"
+end
+
+--- For the key block (ForeverBlock.lua): the buffs of this class it may lower.
+function ns.ForeverRankBuffs()
+	local _, cls = ClassBuff()
+	return TRACKED[cls]
+end
+
+--- A friend under the mouse, his level (nil = not readable), and a number that changes when MH learned something.
+function ns.ForeverMouseFriend()
+	local friend = IsFriend("mouseover")
+	return friend, friend and LevelOf("mouseover") or nil, learnCount
+end
+
+--- The name for /cast of a LOWER rank than your highest for this level ("Thorns(Rank 2)"), and why. nil = your highest.
+function ns.ForeverBuffLow(english, level)
+	local top = ns.ForeverKnownSpell and ns.ForeverKnownSpell(english)
+	if not top then
+		return nil, "not learned yet"
+	elseif not level then
+		return nil, "level not readable: your highest rank"
+	end
+	local id, reason = ChooseRank(top, level)
+	if id == top then
+		return nil, reason
+	end
+	local name, sub = ClientName(id), RankText(id)
+	if name and sub then
+		return name .. "(" .. sub .. ")", reason
+	end
+	if C_Spell and C_Spell.RequestLoadSpellData then
+		pcall(C_Spell.RequestLoadSpellData, id) -- SPELL_TEXT_UPDATE then lets the block choose again
+	end
+	return nil, "the client has no rank text yet for " .. id .. ": the highest rank"
 end
 
 --- The rank for the one who gets it now: spell id, unit, level, reason. The highest rank when there is no reason to go lower.
@@ -178,24 +244,8 @@ local function PickRank()
 	if not level then
 		return topId, unit, nil, "level not readable: your highest rank"
 	end
-	local top, ids = RankIndex(topId)
-	for i = top or 0, 1, -1 do
-		local need = RankLevel(ids[i])
-		if not need then
-			break
-		elseif i == 1 or (need - LEVEL_GAP <= level and not TooHigh(i, level)) then
-			local r = i < top and RankLevel(ids[i + 1]) - LEVEL_GAP <= level and TooHigh(i + 1, level)
-			if r then
-				return ids[i], unit, level, ("learned: the game said \"too low\" for rank %d at level %d (%s)")
-					:format(r, learned[r].level, learned[r].at)
-			elseif i == top then
-				return topId, unit, level, ("your highest rank (%d) works from level %d"):format(i, math.max(1, need - LEVEL_GAP))
-			end
-			return ids[i], unit, level, ("rank %d works from level %d, rank %d only from level %d (learn level - %d, not measured)")
-				:format(i, math.max(1, need - LEVEL_GAP), i + 1, RankLevel(ids[i + 1]) - LEVEL_GAP, LEVEL_GAP)
-		end
-	end
-	return topId, unit, level, "rank levels unknown: your highest rank"
+	local id, reason = ChooseRank(topId, level)
+	return id, unit, level, reason
 end
 
 --- The macro body for now: body, spell id (nil when not learned), reason. `pick` = the rank to cast (nil = the highest).
@@ -353,6 +403,8 @@ end)
 -- the game gives with the cast matched nobody, and MH did not keep why. Now:
 -- Third version, same day: again no level, six times "someone else". The likely reason (AFGELEID): in Forever UnitName's
 -- second value is the SURNAME (GEMETEN, foreverNameProbe), joined with a space; MH joined it with a dash, like a realm.
+-- Confirmed by Rob's next log: 16 of 16 "name", with a level.
+--   spell = which buff (Thorns since 28 Dec, evening); no spell and no rank = only an error was heard, from another button
 --   by    = how MH knows who it went to: "name" (the whole name, sure), "first name only" / "name without realm" (less
 --           sure), or why not and that it is a guess (who the macro would pick)
 --   shape = what the name looked like and who was there, never the name itself
@@ -379,14 +431,19 @@ local function Road()
 end
 
 local function Log(id, result, try)
-	if type(ns.db) ~= "table" or not id then
+	if type(ns.db) ~= "table" then
 		return
 	end
+	local rank, _, english = nil, nil, nil
+	if id then
+		rank, _, english = RankIndex(id)
+	end
+	local top = english and ns.ForeverKnownSpell and ns.ForeverKnownSpell(english)
 	local log = type(ns.db.foreverRankLimit) == "table" and ns.db.foreverRankLimit or {}
 	ns.db.foreverRankLimit = log
-	log[#log + 1] = { at = time and time() or 0, id = id, rank = RankIndex(id), spellLevel = RankLevel(id),
+	log[#log + 1] = { at = time and time() or 0, id = id, spell = english, rank = rank, spellLevel = id and RankLevel(id),
 		level = try.level, result = result, unit = try.unit, by = try.by, heard = try.heard, road = try.road,
-		macroRank = try.macroRank, shape = try.shape, top = topId and RankIndex(topId) or nil, macro = On() }
+		macroRank = try.macroRank, shape = try.shape, top = top and RankIndex(top) or nil, macro = On() }
 	while #log > LOG_MAX do
 		table.remove(log, 1)
 	end
@@ -486,12 +543,13 @@ local function Try(heard, id, guid, name)
 		end
 	end
 	return { id = id, unit = unit, level = unit and LevelOf(unit), by = by, heard = heard, road = Road(), shape = shape,
-		macroRank = On() and lastPick and RankIndex(lastPick) or nil, guid = guid, t = GetTime() }
+		macroRank = On() and lastPick and select(3, RankIndex(lastPick)) == select(3, RankIndex(id)) and RankIndex(lastPick) or nil,
+		guid = guid, t = GetTime() }
 end
 
 --- The game said "too low" to this try. Remember it only when it is certain who it was for.
 local function Learn(try)
-	local rank = RankIndex(try.id)
+	local rank, _, english = RankIndex(try.id)
 	local at = date and date("%H:%M:%S") or ""
 	if try.by ~= "name" then
 		learnNote = ("%s: not sure who it was for (%s)"):format(at, tostring(try.by))
@@ -502,8 +560,11 @@ local function Learn(try)
 	elseif rank == 1 then
 		learnNote = at .. ": it was rank 1, there is nothing lower"
 	else
-		if not learned[rank] or learned[rank].level < try.level then
-			learned[rank] = { level = try.level, at = at }
+		local known = learned[english] or {}
+		learned[english] = known
+		if not known[rank] or known[rank].level < try.level then
+			known[rank] = { level = try.level, at = at }
+			learnCount = learnCount + 1
 		end
 		learnNote = nil
 		Refresh() -- out of a fight the macro changes now; in a fight it stays, and PLAYER_REGEN_ENABLED writes it
@@ -511,13 +572,16 @@ local function Learn(try)
 end
 
 --- A sure "worked" is stronger than what was learned: this rank (and lower ones) does work from this level.
-local function Unlearn(rank, try)
-	if try.by ~= "name" or not (rank and try.level) then
+local function Unlearn(id, try)
+	local rank, _, english = RankIndex(id)
+	local known = english and learned[english]
+	if try.by ~= "name" or not (known and try.level) then
 		return
 	end
 	for r = 1, rank do
-		if learned[r] and learned[r].level >= try.level then
-			learned[r] = nil
+		if known[r] and known[r].level >= try.level then
+			known[r] = nil
+			learnCount = learnCount + 1
 		end
 	end
 end
@@ -545,13 +609,17 @@ local function OnCast(event, ...)
 		if msg == nil or msg ~= SPELL_FAILED_LOWLEVEL then
 			return
 		end
-		-- The rank: from the cast that was just sent or failed, else the one in the macro (then "?" is in the result).
+		-- The rank: from the cast that was just sent or failed. Else the one in the Smart Buff macro, but only when THAT was
+		-- the button (then "?" is in the result). Any other button: MH does not know which spell it was, and says so.
 		if sent and GetTime() - sent.t < 1 then
 			if not sent.low then
 				sent.low = true
 				Log(sent.id, "too low", sent)
 				Learn(sent)
 			end
+		elseif Road() ~= MACRO then
+			learnNote = (date and date("%H:%M:%S") or "") .. ": another button than " .. MACRO .. ", MH heard no spell with it"
+			Log(nil, "too low (which spell is not known)", { heard = "error only", road = Road(), by = "not known" })
 		elseif On() and lastPick then
 			local try = Try("error only", lastPick)
 			Log(lastPick, "too low? (rank taken from the macro)", try)
@@ -564,6 +632,8 @@ local function OnCast(event, ...)
 		id = Clean(id)
 		if id and RankIndex(id) then
 			Keep(Try("sent", id, Clean(guid), name))
+		elseif sent then
+			sent.mixed = true -- another spell right after it: an error now could belong to that one
 		end
 		return
 	end
@@ -579,7 +649,7 @@ local function OnCast(event, ...)
 	else
 		local mine = (guid and tries[guid]) or (sent and GetTime() - sent.t < 3 and sent) or Try("succeeded only", id, guid)
 		Log(id, "worked" .. (mine.id ~= id and (" (asked for " .. mine.id .. ")") or ""), mine)
-		Unlearn(RankIndex(id), mine)
+		Unlearn(id, mine)
 		if guid then
 			tries[guid] = nil
 		end
@@ -606,6 +676,8 @@ if ClassBuff() and hooksecurefunc and type(UseAction) == "function" then
 		pressed = { slot = slot, t = GetTime() }
 	end)
 end
+
+ns.ForeverNamesOf = NamesOf -- also ForeverShield.lua: was the cast for you?
 
 function ns.IsForeverSmartBuffOn()
 	return On()
@@ -687,11 +759,14 @@ function ns.ForeverSmartBuffSlash(arg)
 			tostring(pick and RankIndex(pick) or "?"), rankWhy))
 		print("  last lower rank this session: " .. (lowered or "none"))
 		local any = false
-		for r = 1, #(ns.FOREVER_SPELL_IDS[english] or {}) do
-			if learned[r] then
-				any = true
-				print(("  learned until /reload: no rank %d or higher for level %d and lower (the game said \"too low\", %s)")
-					:format(r, learned[r].level, learned[r].at))
+		for _, en in ipairs(TRACKED[cls] or {}) do
+			for r = 1, #(ns.FOREVER_SPELL_IDS[en] or {}) do
+				local k = learned[en] and learned[en][r]
+				if k then
+					any = true
+					print(("  learned until /reload: %s, no rank %d or higher for level %d and lower (the game said \"too low\", %s)")
+						:format(en, r, k.level, k.at))
+				end
 			end
 		end
 		if not any then
@@ -704,13 +779,16 @@ function ns.ForeverSmartBuffSlash(arg)
 		print(("  casts seen: %d (their level · rank · what happened)"):format(#log))
 		for i = math.max(1, #log - 5), #log do
 			local e = log[i]
-			print(("    level %s (%s, by %s) · rank %s (learned at %s; the macro had %s) · %s · %s"):format(tostring(e.level or "?"),
-				tostring(e.unit or "?"), tostring(e.by or "?"), tostring(e.rank or "?"), tostring(e.spellLevel or "?"),
+			print(("    level %s (%s, by %s) · %srank %s (learned at %s; the macro had %s) · %s · %s"):format(tostring(e.level or "?"),
+				tostring(e.unit or "?"), tostring(e.by or "?"), e.spell and e.spell .. " " or "", tostring(e.rank or "?"), tostring(e.spellLevel or "?"),
 				tostring(e.macroRank or "?"), tostring(e.road or "?"), tostring(e.result)))
 			if e.shape then
 				print("      the name with the cast: " .. e.shape)
 			end
 		end
+	end
+	for _, l in ipairs(ns.ForeverBlockRankReport and ns.ForeverBlockRankReport() or {}) do
+		print("  " .. l)
 	end
 	local okB, mBody = false, nil
 	if GetMacroIndexByName and GetMacroBody then
