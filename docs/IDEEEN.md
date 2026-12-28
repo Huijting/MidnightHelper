@@ -55,6 +55,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - 28 dec, 's avonds: ook op de buff-toetsen van het blok, met mouseover aan (Druid Shift-X en Shift-Z; Priest en Mage Shift-X in de oude indeling). Advies van Sparring 28-12, niet Robs woorden. Niet voor de groepsversies, zoals Gift of the Wild.
 - Spel: F · Voor wie: N+V (AFGELEID).
 
+### MH Smart Buff zet je terug in je vorm (Forever, Druid; Rob, 23 en 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
+- Rob, 23 dec, voor de buffs van een Druid: *"het liefst ook weer terug in de vorm waar ik uitkom."* Rob, 28 dec, via Sparring 28-12: *"mijn buff die ik gebruikte met mijn druid brengt me niet meer terug in de vorm die il was ?!? ik doe dat met een macro op mijn muisknop"*.
+- De volgende druk zonder vriend onder je muis zet je terug, buiten combat, tot 20 seconden na de buff. Dat wint van een vriend als doelwit (advies van Sparring 28-12). Test: TESTLIJST "28 dec (Smart Buff kiest zelf de rank)".
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### Hulp bij loot rolls (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
 - Het idee zoals Rob het koos, via Sparring 28-12: *"Hulp bij loot rolls. Bij het dobbelvenster staat dan 'beter dan wat je draagt' of 'niet voor jouw class'. MH kan spullen al vergelijken, dus
   dit lijkt me kleiner werk."* Rob: *"alleen 2"*.

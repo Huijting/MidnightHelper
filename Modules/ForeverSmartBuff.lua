@@ -37,6 +37,11 @@ local _, ns = ...
 	  - The key block's buff keys (Druid Shift-X and Shift-Z, Priest and Mage Shift-X, with mouseover on) use the same choice
 	    for the friend under the mouse (ns.ForeverBuffLow, read by ForeverBlock.lua). So Thorns is heard and learned here
 	    too: Rob's "too low" on a level 11 that evening came from Shift-Z, and MH wrote it down as Mark of the Wild rank 3.
+	  - A Druid goes back into the form (28 Dec, Rob: "mijn buff die ik gebruikte met mijn druid brengt me niet meer terug in
+	    de vorm"): /click MHBuff MiddleButton, the secure button of the block's Shift-X (ForeverBlock.lua), remembers the
+	    animal form for 20 seconds; the next press with no friend under the mouse goes back, out of a fight, also with a
+	    friend still targeted. In that last case the same press also reaches the /cast on the target; AFGELEID that the game
+	    refuses it, because the form just started the global cooldown. The hint then comes from MH, not from a /run line.
 	  - Spell levels: GEMETEN, DB2 wowf 1.60.1.71619 SpellLevels = the learn levels in ForeverTrainerData.lua (all 18 ranks).
 	  - Player posts say a loose spell on the bar takes the right rank by itself and a macro does not (us 2423628): not
 	    measured; the same log settles it, because it hears every road (UNIT_SPELLCAST_SUCCEEDED names the rank).
@@ -93,6 +98,21 @@ local function BuffIcon(id)
 		return tex
 	end
 	return 134400
+end
+
+--- After every press of the macro on a Druid (from the button, ForeverBlock.lua): the hint, when there was nobody to buff
+--- and no form to go back to. It replaces the /run line, for which the macro has no room.
+function ns.ForeverSmartBuffClicked(last)
+	local function assist(u)
+		local ok, v = pcall(UnitCanAssist, "player", u)
+		if ok and issecretvalue and issecretvalue(v) then
+			return true -- not readable: no hint
+		end
+		return ok and v and true or false
+	end
+	if last ~= "back into the form" and not (assist("mouseover") or assist("target")) then
+		print(ns:L("FSBUFF_NONE"))
+	end
 end
 
 local function Quoteless(s)
@@ -281,6 +301,15 @@ local function Body(pick)
 	local form = english == "Mark of the Wild" and ns.ForeverAnimalForms and ns.ForeverAnimalForms()
 	local cancel = form and ("/cancelform [nocombat,@mouseover,help,nodead,%s][nocombat,help,nodead,%s]\n"):format(form, form) or ""
 	local cast = "#showtooltip\n" .. cancel .. "/cast [@mouseover,help,nodead][@target,help,nodead] " .. name
+	-- 28 Dec 2026: the way back into the form; the button also prints the hint, so no /run line here.
+	local btn = form and ns.ForeverSmartBuffButton and ns.ForeverSmartBuffButton()
+	if btn then
+		local back = cast:gsub("^#showtooltip\n", "#showtooltip\n/click " .. btn .. "\n")
+		if #back <= 255 then
+			return back, id, "known: " .. name .. " (" .. id .. "), and back into the form" .. rankWhy
+		end
+		rankWhy = rankWhy .. ", no way back into the form (too long)"
+	end
 	local body = cast .. "\n/run if not(UnitCanAssist(\"player\",\"mouseover\")or UnitCanAssist(\"player\",\"target\"))then print(\""
 		.. Quoteless(ns:L("FSBUFF_NONE")) .. "\")end"
 	-- A macro holds 255 characters; a long name or a long hint (Cyrillic counts double) can pass it: then no hint line.
@@ -758,6 +787,9 @@ function ns.ForeverSmartBuffSlash(arg)
 			(unit and okN and Clean(who)) and (" (" .. who .. ")") or "", tostring(level or "?"),
 			tostring(pick and RankIndex(pick) or "?"), rankWhy))
 		print("  last lower rank this session: " .. (lowered or "none"))
+		if cls == "DRUID" and ns.ForeverSmartBuffBackReport then
+			print("  back into the form: " .. ns.ForeverSmartBuffBackReport())
+		end
 		local any = false
 		for _, en in ipairs(TRACKED[cls] or {}) do
 			for r = 1, #(ns.FOREVER_SPELL_IDS[en] or {}) do

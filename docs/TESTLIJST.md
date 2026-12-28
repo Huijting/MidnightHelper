@@ -63,6 +63,9 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 - [ ] BUFF-TOETSEN, Druid, `/reload` is genoeg, mouseover aan: zet je muis op een speler met een laag level en druk Shift-Z (Thorns), daarna Shift-X (Mark of the Wild). Krijgt hij ze allebei, zonder "Target is too low level"?
 - [ ] Zelfde toetsen vanuit Bear, Cat of Travel Form: je gaat uit de vorm en hij krijgt de buff. Haal je muis weg en druk nog eens: je gaat terug in de vorm, zoals eerst.
 - [ ] Geef daarna jezelf Thorns en Mark of the Wild (muis op niemand). Jij krijgt je hoogste rank.
+- [ ] TERUG IN JE VORM, Druid, met je muisknop (MH Smart Buff), `/reload` is genoeg: ga in Bear, Cat of Travel Form, zet je muis op een speler en druk. Je gaat uit de vorm en hij krijgt Mark of the Wild. Haal je muis weg en druk binnen 20 seconden nog eens: je gaat terug in dezelfde vorm.
+- [ ] Hetzelfde, maar klik de speler eerst aan als doelwit. Druk twee keer: eerst de buff, dan terug in je vorm, ook al is hij nog je doelwit. Zie je daarbij een rode melding midden op je scherm? Zeg dan welke.
+- [ ] Niemand onder je muis, geen doelwit, en langer dan 20 seconden niet gebuft: er gebeurt niets, je ziet alleen de hint in je chat. Je krijgt zelf geen buff.
 - [ ] Lukt het bij iemand niet? Typ `/mh smartbuff`: bij "block key" staat welke rank de toets nu heeft. Doe daarna `/reload`, dan lezen wij het na.
 - [ ] Krijg je "Target is too low level"? Houd je muis op die speler en druk nog eens, buiten een gevecht. MH kiest dan een lagere rank. Lukt het de tweede keer (of de derde)? `/mh smartbuff` zegt bij "learned" wat MH geleerd heeft.
 - [ ] EERST DE MACRO: tandwiel, Quiet helpers, "Smart Buff macro" aan. Het macrovenster gaat open op het tweede tabblad (met de naam van je character): sleep "MH Smart Buff" naar een knop op je balk. Stond hij al aan, dan hoeft dit niet: de knop werkt door.

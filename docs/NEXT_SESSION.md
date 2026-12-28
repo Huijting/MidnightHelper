@@ -45,7 +45,13 @@
   gevecht: terug naar de hoogste rank. Past het niet in 255 tekens, dan gaat de rank weg en niet de weg terug naar de vorm. Dat is van de zes geteste talen alleen zo bij Russisch, Druid Shift-X met Gift of the Wild. How you play leest nog steeds de tekst zonder rank.
 - NIET gedaan: de groepsversies (Gift of the Wild, Prayer of Fortitude, Arcane Brilliance) krijgen geen lagere rank. Zien wat er gekozen is: `/mh smartbuff`, regels "block key".
 - **`ForeverShield.lua` GEREPAREERD**: herkent bij de cast nu ook je hele naam, dus Power Word: Shield op jezelf als doelwit telt als jouw schild. Alleen het namenlijstje is offline getest.
-- Offline voor dit alles: 59866 controles (blok, 6 talen, 3 classes, level 1-60) en 5122 (Smart Buff) goed. In het spel nog niet gezien; `/reload` is genoeg, geen Undo + Place.
+- **MH Smart Buff zet een Druid terug in zijn vorm GEBOUWD, wacht op Robs test** (via Sparring 28-12). Rob: *"mijn buff die ik gebruikte met mijn druid brengt me niet meer terug in de vorm die il was ?!? ik doe dat met een macro op mijn muisknop"*.
+  GEMETEN door Sparring: bijna al zijn buffs van die avond kwamen van MH Smart Buff; die had wel `/cancelform`, maar geen weg terug. AFGELEID: eerst zat Shift-X op zijn muisknop.
+  Nu begint de macro met `/click MHBuff MiddleButton`: dezelfde knop en hetzelfde geheugen (20 s) als Shift-X en Shift-Z, met een eigen regel. Volgorde: vriend onder de muis = buff, ook in een gevecht; anders een vorm onthouden = terug (buiten combat); anders vriend als doelwit = buff; anders niets, alleen de hint.
+  Teruggaan wint dus van een vriend als doelwit (advies van Sparring 28-12, niet Robs woorden). Deze knop cast nooit een eigen buff. De hint komt bij de Druid uit de knop, niet meer uit een `/run`-regel in de macro.
+  AFGELEID, niet gezien: ga je terug met een vriend nog als doelwit, dan vraagt dezelfde druk ook om de buff. Het spel hoort die te weigeren door de global cooldown; misschien zie je een rode melding.
+  Offline: 2056 controles goed (7 talen, 3 vormlijsten, mouseover aan en uit; langste macro 238 tekens). Mage, Priest en een Druid zonder diervorm houden de oude macro. Zien: `/mh smartbuff`, regel "back into the form".
+- Offline voor de rank op de toetsen: 59866 controles (blok, 6 talen, 3 classes, level 1-60) en 5122 (Smart Buff) goed. In het spel nog niet gezien; `/reload` is genoeg, geen Undo + Place.
 - Offline: 456 controles (Ravage, 8 talen, 2 indelingen) en 4262 (Smart Buff) goed; class_check 0 fout, 0 nakijken. Smart Bless' plaatje is niet los getest. In het spel alleen Ravage op toets 3 gezien (zie boven). `/reload` is genoeg, geen Undo + Place.
 - Voor de volgende release: de class-teksten van de Druid zijn veranderd, dus eerst een controleronde.
 

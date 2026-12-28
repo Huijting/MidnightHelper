@@ -752,6 +752,9 @@ end
 -- (DB2 SpellShapeshift), so only animal forms are left; their numbers on the form bar come from the client.
 -- The button casts by type="spell" (macrotext does nothing in Forever, see MHDruidHeal). One button for both keys, so
 -- Shift-X on someone, Shift-Z on them, then either key goes back. Memory: gone when any form is on, or after 20 s.
+-- 28 Dec 2026 (Rob: "mijn buff die ik gebruikte met mijn druid brengt me niet meer terug in de vorm"): MH Smart Buff uses
+-- the same button and the same memory, as MiddleButton, with a rule of its own ("mhrule-MiddleButton"): a targeted friend
+-- counts too, but going back wins from him (Sparring's advice); and it has no own spell, so it never buffs yourself.
 --------------------------------------------------------------------------------
 local BUFF_BTN = "MHBuff"
 local BUFF_KEEP = 20 -- seconds the form stays remembered (out of a fight; after a fight it goes at once when too old)
@@ -792,7 +795,8 @@ local function BuffForget()
 end
 
 --- Build the button once and give this key its own spell (out of a fight). Its name when /click can use it, else nil.
-local function BuffButton(mouse, base, exact, names)
+--- ownRule = a rule for this mouse button only (MH Smart Buff); nil = the rule of the block's keys.
+local function BuffButton(mouse, base, exact, names, ownRule)
 	if not (CreateFrame and RegisterStateDriver and SecureHandlerWrapScript and UIParent) then
 		buffBtnWhy = "no secure state driver in this client: no way back into the form"
 		return nil
@@ -819,12 +823,15 @@ local function BuffButton(mouse, base, exact, names)
 				return ok and v or nil
 			end
 			buffLastClick = ("%s, %s: %s, the button cast: %s"):format(date and date("%H:%M:%S") or "?",
-				button == "RightButton" and "Shift-Z" or "Shift-X", tostring(A("mhlast")), tostring(A("spell") or "nothing"))
+				button == "RightButton" and "Shift-Z" or button == "MiddleButton" and "MH Smart Buff" or "Shift-X", tostring(A("mhlast")), tostring(A("spell") or "nothing"))
 			if A("mhlast") == "out" then
 				buffAt = GetTime()
 				if C_Timer and C_Timer.After then
 					C_Timer.After(BUFF_KEEP, BuffForget)
 				end
+			end
+			if button == "MiddleButton" and ns.ForeverSmartBuffClicked then
+				ns.ForeverSmartBuffClicked(A("mhlast"))
 			end
 		end)
 		h:SetFrameRef("btn", b)
@@ -838,7 +845,7 @@ local function BuffButton(mouse, base, exact, names)
 		-- keep = a friend, no animal form (or a fight): cast nothing here, the macro buffs
 		-- back = nobody, no form, no fight: into the remembered form; none remembered = the key's own spell
 		local okW, errW = pcall(SecureHandlerWrapScript, b, "OnClick", h, [[
-			local s = SecureCmdOptionParse(self:GetAttribute("mhrule") or "")
+			local s = SecureCmdOptionParse(self:GetAttribute("mhrule-" .. button) or self:GetAttribute("mhrule") or "")
 			local want
 			if s == "out" then
 				self:SetAttribute("mhpending", GetShapeshiftForm())
@@ -865,17 +872,44 @@ local function BuffButton(mouse, base, exact, names)
 		RegisterStateDriver(h, "mhform", "[form] in; out")
 		buffBtn, buffHdr = b, h
 	end
-	local rule = "[nocombat,@mouseover,help,nodead," .. exact .. "] out; [@mouseover,help,nodead] keep; [nocombat,noform] back; none"
-	if buffBtn:GetAttribute("mhrule") ~= rule then
-		buffBtn:SetAttribute("mhpending", nil) -- a new form moved the numbers
-		buffBtn:SetAttribute("mhrule", rule)
+	local rule = ownRule or "[nocombat,@mouseover,help,nodead," .. exact .. "] out; [@mouseover,help,nodead] keep; [nocombat,noform] back; none"
+	local ruleAt = ownRule and "mhrule-" .. mouse or "mhrule"
+	if buffBtn:GetAttribute(ruleAt) ~= rule then
+		if buffBtn:GetAttribute("mhexact") ~= exact then
+			buffBtn:SetAttribute("mhpending", nil) -- a new form moved the numbers
+		end
+		buffBtn:SetAttribute(ruleAt, rule)
 	end
+	buffBtn:SetAttribute("mhexact", exact)
 	for i = 1, 10 do
 		buffBtn:SetAttribute("mhform-" .. i, names[i])
 	end
 	buffBtn:SetAttribute("mhbase-" .. mouse, base)
 	buffBtnWhy = "ready"
 	return BUFF_BTN
+end
+
+--- For MH Smart Buff (Druid): "MHBuff MiddleButton" when /click can use it, else nil. Works without the key block and with
+--- mouseover off. First a friend under the mouse, then the way back, then a targeted friend (28 Dec 2026).
+function ns.ForeverSmartBuffButton()
+	local _, exact, names = AnimalForms()
+	if not exact then
+		return nil
+	end
+	local mo, tg = "@mouseover,help,nodead", "help,nodead"
+	local btn = BuffButton("MiddleButton", nil, exact, names, ("[nocombat,%s,%s] out; [%s] keep; [nocombat,noform] back; "
+		.. "[nocombat,%s,%s] out; none"):format(mo, exact, mo, tg, exact))
+	return btn and btn .. " MiddleButton" or nil
+end
+
+--- For /mh smartbuff: the state of the way back.
+function ns.ForeverSmartBuffBackReport()
+	local ok, p = pcall(function()
+		return buffBtn and buffBtn:GetAttribute("mhpending")
+	end)
+	local _, _, names = AnimalForms()
+	return ("%s; remembered form: %s; clicks this session: %d; last: %s"):format(buffBtnWhy,
+		ok and p and (tostring(names and names[p]) .. " (" .. p .. ")") or "none", buffClicks, buffLastClick)
 end
 
 local ev20 = CreateFrame("Frame")
