@@ -34,8 +34,11 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 ---
 
 ## 28 dec 2026 — 6.2.0 (pagina Talents, drie dungeon-questlijsten, kerst weg, vuurwerkgeluid)
-- Tag + commit:   v6.2.0 / HASH_VOLGT
-- Status:         getagd
+- Tag + commit:   v6.2.0 / 57d970b
+- Status:         staat op CurseForge (GEMETEN 28 dec 2026, CurseForge-API mods/1528577/files:
+                  MidnightHelper-v6.2.0.zip id 10674521, 10:48:52 UTC (12.0.7-12.1.7) en MidnightHelper-v6.2.0-forever.zip
+                  id 10674549, 10:51:08 UTC (1.60.1), allebei releaseType 1 en status 4, zoals 6.1.0; release-actie run
+                  52278617836 groen; GitHub-release heeft beide zips)
 - Mag op de site: ja zodra de status "staat op CurseForge" is (Robs go, letterlijk: "ik heb het geluid al getest en gehoord, mooi, dus bij deze een GO voor een release")
 - Speler ziet:    Zie `RELEASE_NOTES.md` (= `docs/CURSEFORGE_6.2.0.md`). De regels van 24 t/m 28 dec hieronder zitten er allemaal in; wat Rob
                   wel en niet testte, staat per regel.
@@ -47,7 +50,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ## 28 dec 2026 — vuurwerkgeluid bij nieuwjaar, Druid-uitleg in How you play
 - Tag + commit:   v6.2.0
-- Status:         getagd (zie de regel 6.2.0 bovenaan)
+- Status:         staat op CurseForge (zie de regel 6.2.0 bovenaan)
 - Mag op de site: ja zodra de status "staat op CurseForge" is
 - Speler ziet:    Het vuurwerk om middernacht op 31 december heeft nu drie knallen, een geluid uit het spel zelf *(gehoord door Rob, 28 dec: "mooi")*; bij een level-up blijft het stil. In Forever legt How you
                   play de Druid uit hoe je vanuit Bear, Cat of Travel Form een buff geeft en teruggaat (de schakelaar mouseover moet aan). De Druid-uitleg is niet getest in het spel.
@@ -57,7 +60,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ## 28 dec 2026 — kerstversiering weg, nieuwjaar blijft
 - Tag + commit:   v6.2.0
-- Status:         getagd (zie de regel 6.2.0 bovenaan)
+- Status:         staat op CurseForge (zie de regel 6.2.0 bovenaan)
 - Mag op de site: ja zodra de status "staat op CurseForge" is
 - Speler ziet:    De kerstmuts, hulst en sneeuw staan er voortaan van 15 t/m 26 december (was t/m 2 januari). Het aftellen naar nieuwjaar en het vuurwerk op
                   31 december blijven. Noemt de site "15 dec tot 2 jan" bij de winterlook, pas dat dan aan zodra deze versie uit is. De Winter Veil-gids blijft t/m
@@ -68,7 +71,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ## 27 dec 2026 — Forever: meer dungeonquests
 - Tag + commit:   v6.2.0
-- Status:         getagd (zie de regel 6.2.0 bovenaan)
+- Status:         staat op CurseForge (zie de regel 6.2.0 bovenaan)
 - Mag op de site: ja zodra de status "staat op CurseForge" is
 - Speler ziet:    Alcaz Prison, Blackmaw Hold en The Shaper's Terrace hebben nu ook een questlijst: wie geeft de quest, waar, en welke quests je eerst
                   buiten de dungeon moet doen ("Leads to: ..."). Een paar losse quests erbij voor Razorfen Downs, Uldaman en Maraudon. *(Venster van Blackmaw gezien door Rob, 28 dec; de npc-plekken niet getest.)*
@@ -78,7 +81,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ## 27 dec 2026 — Forever: "Do this now" aan en uit in het MH-venster
 - Tag + commit:   v6.2.0
-- Status:         getagd (zie de regel 6.2.0 bovenaan)
+- Status:         staat op CurseForge (zie de regel 6.2.0 bovenaan)
 - Mag op de site: ja zodra de status "staat op CurseForge" is
 - Speler ziet:    Bij het tandwiel, onder Quiet helpers, kies je wanneer het venstertje "Do this now" er staat: auto, altijd of uit, en of het in een
                   gevecht blijft staan. Legt de site uit waar je het aanzet, noem dan ook deze plek. Niet getest in het spel.
@@ -90,7 +93,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ## 27 dec 2026 — Forever: pijlen die naast de plek wezen, hersteld
 - Tag + commit:   v6.2.0
-- Status:         getagd (zie de regel 6.2.0 bovenaan)
+- Status:         staat op CurseForge (zie de regel 6.2.0 bovenaan)
 - Mag op de site: ja zodra de status "staat op CurseForge" is
 - Speler ziet:    De pijl gaat nu naar de goede plek bij twee Winter Veil-npc's in Stormwind, een klant van de Craftsman's Writs en negen rares in Eastern
                   Plaguelands, Mulgore en Redridge. Twee verkopers bij Light's Hope doen nu ook mee. Noemt de site zelf plekken van deze npc's, kijk ze dan na. De twee Winter Veil-plekken zijn in het spel gezien, de rest niet.
@@ -100,7 +103,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ## 27 dec 2026 — Forever: pagina Talents en een kaartje bij een nieuw level
 - Tag + commit:   v6.2.0
-- Status:         getagd (zie de regel 6.2.0 bovenaan)
+- Status:         staat op CurseForge (zie de regel 6.2.0 bovenaan)
 - Mag op de site: ja zodra de status "staat op CurseForge" is
 - Speler ziet:    Een pagina Talents (knop op de startpagina): kies wat je wilt spelen en zie de hele talentvolgorde, met wat je hebt, wat nu komt en
                   wat later komt. Er zijn volgordes voor 26 van de 27 richtingen; Demonology Warlock heeft er nog geen (28 dec). Acht volgordes komen van classicwowforever.com
@@ -112,7 +115,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ## 27 dec 2026 — Forever: twee rares erbij
 - Tag + commit:   v6.2.0
-- Status:         getagd (zie de regel 6.2.0 bovenaan)
+- Status:         staat op CurseForge (zie de regel 6.2.0 bovenaan)
 - Mag op de site: ja zodra de status "staat op CurseForge" is
 - Speler ziet:    Duke Ragereaver (Eastern Plaguelands) en Dreadwhisper (Western Plaguelands) staan nu ook bij de rares. Niet getest in het spel.
 - Knoplabels:     geen nieuwe
@@ -121,7 +124,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ## 27 dec 2026 — Forever: tip als je geen "!" ziet bij de class-questgever
 - Tag + commit:   v6.2.0
-- Status:         getagd (zie de regel 6.2.0 bovenaan)
+- Status:         staat op CurseForge (zie de regel 6.2.0 bovenaan)
 - Mag op de site: ja zodra de status "staat op CurseForge" is
 - Speler ziet:    Is een class quest grijs voor je en staat het filter "Low-Level Quests" uit, dan zegt MH bij die quest dat je misschien geen
                   "!" ziet, en waar je het filter aanzet. MH zegt niet dat dit altijd de oorzaak is. Niet getest in het spel.
@@ -131,7 +134,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ## 25 dec 2026 — Forever: zes kleine dingen (alsnog opgeschreven op 27 dec)
 - Tag + commit:   v6.2.0 / 53adefe, 1f542d6, 26e4a4f, 766a971, e41c6c4, 1086147
-- Status:         getagd (zie de regel 6.2.0 bovenaan)
+- Status:         staat op CurseForge (zie de regel 6.2.0 bovenaan)
 - Mag op de site: ja zodra de status "staat op CurseForge" is
 - Speler ziet:    1. Typ een stad in de zoekbalk en "Route to <stad>" staat bovenaan *(intikken getest door Rob, de klik nog niet)*.
                   2. De Winter Veil-gids noemt de cadeaus bij naam, per level (1, 10, 20 en 40).
@@ -145,7 +148,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ## 24 dec 2026 — geen namen van testers meer in de uitleg
 - Tag + commit:   v6.2.0
-- Status:         getagd (zie de regel 6.2.0 bovenaan)
+- Status:         staat op CurseForge (zie de regel 6.2.0 bovenaan)
 - Mag op de site: nee, niet als nieuws. De gids-tekst op de site mag de namen nu al weglaten (Rob, letterlijk: "Ja doe maar")
 - Speler ziet:    De uitleg zelf is gelijk. Weg zijn "(Rob, …)" en "(Carola, …)" in de delve-gids van The Labyrinth of Kindo'jan en
                   bij Faithbreaker Ger'lok. Bij het Details-profiel staat nu "de maker van Midnight Helper".
