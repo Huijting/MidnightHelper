@@ -4,7 +4,7 @@
 - Robs go, via Sparring 28-12, letterlijk: *"ik heb het geluid al getest en gehoord, mooi, dus bij deze een GO voor een release"*. Gewone release, geen beta. Het nummer en "alle spelers" stonden in de vraag van Sparring.
 - Klaargezet: versie in beide tocs, `CHANGELOG_620_1` t/m `_10`, nieuwjaarsgroet `CHANGELOG_GREET_2027` (vertalingen van ons), `RELEASE_NOTES.md` =
   `docs/CURSEFORGE_6.2.0.md`, `CHANGELOG.md`. In Forever is een herstart nodig (`ForeverDungeonQuestsOwn.lua`), in Midnight niet.
-- `CURSEFORGE_DESCRIPTION.md` is veranderd (pagina Talents, bron van acht talentvolgordes): Rob moet hem opnieuw plakken.
+- `CURSEFORGE_DESCRIPTION.md` is veranderd (pagina Talents, bron van acht talentvolgordes). Geplakt door Rob op 28 dec (via Sparring 28-12: *"en dat is gedaan"*).
 - **Staat op CurseForge, GEMETEN 28 dec** (API): `MidnightHelper-v6.2.0.zip` id 10674521 (12.0.7-12.1.7) en `-forever.zip` id 10674549 (1.60.1), allebei
   gewone release (releaseType 1, status 4). Actie-run 52278617836 groen, GitHub-release heeft beide zips. Tag op 57d970b. Wago niet nagekeken.
 - Schoonheidsfout: commit c1ab51c bevat de docs van deze release, maar draagt de tekst van de commit ervoor.
