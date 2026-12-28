@@ -1,5 +1,19 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 28 dec (Bouwchat 28-12) — ochtendronde, geen code veranderd
+- **De vier wachters waren vannacht blind voor bronnen van buiten.** Volgens hun eigen verslagen: Exa geeft HTTP 402 (geen tegoed) en de cloud-omgeving laat
+  o.a. news.blizzard.com, warcraft.wiki.gg, wago.tools en wowhead niet door. "Niets nieuws" betekent vandaag dus NIET GEMETEN. Kaarten en consumables van maandag:
+  0 van de 40 specs nagekeken, moet over. Wel gemeten via git: builds gelijk (live 71586, 12.2.0 op ptr2 71601, forever 71619), geen nieuwe MOET GEFIKST.
+  Exa bijvullen of hosts toestaan is Robs keuze; ligt bij Sparring 28-12.
+- Nachtcontrole: C1 0, C2 0, geen snapshot nodig. GitHub en CurseForge: 0 wachtend. Discord: niets nieuws t/m de laatste run in het log (27 dec 23:38).
+  Site-mail en BOUW_VRAAG: niets nieuws. Regie-verslag van 28 dec stond er nog niet.
+- Ideeënbus: de twee voorstellen van 27 dec hebben Robs ja al en staan hieronder (A en B). Geen nieuwe.
+- **Twinmap 1.15.0**: hun API heet nu versie 2, met een extra veld `pick` bij knoppen. GEMETEN in hun `Api.lua`: `v1`, `Register`, `Has` en `actions` bestaan nog en
+  `pick` is niet verplicht. AFGELEID: onze knoppen in `ForeverTwinmap.lua` werken ongewijzigd. Niet in het spel getest.
+- CharacterScape 0.17.1: alleen kolomafstand en versienummer, talentpagina niet geraakt. HandyNotes: niets. Zygor Midnight: niets. Zygor Forever: 14 gidsbestanden anders;
+  in het zichtbare deel alleen aanhalingstekens, ongeveer 1000 regels NIET gezien (Horde levelling netto 111 regels korter).
+- Release: nog geen go. Wacht op Robs keuze over de talentvolgordes (daarna class_check opnieuw), zijn tests, versienummer, Beta of iedereen, en zijn letterlijke go.
+
 ## ▶▶▶ 27 dec (Bouwchat 27-12) — bouwwerk, alleen op main (Rob via Sparring 27-12: volgorde B, A, daarna talenten vindbaar)
 - **B, tip "geen ! bij de class-questgever" GEBOUWD** (*"Door eerst B ma en dan door naar A."*). `HiddenLine` in `ForeverClassQuests.lua`: alleen als de
   stap "haal de quest" is, `C_Minimap.IsTrackingHiddenQuests()` false zegt en `C_QuestLog.IsQuestTrivial(id)` true. Kan de client iets niet zeggen,
