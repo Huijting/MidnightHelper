@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 28 dec (oordeel naast het dobbelvenster) — FOREVER, eerst het spel HERSTARTEN (nieuw bestand)
+- [ ] ALLEEN: stop wat gear in je tas en typ `/mh roll test`. In het midden staan 20 seconden lang tot vier nepvensters met een item. Links ernaast staat per item een kleine regel, zoals
+      "MH: +4 Strength ..." (groen), "MH: niet beter dan wat je draagt ..." (grijs) of "MH: een Druid kan dit nooit gebruiken." (rood). Past de tekst, en is het duidelijk?
+- [ ] ALLEEN: ga met je muis over hetzelfde item in je tas. Zegt de tooltip hetzelfde? (Bij "niet beter" zegt de tooltip niets, dat klopt.)
+- [ ] IN EEN GROEP, dungeon: er valt gear en het dobbelvenster komt onderin beeld. Staat links ernaast een regel van MH? Verdwijnt die als je hebt gekozen? Kun je alle knoppen nog gewoon indrukken?
+- [ ] IN EEN GROEP: gebeurt het ook goed als het gevecht nog bezig is, en als er twee of meer items tegelijk komen?
+- [ ] IN EEN RAID: staat de regel er ook? Zo niet, typ `/mh roll`: daar staat per item waarom.
+- [ ] Rechtsklik op de regel: "uitzetten". Terug aan: Quiet helpers, kaart Dungeons, "Oordeel naast een loot roll".
+
 ## 28 dec (vuurwerkgeluid + Druid-uitleg) — `/reload` is genoeg
 - [x] MIDNIGHT + FOREVER, met geluid aan: typ `/mh xmas test`. Na tien tellen komt het vuurwerk, met drie knallen, één per ronde. Is het niet te hard?
       ✅ Rob, 28 dec (via Sparring 28-12): "ik heb het geluid al getest en gehoord, mooi, dus bij deze een GO voor een release". In welk spel zei Rob niet.

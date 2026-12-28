@@ -76,6 +76,7 @@ local function NeverLine(id)
 	end
 	return ns:L("FITEM_NEVER_FMT"):format((UnitClass("player"))), "class can never use it"
 end
+ns.ForeverItemNeverText = NeverLine -- the loot roll line says it too (ForeverLootRoll.lua)
 
 -- Quest objectives of your log, rebuilt on QUEST_LOG_UPDATE: { title, low (lowercased text), item (bool), have, need }.
 local objectives = {}

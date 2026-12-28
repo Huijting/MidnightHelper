@@ -166,6 +166,8 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"order why", "order lock", "order unlock", "order auto",
 	-- 29 Nov 2026: can the client read your health in a fight (the low-health line, step 2)?
 	"order hp",
+	-- 28 Dec 2026: the loot roll verdict's diagnosis and test (ForeverLootRoll.lua); the switch is in Quiet helpers.
+	"roll", "roll test", "roll on", "roll off",
 }
 
 --- Grouped so it can be scanned, not alphabetical so it can be searched. Someone

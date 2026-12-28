@@ -1013,6 +1013,13 @@ for k, v in pairs({
 	FTCARD_BTN = "Orden completo",
 	FTCARD_SW = "Tarjeta con tu siguiente talento al subir de nivel",
 	FTCARD_SW_DESC = "Al subir de nivel, una tarjeta pequeña dice en qué talento va tu punto nuevo, según el orden del camino que elegiste. Solo si de verdad tienes un punto sin usar, y nunca en combate ni en una mazmorra: entonces espera. Desaparece cuando gastas el punto. Desactivado: sin tarjeta.",
+	-- 28 Dec 2026: the verdict beside a loot roll window (ForeverLootRoll.lua). %s = FQH_WHY_MAIN_FMT. Our own translation, not reviewed by a native speaker.
+	FROLL_SW = "Veredicto junto a una tirada de botín",
+	FROLL_SW_DESC = "Cuando tu grupo tira por una pieza de equipo, una línea pequeña junto a la ventana de la tirada dice cómo es frente a lo que llevas puesto: mejor, más o menos igual, no mejor, o nunca para tu clase. Es el mismo veredicto que en el tooltip del objeto. Si MH no puede juzgar un objeto, lo dice. MH nunca tira por ti. Desactivado: sin línea.",
+	FROLL_NO_FMT = "MH: no es mejor que lo que llevas puesto (%s).",
+	FROLL_NO_EFFECT = "También tiene un efecto especial, y MH no los cuenta todos.",
+	FROLL_RED = "MH: ahora mismo no puedes usar esto. La línea roja de su tooltip dice por qué.",
+	FROLL_UNSURE = "MH: no puede juzgar este objeto por ti. Mira su tooltip.",
 	-- 22 Nov 2026: where you get a reagent (ForeverReagentSource.lua). Seller, zone + distance; profession; seller. Our own translation, not reviewed by a native speaker.
 	FSRC_BUY_FMT = "MH: Lo vende %s (%s)",
 	FSRC_GATHER_FMT = "MH: Se consigue con %s",

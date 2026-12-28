@@ -24955,6 +24955,13 @@ if ns._mhLocales and ns._mhLocales.itIT then fill("itIT", {
 	FTCARD_BTN = "Ordine completo",
 	FTCARD_SW = "Scheda con il tuo prossimo talento a un nuovo livello",
 	FTCARD_SW_DESC = "A un nuovo livello una piccola scheda dice in quale talento va il tuo nuovo punto, dall'ordine per la direzione che hai scelto. Solo se hai davvero un punto non usato, e mai in combattimento o in un dungeon: allora aspetta. Sparisce quando spendi il punto. Disattivo: nessuna scheda.",
+	-- 28 Dec 2026: the verdict beside a loot roll window (ForeverLootRoll.lua). %s = FQH_WHY_MAIN_FMT. Our own translation, not reviewed by a native speaker.
+	FROLL_SW = "Verdetto accanto a un tiro per il bottino",
+	FROLL_SW_DESC = "Quando il tuo gruppo tira i dadi per un pezzo di equipaggiamento, una piccola riga accanto alla finestra del tiro dice com'è rispetto a quello che indossi: migliore, più o meno uguale, non migliore, o mai per la tua classe. È lo stesso verdetto del tooltip dell'oggetto. Se MH non può giudicare un oggetto, lo dice. MH non tira mai per te. Disattivo: nessuna riga.",
+	FROLL_NO_FMT = "MH: non è meglio di quello che indossi (%s).",
+	FROLL_NO_EFFECT = "Ha anche un effetto speciale, e MH non li conta tutti.",
+	FROLL_RED = "MH: ora non puoi usarlo. La riga rossa nel tooltip dice perché.",
+	FROLL_UNSURE = "MH: non può giudicare questo oggetto per te. Guarda il suo tooltip.",
 	FTALENT_PROT_SECOND = "Paladin: rendi il secondo set Protection, per fare il tank. Mentre lo usi, scegli la direzione Protection (Your class), e MH nomina i talenti Protection.",
 	FTALENT_SW = "Prossimo punto talento in Do this now",
 	FTALENT_SW_DESC = "Quando hai un punto talento non usato, Do this now nomina il talento in cui metterlo, da un ordine per salire di livello per la direzione che hai scelto. MH legge i tuoi talenti, quindi salta quello che hai già. Disattivo: nessuna riga sui talenti.",

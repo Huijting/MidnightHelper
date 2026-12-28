@@ -3056,6 +3056,13 @@ for k, v in pairs({
 	FTCARD_BTN = "Ganze Reihenfolge",
 	FTCARD_SW = "Karte mit deinem nächsten Talent bei einer neuen Stufe",
 	FTCARD_SW_DESC = "Bei einer neuen Stufe sagt eine kleine Karte, in welches Talent dein neuer Punkt kommt, aus der Reihenfolge für deine gewählte Richtung. Nur wenn du wirklich einen freien Punkt hast, und nie im Kampf oder in einem Dungeon: dann wartet sie. Sie verschwindet, wenn du den Punkt ausgibst. Aus: keine Karte.",
+	-- 28 Dec 2026: the verdict beside a loot roll window (ForeverLootRoll.lua). %s = FQH_WHY_MAIN_FMT. Our own translation, not reviewed by a native speaker.
+	FROLL_SW = "Urteil neben einem Beutewurf",
+	FROLL_SW_DESC = "Wenn deine Gruppe um Ausrüstung würfelt, sagt eine kleine Zeile neben dem Würfelfenster, wie sie im Vergleich zu dem ist, was du trägst: besser, etwa gleich gut, nicht besser oder nie für deine Klasse. Es ist dasselbe Urteil wie im Tooltip des Gegenstands. Kann MH einen Gegenstand nicht beurteilen, sagt es das. MH würfelt nie für dich. Aus: keine Zeile.",
+	FROLL_NO_FMT = "MH: nicht besser als das, was du trägst (%s).",
+	FROLL_NO_EFFECT = "Es hat auch einen besonderen Effekt, und MH zählt nicht alle davon mit.",
+	FROLL_RED = "MH: Du kannst das gerade nicht benutzen. Die rote Zeile im Tooltip sagt, warum.",
+	FROLL_UNSURE = "MH: kann das nicht für dich beurteilen. Sieh in den Tooltip.",
 	-- 22 Nov 2026: where you get a reagent (ForeverReagentSource.lua). Seller, zone + distance; profession; seller. Our own translation, not reviewed by a native speaker.
 	FSRC_BUY_FMT = "MH: Verkauft von %s (%s)",
 	FSRC_GATHER_FMT = "MH: Gesammelt mit %s",

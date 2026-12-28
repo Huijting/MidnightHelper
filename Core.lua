@@ -3088,6 +3088,17 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 
+	-- /mh roll [on | off | test] — WoW Forever: the verdict beside a loot roll window (ForeverLootRoll.lua, 28 Dec 2026).
+	local rollArg = msg:lower() == "roll" and "" or msg:lower():match("^roll%s+(.+)$")
+	if rollArg then
+		if ns.ForeverLootRollSlash then
+			ns.ForeverLootRollSlash(rollArg)
+		else
+			print("|cffffcc00Midnight Helper:|r /mh roll is for WoW: Forever.")
+		end
+		return
+	end
+
 	-- /mh gather [on|off|clear] — WoW Forever: your own gathering spots on the world map (ForeverGatherSpots.lua,
 	-- 1 Dec 2026, Rob via Sparring: "ja bouwen maar").
 	local gatherArg = msg:lower() == "gather" and "" or msg:lower():match("^gather%s+(.+)$")

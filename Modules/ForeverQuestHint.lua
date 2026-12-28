@@ -1264,7 +1264,9 @@ function ns.ForeverGearTipText(link)
 	end
 	for _, slot in ipairs(slots) do
 		if GetInventoryItemLink and GetInventoryItemLink("player", slot) == link then
-			return nil, "you wear it"
+			-- 10th return, see below. Two slots (ring, one-hand weapon): a second one could still be better, so not certain.
+			return nil, "you wear it", nil, nil, nil, nil, nil, nil, nil, #slots == 1
+				and ns:L("FROLL_NO_FMT"):format(ns:L("FQH_WHY_MAIN_FMT"):format(WhoFor(Token()))) or nil
 		end
 	end
 	local token = Token()
@@ -1306,6 +1308,20 @@ function ns.ForeverGearTipText(link)
 			minorTxt[#minorTxt + 1] = ("%s x%g"):format(k:lower(), w)
 		end
 		table.sort(minorTxt)
+		-- 10th return (28 Dec 2026, ForeverLootRoll.lua): the text "not better than what you wear", ONLY when MH is sure.
+		-- The tooltip stays silent in all these cases; beside a loot roll silence says nothing. Not sure = nil: an enchant or
+		-- spell line MH cannot weigh, stats against weapon damage (mixed), a trinket or relic (their value is the effect),
+		-- a wand for a caster, or an item or weapon whose numbers could not be read.
+		local unweighed = unk and curSpellW > 0
+		for _, en in ipairs(Lost(row)) do
+			unweighed = unweighed or en.x
+		end
+		local dd = row.ddps or 0
+		local mixed = (row.ds > 0 and dd <= -0.05) or (row.ds <= 0 and dd >= 0.05)
+		local unread = (WEAPON_LOC[equipLoc] and (not stats.DPS or (Physical(main) and not row.ddps)))
+			or (next(stats) == "ARMOR" and next(stats, "ARMOR") == nil and stats.ARMOR == 0)
+		local odd = equipLoc == "INVTYPE_TRINKET" or equipLoc == "INVTYPE_RELIC" or (slots[1] == 18 and not Physical(main))
+		local sure = not (unweighed or mixed or unread or odd or row.side or enchCost)
 		local staD = ((stats.STAMINA or 0) - ((worn.stats and worn.stats.STAMINA) or 0))
 		-- 7th return (26 Nov 2026): the "about equal" line, for the tooltip only. The callers that act on an upgrade
 		-- (Do this now, the pickup notice, Wear it) read only the 1st return, so a sidegrade never says "Upgrade".
@@ -1319,7 +1335,8 @@ function ns.ForeverGearTipText(link)
 			enchCost and ("; without that enchant it WOULD be better: " .. enchCost) or "",
 			(unk and curSpellW > 0) and ("; spell line MH does not weigh here: " .. unk) or ""),
 			nil, nil, nil, nil, (row.side and not enchCost) and SideText(row, token) or nil, nil,
-			enchCost and ns:L("FGEAR_ENCH_COST_FMT"):format(enchCost) or nil
+			enchCost and ns:L("FGEAR_ENCH_COST_FMT"):format(enchCost) or nil,
+			sure and ns:L("FROLL_NO_FMT"):format(ns:L("FQH_WHY_MAIN_FMT"):format(WhoFor(token))) or nil
 	end
 	local parts, why = Explain(row, main, stamTie, token)
 	local gains = table.concat(parts, ", ")
@@ -1339,7 +1356,7 @@ function ns.ForeverGearTipTextAs(link, as)
 	if not res[1] then
 		return nil, "error: " .. tostring(res[2])
 	end
-	return unpack(res, 2, 10)
+	return unpack(res, 2, 11)
 end
 
 --- The extra tooltip line for a Feral: the OTHER shape's verdict, only when it differs from the one shown (better vs not
@@ -1359,6 +1376,7 @@ local function OtherShapeLine(link, shownBetter)
 		or (bear and "FGEAR_FERAL_CAT_NO" or "FGEAR_FERAL_BEAR_NO")
 	return ns:L(key), "as a " .. other .. ": " .. (otherBetter and "better" or "not better")
 end
+ns.ForeverGearOtherShape = OtherShapeLine -- the loot roll line says it too (ForeverLootRoll.lua)
 
 if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType
 	and Enum.TooltipDataType.Item then

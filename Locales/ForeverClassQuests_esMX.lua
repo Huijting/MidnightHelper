@@ -11,6 +11,9 @@ if not es then
 	return
 end
 for k, v in pairs({
+	-- 28 Dec 2026: loot roll (ForeverLootRoll.lua): esMX says "tiro" (GlobalStrings LOOT_ROLL_ROLLED_NEED, 1.60.1.71619).
+	FROLL_SW = "Veredicto junto a un tiro por botín",
+	FROLL_SW_DESC = "Cuando tu grupo tira por una pieza de equipo, una línea pequeña junto a la ventana del tiro dice cómo es frente a lo que llevas puesto: mejor, más o menos igual, no mejor, o nunca para tu clase. Es el mismo veredicto que en el tooltip del objeto. Si MH no puede juzgar un objeto, lo dice. MH nunca tira por ti. Desactivado: sin línea.",
 	-- Measured: ItemSparse/SpellName/GlobalStrings esMX (1.60.1.70938) and Wowhead Forever tooltips with locale=esMX (=
 	-- locale 11). Place names stay as esES here. (1 Dec 2026: for build 1.60.1.71139 wago DOES have AreaTable.esMX.csv,
 	-- and it differs from esES in a few rows, e.g. 2278 "Fuerte de la Plaga"; the place names in this file were not

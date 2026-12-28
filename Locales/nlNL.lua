@@ -5551,6 +5551,13 @@ ns._mhLocales.nlNL = {
 	FTCARD_BTN = "Hele volgorde",
 	FTCARD_SW = "Kaartje met je volgende talent bij een nieuw level",
 	FTCARD_SW_DESC = "Bij een nieuw level zegt een klein kaartje in welk talent je nieuwe punt gaat, uit de volgorde voor de richting die je koos. Alleen als je echt een ongebruikt punt hebt, en nooit in een gevecht of een dungeon: dan wacht het. Het gaat weg als je het punt uitgeeft. Uit: geen kaartje.",
+	-- 28 Dec 2026: the verdict beside a loot roll window (ForeverLootRoll.lua). %s = FQH_WHY_MAIN_FMT.
+	FROLL_SW = "Oordeel naast een loot roll",
+	FROLL_SW_DESC = "Als je groep om gear dobbelt, zegt een kleine regel naast het dobbelvenster hoe het zich verhoudt tot wat je draagt: beter, ongeveer gelijk, niet beter, of nooit voor jouw class. Het is hetzelfde oordeel als in de tooltip van het item. Kan MH een item niet beoordelen, dan zegt hij dat. MH dobbelt nooit voor jou. Uit: geen regel.",
+	FROLL_NO_FMT = "MH: niet beter dan wat je draagt (%s).",
+	FROLL_NO_EFFECT = "Er zit ook een speciaal effect op, en MH telt die niet allemaal mee.",
+	FROLL_RED = "MH: je kunt dit nu niet gebruiken. De rode regel in de tooltip zegt waarom.",
+	FROLL_UNSURE = "MH: kan dit item niet voor je beoordelen. Kijk in de tooltip.",
 	-- 22 Nov 2026: where you get a reagent (ForeverReagentSource.lua). Seller, zone + distance; profession; seller.
 	FSRC_BUY_FMT = "MH: Te koop bij %s (%s)",
 	FSRC_GATHER_FMT = "MH: Te verzamelen met %s",

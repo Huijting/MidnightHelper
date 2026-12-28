@@ -1662,6 +1662,10 @@ local QUIET = {
 	Q("FDG_CARD_SW", "FDG_CARD_SW_DESC", {
 		get = function() return ns.IsForeverBossCardOn and ns.IsForeverBossCardOn() end,
 		set = function(on) if ns.SetForeverBossCard then ns.SetForeverBossCard(on) end end }),
+	-- 28 Dec 2026 (Rob via Sparring: "alleen 2"): the verdict beside a loot roll window (ForeverLootRoll.lua). On by default.
+	Q("FROLL_SW", "FROLL_SW_DESC", {
+		get = function() return ns.IsForeverLootRollOn and ns.IsForeverLootRollOn() end,
+		set = function(on) if ns.SetForeverLootRoll then ns.SetForeverLootRoll(on) end end }),
 	-- 11 Dec 2026 (Rob via Sparring: "nee maak hem maar"): the threat meter (ForeverThreat.lua). On by default; it only
 	-- shows in a group with an attackable target and stays quiet next to another threat meter.
 	Q("FTHREAT_SW", "FTHREAT_SW_DESC", {
@@ -1820,6 +1824,7 @@ local QUIET = {
 local QUIET_WORDS = {
 	SET_FOREVER_DONOW_TITLE = "do this now donow window popup list todo to do gone missing show hide always auto",
 	SET_FOREVER_DONOW_COMBAT_TITLE = "do this now donow window fight combat keep hide",
+	FROLL_SW = "loot roll rolls need greed pass dice upgrade better group dungeon raid",
 	FTCARD_SW = "talent talents point points build level up ding card popup",
 	WINTER_SW = "winter christmas xmas holly snow hat theme look decoration",
 	SET_DMGNUM_TITLE = "damage numbers floating combat text fct healing numbers scrolling text",
@@ -1877,7 +1882,7 @@ local QUIET_GROUPS = {
 	{ "SET_SEC_COMBAT", "raids", { "SET_SEC_COMBAT" },
 		{ "SETWIN_C_CASTS", "raids", "SET_CS_TOGGLE_TITLE", "SET_CS_BARS_TITLE", "SET_CS_IMPORTANT_TITLE",
 			"SET_CS_SPEAK_TITLE", "SET_CS_PREVIEW" },
-		{ "FOV_TAB_DUNG", "dungeons", "FDG_CARD_SW", "FTHREAT_SW", "FTANKALARM_SW", "SET_FOREVER_PARTY_TITLE",
+		{ "FOV_TAB_DUNG", "dungeons", "FDG_CARD_SW", "FROLL_SW", "FTHREAT_SW", "FTANKALARM_SW", "SET_FOREVER_PARTY_TITLE",
 			"FPARTY_DUR_SW", "SET_MARK_TOGGLE_TITLE" },
 		{ "SETWIN_C_OTHER", "tier", "FPULL_SW", "FRANGE_SW", "FSHIELD_SW", "FTOUR_OFFER_SW" } },
 	{ "FOV_Q_HEAD_BUFFS", "academy", { "FOV_Q_HEAD_BUFFS", "FCLICK_HEAD" },

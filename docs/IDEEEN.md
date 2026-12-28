@@ -26,6 +26,13 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Hulp bij loot rolls (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
+- Het idee zoals Rob het koos, via Sparring 28-12: *"Hulp bij loot rolls. Bij het dobbelvenster staat dan 'beter dan wat je draagt' of 'niet voor jouw class'. MH kan spullen al vergelijken, dus
+  dit lijkt me kleiner werk."* Rob: *"alleen 2"*.
+- Een korte regel naast elk dobbelvenster, hetzelfde oordeel als de tooltip. Kan MH het niet beoordelen, dan zegt het dat. MH dobbelt nooit zelf. Standaard aan (advies van Sparring),
+  eigen schakelaar. Test: TESTLIJST "28 dec (oordeel naast het dobbelvenster)".
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### Vuurwerkgeluid bij nieuwjaar (beide spellen; Rob, 28 dec) — ✅ AF · GEBOUWD 28 dec · Rob: "getest en gehoord, mooi" · in 6.2.0
 - Rob via Sparring 28-12, gedicteerd: *"Bij het vuurwerk kunnen we daar ook echt vuurwerkgeluid hebben. Op zich is dat leuk, niet noodzakelijk, maar het zou wel leuk zijn."*
 - Eén knal per ronde, een geluid uit het spel zelf (SoundKit 9983). Niet bij een level-up. Test: TESTLIJST "28 dec (vuurwerkgeluid ...)".

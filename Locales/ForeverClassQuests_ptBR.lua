@@ -975,6 +975,13 @@ for k, v in pairs({
 	FTCARD_BTN = "Ordem completa",
 	FTCARD_SW = "Cartão com o seu próximo talento em um novo nível",
 	FTCARD_SW_DESC = "Em um novo nível, um cartão pequeno diz em qual talento vai o seu ponto novo, pela ordem do caminho que você escolheu. Só quando você tem mesmo um ponto não usado, e nunca em combate ou em uma masmorra: aí ele espera. Ele some quando você gasta o ponto. Desligado: sem cartão.",
+	-- 28 Dec 2026: the verdict beside a loot roll window (ForeverLootRoll.lua). %s = FQH_WHY_MAIN_FMT. Our own translation, not reviewed by a native speaker.
+	FROLL_SW = "Veredito ao lado de uma rolagem de saque",
+	FROLL_SW_DESC = "Quando o seu grupo rola os dados por um equipamento, uma linha pequena ao lado da janela da rolagem diz como ele é em relação ao que você está usando: melhor, mais ou menos igual, não melhor, ou nunca para a sua classe. É o mesmo veredito da dica de tela do item. Se MH não consegue avaliar um item, ele diz isso. MH nunca rola por você. Desligado: sem linha.",
+	FROLL_NO_FMT = "MH: não é melhor do que o que você está usando (%s).",
+	FROLL_NO_EFFECT = "Também tem um efeito especial, e MH não conta todos eles.",
+	FROLL_RED = "MH: você não pode usar isto agora. A linha vermelha na dica de tela diz por quê.",
+	FROLL_UNSURE = "MH: não consegue avaliar este item para você. Veja a dica de tela dele.",
 	-- 22 Nov 2026: where you get a reagent (ForeverReagentSource.lua). Seller, zone + distance; profession; seller. Our own translation, not reviewed by a native speaker.
 	FSRC_BUY_FMT = "MH: Vendido por %s (%s)",
 	FSRC_GATHER_FMT = "MH: Coletado com %s",

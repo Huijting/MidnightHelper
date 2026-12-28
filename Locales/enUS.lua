@@ -6733,6 +6733,13 @@ ns._mhLocales.enUS = {
 	FTCARD_BTN = "Whole order",
 	FTCARD_SW = "Card with your next talent at a new level",
 	FTCARD_SW_DESC = "At a new level a small card says which talent your new point goes in, from the order for the direction you chose. Only when you really have an unused point, and never in a fight or a dungeon: then it waits. It goes away when you spend the point. Off: no card.",
+	-- 28 Dec 2026: the verdict beside a loot roll window (ForeverLootRoll.lua). %s = FQH_WHY_MAIN_FMT.
+	FROLL_SW = "Verdict next to a loot roll",
+	FROLL_SW_DESC = "When your group rolls for gear, a small line next to the roll window says how it compares with what you wear: better, about equal, not better, or never for your class. It is the same verdict as in the item's tooltip. When MH can't judge an item, it says so. MH never rolls for you. Off: no line.",
+	FROLL_NO_FMT = "MH: not better than what you wear (%s).",
+	FROLL_NO_EFFECT = "It also has a special effect, and MH does not count all of those.",
+	FROLL_RED = "MH: you can't use this right now. The red line in its tooltip says why.",
+	FROLL_UNSURE = "MH: can't judge this one for you. Look at its tooltip.",
 	-- 22 Nov 2026: where you get a reagent (ForeverReagentSource.lua). Seller, zone + distance; profession; seller.
 	FSRC_BUY_FMT = "MH: Sold by %s (%s)",
 	FSRC_GATHER_FMT = "MH: Gathered with %s",

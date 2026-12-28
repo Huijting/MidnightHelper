@@ -33,6 +33,16 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 28 dec 2026 — oordeel naast het dobbelvenster
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Dobbelt je groep om gear, dan staat naast het dobbelvenster een korte regel: beter dan wat je draagt, ongeveer gelijk, niet beter, nooit voor jouw class, of dat MH het
+                  niet kan beoordelen. MH dobbelt nooit zelf. (Nog niet getest door Rob.)
+- Knoplabels:     FROLL_SW (schakelaar in Quiet helpers)
+- Commando's:     geen voor spelers
+- Spel:           Forever
+
 ## 28 dec 2026 — 6.2.0 (pagina Talents, drie dungeon-questlijsten, kerst weg, vuurwerkgeluid)
 - Tag + commit:   v6.2.0 / 57d970b
 - Status:         staat op CurseForge (GEMETEN 28 dec 2026, CurseForge-API mods/1528577/files:

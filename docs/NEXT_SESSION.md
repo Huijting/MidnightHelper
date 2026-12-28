@@ -1,5 +1,20 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 28 dec (Bouwchat 28-12) — oordeel naast het dobbelvenster (Forever, NA 6.2.0, alleen op main)
+- Robs idee 2, via Sparring 28-12: *"Hulp bij loot rolls. Bij het dobbelvenster staat dan 'beter dan wat je draagt' of 'niet voor jouw class'. MH kan spullen al vergelijken, dus dit lijkt me
+  kleiner werk."* en: *"alleen 2"*. Geen go voor een release, tag of versienummer.
+- **GEBOUWD**: `Modules/ForeverLootRoll.lua` (nieuw, dus Forever HERSTARTEN). Een eigen klein venster links van elk dobbelvenster (geen plek: rechts; bij het controllervenster rechts).
+  Het oordeel komt uit dezelfde functies als de tooltip (`ns.ForeverGearTipText`, `ns.ForeverItemNeverText`, richting en Feral-vorm). MH dobbelt niet, drukt niets in, en hangt niets aan
+  Blizzards vensters: zolang er een roll open is kijkt het vier keer per seconde welke er staan (`.rollID`).
+- **Nieuw oordeel "niet beter"**: 10e returnwaarde van `ns.ForeverGearTipText`, alleen als MH het zeker weet. Niet zeker = "kan dit item niet voor je beoordelen": trinket, relic, wand voor een caster,
+  stats omhoog maar DPS omlaag (of andersom), een enchant of spell-regel die MH niet kan wegen, getallen die niet te lezen zijn. Heeft het item een Equip-, Use- of Chance on hit-regel, dan
+  zegt de regel erbij dat MH die effecten niet allemaal meetelt. De tooltip zelf is niet veranderd: die zwijgt nog bij "niet beter".
+- Schakelaar "Oordeel naast een loot roll" in Quiet helpers (kaart Dungeons), standaard AAN, ook met rechtsklik op de regel. `/mh roll` = de laatste 20 beslissingen met reden (blijft na
+  /reload, `ns.db.foreverRollLog`); `/mh roll test` = 20 seconden nepvensters met gear uit de tas, door dezelfde deur. 8 talen, vertalingen van ons; esMX zegt "tiro" (GEMETEN, GlobalStrings).
+- GEMETEN: Blizzards broncode (branch forever): `GroupLootFrame1-4` en `GamepadGroupLootRollFrame` hebben `.rollID`, en de knoppen zijn gewone knoppen, geen beveiligde. In Robs opgeslagen
+  data van dungeons staat een leesbare itemlink bij echte rolls. Offline test: 35 controles goed (o.a. vijf rolls tegelijk, geheime link, later geladen item, switch uit, na een reload).
+- AFGELEID: dat het in een gevecht goed gaat. NIET GEMETEN: de itemlink in een raid (is die geheim, dan toont MH niets en zegt `/mh roll` dat), en hoe het er in het spel uitziet.
+
 ## ▶▶▶ 28 dec (Bouwchat 28-12) — RELEASE 6.2.0 (tag v6.2.0)
 - Robs go, via Sparring 28-12, letterlijk: *"ik heb het geluid al getest en gehoord, mooi, dus bij deze een GO voor een release"*. Gewone release, geen beta. Het nummer en "alle spelers" stonden in de vraag van Sparring.
 - Klaargezet: versie in beide tocs, `CHANGELOG_620_1` t/m `_10`, nieuwjaarsgroet `CHANGELOG_GREET_2027` (vertalingen van ons), `RELEASE_NOTES.md` =
