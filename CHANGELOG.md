@@ -2,6 +2,25 @@
 
 All notable changes to this project are documented in this file.
 
+## 6.2.0
+
+📌 **2026-12-28, RELEASE (Rob via Sparring 28-12, letterlijk: "ik heb het geluid al getest en gehoord, mooi, dus bij deze een GO voor een release"; gewone release, geen beta).** Minor-bump: nieuwe
+functies in Forever. Het nummer 6.2.0 en "iedereen" komen uit de vraag van Sparring, niet uit Robs zin. Gather-seed opnieuw: 179 plekken op
+10 kaarten, gelijk aan 6.1.0. Commits v6.1.0..HEAD. In-game: CHANGELOG_620_1 t/m _10, plus de vertaalde groet
+CHANGELOG_GREET_2027. `RELEASE_NOTES.md` = `docs/CURSEFORGE_6.2.0.md` (byte-gelijk). Nieuw bestand (alleen Forever herstarten):
+Modules/ForeverDungeonQuestsOwn.lua (Camelot.toc).
+
+- **Beide spellen**: winterlook stopt na 26 december (eafb4a6); vuurwerkgeluid bij nieuwjaar (a9635ce).
+- **Forever talenten**: pagina Talents en kaartje bij een nieuw level (3597da5, 83dbb02); volgordes (1c2e95b, a39a531, 9c427e3), acht
+  van Classic WoW Forever, CC BY 4.0, en Demonology weg (de0e7f2); gouden rand (8170575) ook in CharacterScape (e5baa19).
+- **Forever dungeons**: questlijsten Alcaz Prison, Blackmaw Hold, The Shaper's Terrace (f08fb1e); sleutel City of Dalaran (26e4a4f).
+- **Forever**: schakelaar Do this now in Quiet helpers (8170575); tip bij een onzichtbare "!" (73a9de9); plekken hersteld (9aa80d2, 4f81e0f);
+  twee rares (10b1edd); stad in de zoekbalk (53adefe); Winter Veil-cadeaus bij naam (1f542d6); Twinmap-iconen (1086147).
+- **Forever class-teksten**: tankstats Druid en Warrior (e41c6c4), gear Protection Warrior (766a971), Druid-buffs vanuit een vorm in How you
+  play (a9635ce). Releasepoort: class_check schoon en elke tekst door een controleronde.
+- Intern (niet in de spelersnotities): meting `/mh week` voor In Demand (10b1edd), testersnamen uit de teksten (0aa453c, 54d128d),
+  wachters, regie, handoff.
+
 ## 6.1.0
 
 📌 **2026-12-24, RELEASE (Rob via Sparring 24-12, letterlijk: "reload gedaan en wat mij betreft go !!"; gewone release, geen

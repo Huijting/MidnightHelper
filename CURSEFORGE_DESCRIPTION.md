@@ -50,6 +50,9 @@ from Retail to **Forever** and install it there as well. You get help made for l
   teleports and tracking to totems and poisons. Pick one of your three talent trees, each in one plain
   sentence: *How you play* then names your armour, your weapon and which spells need a shield, and *Do this now* names
   your next talent point.
+- **Your talents, in order**: the *Talents* page shows the whole order for what you want to play: what you have, what
+  comes next and what comes later (every specialization except Demonology). At a new level, a small card says where
+  your talent point goes.
 - **A start that grows with you**: under level 10, *How you play* begins with a block that grows level by level: the
   keys you can press now, the order to press them in, what to learn at your trainer right now (and how much money you
   still need), and your next new spell with its key. Every level in the texts reads "lvl", so you see at a glance when a

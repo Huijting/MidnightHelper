@@ -1,36 +1,28 @@
-# Midnight Helper 6.1.0
+# Midnight Helper 6.2.0
 
-**Merry Christmas, and all the best for 2027! Thank you for playing with Midnight Helper this year.**
+**Happy New Year! All the best for 2027, and thank you for playing with Midnight Helper.**
 
-All settings in one clear window, a small info bar, and a lot of new help for WoW Forever. Restart the game after updating (a `/reload` is not enough: there are new files).
+See your whole talent order in WoW Forever, and quest lists for three more dungeons. In WoW Forever, restart the game after updating (a `/reload` is not enough: there is a new file).
 
 Want updates sooner? There are regular beta versions. In the CurseForge app, open Midnight Helper and set the release type to **Beta**. Then you get new things first and can help test: `/mh report`, a comment on CurseForge, or the form on midnighthelper.com.
 
 ## Both games
 
-- **A new settings window.** Every setting in its own window (`/mh settings`): groups on the left, cards with switches on the right, a search box, and a short explanation at the bottom. A small arrow puts a setting back to what we recommend.
-- **Info bar.** A small bar with your level and XP, your gear, your free bag slots and your gold. Coordinates, fps and ping can be added. Drag it where you want it. Click your level or your bag slots to open your character or your bags. In Midnight the level leaves the bar once you are at the highest level; click your gear to open your character. It is off until you switch it on: `/mh infobar`.
-- **Cosmetics you already have** are no longer offered to learn.
-- **Playing in another language than English?** The Gear check shows your enchants by the name your own game uses, and more things in your bags that you can open or learn are recognised.
+- **The Christmas decorations are gone.** The hat, holly and snow now stop after 26 December. The New Year countdown and the fireworks on 31 December stay, and the fireworks now have sound.
 
 ## WoW Forever
 
-- **Best stats per role.** *What to press* now shows which stats are best for the role you are looking at. Pick another role and the line changes with it.
-- **Druids: buff someone from an animal form.** With mouseover on and outside a fight, Shift-X (Mark of the Wild) and Shift-Z (Thorns) work on the friend under your mouse, also in Bear, Cat or Travel Form. Press again with nobody under your mouse and you are back in your form.
-- **More than 30 boss tips improved**, most of them in Gnomeregan, Razorfen Kraul and Scarlet Monastery.
-- **What dropped for you.** The boss guide shows under a boss what dropped in your own kills. It counts from now on.
-- **Quests left at a dungeon entrance.** Come to a dungeon's entrance and one calm message says how many quests you still have for it, in your log or to pick up. Click it for the list.
-- **Enough money for your trainer?** The trainer page shows what your next 3 levels with new spells cost, and whether you have enough. It also shows how much you still need for riding, and can keep that money apart.
-- **Trainer list.** Ranks of talent spells you do not have are no longer in it.
-- **Waylaid Crates.** You see how much Merchant's Favor each crate gives. *Find* lists the crates you can fill right now from your bags and bank.
-- **Do you use the Twinmap addon?** Your second screen can now show *Do this now*, *What to press* and *Next boss*, with buttons for your role, and the target of the Midnight Helper arrow on its map.
-- **Do you use an info bar addon?** It can show the first line of *Do this now*.
-- **A calmer look.** *Quiet helpers*, *Tools*, *All commands* and *What is what* now look like the new settings window. Nothing was taken away.
-- **Russian:** two role names (the Cat and the Shadow Priest) were cut off. They are whole again.
+- **Talents page.** A new button on the start page. Pick what you want to play and see the whole order: what you have, what comes next and what comes later. There is an order for every specialization except Demonology. For that one we have no good source yet, and the page says so.
+- **A card at a new level.** Do you have a talent point to spend? A small card says where it goes. Switch it off in *Quiet helpers*.
+- **The gold edge around your next talent** is easier to see. It also works in the CharacterScape addon.
+- **More dungeon quests.** Alcaz Prison, Blackmaw Hold and The Shaper's Terrace now have a quest list, with the quests you need to do first outside the dungeon. A few quests were added for other dungeons.
+- **Do this now** can be set to auto, always or off in *Quiet helpers*.
+- **Type a city in the search bar** and the route to it is the first result.
+- **No "!" at your class quest giver?** Midnight Helper tells you when the game's filter for low-level quests may be hiding it.
+- **Druids:** *How you play* now explains how to buff a friend from Bear, Cat or Travel Form, and how to go back to your form.
+- **Tanking stats improved** for Warriors and Druids. The gear advice for Protection Warriors now puts tanking first.
+- **City of Dalaran.** On Horde, the boss guide says which key you need and which quest gives it.
+- **Better places.** The arrow now goes to the right spot for nine rares and a few vendors, and two rares were added.
+- **Twinmap:** Healing Potion and Healthstone now show their icon and key in *What to press*.
 
-## Midnight
-
-- **What does that enchant do?** In the Gear check beside your character window, hover over a line: you see the game's own tooltip of the enchant. Is it missing, or not our advice? Then you see which one we recommend.
-- **Shopping list.** Enchants, armor kits and gems in your bank now count too. In other languages than English, the list shows and searches for the names your own game uses.
-- **Delves in every language.** Midnight Helper now knows which delve you are in and which story is up today in every game language. Two stories were added, and yesterday's story goes away at the daily reset.
-- **Also right in every language now:** your tier set bonuses, Adventurer gear in the Great Vault, and what killed you (lava, drowning, fire) on the death card.
+Eight talent orders are adapted from the guides by Garazon on [Classic WoW Forever](https://classicwowforever.com), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

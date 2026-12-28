@@ -4,6 +4,23 @@ local changelogFrame
 
 local CHANGELOG_ENTRIES = {
 	{
+		version = "6.2.0",
+		-- 28 Dec 2026 (Rob via Sparring 28-12: "ik heb het geluid al getest en gehoord, mooi, dus bij deze een GO voor een release").
+		greet = "CHANGELOG_GREET_2027",
+		lines = {
+			"CHANGELOG_620_1",
+			"CHANGELOG_620_2",
+			"CHANGELOG_620_3",
+			"CHANGELOG_620_4",
+			"CHANGELOG_620_5",
+			"CHANGELOG_620_6",
+			"CHANGELOG_620_7",
+			"CHANGELOG_620_8",
+			"CHANGELOG_620_9",
+			"CHANGELOG_620_10",
+		},
+	},
+	{
 		version = "6.1.0",
 		-- 24 Dec 2026 (Rob: "met een kerst groet erin en de beste wensen voor 2027 :)"). The one line of an entry that is
 		-- translated: it stands above the list, without a dash.
