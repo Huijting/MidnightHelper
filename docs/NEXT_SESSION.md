@@ -1,5 +1,17 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 28 dec (Bouwchat 28-12) — trainerpagina: korte woorden; macrovenster op het goede tabblad (Forever, NA 6.2.0, alleen op main)
+- Rob via Sparring 28-12, gedicteerd: *"die tekst past er niet in. Eigenlijk is het enige wat in die test hoeft: passief of passive"* en, over MH Smart Buff: *"Maar welke is het? Want ik zie er niet staan."* Geen go voor een release.
+- **1. Trainerpagina GEBOUWD.** In het vakje rechts staat nu één of twee woorden (`FTRAIN_PASSIVE`, `FTRAIN_NO_KEY_SHORT`, `FTRAIN_OWN_BAR_SHORT`); de uitleg staat in de tooltip (`whereTip`). De twee "niet op het blok"-teksten
+  waren ook te lang. Woord voor passief GEMETEN (GlobalStrings 1.60.1.71619): passive, passiv, passif (de client gebruikt ook "Passive"), pasivo, passivo, пассивная; nl passief. Breedte GEMETEN met het lettertype zelf: hoogstens
+  66 van de 88 punten. `S.Chip` heeft nu `SetFit`: een te lange tekst krimpt en wordt nooit breder dan het vakje.
+- **2. Macrovenster GEBOUWD.** `ns.ForeverShowMacro(naam)` in `ForeverMacros.lua`: opent het venster, kiest het tweede tabblad en selecteert de macro. GEMETEN in Blizzards code (branch forever): het venster opent altijd op tabblad 1, en
+  MH maakt macro's per character, dus op tabblad 2. Dat Rob op het eerste tabblad keek is AFGELEID. Voor Smart Buff, Smart Bless en de macrolijst van MH (die had hetzelfde). De chatregels noemen het tweede tabblad, 7 talen + it.
+  Na het maken kijkt MH of de macro echt bestaat; zo niet, dan zegt het dat (`FSBUFF_NOMACRO`, `FBLESS_BTN_NOMACRO`).
+- Offline: 386 controles goed. In het spel nog niet gezien. `/reload` is genoeg. Vertalingen van ons.
+- NIET gedaan: `InterruptMacros.lua` (Midnight) maakt ook macro's per character en opent het venster op tabblad 1.
+- **Gezien door Rob, 28 dec**: het echte talentkaartje bij een level-up (*"Automatisch kwam er in beeld dat ik een nieuw talent kon doen en ook welke"*) en de rand om dat talent (*"want de gele gloed eromheen ging"*). MH Smart Buff zelf (de rank) is nog NIET getest.
+
 ## ▶▶▶ 28 dec (Bouwchat 28-12) — MH Smart Buff kiest zelf de rank (Forever, NA 6.2.0, alleen op main)
 - Rob via Sparring 28-12: *"Net wil ik één andere speler Mark of the Wild geven, maar dan zegt hij op een gegeven moment: 'target is too low.' Dus ik heb rank 4 nu staan. Valt dat te automatiseren, dat hij
   automatisch de goede rank geeft, of is dat te veel en te lastig werk?"* Op het voorstel (uitzoeken en bouwen in MH Smart Buff, voor Druid, Priest en Mage): *"ja graag"*. Geen go voor een release.
@@ -47,7 +59,7 @@
   gewone release (releaseType 1, status 4). Actie-run 52278617836 groen, GitHub-release heeft beide zips. Tag op 57d970b. Wago niet nagekeken.
 - Schoonheidsfout: commit c1ab51c bevat de docs van deze release, maar draagt de tekst van de commit ervoor.
 - OPEN na de release: Rob zag Midnight sinds 24 dec niet meer (GEMETEN aan de SavedVariables; het geluid kan hij daar gehoord hebben, dat zei hij niet).
-  Niet in het spel gezien: het echte talentkaartje bij een level-up, de rand bij een vrij punt, de npc-plekken van de nieuwe dungeonquests, en de Druid-uitleg.
+  Het echte talentkaartje bij een level-up en de rand bij een vrij punt zag Rob later op 28 dec: goed. Niet in het spel gezien: de npc-plekken van de nieuwe dungeonquests, en de Druid-uitleg.
 
 ## ▶▶▶ 28 dec (Bouwchat 28-12) — vuurwerkgeluid bij nieuwjaar, en de Druid-uitleg in How you play (zit in 6.2.0)
 - **Vuurwerkgeluid GEBOUWD (beide spellen)**. Rob via Sparring 28-12, gedicteerd: *"Bij het vuurwerk kunnen we daar ook echt vuurwerkgeluid hebben. Op zich is dat leuk, niet noodzakelijk, maar het zou wel leuk zijn."* Eén knal per ronde, dus drie, tegelijk met de eerste sterren

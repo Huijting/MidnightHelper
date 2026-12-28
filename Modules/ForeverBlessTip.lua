@@ -322,12 +322,14 @@ local function SmartMacro()
 	if ok and type(idx) == "number" and idx > 0 then
 		return true
 	end
-	local okC = pcall(CreateMacro, SMART_MACRO, 134400, "#showtooltip\n/run print(\"MH\")", true)
-	if okC then
-		macroBody = nil
-		WriteMacro(smartLine)
+	pcall(CreateMacro, SMART_MACRO, 134400, "#showtooltip\n/run print(\"MH\")", true)
+	ok, idx = pcall(GetMacroIndexByName, SMART_MACRO) -- 28 Dec 2026: really there? "no error" does not prove it
+	if not (ok and type(idx) == "number" and idx > 0) then
+		return false
 	end
-	return okC
+	macroBody = nil
+	WriteMacro(smartLine)
+	return true
 end
 
 function ns.IsForeverSmartBlessOn()
@@ -342,8 +344,8 @@ function ns.SetForeverSmartBless(on)
 		SmartUpdate()
 		if SmartMacro() then
 			print(PREFIX .. ns:L("FBLESS_BTN_ON_FMT"):format(SMART_MACRO))
-			if ShowMacroFrame then
-				pcall(ShowMacroFrame) -- to drag it onto a bar (AFGELEID that Forever has it, as ForeverMacros.lua says)
+			if ns.ForeverShowMacro then
+				ns.ForeverShowMacro(SMART_MACRO) -- on the second tab, with this macro selected (ForeverMacros.lua)
 			end
 		else
 			print(PREFIX .. ns:L("FBLESS_BTN_NOMACRO"))

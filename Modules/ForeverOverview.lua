@@ -4553,19 +4553,21 @@ local function FillTrainerPage(f, level, refresh)
 			row.name:SetTextColor(it.later and A.dim[1] or lc[1], it.later and A.dim[2] or lc[2], it.later and A.dim[3] or lc[3])
 			row.cost:SetText(e.cost or "")
 			row.hover.tipTitle = e.name
-			row.hover.tipBody = e.key and ns:L("FOV_TIP_TR_KEY_FMT"):format(e.key) or e.where
+			row.hover.tipBody = e.key and ns:L("FOV_TIP_TR_KEY_FMT"):format(e.key) or e.whereTip
 			row.hover.tipSpell = e.id -- 19 Nov 2026: the name shows the game's spell tooltip, our key line under it
 			-- The icon too (Rob's screenshot, 19 Nov: spell tooltip without the blue line — AFGELEID he hovered the icon,
 			-- which had no body). Header rows hide the icon, so no stale body shows there.
 			row.icon.tipBody = row.hover.tipBody
 			if e.key then
-				row.chip.t:SetText(e.key)
+				row.chip:SetFit(e.key)
 				row.chip:SetColor(r, g, b)
 				row.chip.tipTitle, row.chip.tipBody = e.key, ns:L("FOV_TIP_TR_KEY_FMT"):format(e.key)
 			else
-				row.chip.t:SetText(e.where or "")
+				row.chip:SetFit(e.where or "")
 				row.chip:SetColor(A.later[1], A.later[2], A.later[3])
-				row.chip.tipTitle, row.chip.tipBody = e.where, ns:L("FTRAIN_KEY_HINT")
+				-- 28 Dec 2026: the chip has one or two words, the explanation is here. A passive needs no hint about keys.
+				row.chip.tipTitle = e.passive and e.where or e.whereTip
+				row.chip.tipBody = e.passive and e.whereTip or ns:L("FTRAIN_KEY_HINT")
 			end
 		end
 		row:Show()

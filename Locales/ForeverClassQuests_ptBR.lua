@@ -673,7 +673,7 @@ for k, v in pairs({
 	FCQ_CHAIN_NOTE = "Sua primeira visita ao seu treinador",
 	FBLESS_BTN_SW_DESC = "Uma tecla para todas as bênçãos: ela dá ao jogador aliado sob o seu mouse, ou senão ao seu alvo aliado, a bênção que a dica acima escolhe (a sua própria tabela conta). Ligar cria uma macro para arrastar para uma barra. Em combate, a última escolha fica.",
 	FBLESS_NONE = "MH bênção inteligente: nenhum jogador aliado sob o seu mouse nem como alvo.",
-	FBLESS_BTN_ON_FMT = "bênção inteligente LIGADA. Arraste a macro \"%s\" da janela de macros para uma barra, depois passe o mouse num jogador e aperte.",
+	FBLESS_BTN_ON_FMT = "bênção inteligente LIGADA. A macro \"%s\" está na segunda aba da janela de macros (a que tem o nome do seu personagem). Arraste-a para uma barra, depois passe o mouse num jogador e aperte.",
 	FBLESS_BTN_NOMACRO = "bênção inteligente LIGADA, mas o MH não conseguiu criar a macro agora (em combate ou sem espaço). Desligue e ligue de novo mais tarde.",
 	FBLESS_BTN_OFF = "bênção inteligente desligada. A macro fica; ela não faz nada até você ligar de novo.",
 	SET_BLESSTIP_TITLE = "Paladino: dica de bênção na dica de tela",
@@ -1014,7 +1014,7 @@ for k, v in pairs({
 	-- later name is used here); bênção inteligente / bloco de teclas / mouseover as in this pack. "MH Smart Buff" = macro name, kept.
 	FSBUFF_SW = "Macro Smart Buff (primeiro o mouse, senão o alvo)",
 	FSBUFF_SW_DESC = "Para um Mago, Sacerdote ou Druida: o MH cria uma macro, \"MH Smart Buff\", com o seu buff de classe (Intelecto Arcano, Palavra de Poder: Fortitude ou Marca do Indomado). Ela dá o buff ao jogador aliado sob o seu mouse, ou senão ao seu alvo. Coloque-a na barra que quiser. Num jogador de nível baixo, ela escolhe o grau mais alto que funciona nele; em combate, usa sempre o seu grau mais alto. O MH a mantém atualizada, fora de combate. Os Paladinos têm a bênção inteligente para isso. O modo mouseover do bloco de teclas faz o mesmo nas próprias teclas.",
-	FSBUFF_ON_FMT = "Macro \"%s\" criada com %s: arraste-a para uma barra. Ela dá o buff ao jogador sob o seu mouse, ou senão ao seu alvo.",
+	FSBUFF_ON_FMT = "Macro \"%s\" criada com %s. Ela está na segunda aba da janela de macros (a que tem o nome do seu personagem): arraste-a para uma barra. Ela dá o buff ao jogador sob o seu mouse, ou senão ao seu alvo.",
 	FSBUFF_OFF = "O Smart Buff está desligado. A macro fica; você pode apagá-la.",
 	FSBUFF_NOCLASS = "A sua classe não tem um buff longo para outros jogadores, então não há macro Smart Buff. Mago, Sacerdote e Druida têm um; os Paladinos usam a bênção inteligente.",
 	FSBUFF_NOMACRO = "Não foi possível criar a macro agora (em combate, ou a sua lista de macros está cheia). Tente de novo fora de combate.",

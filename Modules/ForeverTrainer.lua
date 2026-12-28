@@ -687,7 +687,8 @@ end
 
 --- 17 Nov 2026 (the overview's trainer page, docs/forever/OVERZICHT_PRODUCT_PLAN_2026-11-17.md step 3, Rob: "ja doe
 --- maar"): the same content as this window, as data. One row = { id, name, rank, cost (money text), key (gold key
---- label), where (grey text when no key: passive / on purpose / own bar), note (totem) }.
+--- label), where (short grey text when no key: passive / no key / own bar; it must fit the page's chip), whereTip (the
+--- explanation, for the tooltip), passive, note (totem) }.
 --- @return { have, total, short, now = rows, needs = { text, id }, nextLevel, next = rows, keyHint }
 function ns.ForeverTrainerPageData(level)
 	local r = Compute(level or (UnitLevel and UnitLevel("player")) or 1)
@@ -696,16 +697,19 @@ function ns.ForeverTrainerPageData(level)
 		-- The chip shows the bare key ("1"); "1 (Bear Form)" would not fit it. The form goes in `where` (tooltip text).
 		local key = bare or full
 		local where = bare and full or nil
+		local whereTip, passive = where, false
 		if not key then
-			local passive = false
 			if C_Spell and C_Spell.IsSpellPassive then
 				local okP, p = pcall(C_Spell.IsSpellPassive, e.id)
 				passive = okP and p == true
 			end
-			where = passive and ns:L("FTRAIN_PASSIVE") or full == false and ns:L("FTRAIN_ON_PURPOSE") or ns:L("FTRAIN_OWN_BAR")
+			-- 28 Dec 2026 (Rob: "die tekst past er niet in"): the long texts ran over the price, so they moved to the tooltip.
+			local short = passive and "FTRAIN_PASSIVE" or full == false and "FTRAIN_NO_KEY_SHORT" or "FTRAIN_OWN_BAR_SHORT"
+			local long = passive and "FTRAIN_PASSIVE_TIP" or full == false and "FTRAIN_ON_PURPOSE" or "FTRAIN_OWN_BAR"
+			where, whereTip = ns:L(short), ns:L(long)
 		end
 		return { id = e.id, name = SpellName(e), rank = RankText(e.id), cost = Money(e.c), key = key or nil, where = where,
-			note = TotemNote(r.token, e.id), level = e.l }
+			whereTip = whereTip, passive = passive, note = TotemNote(r.token, e.id), level = e.l }
 	end
 	local out = { have = GetMoney and GetMoney() or nil, total = r.total, now = {}, needs = {}, next = {},
 		nextLevel = r.nextLevel, totalText = Money(r.total) }

@@ -247,6 +247,22 @@ function S.Chip(parent, text, color, w)
 		self:SetBackdropBorderColor(r, g, b, 0.9)
 		self.t:SetTextColor(r, g, b)
 	end
+	-- 28 Dec 2026 (Rob's photo: "PASSIVE: WORKS BY ITSELF, N..." ran over the price and out of the window): a text that
+	-- shrinks until it fits, and never gets wider than the chip.
+	function c:SetFit(txt)
+		local th, size = S.T(), 11
+		local room = (self:GetWidth() or 0) - 8
+		self.t:SetWidth(0)
+		S.Font(self.t, th.fonts.head2, size, th.fallback.head2)
+		self.t:SetText(txt or "")
+		while room > 0 and size > 8 and (self.t:GetStringWidth() or 0) > room do
+			size = size - 1
+			S.Font(self.t, th.fonts.head2, size, th.fallback.head2)
+			self.t:SetText(txt or "")
+		end
+		self.t:SetWidth(room > 0 and room or 0)
+		self.t:SetWordWrap(false)
+	end
 	if color then
 		c:SetColor(color[1], color[2], color[3])
 	end

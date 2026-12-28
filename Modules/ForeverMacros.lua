@@ -1239,7 +1239,7 @@ local function Exists(d)
 end
 
 --- Make or rewrite one macro. @return true, or nil plus a reason key.
-local function Make(d)
+local function Make(d) -- a character macro: it is on the second tab, see ns.ForeverShowMacro
 	if InCombatLockdown and InCombatLockdown() then
 		return nil, "FMAC_WHY_COMBAT"
 	end
@@ -1552,9 +1552,7 @@ local function Row(f, i)
 		local ok, why, arg = Make(d)
 		if ok then
 			print(PREFIX .. ns:L("FMAC_MADE_FMT"):format(MacroName(d)))
-			if ShowMacroFrame then
-				pcall(ShowMacroFrame) -- open the macro window so you can drag it (AFGELEID that Forever has it)
-			end
+			ns.ForeverShowMacro(MacroName(d)) -- open the macro window so you can drag it
 		else
 			print(PREFIX .. Why(why, arg))
 		end
@@ -1637,14 +1635,31 @@ local function View(d)
 	return title, info, freeable, body, why, arg
 end
 
+--- 28 Dec 2026 (Rob: "Maar welke is het? Want ik zie er niet staan."): open the game's macro window with this macro
+--- selected. The window always opens on its first tab (general macros), but MH makes character macros: the second tab.
+--- GEMETEN in Blizzard_MacroUI.lua / _Bootstrap.lua (branch forever): ShowMacroFrame, ChangeTab(2), and SelectMacro
+--- (place on that tab, scroll). Never in combat. The window stays usable when one of the steps is missing.
+--- @return true when the second tab is open, with the macro selected.
+function ns.ForeverShowMacro(name)
+	if not ShowMacroFrame or (InCombatLockdown and InCombatLockdown()) then
+		return false
+	end
+	pcall(ShowMacroFrame)
+	local f = MacroFrame
+	local ok, idx = pcall(GetMacroIndexByName, name)
+	local acct = (Constants and Constants.MacroConsts and Constants.MacroConsts.MAX_ACCOUNT_MACROS) or 120
+	if not (f and f.ChangeTab and f.SelectMacro and f:IsShown()) or not (ok and type(idx) == "number" and idx > acct) then
+		return false
+	end
+	return pcall(f.ChangeTab, f, 2) and pcall(f.SelectMacro, f, idx - acct, true)
+end
+
 --- The Make button: make or rewrite, say so in chat, open the macro window to drag it. @return true when made.
 local function MakeClick(d)
 	local ok, why, arg = Make(d)
 	if ok then
 		print(PREFIX .. ns:L("FMAC_MADE_FMT"):format(MacroName(d)))
-		if ShowMacroFrame then
-			pcall(ShowMacroFrame) -- open the macro window so you can drag it (AFGELEID that Forever has it)
-		end
+		ns.ForeverShowMacro(MacroName(d)) -- open the macro window so you can drag it
 	else
 		print(PREFIX .. Why(why, arg))
 	end

@@ -684,7 +684,7 @@ for k, v in pairs({
 	FCQ_CHAIN_NOTE = "Ta première visite à ton maître de classe",
 	FBLESS_BTN_SW_DESC = "Une seule touche pour toutes les bénédictions : elle donne au joueur ami sous ta souris, sinon à ta cible amie, la bénédiction que choisit le conseil ci-dessus (ta propre table compte). L'activer crée une macro à glisser sur une barre. En combat, le dernier choix reste.",
 	FBLESS_NONE = "MH bénédiction intelligente : aucun joueur ami sous ta souris ni en cible.",
-	FBLESS_BTN_ON_FMT = "bénédiction intelligente ACTIVÉE. Glisse la macro « %s » de la fenêtre des macros vers une barre, puis survole un joueur et appuie dessus.",
+	FBLESS_BTN_ON_FMT = "bénédiction intelligente ACTIVÉE. La macro « %s » est dans le deuxième onglet de la fenêtre des macros (celui au nom de ton personnage). Glisse-la sur une barre, puis survole un joueur et appuie dessus.",
 	FBLESS_BTN_NOMACRO = "bénédiction intelligente ACTIVÉE, mais MH n'a pas pu créer la macro maintenant (en combat, ou plus de place). Désactive-la puis réactive-la plus tard.",
 	FBLESS_BTN_OFF = "bénédiction intelligente désactivée. La macro reste ; elle ne fait rien tant que tu ne la réactives pas.",
 	SET_BLESSTIP_TITLE = "Paladin : conseil de bénédiction dans l'infobulle",
@@ -3086,7 +3086,7 @@ for k, v in pairs({
 	-- ForeverHowToPlay_frFR; bénédiction intelligente / bloc de touches / mouseover as in this pack. "MH Smart Buff" = macro name, kept.
 	FSBUFF_SW = "Macro Smart Buff (souris d'abord, sinon cible)",
 	FSBUFF_SW_DESC = "Pour un Mage, un Prêtre ou un Druide : MH crée une macro, « MH Smart Buff », avec ton buff de classe (Intelligence des arcanes, Mot de pouvoir : Robustesse ou Marque du fauve). Elle buffe le joueur ami sous ta souris, sinon ta cible. Mets-la sur la barre que tu veux. Sur un joueur de bas niveau, elle prend le rang le plus élevé qui fonctionne sur lui ; en combat, elle utilise toujours ton rang le plus élevé. MH la tient à jour, hors combat. Les Paladins ont pour cela la bénédiction intelligente. Le mode mouseover du bloc de touches fait la même chose sur ses propres touches.",
-	FSBUFF_ON_FMT = "Macro « %s » créée avec %s : glisse-la sur une barre. Elle buffe le joueur sous ta souris, sinon ta cible.",
+	FSBUFF_ON_FMT = "Macro « %s » créée avec %s. Elle est dans le deuxième onglet de la fenêtre des macros (celui au nom de ton personnage) : glisse-la sur une barre. Elle buffe le joueur sous ta souris, sinon ta cible.",
 	FSBUFF_OFF = "Smart Buff est désactivé. La macro reste ; tu peux la supprimer toi-même.",
 	FSBUFF_NOCLASS = "Ta classe n'a pas de buff long pour les autres joueurs, donc pas de macro Smart Buff. Les Mages, Prêtres et Druides en ont un ; les Paladins utilisent la bénédiction intelligente.",
 	FSBUFF_NOMACRO = "Impossible de créer la macro maintenant (en combat, ou ta liste de macros est pleine). Réessaie hors combat.",

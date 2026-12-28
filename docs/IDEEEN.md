@@ -26,6 +26,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Trainerpagina: tekst past niet, en de Smart Buff-macro is niet te vinden (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
+- Rob via Sparring 28-12, gedicteerd: *"die tekst past er niet in. Eigenlijk is het enige wat in die test hoeft: passief of passive"* en *"Maar welke is het? Want ik zie er niet staan."*
+- Eén of twee woorden in het vakje, de uitleg in de tooltip. MH opent het macrovenster op het tweede tabblad met de macro geselecteerd, en zegt dat in de chat. Test: TESTLIJST "28 dec (trainerpagina en macrovenster)".
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### MH Smart Buff kiest zelf de goede rank (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
 - Rob via Sparring 28-12: *"Dus ik heb rank 4 nu staan. Valt dat te automatiseren, dat hij automatisch de goede rank geeft, of is dat te veel en te lastig werk?"* Op het voorstel: *"ja graag"*.
 - Mark of the Wild, Power Word: Fortitude en Arcane Intellect: de hoogste rank die op het level van de ander werkt, muis eerst, dan doelwit. Test: TESTLIJST "28 dec (Smart Buff kiest zelf de rank)".
@@ -4020,6 +4025,6 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  classicwowforever.com en Demonology weg (Rob via Sparring 28-12: *"Ik volg je advies"*): 26 van de 27 hebben er een.
                  De gouden rand in het talentvenster (gebouwd 14 dec) zag Rob niet: *"Nee, de glow-test werkt niet. Ik zie ervan niks glow"*
                  (27 dec, via Sparring 27-12). 27 dec dikker gemaakt en boven het venster gelegd. Daarna Rob: *"die werkt"*
-                 (27 dec, via Sparring 27-12, foto, testmodus). Oorzaak van de oude niet bewezen. Open: de rand bij een echt vrij punt (level 32, Druid).
+                 (27 dec, via Sparring 27-12, foto, testmodus). Oorzaak van de oude niet bewezen. De rand bij een echt vrij punt: gezien door Rob, 28 dec (*"dat ging helemaal goed"*).
                  27 dec ook voor CharacterScape GEBOUWD, in 6.2.0, niet in het spel gezien (Rob, via Sparring 27-12, gedicteerd: *"Kunnen we
                  het ook niet zo bouwen dat het bij CharacterScape, die AddOn, ook werkt? Want ik heb in principe het altijd aanstaan."*)

@@ -35,8 +35,14 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 28 dec (trainerpagina en macrovenster) — FOREVER, `/reload` is genoeg
+- [ ] Open MH, de pagina van je class trainer (de lijst met wat je kunt leren). Bij een passieve spell staat rechts alleen "passive", en de prijs is helemaal te lezen. Bij andere spells zonder toets staat "no key" of "own bar".
+- [ ] Ga met je muis over dat woord: de uitleg ("Works by itself, no key.") staat in de tooltip. Duidelijk?
+- [ ] Tandwiel, Quiet helpers: zet "Smart Buff macro" uit en weer aan. Het macrovenster opent op het TWEEDE tabblad (met de naam van je character), en "MH Smart Buff" is geselecteerd. In de chat staat ook dat hij daar staat.
+- [ ] Paladin: hetzelfde met de slimme zegen ("MH Smart Bless").
+
 ## 28 dec (Smart Buff kiest zelf de rank) — FOREVER, Druid, Priest of Mage, `/reload` is genoeg
-- [ ] EERST DE MACRO: tandwiel, Quiet helpers, "Smart Buff macro" aan. Het macrovenster gaat open: sleep "MH Smart Buff" naar een knop op je balk. Stond hij al aan, dan hoeft dit niet: de knop werkt door.
+- [ ] EERST DE MACRO: tandwiel, Quiet helpers, "Smart Buff macro" aan. Het macrovenster gaat open op het tweede tabblad (met de naam van je character): sleep "MH Smart Buff" naar een knop op je balk. Stond hij al aan, dan hoeft dit niet: de knop werkt door.
 - [ ] Zoek een speler met een laag level (voor je Druid met rank 4: iemand onder level 20). Zet je muis op die speler of klik hem aan, en druk één keer. Krijgt die Mark of the Wild, zonder "Target is too low level"?
 - [ ] Laat hem aangeklikt en typ `/mh smartbuff`. Bij "gets it now" staan zijn naam, zijn level, de rank en waarom. Klopt dat met wat je zag?
 - [ ] Klik daarna jezelf aan en druk weer. Jij hoort je hoogste rank te krijgen, niet de lage.
@@ -122,8 +128,10 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 - [x] Typ `/mh talent card test`. Links op het scherm komt een kaartje "New point: put it in ...".
       ✅ Rob, 28 dec (via Sparring 28-12): "volgens mij is alles goed". Op zijn foto: Leader of the Pack, level 31, de tekst past.
 - [ ] Datzelfde testkaartje: je kunt het verslepen, en de knop opent de pagina Talents. (Niet apart genoemd op 28 dec.)
-- [ ] Ga een level omhoog met een vrij talentpunt. Het kaartje komt vanzelf, na het gevecht en niet in een dungeon. Geef je het punt uit, dan gaat het weg.
+- [x] Ga een level omhoog met een vrij talentpunt. Het kaartje komt vanzelf, na het gevecht en niet in een dungeon. Geef je het punt uit, dan gaat het weg.
       Kwam het niet? Typ `/mh talent card` en stuur een screenshot: daar staat de reden.
+      ✅ Rob, 28 dec (via Sparring 28-12, gedicteerd): "Ik ben net de level omhoog gegaan. Dat ging helemaal goed. Automatisch kwam er in beeld dat ik een nieuw talent kon doen en ook welke."
+      Niet apart genoemd: dat het kaartje weggaat als je het punt uitgeeft.
 - [x] De gouden rand in het talentvenster, tweede poging (27 dec 's avonds zag Rob niets; de rand is nu dikker en ligt boven het hele venster):
       1. Laat CharacterScape uit. Doe `/reload`. 2. Typ `/mh talent glow test`. 3. Open binnen een minuut zelf je talentvenster en kijk een paar
       tellen. Om één talent hoort een dikke gouden rand met een zwarte lijn te knipperen. 4. Doe daarna weer `/reload`, ook als je niets zag: dan
@@ -1317,8 +1325,9 @@ Portie 6: de speelkaarten van Elemental, Enhancement en Restoration Shaman zijn 
 ## 14 dec (talentvenster) — FOREVER (`/reload` is genoeg)
 
 Idee 2: in het talentvenster knippert een gouden rand om het talent dat "Do this now" noemt.
-- [ ] Heb je een vrij talentpunt? Open zelf je talentvenster (toets N). Om één talent zit een knipperende gouden rand.
+- [x] Heb je een vrij talentpunt? Open zelf je talentvenster (toets N). Om één talent zit een knipperende gouden rand.
       Is dat hetzelfde talent als de regel "Talent point: put it in …" in Do this now?
+      ✅ Rob, 28 dec (via Sparring 28-12, gedicteerd): "Toen ik het talent opende, zag ik ook welke ik kon kiezen, want de gele gloed eromheen ging, dus dat ging helemaal goed."
 - [ ] Geen vrij punt? Open het talentvenster en typ `/mh talent glow test`. Dan staat de rand er 60 seconden, op het
       volgende talent van je lijst.
 - [ ] Geen rand te zien? Typ `/mh talent glow` en stuur de regels uit de chat (vooral de regel "edge: …").

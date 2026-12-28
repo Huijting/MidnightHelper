@@ -253,11 +253,14 @@ local function Make()
 	if ok and type(idx) == "number" and idx > 0 then
 		return true
 	end
-	local okC = pcall(CreateMacro, MACRO, 134400, "#showtooltip\n/run print(\"MH\")", true)
-	if okC then
-		written = nil
+	pcall(CreateMacro, MACRO, 134400, "#showtooltip\n/run print(\"MH\")", true)
+	-- 28 Dec 2026: "no error" is not "it exists". Look, so MH never says it made a macro that is not there.
+	ok, idx = pcall(GetMacroIndexByName, MACRO)
+	if not (ok and type(idx) == "number" and idx > 0) then
+		return false
 	end
-	return okC
+	written = nil
+	return true
 end
 
 local tick = CreateFrame("Frame")
@@ -417,8 +420,8 @@ function ns.SetForeverSmartBuff(on)
 			Refresh(true)
 			local id = ns.ForeverKnownSpell and ns.ForeverKnownSpell(english)
 			print(PREFIX .. ns:L("FSBUFF_ON_FMT"):format(MACRO, (id and ClientName(id)) or english))
-			if ShowMacroFrame then
-				pcall(ShowMacroFrame)
+			if ns.ForeverShowMacro then
+				ns.ForeverShowMacro(MACRO) -- on the second tab, with this macro selected (ForeverMacros.lua)
 			end
 		else
 			print(PREFIX .. ns:L("FSBUFF_NOMACRO"))

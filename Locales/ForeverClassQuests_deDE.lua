@@ -668,7 +668,7 @@ for k, v in pairs({
 	FCQ_CHAIN_NOTE = "Dein erster Besuch bei deinem Lehrer",
 	FBLESS_BTN_SW_DESC = "Eine Taste für jeden Segen: Sie gibt dem freundlichen Spieler unter deiner Maus, sonst deinem freundlichen Ziel, den Segen, den der Tipp oben wählt (deine eigene Tabelle zählt). Einschalten erstellt ein Makro, das du auf eine Leiste ziehst. Im Kampf bleibt die letzte Wahl.",
 	FBLESS_NONE = "MH schlauer Segen: kein freundlicher Spieler unter deiner Maus oder als dein Ziel.",
-	FBLESS_BTN_ON_FMT = "schlauer Segen AN. Zieh das Makro \"%s\" aus dem Makrofenster auf eine Leiste, fahr dann mit der Maus über einen Spieler und drück es.",
+	FBLESS_BTN_ON_FMT = "schlauer Segen AN. Das Makro \"%s\" ist auf dem zweiten Reiter des Makrofensters (mit dem Namen deines Charakters). Zieh es auf eine Leiste, fahr dann mit der Maus über einen Spieler und drück es.",
 	FBLESS_BTN_NOMACRO = "schlauer Segen AN, aber MH konnte das Makro jetzt nicht erstellen (im Kampf oder kein Platz). Schalte ihn später aus und wieder ein.",
 	FBLESS_BTN_OFF = "schlauer Segen aus. Das Makro bleibt; es tut nichts, bis du ihn wieder einschaltest.",
 	SET_BLESSTIP_TITLE = "Paladin: Segen-Tipp im Tooltip",
@@ -3094,7 +3094,7 @@ for k, v in pairs({
 	-- ForeverHowToPlay_deDE; schlauer Segen / Tastenblock / Mouseover as in this pack. "MH Smart Buff" = macro name, kept.
 	FSBUFF_SW = "Smart Buff-Makro (erst Maus, sonst Ziel)",
 	FSBUFF_SW_DESC = "Für Magier, Priester oder Druiden: MH erstellt ein Makro, \"MH Smart Buff\", mit deinem Klassen-Buff (Arkane Intelligenz, Machtwort: Seelenstärke oder Mal der Wildnis). Es bufft den freundlichen Spieler unter deiner Maus, sonst dein Ziel. Leg es auf jede Leiste, die du willst. Bei einem Spieler mit niedriger Stufe nimmt es den höchsten Rang, der bei ihm wirkt; im Kampf nimmt es immer deinen höchsten Rang. MH hält es aktuell, außerhalb eines Kampfes. Paladine haben dafür den schlauen Segen. Der Mouseover-Modus des Tastenblocks macht dasselbe auf seinen eigenen Tasten.",
-	FSBUFF_ON_FMT = "Makro \"%s\" mit %s erstellt: Zieh es auf eine Leiste. Es bufft den Spieler unter deiner Maus, sonst dein Ziel.",
+	FSBUFF_ON_FMT = "Makro \"%s\" mit %s erstellt. Es ist auf dem zweiten Reiter des Makrofensters (mit dem Namen deines Charakters): Zieh es auf eine Leiste. Es bufft den Spieler unter deiner Maus, sonst dein Ziel.",
 	FSBUFF_OFF = "Smart Buff ist aus. Das Makro bleibt; du kannst es selbst löschen.",
 	FSBUFF_NOCLASS = "Deine Klasse hat keinen langen Buff für andere Spieler, also gibt es kein Smart Buff-Makro. Magier, Priester und Druiden haben einen; Paladine nutzen den schlauen Segen.",
 	FSBUFF_NOMACRO = "Konnte das Makro jetzt nicht erstellen (im Kampf, oder deine Makroliste ist voll). Versuch es außerhalb eines Kampfes noch mal.",
