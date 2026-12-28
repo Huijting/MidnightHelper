@@ -9,8 +9,14 @@
 - **Ravage ook als KNOP in "Order now" GEBOUWD, zelfde dag** (MH-venster en Twinmap). Rob via Sparring, met foto's: *"Ik zie dat bij TwinMap wel verteld wordt dat we Revit moeten gebruiken, maar dat je dat niet bij de knoppen daar ziet
   in Order Now. [...] Nee, ook bij Order Now bij ons zie ik het niet."* (Revit = Ravage.) Oorzaak: de rij nam één stap per toets. Nu `ORDER_OPENER` in `ForeverHowToPlay.lua`: Prowl, Ravage (3), Shred (3), Claw (1), Rake (2), Rip (4),
   alleen als je Ravage kent en de macro van 3 hem in Prowl geeft. De twee regels onder de rij bleven. Offline: 3144 controles goed (8 talen, 2 indelingen, in en uit Prowl, venster = Twinmap-lijst). Zes knoppen zijn 258 van 280 punten breed.
-- **Rogue heeft hetzelfde gat, NIETS veranderd** (offline gemeten, level 34): de rij is Stealth en dan meteen Backstab of Sinister Strike. Garrote (1), Ambush (2, alleen Assassination) en Cheap Shot (V) staan alleen als regel onder "When needed".
-  Advies aan Sparring: Garrote als knop na Stealth, in alle drie de richtingen; Ambush en Cheap Shot als regel laten. Wacht op Robs ja.
+  Rob, 28 dec, na het bekijken van MH en Twinmap: *"de ravage staat nu overal goed"*.
+- **Rogue: Garrote (1) als knop na Stealth GEBOUWD, zelfde dag.** Sparring vroeg: *"Zal ik Garrote als knop na Stealth laten zetten bij de Rogue?"* Rob: *"ja"*. Alle drie de richtingen, met en zonder dagger, alleen als hij geleerd is (14)
+  en de macro van 1 hem in Stealth geeft. Zelfde tabel (`ORDER_OPENER`, `after`). De regel staat nu onder de rij, met erachter wat de toets buiten Stealth is (`FHOWTO_EARLY_OPENER_BACK_FMT`, 7 packs, vertalingen van ons).
+  Ambush en Cheap Shot blijven een regel. Assassination met dagger en zonder Mutilate heeft zeven knoppen: 304 van 280 punten, dus de laatste staat op een tweede rij. Offline: 18624 controles goed; in het spel nog niet gezien.
+- **Dirty Deeds (14082) en Garrote**: GEMETEN: met dat talent hoef je niet meer achter de vijand te staan. De knop blijft dus staan bij Subtlety, ook met dat talent. Dit is een besluit van
+  Sparring 28-12 (die eerst het omgekeerde had gevraagd, door "until" verkeerd te lezen), NIET Robs woorden; Sparring meldt het hem. De regel is duidelijker gemaakt in alle talen en verandert als je het talent hebt
+  (`FHOWTO_EARLY_GARROTE_FRONT_FMT`). AFGELEID: dat één van de twee punten in Dirty Deeds al genoeg is.
+- Voor de volgende release: ook de Rogue hoort nu in de controleronde.
 - **Robs test, 28 dec**: toets 3 wordt Ravage als hij sluipt. Rob, letterlijk: *"Ja, op mijn balk ging het allemaal goed."* `foreverProwlSeen` stond nog niet in zijn SavedVariables, dus wat `[stealth]` precies zegt is nog niet gelezen.
   Het plaatje van MH Smart Buff noemde hij niet: open.
 - GEMETEN: Wowhead Forever: Ravage 435% + 42, Shred 200% + 32, beide 60 Energy. Robs client zegt 435% + 183 en 50 Energy; waarom is niet gemeten.

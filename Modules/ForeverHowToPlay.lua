@@ -2676,8 +2676,11 @@ local ORDER_BEHIND = {
 -- 28 Dec 2026 (Rob via Sparring: Ravage stood in the line under the row, "Nee, ook bij Order Now bij ons zie ik het niet"):
 -- an opener that shares its key with a later step. The row takes one step per key, so it never got its own button. It goes
 -- right before that step, only when the key's own macro casts it in that state (now.state) and you know it.
+-- after = right after that step instead, whatever key comes next (the Rogue's Garrote: Rob via Sparring, "ja"); only in a
+-- direction's own row, where its line stands under the row.
 local ORDER_OPENER = {
 	DRUID = { { "Ravage", before = "Shred", form = "cat", state = "prowl" } },
+	ROGUE = { { "Garrote", after = "Stealth", state = "stealth" } },
 }
 
 --- true/false = the main hand is / is not a dagger; nil = unreadable (then nothing leaves the row)
@@ -2901,8 +2904,12 @@ local ORDER_EXTRA = {
 	-- Preparation, Cold Blood (Icy Veins Assa: keep it on cooldown, just before an Eviscerate). replaces = a builder
 	-- that takes over from the old ones (Icy Veins Assa/Sub: Mutilate / Hemorrhage are then your only builder).
 	ROGUE = { situ = { { "Evasion", "FHOWTO_EARLY_TROUBLE_FMT" },
-		{ "Garrote", "FHOWTO_EARLY_GARROTE_FMT", band = 1 }, { "Garrote", "FHOWTO_EARLY_GARROTE_FMT", band = 2 },
-		{ "Garrote", "FHOWTO_EARLY_GARROTE_SUB_FMT", band = 3, after = { 14082 } }, -- Dirty Deeds (esMX differs: client name)
+		-- 28 Dec 2026: Garrote is a button in the row now (ORDER_OPENER), so its line stands under the row; back = one more
+		-- sentence with what the key casts out of Stealth
+		{ "Garrote", "FHOWTO_EARLY_GARROTE_FMT", band = 1, order = true, back = "FHOWTO_EARLY_OPENER_BACK_FMT" },
+		{ "Garrote", "FHOWTO_EARLY_GARROTE_FMT", band = 2, order = true, back = "FHOWTO_EARLY_OPENER_BACK_FMT" },
+		{ "Garrote", "FHOWTO_EARLY_GARROTE_SUB_FMT", band = 3, after = { 14082 }, order = true, -- Dirty Deeds (esMX differs: client name)
+			known = { 14082 }, knownKey = "FHOWTO_EARLY_GARROTE_FRONT_FMT", back = "FHOWTO_EARLY_OPENER_BACK_FMT" },
 		{ "Ambush", "FHOWTO_EARLY_AMBUSH_FMT", band = 1 },
 		{ "Cheap Shot", "FHOWTO_EARLY_CHEAPSHOT_FMT" },
 		-- 2 Dec 2026 (stack a rest A+B): Kidney Shot, Gouge, Blind as their own lines; no pair with Cheap Shot (a Rogue
@@ -3957,16 +3964,18 @@ local function EarlyBlock(token, opt)
 		-- 28 Dec 2026 (ORDER_OPENER): two steps on one key on purpose, so this goes around the one-step-per-key rule above
 		for _, o in ipairs(ORDER_OPENER[token] or {}) do
 			local st = now.state and now.state[o.state]
-			local k = o.form == form and st and st[o[1]]
+			local k = o.form == form and (o.form or roleBand) and st and st[o[1]]
 			local at
 			for i, x in ipairs(seqK) do
 				if x.en == o[1] then
 					k = nil -- already a step
 				elseif x.en == o.before then
-					at = at or i
+					at = at or (x.code == (k and k.code) and i or nil)
+				elseif x.en == o.after then
+					at = at or i + 1
 				end
 			end
-			if k and at and k.code == seqK[at].code then
+			if k and at then
 				table.insert(seq, at, k.name .. " (**" .. k.label .. "**)")
 				table.insert(seqK, at, k)
 				if data then
@@ -4634,7 +4643,15 @@ local function EarlyBlock(token, opt)
 				-- s.order (6 Dec 2026, point SH: "waar de speler het ziet"): the line stands right under the 1-enemy row
 				-- (data.orderNotes, like ORDER_BEHIND), not folded away among the situation lines; only when that row is there
 				local place = s.order and data and data.seq and #data.seq > 0 and "order" or nil
-				Situ(ns:L(s[2]):format((unpack or table.unpack)(args)), { k }, nil, place)
+				-- s.known (28 Dec 2026): once you have that talent, the line reads s.knownKey (same names in the same order)
+				local text = ns:L(s.known and KnownAny(s.known) and s.knownKey or s[2]):format((unpack or table.unpack)(args))
+				for _, b in ipairs(s.back and now.list or {}) do -- the key's normal spell
+					if b.code == k.code and b.en ~= k.en then
+						text = text .. " " .. ns:L(s.back):format(b.name)
+						break
+					end
+				end
+				Situ(text, { k }, nil, place)
 			end
 		end
 		-- 2 Dec 2026: your RACE's fight buttons (RACE_SITU above). On a block key (Shift-E, the Rogue's F4 …) that key;

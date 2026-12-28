@@ -10081,7 +10081,9 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_PETATTACK_NAME = "Pet: attack",
 	-- 30 Nov 2026 (Rogue check, Rob via Sparring: "jouw advies")
 	FHOWTO_EARLY_GARROTE_FMT = "Opening from Stealth, behind the enemy? %s (%s).",
-	FHOWTO_EARLY_GARROTE_SUB_FMT = "Opening from Stealth? %s (%s): from behind, until you have the talent %s.",
+	FHOWTO_EARLY_GARROTE_SUB_FMT = "Opening from Stealth? %s (%s), from behind the enemy. With the talent %s it works from the front too.",
+	FHOWTO_EARLY_GARROTE_FRONT_FMT = "Opening from Stealth? %s (%s). Thanks to your talent %s it works from the front too.",
+	FHOWTO_EARLY_OPENER_BACK_FMT = "Out of Stealth this key is %s again.",
 	FHOWTO_EARLY_AMBUSH_FMT = "Opening from Stealth, behind the enemy, with a dagger? %s (%s).",
 	FHOWTO_EARLY_CHEAPSHOT_FMT = "Strong enemy? %s (%s) from Stealth: a 4-second stun.",
 	FHOWTO_EARLY_SAP_FMT = "A second Humanoid nearby? %s (%s) from Stealth; it does not break your Stealth.",
