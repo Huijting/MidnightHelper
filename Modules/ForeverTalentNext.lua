@@ -49,12 +49,18 @@ local DEFAULT = { PALADIN = 3, SHAMAN = 2, DRUID = 2, MAGE = 3, PRIEST = 3, ROGU
 -- Vampiric Embrace 15286: SETTLED 13 Dec 2026 at 25 (docs/forever/PRIEST_VAMPIRIC_EMBRACE_LEVEL_2026-12-13.md: tree 1114
 -- has only point gates, 15 points = level 25; Icy Veins 17 Nov "25 | Earliest Vampiric Embrace" + 3 Forever guides;
 -- SpellLevels 30 like Stormstrike; Sparring 13-12 option B on Rob's "goed online checken"). Hunter Counterattack 19306 has the same
--- pattern (30 on row 4) but is in no order. RequiredLevel is 0 in all 171 TraitCond rows.
+-- pattern (SpellLevels 30, point gate 15 = level 25); the Survival order takes it at 25. RequiredLevel is 0 in all 171 TraitCond rows.
 -- Node and spell ids GEMETEN 21 Nov 2026 (mh-research, wago DB2 Forever 1.60.1.71037: SpellName → TraitDefinition →
 -- TraitNodeEntry → TraitNodeXTraitNodeEntry → TraitNode in tree 1100; MaxRanks match every step; the bouwchat re-checked
 -- 3 entries → nodes: 130436→105707, 137873→110875, 130352→105628). The order itself = the named guide (AFGELEID).
 local function S(node, spell, name, to)
 	return { node = node, spell = spell, name = name, to = to }
+end
+-- The eight orders of 28 Dec 2026. CC BY 4.0 asks for name, link, licence and "changed", where the player sees it: the
+-- Talents page shows `source`, so keep all four in it (THIRD_PARTY.txt A12).
+local function CWF(title, path)
+	return "Classic WoW Forever, " .. title .. " guide by Garazon (23 Dec 2026), https://classicwowforever.com/class-guides/"
+		.. path .. "/ (adapted, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)"
 end
 local ORDERS = {
 	PALADIN = {
@@ -106,32 +112,32 @@ local ORDERS = {
 			S(105705, 25956, "Improved Judgement", 2),
 			S(105703, 20117, "Conviction", 2),
 		} },
-		-- Holy (band 1), healer set: 31/8/12. Under 40 MH follows Retribution (HEAL_LEVEL below), as the guide says for solo play.
-		-- 27 Dec 2026, rounds A and B (docs/forever/TALENT_ORDER_*_2026-12-27.md); ids, gates, prerequisites GEMETEN in DB2 71619.
-		[1] = { source = "timesaver.gg, Holy dungeon healer build (16 Dec 2026)",
-			note = "Written for healing dungeons while levelling, not for playing alone.", steps = {
+		-- Holy (band 1): healer set. Under 40 MH follows Retribution (HEAL_LEVEL below). classicwowforever.com, see CWF above.
+		-- 28 Dec 2026, rounds A and B (docs/forever/TALENT_CWF_*_2026-12-28.md); ids, gates, prerequisites GEMETEN in DB2 71619.
+		[1] = { source = CWF("Holy Paladin", "paladin/holy"),
+			note = "Holy is slow for playing alone: from 40 the site suggests a second talent set for quests. The site says its order has not been tested in the game.", steps = {
 			S(105335, 20205, "Spiritual Focus", 5),
-			S(110871, 1310899, "Reverence", 2),
 			S(105333, 20237, "Healing Light", 3),
+			S(110871, 1310899, "Reverence", 2),
 			S(105325, 20216, "Divine Favor", 1),
 			S(105329, 20210, "Illumination", 4),
 			S(105330, 1328548, "Oath of Light", 1),
-			S(105329, 20210, "Illumination", 5),
 			S(110873, 426065, "Infusion of Light", 2),
-			S(105327, 429144, "Purifying Power", 1),
-			S(105323, 1311606, "Holy Shock", 1),
-			S(113631, 1328550, "Boundless Light", 2),
 			S(105327, 429144, "Purifying Power", 2),
-			S(105704, 1237268, "Holy Conduit", 1),
-			S(105321, 5923, "Holy Power", 5),
+			S(105323, 1311606, "Holy Shock", 1),
+			S(105329, 20210, "Illumination", 5),
+			S(105324, 1310904, "Divine Precision", 2),
+			S(113631, 1328550, "Boundless Light", 2),
+			S(105321, 5923, "Holy Power", 4),
 			S(105320, 1310911, "Light's Vigil", 1),
+			S(105321, 5923, "Holy Power", 5),
+			S(105332, 20257, "Divine Intellect", 5),
 			S(105706, 20101, "Benediction", 5),
 			S(105703, 20117, "Conviction", 3),
-			S(105701, 1311074, "Sanctified Judgement", 2),
-			S(105699, 26022, "Pursuit of Justice", 2),
-			S(105332, 20257, "Divine Intellect", 5),
+			S(105638, 20189, "Precision", 1),
 			S(105637, 20174, "Guardian's Favor", 2),
-			S(105632, 1224697, "Sacred Duty", 1),
+			S(105632, 1224697, "Sacred Duty", 2),
+			S(105625, 1311015, "Templar's Bulwark", 1),
 		} },
 	},
 	-- Shaman, tree 1082 (mh-research 21 Nov 2026, DB2 71037; nodes 104724-104773, tab 1 Elemental, 2 Enhancement,
@@ -188,60 +194,57 @@ local ORDERS = {
 			S(104753, 16255, "Thundering Strikes", 5),
 			S(104756, 17485, "Ancestral Knowledge", 5),
 		} },
-		-- Elemental (band 1): 41/5/5, Elemental talents first. 27 Dec 2026 via Sparring 27-12 (its advice, no sentence of
-		-- Rob's own). Rounds A2 and B5 (docs/forever/TALENT_ORDER_*_2026-12-27.md); ids, gates, prerequisites GEMETEN in DB2 71619.
-		[1] = { source = "wowforeverguides.com, Elemental levelling order by Harenil (24 Dec 2026)",
-			note = "Elemental talents first. Wowhead and timesaver.gg start in Restoration for mana. Which one levels faster is not measured. Most guides level as Enhancement.", steps = {
+		-- Elemental (band 1): classicwowforever.com, see CWF above.
+		-- 28 Dec 2026, rounds A and B (docs/forever/TALENT_CWF_*_2026-12-28.md); ids, gates, prerequisites GEMETEN in DB2 71619.
+		[1] = { source = CWF("Elemental Shaman", "shaman/elemental"),
+			note = "Elemental talents first; Wowhead starts in Restoration for mana. Which one levels faster is not measured. Most guides level as Enhancement. The site says its order has not been tested in the game.", steps = {
 			S(104773, 16039, "Convection", 5),
 			S(104771, 16578, "Elemental Alacrity", 3),
-			S(104772, 16035, "Concussion", 2),
+			S(104770, 16038, "Call of Flame", 2),
 			S(104768, 16164, "Elemental Focus", 1),
-			S(104772, 16035, "Concussion", 5),
-			S(104767, 16040, "Reverberation", 1),
-			S(104762, 1222988, "Earthbound", 1),
+			S(104770, 16038, "Call of Flame", 3),
+			S(104772, 16035, "Concussion", 3),
 			S(104763, 29062, "Eye of the Storm", 3),
-			S(104767, 16040, "Reverberation", 2),
+			S(104772, 16035, "Concussion", 5),
 			S(104760, 16120, "Call of Thunder", 1),
 			S(104759, 408438, "Lightning Overload", 3),
 			S(104761, 28999, "Elemental Reach", 1),
 			S(104766, 16089, "Elemental Fury", 5),
 			S(104758, 16166, "Lightning Mastery", 1),
-			S(104753, 16255, "Thundering Strikes", 5),
-			S(104767, 16040, "Reverberation", 5),
 			S(104761, 28999, "Elemental Reach", 2),
-			S(104770, 16038, "Call of Flame", 3),
-			S(104765, 28996, "Elemental Warding", 3),
+			S(104753, 16255, "Thundering Strikes", 5),
 			S(104729, 16179, "Tidal Focus", 5),
+			S(104756, 17485, "Ancestral Knowledge", 5),
+			S(104734, 1223033, "Mindfulness", 3),
+			S(104736, 29187, "Natural Grace", 1),
 		} },
 	},
 	-- Warrior, tree 1117 (mh-research 21 Nov 2026, DB2 71037; tab 1 Arms, 2 Fury, 3 Protection; edges and row gates
 	-- checked; no talent before its SpellLevels; bouwchat re-checked 130706→105976, 130671→105941).
 	WARRIOR = {
-		-- Protection (band 3): timesaver.gg Protection calculator, order from Maxroll (4 Nov 2026), checked on the live
-		-- trees 13 Nov (10/10/31).
-		[3] = { source = "timesaver.gg / Maxroll, Protection levelling (4 Nov 2026)",
-			note = "Most guides say Protection levels fastest (Icy Veins, Mobalytics, Wowhead, Conquest Capped); "
-				.. "SixtySim says Arms is faster, so Arms has its own order (choose the direction Arms).", steps = {
+		-- Protection (band 3): classicwowforever.com, see CWF above.
+		-- 28 Dec 2026, rounds A and B (docs/forever/TALENT_CWF_*_2026-12-28.md); ids, gates, prerequisites GEMETEN in DB2 71619.
+		[3] = { source = CWF("Protection Warrior", "warrior/protection"),
+			note = "Most guides say Protection levels fastest (Icy Veins, Mobalytics, Wowhead, Conquest Capped); SixtySim says Arms is faster, so Arms has its own order (choose the direction Arms). The site says its order has not been tested in the game.", steps = {
 			S(105976, 12298, "Shield Specialization", 5),
-			S(105969, 12797, "Improved Revenge", 3),
-			S(105972, 12287, "Improved Thunder Clap", 2),
-			S(105971, 1310316, "Master of Defense", 2),
-			S(105972, 12287, "Improved Thunder Clap", 3),
-			S(105970, 12975, "Last Stand", 1),
-			S(105974, 12301, "Improved Bloodrage", 1),
-			S(105966, 1310317, "Vanguard", 1),
 			S(105974, 12301, "Improved Bloodrage", 2),
 			S(105975, 12297, "Anticipation", 3),
+			S(110856, 12792, "Defiance", 3),
+			S(105969, 12797, "Improved Revenge", 3),
+			S(105966, 1310317, "Vanguard", 1),
+			S(105968, 12308, "Improved Sunder Armor", 3),
 			S(105965, 12809, "Concussion Blow", 1),
+			S(105970, 12975, "Last Stand", 1),
 			S(105961, 29787, "Focused Rage", 3),
-			S(105975, 12297, "Anticipation", 4),
 			S(105962, 16538, "Bastion", 5),
 			S(105959, 23922, "Shield Slam", 1),
-			S(105956, 12286, "Improved Rend", 3),
+			S(105975, 12297, "Anticipation", 5),
+			S(105972, 12287, "Improved Thunder Clap", 3),
+			S(105971, 1310316, "Master of Defense", 2),
+			S(105964, 12312, "Improved Shield Wall", 2),
 			S(105957, 16462, "Deflection", 5),
 			S(105939, 12320, "Cruelty", 5),
-			S(105955, 12285, "Improved Charge", 2),
-			S(105937, 12322, "Unbridled Wrath", 5),
+			S(105955, 12285, "Improved Charge", 1),
 		} },
 		-- Arms (band 1): Mobalytics "Warrior Leveling Guide", Arms 1-60 by Ahlaundoh (19 Nov 2026), 32/19/0.
 		[1] = { source = "Mobalytics, Arms levelling guide by Ahlaundoh (19 Nov 2026)",
@@ -272,7 +275,7 @@ local ORDERS = {
 			S(113636, 1329555, "Reckless Swings", 1),
 			S(110857, 1323964, "Lingering Rage", 2),
 		} },
-		-- Fury (band 2): 11/40/0; timesaver.gg (23 Dec 2026) gives the same list.
+		-- Fury (band 2): 11/40/0.
 		-- 27 Dec 2026, rounds A and B (docs/forever/TALENT_ORDER_*_2026-12-27.md); ids, gates, prerequisites GEMETEN in DB2 71619.
 		[2] = { source = "Wowhead, Fury levelling guide by Babyhoof (19 Dec 2026)",
 			note = "Bloodthirst comes at 40, as in nearly every Fury order. Other guides take Piercing Howl in the 20s or Arms after 40.", steps = {
@@ -391,28 +394,28 @@ local ORDERS = {
 			S(104924, 1223081, "Genesis", 3),
 			S(104937, 24858, "Moonkin Form", 1),
 		} },
-		-- Restoration (band 3), healer second set (Dual Spec, 40): timesaver.gg Restoration, order from Maxroll
-		-- (3 Nov 2026), checked on the live trees 13 Nov. Wild Growth (the 31-point talent) = step 12.
-		[3] = { source = "timesaver.gg / Maxroll, Restoration (3 Nov 2026)", steps = {
-			S(104958, 17003, "Heart of the Wild", 5),
+		-- Restoration (band 3): healer set. Under 40 MH follows Balance (HEAL_LEVEL below). classicwowforever.com, see CWF above.
+		-- 28 Dec 2026, rounds A and B (docs/forever/TALENT_CWF_*_2026-12-28.md); ids, gates, prerequisites GEMETEN in DB2 71619.
+		[3] = { source = CWF("Restoration Druid", "druid/restoration"),
+			note = "For healing dungeons; from 40 a second set for damage makes quests easier. The site says its order has not been tested in the game.", steps = {
+			S(104957, 17063, "Nature's Focus", 5),
 			S(104922, 17069, "Naturalist", 5),
+			S(104920, 17106, "Reflection", 3),
 			S(104918, 1328621, "Bloom", 1),
-			S(104916, 17104, "Gift of Nature", 4),
+			S(104916, 17104, "Gift of Nature", 1),
 			S(104912, 18562, "Swiftmend", 1),
 			S(104914, 17111, "Improved Rejuvenation", 3),
+			S(104915, 24968, "Tranquil Spirit", 1),
+			S(104921, 17116, "Nature's Swiftness", 1),
 			S(104916, 17104, "Gift of Nature", 5),
 			S(104911, 1309631, "Living Spirit", 3),
-			S(104921, 17116, "Nature's Swiftness", 1),
-			S(104920, 17106, "Reflection", 3),
-			S(104913, 17074, "Improved Regrowth", 3),
+			S(104913, 17074, "Improved Regrowth", 2),
 			S(104910, 408120, "Wild Growth", 1),
-			S(104924, 1223081, "Genesis", 5),
-			S(104927, 1223082, "Nature's Majesty", 2),
-			S(104925, 16845, "Moonglow", 3),
-			S(104928, 1223083, "Nature's Splendor", 1),
 			S(104913, 17074, "Improved Regrowth", 5),
-			S(104909, 17123, "Improved Tranquility", 2),
 			S(104915, 24968, "Tranquil Spirit", 5),
+			S(104958, 17003, "Heart of the Wild", 5),
+			S(104917, 17118, "Subtlety", 3),
+			S(104924, 1223081, "Genesis", 5),
 		} },
 	},
 	-- Hunter, tree 1091 (mh-research 21 Nov 2026, DB2 71037; tab 1 Beast Mastery, 2 Marksmanship, 3 Survival; edges
@@ -445,53 +448,53 @@ local ORDERS = {
 			S(105004, 1299346, "Trueshot Aura", 1),
 			S(105002, 19485, "Mortal Shots", 4),
 		} },
-		-- Marksmanship (band 2): 15/36/0. `skips` = a talent this order leaves out while most other sites take it: one line on
-		-- the Talents page (Sparring 27-12: "in /mh talent kijkt bijna niemand"). Id and levels: rounds A and B.
-		-- 27 Dec 2026, rounds A and B (docs/forever/TALENT_ORDER_*_2026-12-27.md); ids, gates, prerequisites GEMETEN in DB2 71619.
-		[2] = { source = "timesaver.gg, Marksmanship levelling build (5 Dec 2026)",
-			note = "This order never takes Sniper Shot: its author puts those points in damage that always works while levelling. Most other guides take Sniper Shot at 40 to 47.",
-			skips = { spell = 1310687, name = "Sniper Shot", from = 40, to = 47 }, steps = {
+		-- Marksmanship (band 2): classicwowforever.com, see CWF above.
+		-- 28 Dec 2026, rounds A and B (docs/forever/TALENT_CWF_*_2026-12-28.md); ids, gates, prerequisites GEMETEN in DB2 71619.
+		[2] = { source = CWF("Marksmanship Hunter", "hunter/marksmanship"),
+			note = "Takes Sniper Shot at 40; most other guides take it at 40 to 47. The site says its order has not been tested in the game.", steps = {
 			S(105011, 19426, "Lethal Attacks", 5),
-			S(105008, 1223984, "Careful Aim", 5),
-			S(105005, 415405, "Rapid Killing", 2),
-			S(105009, 19416, "Efficiency", 3),
-			S(105004, 1299346, "Trueshot Aura", 1),
-			S(105002, 19485, "Mortal Shots", 4),
-			S(104999, 1223987, "Rapid Recuperation", 2),
-			S(105002, 19485, "Mortal Shots", 5),
 			S(105009, 19416, "Efficiency", 5),
+			S(105005, 415405, "Rapid Killing", 2),
+			S(105006, 19454, "Improved Arcane Shot", 3),
+			S(105004, 1299346, "Trueshot Aura", 1),
+			S(105008, 1223984, "Careful Aim", 4),
+			S(105000, 19503, "Scatter Shot", 1),
+			S(105008, 1223984, "Careful Aim", 5),
+			S(105002, 19485, "Mortal Shots", 5),
+			S(104998, 19507, "Ranged Weapon Specialization", 3),
+			S(104997, 1310687, "Sniper Shot", 1),
 			S(104998, 19507, "Ranged Weapon Specialization", 5),
+			S(105001, 19461, "Barrage", 3),
+			S(104999, 1223987, "Rapid Recuperation", 2),
+			S(110870, 1310661, "Improved Stings", 3),
+			S(105013, 19498, "Hawk Eye", 3),
 			S(104960, 19552, "Deadly Aspects", 5),
 			S(104975, 1223755, "Focused Fire", 2),
-			S(104976, 19583, "Endurance Training", 3),
-			S(104970, 19596, "Bestial Swiftness", 1),
-			S(105000, 19503, "Scatter Shot", 1),
-			S(104969, 19616, "Unleashed Fury", 4),
-			S(105006, 19454, "Improved Arcane Shot", 5),
 		} },
-		-- Survival (band 3): 0/17/34.
-		-- 27 Dec 2026, rounds A and B (docs/forever/TALENT_ORDER_*_2026-12-27.md); ids, gates, prerequisites GEMETEN in DB2 71619.
-		[3] = { source = "timesaver.gg, Survival levelling build (5 Dec 2026)",
-			note = "The guides disagree about the first 20 points: this one opens with Lethal Attacks, most others with Improved Tracking.", steps = {
-			S(105011, 19426, "Lethal Attacks", 5),
+		-- Survival (band 3): classicwowforever.com, see CWF above.
+		-- 28 Dec 2026, rounds A and B (docs/forever/TALENT_CWF_*_2026-12-28.md); ids, gates, prerequisites GEMETEN in DB2 71619.
+		[3] = { source = CWF("Survival Hunter", "hunter/survival"),
+			note = "Opens with Improved Tracking, as most guides do. The site says its order has not been tested in the game.", steps = {
 			S(104996, 24293, "Improved Tracking", 5),
 			S(104993, 19159, "Savage Strikes", 2),
 			S(104992, 19255, "Survivalist", 3),
+			S(104986, 19263, "Deterrence", 1),
 			S(104987, 19290, "Surefooted", 3),
-			S(104991, 19239, "Clever Traps", 2),
-			S(110861, 1310627, "Predator's Edge", 5),
+			S(104991, 19239, "Clever Traps", 1),
+			S(104989, 19306, "Counterattack", 1),
+			S(110861, 1310627, "Predator's Edge", 4),
 			S(104981, 1317257, "Strider Kick", 1),
+			S(110861, 1310627, "Predator's Edge", 5),
 			S(104985, 1310532, "Expose Prey", 2),
-			S(110860, 1310496, "Survivalist's Discipline", 2),
-			S(110859, 19168, "Lightning Reflexes", 5),
+			S(104983, 440529, "Resourcefulness", 2),
+			S(110859, 19168, "Lightning Reflexes", 4),
 			S(104984, 1310533, "Lacerating Strikes", 1),
-			S(104983, 440529, "Resourcefulness", 1),
-			S(104988, 19376, "Survival Tactics", 2),
+			S(110859, 19168, "Lightning Reflexes", 5),
+			S(110860, 1310496, "Survivalist's Discipline", 2),
+			S(104992, 19255, "Survivalist", 5),
+			S(105011, 19426, "Lethal Attacks", 5),
 			S(105008, 1223984, "Careful Aim", 5),
-			S(105007, 415370, "Lone Wolf", 1),
-			S(110870, 1310661, "Improved Stings", 3),
-			S(105009, 19416, "Efficiency", 1),
-			S(105002, 19485, "Mortal Shots", 2),
+			S(104960, 19552, "Deadly Aspects", 5),
 		} },
 	},
 	-- Rogue, tree 1111 (mh-research 21 Nov 2026, DB2 71037; tab 1 Assassination, 2 Combat, 3 Subtlety; edges and row
@@ -528,37 +531,37 @@ local ORDERS = {
 			S(105715, 14177, "Cold Blood", 1),
 			S(108100, 1310711, "Flawless Execution", 1),
 		} },
-		-- Assassination (band 1): 31/16/4.
-		-- 27 Dec 2026, rounds A and B (docs/forever/TALENT_ORDER_*_2026-12-27.md); ids, gates, prerequisites GEMETEN in DB2 71619.
-		[1] = { source = "timesaver.gg, Assassination levelling build (3 Nov 2026, checked again in December)",
-			note = "Starts partly in Combat, Mutilate at 56; other guides take Mutilate at 40. Most guides level as Combat.", steps = {
-			S(105723, 14144, "Remorseless Attacks", 2),
-			S(105741, 13732, "Efficient Strikes", 2),
-			S(105708, 14162, "Coup de Grace", 3),
-			S(105719, 1224716, "Puncturing Wounds", 3),
-			S(105737, 13705, "Precision", 3),
-			S(105722, 14138, "Malice", 3),
+		-- Assassination (band 1): classicwowforever.com, see CWF above.
+		-- 28 Dec 2026, rounds A and B (docs/forever/TALENT_CWF_*_2026-12-28.md); ids, gates, prerequisites GEMETEN in DB2 71619.
+		[1] = { source = CWF("Assassination Rogue", "rogue/assassination"),
+			note = "Mutilate at 40. Most guides level as Combat. The site says its order has not been tested in the game.", steps = {
+			S(105722, 14138, "Malice", 5),
 			S(105739, 14165, "Improved Slice and Dice", 3),
 			S(105721, 14156, "Ruthlessness", 2),
-			S(105722, 14138, "Malice", 5),
 			S(105716, 14128, "Lethality", 2),
-			S(105721, 14156, "Ruthlessness", 3),
+			S(105723, 14144, "Remorseless Attacks", 2),
+			S(105718, 1329256, "Blood Splatter", 1),
 			S(105715, 14177, "Cold Blood", 1),
-			S(105736, 13742, "Endurance", 2),
-			S(105738, 13713, "Deflection", 2),
-			S(108100, 1310711, "Flawless Execution", 1),
-			S(105713, 14113, "Improved Poisons", 4),
+			S(105714, 16513, "Vile Poisons", 4),
 			S(105712, 1329328, "Venom", 1),
 			S(113633, 14179, "Relentless Strikes", 5),
+			S(105721, 14156, "Ruthlessness", 3),
 			S(105710, 14186, "Seal Fate", 3),
-			S(105713, 14113, "Improved Poisons", 5),
 			S(105709, 399956, "Mutilate", 1),
-			S(105760, 14057, "Opportunity", 4),
+			S(105708, 14162, "Coup de Grace", 3),
+			S(105741, 13732, "Efficient Strikes", 2),
+			S(105719, 1224716, "Puncturing Wounds", 3),
+			S(105737, 13705, "Precision", 3),
+			S(105759, 1329265, "Composure", 2),
+			S(105736, 13742, "Endurance", 2),
+			S(108100, 1310711, "Flawless Execution", 1),
+			S(105730, 18427, "Aggression", 3),
+			S(105760, 14057, "Opportunity", 1),
 		} },
 		-- Subtlety (band 3): 7/13/31. 27 Dec 2026: round A2 and Rob's own screenshot of the page's Talent Order agree on every
 		-- level (via Sparring 27-12); ids, gates, prerequisites GEMETEN in DB2 71619.
 		[3] = { source = "Wowhead, Subtlety levelling guide by warstry (24 Dec 2026)",
-			note = "The guides differ a lot for Subtlety; timesaver.gg mixes in much more Combat and has no Death Mark. Most guides level as Combat.", steps = {
+			note = "The guides differ a lot for Subtlety. Most guides level as Combat.", steps = {
 			S(105741, 13732, "Efficient Strikes", 2),
 			S(105723, 14144, "Remorseless Attacks", 2),
 			S(105760, 14057, "Opportunity", 5),
@@ -643,30 +646,31 @@ local ORDERS = {
 			S(105842, 14520, "Mental Agility", 3),
 			S(105846, 14748, "Improved Power Word: Shield", 1),
 		} },
-		-- Discipline (band 1), healer set: 36/15/0. The guide means it from 40, after a talent reset; under 40 MH follows Shadow (HEAL_LEVEL).
-		-- 27 Dec 2026, rounds A and B (docs/forever/TALENT_ORDER_*_2026-12-27.md); ids, gates, prerequisites GEMETEN in DB2 71619.
-		[1] = { source = "timesaver.gg, Discipline healer build for 40 to 60 (5 Dec 2026)",
-			note = "Written for healing dungeons from 40, after a talent reset.", steps = {
+		-- Discipline (band 1): healer set. Under 40 MH follows Shadow (HEAL_LEVEL below). classicwowforever.com, see CWF above.
+		-- 28 Dec 2026, rounds A and B (docs/forever/TALENT_CWF_*_2026-12-28.md); ids, gates, prerequisites GEMETEN in DB2 71619.
+		[1] = { source = CWF("Discipline Priest", "priest/discipline"),
+			note = "For healing dungeons; from 40 you can quest as Shadow with a second set. The site says its order has not been tested in the game.", steps = {
 			S(105850, 14524, "Wand Specialization", 2),
-			S(105849, 1225132, "Twin Disciplines", 3),
+			S(110853, 1309969, "Power in Light", 3),
+			S(105837, 18551, "Mental Strength", 4),
 			S(110852, 1309957, "Holy Precision", 1),
-			S(105849, 1225132, "Twin Disciplines", 5),
-			S(105837, 18551, "Mental Strength", 2),
-			S(105844, 14751, "Inner Focus", 1),
-			S(105843, 14521, "Meditation", 3),
 			S(105846, 14748, "Improved Power Word: Shield", 3),
+			S(105843, 14521, "Meditation", 2),
 			S(105839, 402000, "Soul Warding", 1),
-			S(105842, 14520, "Mental Agility", 2),
+			S(105843, 14521, "Meditation", 3),
+			S(105844, 14751, "Inner Focus", 1),
+			S(105837, 18551, "Mental Strength", 5),
+			S(105848, 14523, "Silent Resolve", 1),
 			S(105834, 402174, "Penance", 1),
 			S(105835, 425280, "Renewed Hope", 5),
 			S(105840, 431622, "Divine Aegis", 3),
-			S(105842, 14520, "Mental Agility", 3),
+			S(105842, 14520, "Mental Agility", 1),
 			S(105836, 10060, "Power Infusion", 1),
+			S(105842, 14520, "Mental Agility", 3),
+			S(105849, 1225132, "Twin Disciplines", 5),
 			S(110855, 14889, "Holy Specialization", 5),
 			S(105863, 18530, "Divine Fury", 5),
-			S(105867, 14913, "Twilight Focus", 3),
-			S(110853, 1309969, "Power in Light", 5),
-			S(105866, 14908, "Improved Renew", 2),
+			S(105866, 14908, "Improved Renew", 3),
 		} },
 	},
 	-- Mage, tree 1112 (mh-research 21 Nov 2026, DB2 71037; tab 1 Arcane, 2 Fire, 3 Frost; edges and row gates checked;
@@ -728,7 +732,7 @@ local ORDERS = {
 			S(105808, 11247, "Arcane Geometry", 2),
 			S(105797, 11078, "Improved Fire Blast", 2),
 		} },
-		-- Fire (band 2): 18/31/2; timesaver.gg (23 Dec 2026) gives the same list.
+		-- Fire (band 2): 18/31/2.
 		-- 27 Dec 2026, rounds A and B (docs/forever/TALENT_ORDER_*_2026-12-27.md); ids, gates, prerequisites GEMETEN in DB2 71619.
 		[2] = { source = "Wowhead, Fire levelling guide by Foolipe (5 Dec 2026)",
 			note = "Goes into Arcane at 30 to 38 and takes Combustion at 50; other guides stay in Fire and take it at about 40. Most guides level as Frost.", steps = {
@@ -806,30 +810,8 @@ local ORDERS = {
 			S(105886, 18119, "Aftermath", 3),
 			S(105907, 18697, "Demonic Embrace", 5),
 		} },
-		-- Demonology (band 2): 15/36/0. Wowhead (Zephan, 22 Dec 2026) is close: the same at 10-19 and 35-45.
-		-- 27 Dec 2026, rounds A and B (docs/forever/TALENT_ORDER_*_2026-12-27.md); ids, gates, prerequisites GEMETEN in DB2 71619.
-		[2] = { source = "timesaver.gg, Demonology levelling build (5 Dec 2026)",
-			note = "Several guides start as Affliction and change to Demonology later.", steps = {
-			S(105906, 18769, "Unholy Power", 5),
-			S(105899, 1225214, "Demonic Energies", 2),
-			S(105903, 18731, "Fel Vitality", 3),
-			S(105901, 18754, "Improved Sayaad", 3),
-			S(105898, 18709, "Master Summoner", 2),
-			S(105896, 1293695, "Demonic Brand", 3),
-			S(105895, 18708, "Fel Domination", 1),
-			S(105900, 18788, "Demonic Sacrifice", 1),
-			S(105892, 19028, "Soul Link", 1),
-			S(105893, 412732, "Demonic Knowledge", 3),
-			S(105905, 18703, "Improved Health Funnel", 1),
-			S(105891, 23785, "Master Demonologist", 5),
-			S(105890, 425464, "Demonic Pact", 1),
-			S(105924, 17810, "Improved Corruption", 5),
-			S(105925, 18174, "Suppression", 4),
-			S(105907, 18697, "Demonic Embrace", 5),
-			S(105921, 18182, "Improved Life Tap", 2),
-			S(105917, 427712, "Pandemic", 3),
-			S(105925, 18174, "Suppression", 5),
-		} },
+		-- Demonology (band 2): no order. 28 Dec 2026, Rob via Sparring 28-12 ("Ik volg je advies"): taken out until there is a
+		-- good source; the Talents page and Do this now say so, and the level card stays away.
 	},
 }
 ns.FOREVER_TALENT_ORDERS = ORDERS -- the offline check reads it
@@ -1135,6 +1117,8 @@ function ns.ForeverTalentPage()
 		return page
 	end
 	page.total = #order.steps
+	-- `skips` (optional, no order has it since 28 Dec 2026) = { spell, name, from, to }: a talent this order leaves out while
+	-- most other sites take it.
 	if order.skips then
 		local k = order.skips
 		page.skips = ns:L("FTPAGE_SKIPS_FMT"):format(SpellName(k.spell, k.name), k.from, k.to)

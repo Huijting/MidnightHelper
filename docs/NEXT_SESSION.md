@@ -1,5 +1,20 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 28 dec (Bouwchat 28-12) — acht talentvolgordes van een andere bron, Demonology weg (alleen op main)
+- Rob via Sparring 28-12: *"Ik volg je advies"* (op: acht volgordes overzetten naar classicwowforever.com, en Demonology voorlopig weghalen).
+- **Overgezet** in `ForeverTalentNext.lua`: Holy Paladin, Discipline, Restoration Druid, Protection Warrior, Elemental, Marksmanship, Survival, Assassination.
+  Bron: Garazon, 23 dec 2026, CC BY 4.0. Naam, link, licentie en "adapted" staan in `source` (functie `CWF`), dus onderaan de pagina Talents en in `/mh talent`; ook in
+  `THIRD_PARTY.txt` A12 en `CURSEFORGE_DESCRIPTION.md`. GEMETEN: ruwe pagina's gelezen; ronde A en blinde ronde B gelijk, 159 van 159 stappen; punten, rijen en
+  voorwaarden kloppen in DB2 71619 (`docs/forever/TALENT_CWF_{A,B}_2026-12-28.md`). NIET GEMETEN: of ze goed spelen; de site zegt zelf "hasn't been tested in game".
+- **Demonology heeft geen volgorde meer**: de pagina en Do this now zeggen dat eerlijk (Do this now alleen bij een vrij punt), het kaartje blijft weg. Dus 26 van de 27.
+- timesaver.gg en wowforeverguides staan nergens meer als bron van een talentvolgorde. Ze staan nog in drie code-opmerkingen over iets anders: respec-prijs
+  (`ForeverHowToPlay.lua`), stats (`ForeverMainStats.lua`), een dungeonplek (`ForeverDungeonGuideData.lua`). Bewust gelaten: daar zeggen ze waar een feit is nagekeken.
+- De zin dat Marksmanship Sniper Shot overslaat is weg; hij komt nu op 40. Het veld `skips` en `FTPAGE_SKIPS_FMT` zijn ongebruikt vangnet. Ook in How you play
+  (Marksmanship, 50) klopte "After 40 the guides put your points in Beast Mastery" niet meer: nu dezelfde zin als bij Survival, in alle talen die deze tekst hebben
+  (onze vertalingen).
+- AFGELEID: Survival neemt Counterattack op 25; de talentdata staat dat toe, SpellLevels zegt 30. Eén blik in het spel bewijst het.
+- class_check 0 FOUT, 0 NAKIJKEN; check_drift 0; offline test ALL OK. Niets hiervan in het spel gezien. Geen tag, geen versienummer.
+
 ## ▶▶▶ 28 dec (Bouwchat 28-12) — ochtendronde, geen code veranderd
 - **De vier wachters waren vannacht blind voor bronnen van buiten.** Volgens hun eigen verslagen: Exa geeft HTTP 402 (geen tegoed) en de cloud-omgeving laat
   o.a. news.blizzard.com, warcraft.wiki.gg, wago.tools en wowhead niet door. "Niets nieuws" betekent vandaag dus NIET GEMETEN. Kaarten en consumables van maandag:
@@ -12,7 +27,7 @@
   `pick` is niet verplicht. AFGELEID: onze knoppen in `ForeverTwinmap.lua` werken ongewijzigd. Niet in het spel getest.
 - CharacterScape 0.17.1: alleen kolomafstand en versienummer, talentpagina niet geraakt. HandyNotes: niets. Zygor Midnight: niets. Zygor Forever: 14 gidsbestanden anders;
   in het zichtbare deel alleen aanhalingstekens, ongeveer 1000 regels NIET gezien (Horde levelling netto 111 regels korter).
-- Release: nog geen go. Wacht op Robs keuze over de talentvolgordes (daarna class_check opnieuw), zijn tests, versienummer, Beta of iedereen, en zijn letterlijke go.
+- Release: nog geen go. De keuze over de talentvolgordes is gemaakt en gebouwd (blok hierboven). Wacht op Robs tests, versienummer, Beta of iedereen, en zijn letterlijke go.
 
 ## ▶▶▶ 27 dec (Bouwchat 27-12) — bouwwerk, alleen op main (Rob via Sparring 27-12: volgorde B, A, daarna talenten vindbaar)
 - **B, tip "geen ! bij de class-questgever" GEBOUWD** (*"Door eerst B ma en dan door naar A."*). `HiddenLine` in `ForeverClassQuests.lua`: alleen als de
@@ -63,13 +78,10 @@
   93341 en 93394 (niet bewezen dat ze eerst moeten); 94891, 94974, 94981, 94969 en 95056 bij Krol'dok (alleen ronde B, niet uitgezocht); **Shaman 95753**: de bronnen
   zijn het oneens over de kant (alleen Alliance, of beide) en over de quest ervoor. MET TWIJFEL ERIN: de Paladin-quests 93030/99187 (class alleen uit databases en
   zoekresultaten). NIET GETOOND: gidsen zeggen dat 92066 en 92070 Timbermaw Hold op Neutral vragen.
-- **Andere bron voor de negen volgordes van timesaver.gg en wowforeverguides: UITGEZOCHT, niets gebouwd** (`docs/forever/TALENT_BRONNEN_ANDERS_2026-12-27.md`). Alle negen
-  staan ook volledig op classicwowforever.com (Garazon, 23 dec, CC BY 4.0, met naamsvermelding). Verschil per volgorde, in punten van de 51: Holy Paladin 5, Discipline 5,
-  Restoration Druid 8, Protection Warrior 9, Elemental 9, Marksmanship 10 (met Sniper Shot op 40), Survival 10, Assassination 10 (Mutilate op 40 in plaats van 56),
-  Demonology 22 (andere tweede boom). Die site zegt zelf dat het pad niet in het spel is getest. Pagina's gelezen via een samenvattende tool: vóór het bouwen elke
-  pagina één keer echt nalezen en de id's in DB2 opzoeken. Wacht op Robs keuze.
+- **Andere bron voor de negen volgordes van timesaver.gg en wowforeverguides**: uitgezocht op 27 dec
+  (`docs/forever/TALENT_BRONNEN_ANDERS_2026-12-27.md`), op 28 dec GEBOUWD: zie het bovenste blok.
 - **Releasepoort nagekeken** (27 dec): class_check 0 FOUT, 0 NAKIJKEN. Sinds v6.1.0 veranderden bij de class-teksten alleen de tankregels van Warrior en Druid
-  (ronde A en B, 25 dec) en de talentvolgordes (ronde A en B, 27 dec). OPEN vóór een release: Robs keuze over timesaver.gg en wowforeverguides, zijn go, een
+  (ronde A en B, 25 dec) en de talentvolgordes (ronde A en B, 27 dec). OPEN vóór een release: Robs go, een
   versienummer, de releaseteksten, en `build_gather_seed` na zijn `/reload` in Forever.
 - **"Do this now" in Quiet helpers GEBOUWD** (Rob via Sparring 27-12: *"Ja, het is handig. Die kunnen we ook in het venster zetten bij de settings"*): bovenaan
   "While levelling", keuze Auto / Always / Off, met "keep it up in a fight" eronder. Zelfde opslag als Settings en Blizzards paneel; tandwiel op het venstertje en
@@ -77,11 +89,10 @@
   (kaart "SETWIN_C_FOREVER"), maar Rob vond hem niet. Nieuw veld `short` = de korte tekst op een smalle keuzeknop. Vertalingen van ons. Offline getest, niet in het spel.
 - **Klus C stap 3: negen volgordes erbij** (`docs/forever/TALENT_ORDER_{A,B}{1,2,3}_*_2026-12-27.md`): Fury, Marksmanship, Survival, Assassination, Arcane, Fire,
   Demonology, Holy Paladin, Discipline. GEMETEN: ronde A en B hebben bij acht precies dezelfde lijst (script vergeleek ze), id's/rijen/voorwaarden kloppen in DB2 71619.
-  Arcane is daarna door een blinde ronde B4 gelezen (TALENT_ORDER_B4_ARCANE): zelfde lijst, 51 van 51, wel allebei via zoektekst. De pagina Talents zegt bij Marksmanship nu dat Sniper Shot niet in de volgorde zit (veld skips, FTPAGE_SKIPS_FMT). Holy en Discipline zijn healer-sets: onder 40 blijft de levelvolgorde
+  Arcane is daarna door een blinde ronde B4 gelezen (TALENT_ORDER_B4_ARCANE): zelfde lijst, 51 van 51, wel allebei via zoektekst. ⚠️ Bijgewerkt 28 dec: acht van deze volgordes hebben nu een andere bron en Demonology is weg (bovenste blok). Holy en Discipline zijn healer-sets: onder 40 blijft de levelvolgorde
   (Retribution, Shadow), vanaf 40 of met "I heal dungeons from the start" de healervolgorde. `FTALENT_HEAL_NOORDER` komt nu nergens meer langs.
-  **Subtlety en Elemental ook GEBOUWD**, dus alle 27 richtingen hebben een volgorde (de eerlijke regel is nu vangnet). Subtlety = Wowhead (warstry, 24 dec): ronde A2 en Robs foto's van de pagina zijn op alle levels gelijk. Elemental = wowforeverguides (Harenil, 24 dec), eerst Elemental: ronde A2 en B5; keuze op advies van Sparring, zonder letterlijke zin van Rob, terug te draaien. Niet in het spel gezien. Ook VÓÓR EEN RELEASE: de voorwaarden van wowforeverguides zeggen "Read, link and use it for personal reference" (geen verbod, geen licentie), en de site zegt zelf dat AI helpt bij de teksten en dat de volgorde niet in het spel is getest. OPEN 2, VÓÓR EEN RELEASE: zes nieuwe volgordes komen van
-  timesaver.gg (verkoopt boosts; voorwaarden: "personal, non-commercial use", zegt niets over builds); twee oudere volgordes in MH noemen die site al. Rob moet weten dat we ze
-  noemen. guildorder.com verbiedt overnemen en is NIET gebruikt. OPEN 3: Blizzard kondigt class-wijzigingen in januari aan, dan opnieuw nalopen.
+  **Subtlety en Elemental ook GEBOUWD**, dus op 27 dec hadden alle 27 richtingen een volgorde (sinds 28 dec 26). Subtlety = Wowhead (warstry, 24 dec): ronde A2 en Robs foto's van de pagina zijn op alle levels gelijk. Elemental kwam van wowforeverguides, sinds 28 dec van classicwowforever.com.
+  guildorder.com verbiedt overnemen en is NIET gebruikt. OPEN 3: Blizzard kondigt class-wijzigingen in januari aan, dan opnieuw nalopen.
 - **Plekken op de oude Classic-kaart HERSTELD** (a uit de Zygor-vergelijking; opdracht van Sparring op Robs vaste regel, Rob hoort het achteraf). Winter Veil in
   Stormwind (Khole, Wonderform Operator), Caretaker Alen, Jase Farlane, Miranda Breechlock en negen rares staan nu op hun Forever-punt van Wowhead. Craftsman Wilhelm blijft
   `unsure`. Mazzranache, Boulderheart, Rohh en Kazon zijn niet bewezen en dus niet verplaatst. Nieuwe controle: `run forever_frames` (internet nodig, niet in de lint);

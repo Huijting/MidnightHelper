@@ -860,7 +860,7 @@ Vooraf: Aspect of the Hawk (**Shift-R**) en Trueshot Aura (**Shift-X**, vanaf 25
 - 20: Aimed Shot (**4**), van de trainer: een cast van 2 seconden, cooldown 6 seconden, gedeeld met Multi-Shot. Talenten: Rapid Killing, Improved Arcane Shot, Lone Wolf. Aspect of the Cheetah (**R**), Disengage (**Z**), Freezing Trap (**V**).
 - 30: Scatter Shot (**E**, een talent): de vijand is 4 seconden in de war, en elke schade breekt dat; cooldown 30 seconden. Feign Death (**X**). Daarvoor: Trueshot Aura (**Shift-X**, een talent) op 25: meer Ranged Attack Power voor je party of raid binnen 45 yards, 30 minuten lang. Rapid Fire (**Q**) op 26.
 - 40: Sniper Shot (**Shift-4**, een talent; je hebt eerst Trueshot Aura nodig): cooldown 15 seconden, en je volgende 3 schoten reiken 10 yards verder. Volley (blok D). Daarvoor: Trueshot Aura rank 2 bij de trainer op 32, Ranged Weapon Specialization (een talent, passief) op 35.
-- 50: sterkere ranks: Aimed Shot op 44 en 52, Sniper Shot op 48, Trueshot Aura en Volley op 50. Na 40 zetten de gidsen je punten in Beast Mastery: Summon Hawk (**Shift-F1**) zodra je daar 15 punten hebt.
+- 50: sterkere ranks: Aimed Shot op 44 en 52, Sniper Shot op 48, Trueshot Aura en Volley op 50. De gidsen zijn het oneens over waar je punten na 40 heen gaan.
 - 60: weer sterkere ranks; niets nieuws voor deze rol.
 **Beginnersfouten:**
 - Lopen tijdens Aimed Shot of Sniper Shot. Ze hebben een cast van 2 en 4 seconden.

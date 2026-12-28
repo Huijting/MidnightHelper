@@ -67,9 +67,13 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
       een lager level (9 tot 5). Klopt dat?
 - [ ] Warrior, Protection: Improved Thunder Clap staat er twee keer, met "to rank 2" en later "to rank 3" erbij. Is dat duidelijk, en past de tekst?
 - [ ] Klik op die pagina een andere richting aan (en zet hem daarna terug). De lijst verandert mee. Een Druid heeft ook een knop voor de beer.
-- [ ] Nieuwe volgordes: Fury, Marksmanship, Survival, Assassination, Subtlety, Elemental, Arcane, Fire, Demonology. Kies er een op een character met die class. Er staat een lijst,
+- [ ] Nieuwe volgordes: Fury, Marksmanship, Survival, Assassination, Subtlety, Elemental, Arcane, Fire, Protection Warrior, Restoration Druid. Kies er een op een character met die class. Er staat een lijst,
       met onderaan de bron. Kun je het talent bij NOW (met een vrij punt) in het spel ook echt kiezen?
-- [ ] Hunter, richting Marksmanship: boven de lijst staat een zin dat deze volgorde Sniper Shot overslaat en dat de meeste andere sites het wel nemen.
+- [ ] (28 dec) Hunter, richting Marksmanship, pagina Talents: Sniper Shot staat in de lijst, bij punt 31 (level 40). De zin dat hij wordt overgeslagen is weg.
+      Onderaan staat de bron: Classic WoW Forever, met link en "CC BY 4.0". Past die lange regel netjes op de pagina?
+- [ ] (28 dec) Warlock, richting Demonology, pagina Talents: er staat dat MH nog geen volgorde heeft, en dat Affliction en Destruction er wel een hebben. Geen lijst.
+      Bij een nieuw level komt er dan ook geen kaartje.
+- [ ] (28 dec) Alleen met een Hunter, richting Survival, op level 25 tot 29: kun je Counterattack dan al kiezen? De gegevens zeggen ja, het spel moet het bewijzen.
 - [ ] Holy Paladin of Discipline Priest: onder level 40 zie je de levelvolgorde (Retribution of Shadow), vanaf 40 de healervolgorde.
 - [ ] Typ `/mh talent card test`. Links op het scherm komt een kaartje "New point: put it in ...". Je kunt het verslepen, en de knop opent de pagina.
 - [ ] Ga een level omhoog met een vrij talentpunt. Het kaartje komt vanzelf, na het gevecht en niet in een dungeon. Geef je het punt uit, dan gaat het weg.

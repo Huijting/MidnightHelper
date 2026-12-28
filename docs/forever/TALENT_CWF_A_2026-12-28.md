@@ -1,0 +1,175 @@
+# Ronde A: acht talentvolgordes van classicwowforever.com
+
+Datum: 28 dec 2026 (Bouwchat 28-12). Client-data: wago DB2, WoW Forever build 1.60.1.71619.
+
+- GEMETEN: de acht pagina's zijn zelf opgehaald (ruwe HTML, HTTP 200) en met een script gelezen, niet via een samenvatting.
+- GEMETEN: elke volgorde heeft 51 punten, eindigt op level 60, en elke rang, rijgrens en voorwaarde klopt in DB2. Een expres foute
+  volgorde werd geweigerd.
+- GEMETEN: ronde B (`TALENT_CWF_B_2026-12-28.md`, blind) heeft precies dezelfde stappen: 159 van 159, door een script vergeleken.
+- NIET GEMETEN: of de volgordes goed spelen. De site zegt zelf: "The talent path is ours and hasn't been tested in game."
+- AFGELEID: Counterattack is op 25 te kiezen (15 punten en Deterrence; SpellLevels zegt 30). Alleen het spel kan dat bewijzen.
+- Licentie: CC BY 4.0 (https://classicwowforever.com/legal/, bijgewerkt 14 okt 2026): naam, link, licentie en "aangepast" zichtbaar.
+
+Regels: `A|class|boom|node|spell|naam|tot rang|van level|tot level`.
+
+```
+A|PALADIN|1|105335|20205|Spiritual Focus|5|10|14
+A|PALADIN|1|105333|20237|Healing Light|3|15|17
+A|PALADIN|1|110871|1310899|Reverence|2|18|19
+A|PALADIN|1|105325|20216|Divine Favor|1|20|20
+A|PALADIN|1|105329|20210|Illumination|4|21|24
+A|PALADIN|1|105330|1328548|Oath of Light|1|25|25
+A|PALADIN|1|110873|426065|Infusion of Light|2|26|27
+A|PALADIN|1|105327|429144|Purifying Power|2|28|29
+A|PALADIN|1|105323|1311606|Holy Shock|1|30|30
+A|PALADIN|1|105329|20210|Illumination|5|31|31
+A|PALADIN|1|105324|1310904|Divine Precision|2|32|33
+A|PALADIN|1|113631|1328550|Boundless Light|2|34|35
+A|PALADIN|1|105321|5923|Holy Power|4|36|39
+A|PALADIN|1|105320|1310911|Light's Vigil|1|40|40
+A|PALADIN|1|105321|5923|Holy Power|5|41|41
+A|PALADIN|1|105332|20257|Divine Intellect|5|42|46
+A|PALADIN|1|105706|20101|Benediction|5|47|51
+A|PALADIN|1|105703|20117|Conviction|3|52|54
+A|PALADIN|1|105638|20189|Precision|1|55|55
+A|PALADIN|1|105637|20174|Guardian's Favor|2|56|57
+A|PALADIN|1|105632|1224697|Sacred Duty|2|58|59
+A|PALADIN|1|105625|1311015|Templar's Bulwark|1|60|60
+A|HUNTER|2|105011|19426|Lethal Attacks|5|10|14
+A|HUNTER|2|105009|19416|Efficiency|5|15|19
+A|HUNTER|2|105005|415405|Rapid Killing|2|20|21
+A|HUNTER|2|105006|19454|Improved Arcane Shot|3|22|24
+A|HUNTER|2|105004|1299346|Trueshot Aura|1|25|25
+A|HUNTER|2|105008|1223984|Careful Aim|4|26|29
+A|HUNTER|2|105000|19503|Scatter Shot|1|30|30
+A|HUNTER|2|105008|1223984|Careful Aim|5|31|31
+A|HUNTER|2|105002|19485|Mortal Shots|5|32|36
+A|HUNTER|2|104998|19507|Ranged Weapon Specialization|3|37|39
+A|HUNTER|2|104997|1310687|Sniper Shot|1|40|40
+A|HUNTER|2|104998|19507|Ranged Weapon Specialization|5|41|42
+A|HUNTER|2|105001|19461|Barrage|3|43|45
+A|HUNTER|2|104999|1223987|Rapid Recuperation|2|46|47
+A|HUNTER|2|110870|1310661|Improved Stings|3|48|50
+A|HUNTER|2|105013|19498|Hawk Eye|3|51|53
+A|HUNTER|2|104960|19552|Deadly Aspects|5|54|58
+A|HUNTER|2|104975|1223755|Focused Fire|2|59|60
+A|HUNTER|3|104996|24293|Improved Tracking|5|10|14
+A|HUNTER|3|104993|19159|Savage Strikes|2|15|16
+A|HUNTER|3|104992|19255|Survivalist|3|17|19
+A|HUNTER|3|104986|19263|Deterrence|1|20|20
+A|HUNTER|3|104987|19290|Surefooted|3|21|23
+A|HUNTER|3|104991|19239|Clever Traps|1|24|24
+A|HUNTER|3|104989|19306|Counterattack|1|25|25
+A|HUNTER|3|110861|1310627|Predator's Edge|4|26|29
+A|HUNTER|3|104981|1317257|Strider Kick|1|30|30
+A|HUNTER|3|110861|1310627|Predator's Edge|5|31|31
+A|HUNTER|3|104985|1310532|Expose Prey|2|32|33
+A|HUNTER|3|104983|440529|Resourcefulness|2|34|35
+A|HUNTER|3|110859|19168|Lightning Reflexes|4|36|39
+A|HUNTER|3|104984|1310533|Lacerating Strikes|1|40|40
+A|HUNTER|3|110859|19168|Lightning Reflexes|5|41|41
+A|HUNTER|3|110860|1310496|Survivalist's Discipline|2|42|43
+A|HUNTER|3|104992|19255|Survivalist|5|44|45
+A|HUNTER|3|105011|19426|Lethal Attacks|5|46|50
+A|HUNTER|3|105008|1223984|Careful Aim|5|51|55
+A|HUNTER|3|104960|19552|Deadly Aspects|5|56|60
+A|ROGUE|1|105722|14138|Malice|5|10|14
+A|ROGUE|1|105739|14165|Improved Slice and Dice|3|15|17
+A|ROGUE|1|105721|14156|Ruthlessness|2|18|19
+A|ROGUE|1|105716|14128|Lethality|2|20|21
+A|ROGUE|1|105723|14144|Remorseless Attacks|2|22|23
+A|ROGUE|1|105718|1329256|Blood Splatter|1|24|24
+A|ROGUE|1|105715|14177|Cold Blood|1|25|25
+A|ROGUE|1|105714|16513|Vile Poisons|4|26|29
+A|ROGUE|1|105712|1329328|Venom|1|30|30
+A|ROGUE|1|113633|14179|Relentless Strikes|5|31|35
+A|ROGUE|1|105721|14156|Ruthlessness|3|36|36
+A|ROGUE|1|105710|14186|Seal Fate|3|37|39
+A|ROGUE|1|105709|399956|Mutilate|1|40|40
+A|ROGUE|1|105708|14162|Coup de Grace|3|41|43
+A|ROGUE|1|105741|13732|Efficient Strikes|2|44|45
+A|ROGUE|1|105719|1224716|Puncturing Wounds|3|46|48
+A|ROGUE|1|105737|13705|Precision|3|49|51
+A|ROGUE|1|105759|1329265|Composure|2|52|53
+A|ROGUE|1|105736|13742|Endurance|2|54|55
+A|ROGUE|1|108100|1310711|Flawless Execution|1|56|56
+A|ROGUE|1|105730|18427|Aggression|3|57|59
+A|ROGUE|1|105760|14057|Opportunity|1|60|60
+A|PRIEST|1|105850|14524|Wand Specialization|2|10|11
+A|PRIEST|1|110853|1309969|Power in Light|3|12|14
+A|PRIEST|1|105837|18551|Mental Strength|4|15|18
+A|PRIEST|1|110852|1309957|Holy Precision|1|19|19
+A|PRIEST|1|105846|14748|Improved Power Word: Shield|3|20|22
+A|PRIEST|1|105843|14521|Meditation|2|23|24
+A|PRIEST|1|105839|402000|Soul Warding|1|25|25
+A|PRIEST|1|105843|14521|Meditation|3|26|26
+A|PRIEST|1|105844|14751|Inner Focus|1|27|27
+A|PRIEST|1|105837|18551|Mental Strength|5|28|28
+A|PRIEST|1|105848|14523|Silent Resolve|1|29|29
+A|PRIEST|1|105834|402174|Penance|1|30|30
+A|PRIEST|1|105835|425280|Renewed Hope|5|31|35
+A|PRIEST|1|105840|431622|Divine Aegis|3|36|38
+A|PRIEST|1|105842|14520|Mental Agility|1|39|39
+A|PRIEST|1|105836|10060|Power Infusion|1|40|40
+A|PRIEST|1|105842|14520|Mental Agility|3|41|42
+A|PRIEST|1|105849|1225132|Twin Disciplines|5|43|47
+A|PRIEST|1|110855|14889|Holy Specialization|5|48|52
+A|PRIEST|1|105863|18530|Divine Fury|5|53|57
+A|PRIEST|1|105866|14908|Improved Renew|3|58|60
+A|WARRIOR|3|105976|12298|Shield Specialization|5|10|14
+A|WARRIOR|3|105974|12301|Improved Bloodrage|2|15|16
+A|WARRIOR|3|105975|12297|Anticipation|3|17|19
+A|WARRIOR|3|110856|12792|Defiance|3|20|22
+A|WARRIOR|3|105969|12797|Improved Revenge|3|23|25
+A|WARRIOR|3|105966|1310317|Vanguard|1|26|26
+A|WARRIOR|3|105968|12308|Improved Sunder Armor|3|27|29
+A|WARRIOR|3|105965|12809|Concussion Blow|1|30|30
+A|WARRIOR|3|105970|12975|Last Stand|1|31|31
+A|WARRIOR|3|105961|29787|Focused Rage|3|32|34
+A|WARRIOR|3|105962|16538|Bastion|5|35|39
+A|WARRIOR|3|105959|23922|Shield Slam|1|40|40
+A|WARRIOR|3|105975|12297|Anticipation|5|41|42
+A|WARRIOR|3|105972|12287|Improved Thunder Clap|3|43|45
+A|WARRIOR|3|105971|1310316|Master of Defense|2|46|47
+A|WARRIOR|3|105964|12312|Improved Shield Wall|2|48|49
+A|WARRIOR|3|105957|16462|Deflection|5|50|54
+A|WARRIOR|3|105939|12320|Cruelty|5|55|59
+A|WARRIOR|3|105955|12285|Improved Charge|1|60|60
+A|DRUID|3|104957|17063|Nature's Focus|5|10|14
+A|DRUID|3|104922|17069|Naturalist|5|15|19
+A|DRUID|3|104920|17106|Reflection|3|20|22
+A|DRUID|3|104918|1328621|Bloom|1|23|23
+A|DRUID|3|104916|17104|Gift of Nature|1|24|24
+A|DRUID|3|104912|18562|Swiftmend|1|25|25
+A|DRUID|3|104914|17111|Improved Rejuvenation|3|26|28
+A|DRUID|3|104915|24968|Tranquil Spirit|1|29|29
+A|DRUID|3|104921|17116|Nature's Swiftness|1|30|30
+A|DRUID|3|104916|17104|Gift of Nature|5|31|34
+A|DRUID|3|104911|1309631|Living Spirit|3|35|37
+A|DRUID|3|104913|17074|Improved Regrowth|2|38|39
+A|DRUID|3|104910|408120|Wild Growth|1|40|40
+A|DRUID|3|104913|17074|Improved Regrowth|5|41|43
+A|DRUID|3|104915|24968|Tranquil Spirit|5|44|47
+A|DRUID|3|104958|17003|Heart of the Wild|5|48|52
+A|DRUID|3|104917|17118|Subtlety|3|53|55
+A|DRUID|3|104924|1223081|Genesis|5|56|60
+A|SHAMAN|1|104773|16039|Convection|5|10|14
+A|SHAMAN|1|104771|16578|Elemental Alacrity|3|15|17
+A|SHAMAN|1|104770|16038|Call of Flame|2|18|19
+A|SHAMAN|1|104768|16164|Elemental Focus|1|20|20
+A|SHAMAN|1|104770|16038|Call of Flame|3|21|21
+A|SHAMAN|1|104772|16035|Concussion|3|22|24
+A|SHAMAN|1|104763|29062|Eye of the Storm|3|25|27
+A|SHAMAN|1|104772|16035|Concussion|5|28|29
+A|SHAMAN|1|104760|16120|Call of Thunder|1|30|30
+A|SHAMAN|1|104759|408438|Lightning Overload|3|31|33
+A|SHAMAN|1|104761|28999|Elemental Reach|1|34|34
+A|SHAMAN|1|104766|16089|Elemental Fury|5|35|39
+A|SHAMAN|1|104758|16166|Lightning Mastery|1|40|40
+A|SHAMAN|1|104761|28999|Elemental Reach|2|41|41
+A|SHAMAN|1|104753|16255|Thundering Strikes|5|42|46
+A|SHAMAN|1|104729|16179|Tidal Focus|5|47|51
+A|SHAMAN|1|104756|17485|Ancestral Knowledge|5|52|56
+A|SHAMAN|1|104734|1223033|Mindfulness|3|57|59
+A|SHAMAN|1|104736|29187|Natural Grace|1|60|60
+```

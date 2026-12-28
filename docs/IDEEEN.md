@@ -3985,8 +3985,8 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
 - Stand:         27 dec stap 1 (pagina Talents), stap 2 (kaartje) en de eerlijke regel GEBOUWD, alleen op main, niet in het spel gezien.
                  Stap 3 GEBOUWD, ook alleen op main: negen volgordes erbij (Fury, Marksmanship, Survival, Assassination, Arcane, Fire,
                  Demonology, Holy Paladin, Discipline). 27 dec ook Subtlety (Wowhead; Rob stuurde zelf
-                 foto's van de pagina) en Elemental (eerst Elemental; advies van Sparring, geen eigen zin van Rob, terug te draaien). Alle 27 richtingen
-                 hebben nu een volgorde; de eerlijke regel blijft als vangnet.
+                 foto's van de pagina) en Elemental (eerst Elemental; advies van Sparring, geen eigen zin van Rob, terug te draaien). 28 dec acht volgordes van
+                 classicwowforever.com en Demonology weg (Rob via Sparring 28-12: *"Ik volg je advies"*): 26 van de 27 hebben er een.
                  De gouden rand in het talentvenster (gebouwd 14 dec) zag Rob niet: *"Nee, de glow-test werkt niet. Ik zie ervan niks glow"*
                  (27 dec, via Sparring 27-12). 27 dec dikker gemaakt en boven het venster gelegd. Daarna Rob: *"die werkt"*
                  (27 dec, via Sparring 27-12, foto, testmodus). Oorzaak van de oude niet bewezen. Open: de rand bij een echt vrij punt (level 32, Druid).

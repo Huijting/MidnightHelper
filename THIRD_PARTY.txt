@@ -1,5 +1,5 @@
 MIDNIGHT HELPER - THIRD-PARTY PARTS AND SOURCES
-Last checked: 22 November 2026
+Last checked: 28 December 2026 (only A12; the rest 22 November 2026)
 
 The MIT licence in LICENSE covers Midnight Helper's own work only. The parts and data of others listed in THIRD_PARTY.txt
 keep their own terms.
@@ -105,10 +105,15 @@ A11. Efficient Games quest data, as included in the Spoken addon (its data commi
               statement (see C).
 
 A12. classicwowforever.com, by Classic WoW Forever
-    Where:    some macro texts in Modules/ForeverMacros.lua and Locales/
+    Where:    some macro texts in Modules/ForeverMacros.lua and Locales/; eight talent orders in
+              Modules/ForeverTalentNext.lua, from the class guides by Garazon (23 December 2026)
     Source:   https://classicwowforever.com
+              talent orders: https://classicwowforever.com/class-guides/ + paladin/holy/, priest/discipline/,
+              druid/restoration/, warrior/protection/, shaman/elemental/, hunter/marksmanship/, hunter/survival/,
+              rogue/assassination/
     Licence:  Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/legalcode
-    Changed:  yes: shortened, adapted and translated. No endorsement.
+    Changed:  yes: macro texts shortened, adapted and translated; of the guides only the order of the talents, as a
+              list with our own notes. No endorsement.
 
 A13. Mythic Mentor (BossHelper), by testtoast & QuteBytes, Burning Toast Studio
     Where:    Modules/DungeonRosterData.lua (dungeon and encounter numbers); read as a cross-check for

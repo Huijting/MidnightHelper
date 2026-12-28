@@ -283,7 +283,8 @@ come to [Discord](https://discord.gg/kBHaHcsASQ) or use the [feedback form](http
   HandyNotes_DungeonRaidLocations-Forever by Pirson (MIT). The licence texts are in the addon.
 - Quest names and quest order include data from the Spoken addon, partly from
   [Efficient Games](https://efficient.games), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), reduced.
-- Some macro texts: [classicwowforever.com](https://classicwowforever.com),
+- Some macro texts and eight talent orders (guides by Garazon), adapted:
+  [Classic WoW Forever](https://classicwowforever.com),
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Uses QuestieDB's quest data if you have QuestieDB installed; none of it is included in Midnight Helper.
 - The full list of sources and licences is in THIRD_PARTY.txt in the addon.

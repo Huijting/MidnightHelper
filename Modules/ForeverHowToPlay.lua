@@ -886,7 +886,7 @@ Before you start: Aspect of the Hawk (**Shift-R**) and Trueshot Aura (**Shift-X*
 - 20: Aimed Shot (**4**), from the trainer: a 2-second cast, cooldown 6 seconds, shared with Multi-Shot. Talents: Rapid Killing, Improved Arcane Shot, Lone Wolf. Aspect of the Cheetah (**R**), Disengage (**Z**), Freezing Trap (**V**).
 - 30: Scatter Shot (**E**, a talent): the enemy is confused for 4 seconds, and any damage breaks it; cooldown 30 seconds. Feign Death (**X**). Before that: Trueshot Aura (**Shift-X**, a talent) at 25: more Ranged Attack Power for your party or raid within 45 yards, for 30 minutes. Rapid Fire (**Q**) at 26.
 - 40: Sniper Shot (**Shift-4**, a talent; you need Trueshot Aura first): cooldown 15 seconds, and your next 3 shots reach 10 yards further. Volley (block D). Before that: Trueshot Aura rank 2 at the trainer at 32, Ranged Weapon Specialization (a talent, passive) at 35.
-- 50: stronger ranks: Aimed Shot at 44 and 52, Sniper Shot at 48, Trueshot Aura and Volley at 50. After 40 the guides put your points in Beast Mastery: Summon Hawk (**Shift-F1**) once you have 15 points there.
+- 50: stronger ranks: Aimed Shot at 44 and 52, Sniper Shot at 48, Trueshot Aura and Volley at 50. The guides disagree on where your points go after 40.
 - 60: stronger ranks again; nothing new for this role.
 **Beginner mistakes:**
 - Moving during Aimed Shot or Sniper Shot. They have a cast of 2 and 4 seconds.

@@ -868,7 +868,7 @@ Avant de commencer : Aspect du faucon (**Shift-R**) et Aura de précision (**Shi
 - 20 : Visée (**4**), chez le maître de classe : 2 secondes d'incantation, cooldown 6 secondes, partagé avec Flèches multiples. Talents : Tueur rapide, Tir des arcanes amélioré, Loup solitaire. Aspect du guépard (**R**), Désengagement (**Z**), Piège givrant (**V**).
 - 30 : Flèche de dispersion (**E**, un talent) : l'ennemi est désorienté pendant 4 secondes, et le moindre dégât le libère ; cooldown 30 secondes. Feindre la mort (**X**). Avant ça : Aura de précision (**Shift-X**, un talent) au 25 : plus de Puissance d'attaque à distance pour ton groupe ou ton raid à 45 mètres au plus, pendant 30 minutes. Tir rapide (**Q**) au 26.
 - 40 : Tir de précision (**Shift-4**, un talent ; il te faut d'abord Aura de précision) : cooldown 15 secondes, et tes 3 prochains tirs portent 10 mètres plus loin. Salve (bloc D). Avant ça : Aura de précision Rang 2 chez le maître de classe au 32, Spécialisation Armes à distance (un talent, passif) au 35.
-- 50 : rangs plus forts : Visée au 44 et au 52, Tir de précision au 48, Aura de précision et Salve au 50. Après 40, les guides mettent tes points en Maîtrise des bêtes : Invocation de faucon (**Shift-F1**) dès que tu as 15 points là-bas.
+- 50 : rangs plus forts : Visée au 44 et au 52, Tir de précision au 48, Aura de précision et Salve au 50. Les guides ne sont pas d'accord sur où mettre tes points après 40.
 - 60 : encore des rangs plus forts ; rien de nouveau pour ce rôle.
 **Erreurs de débutant :**
 - Bouger pendant Visée ou Tir de précision. Ils ont 2 et 4 secondes d'incantation.

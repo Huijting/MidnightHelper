@@ -867,7 +867,7 @@ Antes de começar: Aspecto do Falcão (**Shift-R**) e Aura de Tiro Certeiro (**S
 - 20: Tiro Certo (**4**), do treinador: 2 segundos de conjuração, recarga de 6 segundos, compartilhada com Tiro Múltiplo. Talentos: Matança Veloz, Tiro Arcano Aprimorado, Lobo Solitário. Aspecto do Guepardo (**R**), Desvencilhar (**Z**), Armadilha Congelante (**V**).
 - 30: Tiro de Dispersão (**E**, um talento): o inimigo fica confuso por 4 segundos, e qualquer dano quebra o efeito; recarga de 30 segundos. Fingir de Morto (**X**). Antes disso: Aura de Tiro Certeiro (**Shift-X**, um talento) no 25: mais Poder de Ataque de Longo Alcance para o seu grupo ou raide a até 45 jardas, por 30 minutos. Tiro Rápido (**Q**) no 26.
 - 40: Tiro de Franco-atirador (**Shift-4**, um talento; você precisa de Aura de Tiro Certeiro antes): recarga de 15 segundos, e seus próximos 3 tiros alcançam 10 jardas mais longe. Salva (bloco D). Antes disso: Aura de Tiro Certeiro Grau 2 no treinador no 32, Especialização em Arma de Longo Alcance (um talento, passivo) no 35.
-- 50: graus mais fortes: Tiro Certo no 44 e no 52, Tiro de Franco-atirador no 48, Aura de Tiro Certeiro e Salva no 50. Depois do 40, os guias colocam seus pontos em Domínio das Feras: Evocar Falcão (**Shift-F1**) assim que você tiver 15 pontos lá.
+- 50: graus mais fortes: Tiro Certo no 44 e no 52, Tiro de Franco-atirador no 48, Aura de Tiro Certeiro e Salva no 50. Os guias não concordam sobre onde vão seus pontos depois do 40.
 - 60: graus mais fortes de novo; nada novo para esta função.
 **Erros de iniciante:**
 - Se mover durante Tiro Certo ou Tiro de Franco-atirador. Eles têm 2 e 4 segundos de conjuração.

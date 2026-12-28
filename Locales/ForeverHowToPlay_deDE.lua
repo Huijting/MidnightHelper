@@ -868,7 +868,7 @@ Bevor du anfängst: Aspekt des Falken (**Shift-R**) und Aura des Volltreffers (*
 - 20: Gezielter Schuss (**4**), vom Lehrer: 2 Sekunden Zauberzeit, Abklingzeit 6 Sekunden, geteilt mit Mehrfachschuss. Talente: Schneller Tod, Verbesserter arkaner Schuss, Einsamer Wolf. Aspekt des Geparden (**R**), Rückzug (**Z**), Eiskältefalle (**V**).
 - 30: Streuschuss (**E**, ein Talent): Der Gegner ist 4 Sekunden lang verwirrt, und jeder Schaden bricht es; Abklingzeit 30 Sekunden. Totstellen (**X**). Davor: Aura des Volltreffers (**Shift-X**, ein Talent) mit 25: mehr Distanzangriffskraft für deine Gruppe oder deinen Schlachtzug innerhalb von 45 Metern, 30 Minuten lang. Schnellfeuer (**Q**) mit 26.
 - 40: Heckenschützenschuss (**Shift-4**, ein Talent; du brauchst zuerst Aura des Volltreffers): Abklingzeit 15 Sekunden, und deine nächsten 3 Schüsse reichen 10 Meter weiter. Salve (Block D). Davor: Aura des Volltreffers Rang 2 beim Lehrer mit 32, Distanzwaffen-Spezialisierung (ein Talent, passiv) mit 35.
-- 50: stärkere Ränge: Gezielter Schuss mit 44 und 52, Heckenschützenschuss mit 48, Aura des Volltreffers und Salve mit 50. Nach 40 stecken die Guides deine Punkte in Tierherrschaft: Falke beschwören (**Shift-F1**), sobald du dort 15 Punkte hast.
+- 50: stärkere Ränge: Gezielter Schuss mit 44 und 52, Heckenschützenschuss mit 48, Aura des Volltreffers und Salve mit 50. Die Guides sind sich uneinig, wohin deine Punkte nach 40 gehen.
 - 60: wieder stärkere Ränge; nichts Neues für diese Rolle.
 **Anfängerfehler:**
 - Bewegen während Gezielter Schuss oder Heckenschützenschuss. Sie haben 2 und 4 Sekunden Zauberzeit.

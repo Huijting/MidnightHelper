@@ -871,7 +871,7 @@ Antes de empezar: activa Aspecto del halcón (**Shift-R**) y Aura de disparo cer
 - 20: Tiro de puntería (**4**), del instructor: 2 segundos de lanzamiento, reutilización de 6 segundos, compartida con Multidisparo. Talentos: Matanza rápida, Disparo Arcano mejorado, Lobo solitario. Aspecto del guepardo (**R**), Separación (**Z**), Trampa congelante (**V**).
 - 30: Disparo disperso (**E**, un talento): el enemigo queda desorientado durante 4 segundos, y cualquier daño lo rompe; reutilización de 30 segundos. Fingir muerte (**X**). Antes: Aura de disparo certero (**Shift-X**, un talento) en el 25: más Poder de ataque a distancia para tu grupo o tu banda a 45 metros como mucho, durante 30 minutos. Fuego rápido (**Q**) en el 26.
 - 40: Disparo de francotirador (**Shift-4**, un talento; antes necesitas Aura de disparo certero): reutilización de 15 segundos, y tus 3 siguientes disparos llegan 10 metros más lejos. Lluvia (bloque D). Antes: Aura de disparo certero rango 2 en el instructor en el 32, Especialización en armas a distancia (un talento, pasivo) en el 35.
-- 50: rangos más fuertes: Tiro de puntería en el 44 y el 52, Disparo de francotirador en el 48, Aura de disparo certero y Lluvia en el 50. Después del 40 las guías ponen tus puntos en Dominio de bestias: Invocar halcón (**Shift-F1**) en cuanto tengas 15 puntos allí.
+- 50: rangos más fuertes: Tiro de puntería en el 44 y el 52, Disparo de francotirador en el 48, Aura de disparo certero y Lluvia en el 50. Las guías no se ponen de acuerdo sobre dónde van tus puntos después del 40.
 - 60: otra vez rangos más fuertes; nada nuevo para este rol.
 **Errores de principiante:**
 - Moverte durante Tiro de puntería o Disparo de francotirador. Tienen 2 y 4 segundos de lanzamiento.
