@@ -37,6 +37,52 @@ local function Sum(acc, s)
 	return (acc + h) % 4294967296
 end
 
+--- Character macros start after this many account places.
+local function AccountMax()
+	local c = Constants and Constants.MacroConsts
+	return (c and c.MAX_ACCOUNT_MACROS) or MAX_ACCOUNT_MACROS or 120
+end
+
+--- GetMacroInfo gives the icon shown NOW; a macro put back with that icon would lose its question mark. Blizzard's own
+--- macro window reads the CHOSEN icon with C_Macro.GetSelectedMacroIcon. Does that answer for every macro, also when the
+--- macro window was never opened? Counts only.
+local function ReadIcons()
+	local out = { total = 0, answered = 0, differs = 0, question = 0 }
+	if not (GetNumMacros and GetMacroInfo and C_Macro and C_Macro.GetSelectedMacroIcon) then
+		out.missing = true
+		return out
+	end
+	local ok, account, char = pcall(GetNumMacros)
+	if not ok then
+		out.missing = true
+		return out
+	end
+	local base = AccountMax()
+	local function one(i)
+		local okM, name, shown = pcall(GetMacroInfo, i)
+		if okM and name then
+			out.total = out.total + 1
+			local okI, chosen = pcall(C_Macro.GetSelectedMacroIcon, i)
+			if okI and chosen then
+				out.answered = out.answered + 1
+				if chosen ~= shown then
+					out.differs = out.differs + 1
+				end
+				if chosen == 134400 then
+					out.question = out.question + 1
+				end
+			end
+		end
+	end
+	for i = 1, account or 0 do
+		one(i)
+	end
+	for i = base + 1, base + (char or 0) do
+		one(i)
+	end
+	return out
+end
+
 local function ReadMacros()
 	if not (GetNumMacros and GetMacroInfo) then
 		return nil
@@ -46,7 +92,7 @@ local function ReadMacros()
 		return nil
 	end
 	account, char = account or 0, char or 0
-	local base = MAX_ACCOUNT_MACROS or 120
+	local base = AccountMax()
 	local sum, bodies = 0, 0
 	local function one(i)
 		local okM, name, _, body = pcall(GetMacroInfo, i)
@@ -171,6 +217,12 @@ function ns.BackupProbeSlash(arg)
 	print(("  %d looks this login, %d logins kept%s."):format(#rec.rows,
 		ns.db and ns.db.backupProbe and #ns.db.backupProbe or 0,
 		rec.done and "" or "; still measuring until 90 seconds after you enter the world"))
+	local ic = rec.icons
+	if ic then
+		print(ic.missing and "  macro icons: this client cannot say which icon was chosen."
+			or ("  macro icons: %d of %d known, %d show another icon than the chosen one, %d question marks."):format(
+				ic.answered, ic.total, ic.differs, ic.question))
+	end
 	if arg == "all" then
 		for _, row in ipairs(rec.rows) do
 			print("   " .. RowText(row))
@@ -181,8 +233,10 @@ function ns.BackupProbeSlash(arg)
 end
 
 local ev = CreateFrame("Frame")
-for _, e in ipairs({ "ADDON_LOADED", "VARIABLES_LOADED", "PLAYER_LOGIN", "PLAYER_ENTERING_WORLD", "UPDATE_BINDINGS",
-	"UPDATE_MACROS", "PLAYER_LOGOUT" }) do
+-- BINDINGS_LOADED: Blizzard's own code waits for it, with VARIABLES_LOADED and PLAYER_ENTERING_WORLD, before it touches
+-- bindings (Blizzard_RPE_TurnStrafe.lua, 12.1.7).
+for _, e in ipairs({ "ADDON_LOADED", "VARIABLES_LOADED", "BINDINGS_LOADED", "PLAYER_LOGIN", "PLAYER_ENTERING_WORLD",
+	"UPDATE_BINDINGS", "UPDATE_MACROS", "PLAYER_LOGOUT" }) do
 	pcall(ev.RegisterEvent, ev, e)
 end
 ev:SetScript("OnEvent", function(self, event, arg1, arg2)
@@ -212,6 +266,7 @@ ev:SetScript("OnEvent", function(self, event, arg1, arg2)
 					C_Timer.After(s, function()
 						Sample("timer")
 						if i == #FIXED then
+							rec.icons = ReadIcons()
 							rec.done = true
 						end
 					end)

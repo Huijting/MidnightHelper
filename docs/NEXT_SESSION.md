@@ -2,11 +2,14 @@
 
 ## ▶▶▶ 29 dec (Bouwchat 29-12) — Reservekopie van toetsen en macro's: stap 1, alleen de METING (Midnight, NA 6.2.0, alleen op main)
 - Rob, letterlijk, via Sparring 29-12: *"Ja doe maar"*. Eis: eerst meten of het spel ze bij het inloggen al geladen heeft; een te vroege blik mag nooit een valse melding geven of de goede kopie overschrijven.
-- GEBOUWD: `Modules/SettingsBackup.lua` (alleen in `MidnightHelper.toc`; nieuw bestand = spel HERSTARTEN). Schrijft per login een tijdlijn in `ns.db.backupProbe` (nieuwste eerst, max 12): bij ADDON_LOADED, VARIABLES_LOADED, PLAYER_LOGIN,
+- GEBOUWD: `Modules/SettingsBackup.lua` (alleen in `MidnightHelper.toc`; nieuw bestand = spel HERSTARTEN). Schrijft per login een tijdlijn in `ns.db.backupProbe` (nieuwste eerst, max 12): bij ADDON_LOADED, VARIABLES_LOADED, BINDINGS_LOADED, PLAYER_LOGIN,
   PLAYER_ENTERING_WORLD, UPDATE_BINDINGS, UPDATE_MACROS, op 1 tot 90 seconden in de wereld, en bij uitloggen. Alleen aantallen en een controlegetal, nooit de tekst van een macro. `/mh backup [all]` toont de uitslag; `/mh cleanup` ruimt hem op.
 - Het verandert niets in het spel en vraagt de speler niets. Teksten alleen Engels in de chat (diagnose), dus niets te vertalen.
 - Al bekend: GEMETEN, één login van Rob: 8 seconden na het inloggen klopten de 48 bloktoetsen (`keyBlockKeyCheck`). Over macro's was niets gemeten. Een opmerking in Plumbers code zegt dat UPDATE_MACROS meestal twee keer vóór PLAYER_ENTERING_WORLD komt; dat is een aanwijzing, geen bewijs.
 - WACHT OP ROB: TESTLIJST "29 dec (meting: …)". Daarna `backupProbe` lezen in `_retail_\WTF\Account\JOEYWHATEVER\SavedVariables\MidnightHelper.lua`: vanaf welke rij verandert er niets meer (de logout-rij niet meetellen).
+- Uitgezocht (mh-research, 29 dec, één ronde). GEMETEN in Blizzards UI-code (12.1.7, 71586): Blizzard wacht zelf op PLAYER_ENTERING_WORLD + VARIABLES_LOADED + BINDINGS_LOADED voor toetsen; voor macro's bestaat zo'n event niet, alleen UPDATE_MACROS. Grens: 120 account + 30 character.
+  Het GEKOZEN macro-plaatje leest Blizzard met `C_Macro.GetSelectedMacroIcon(index)`; `GetMacroInfo` geeft het plaatje van nu. De meting telt of dat voor elke macro antwoord geeft. Een vraagteken teruggeven als tekst `"INV_MISC_QUESTIONMARK"`, niet als 134400 (oude forumposts, niet op 12.1.7 getest).
+  Een macronummer is geen vaste naam: de lijst staat op alfabet en schuift. NIET GEVONDEN: of een balkknop aan de naam of het nummer van een macro hangt; dat moet in het spel getest worden. Blizzards herstel van 9/10 dec liep volgens spelers met wisselend resultaat; geen blue post die het afsluit.
 - STAP 2, plan: kopie per character (accountmacro's en accounttoetsen apart); pas oordelen als de stand een tijd gelijk blijft; bij een groot verlies niet opslaan maar vragen. Een reset geeft de standaardtoetsen terug, niet nul: tel dus bewaarde toetsen die nu iets anders doen.
   Terugzetten alleen na een klik, buiten combat, alleen wat ontbreekt. Een macro komt terug in de lijst, niet vanzelf op je balk: dat moet eerlijk in het venster staan.
 
