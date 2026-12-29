@@ -328,14 +328,33 @@ local function Known(name)
 end
 ns.ForeverBlockTalentGate = lastGate
 
+--- 29 Dec 2026: a spell the game swaps for another one with ANOTHER name while you are in a form. Asked by its own name it
+--- answers with the swapped one, and the key macro then named that: in Rob's macros-cache.txt E said "[bonusbar:3] Feral
+--- Charge (Cat); [bonusbar:1/2] Feral Charge (Cat)" (GEMETEN), rewritten while he was a cat. DB2 1.60.1.71619: 1238122
+--- "Feral Charge" (Cat, Bear) is swapped by 414924 "Feral Charge (Cat)" (Cat only) or 16979 "Feral Charge (Bear)" (Bear
+--- only). So: the spell's own name and id for the picture and MH's windows; the /cast line stays as it was (see use()).
+--- Same rule as SurvivalPlan.lua measured in Midnight (Ice Block / Ice Cold): a name lookup jumps to the replacement,
+--- only the base counts as known.
+local renamed = {} -- English name -> the name the game shows for it now; /mh block why prints it
 KnownRaw = function(name)
 	if not (C_Spell and C_Spell.GetSpellInfo) then
 		return nil
 	end
 	-- 1. By name: works on an English client, as before.
 	local ok, info = pcall(C_Spell.GetSpellInfo, name)
+	renamed[name] = nil
 	if ok and type(info) == "table" and info.spellID and not (issecretvalue and issecretvalue(info.spellID)) then
 		if InSpellBook(info.spellID) then
+			local now = info.name
+			if type(now) == "string" and not (issecretvalue and issecretvalue(now)) and now ~= "" and now ~= name then
+				renamed[name] = now
+				local own = IdsFor(name)
+				for i = own and #own or 0, 1, -1 do
+					if KnownId(own[i]) then
+						return own[i]
+					end
+				end
+			end
 			return info.spellID
 		end
 	end
@@ -354,9 +373,13 @@ end
 -- The other modules (trainer, Do this now, quest hints, smart buff) keep the plain spellbook answer: the talent gate above
 -- is only for which spell a key casts (24 Nov 2026), so nothing else changes behaviour.
 ns.ForeverKnownSpell = KnownRaw
+ns.ForeverBlockRenamed = renamed
 
 --- The name THIS client uses for a spell id (falls back to the English table name).
 local function ClientName(id, english)
+	if renamed[english] then
+		return english -- this client found the spell by this very name (KnownRaw above)
+	end
 	if C_Spell and C_Spell.GetSpellName then
 		local ok, nm = pcall(C_Spell.GetSpellName, id)
 		if ok and type(nm) == "string" and nm ~= "" and not (issecretvalue and issecretvalue(nm)) then
@@ -1094,7 +1117,9 @@ BodyRaw = function(cls, key)
 		ids[#ids + 1] = id
 		show = show or id
 		local bang = (def.bang == true or (type(def.bang) == "table" and en and def.bang[en])) and "!" or ""
-		return bang .. name
+		-- 29 Dec 2026: the /cast line keeps the name the game gave (Rob tested E in Bear Form with "Feral Charge (Cat)" in
+		-- it: it works, "ik had het na de reload geprobeerd"). Only the picture line and MH's windows use the plain name.
+		return bang .. (en and renamed[en] or name)
 	end
 	if def.formBuff then
 		local body, bIds, bShow = FormBuffBody(cls, key, def)
@@ -1119,10 +1144,10 @@ BodyRaw = function(cls, key)
 			return inner and inner ~= "" and ("[" .. g .. "," .. inner .. "] ") or ("[" .. g .. "] ")
 		end
 		if a then
-			parts[#parts + 1] = WithMouseover(G(b and (def.pair.cond .. " ") or ""), aEn) .. use(a, aId)
+			parts[#parts + 1] = WithMouseover(G(b and (def.pair.cond .. " ") or ""), aEn) .. use(a, aId, aEn)
 		end
 		if b then
-			parts[#parts + 1] = MouseClause(G(""), bEn, use(b, bId))
+			parts[#parts + 1] = MouseClause(G(""), bEn, use(b, bId, bEn))
 		end
 		if #parts == 0 then
 			return nil
@@ -2049,6 +2074,10 @@ function ns.ForeverKeyBlockBuild()
 	-- /mh block why: what the talent gate decided this build (24 Nov 2026), so a skipped Mortal Strike is visible.
 	for name, said in pairs(lastGate) do
 		trace[#trace + 1] = { key = "talent", why = ("%s: talent %s"):format(name, tostring(said)) }
+	end
+	-- 29 Dec 2026: which spells the game shows under another name in this form (KnownRaw), and what the macro says.
+	for name, now in pairs(renamed) do
+		trace[#trace + 1] = { key = "form", why = ("%s: the game calls it \"%s\" now, so the cast line does too; the picture keeps \"%s\""):format(name, now, name) }
 	end
 	local unplaced = {}
 	-- 30 Nov 2026 (Paladin check N2, Rob via Sparring: "Ik volg uiteraard weer jouw advies"): an entry can be

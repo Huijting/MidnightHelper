@@ -1,5 +1,16 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 29 dec (Bouwchat 29-12) — Druid: naam en plaatje van Feral Charge op E (Forever, NA 6.2.0, alleen op main)
+- Gezien door Sparring 29-12, niet door Rob gemeld. GEMETEN in de macros-cache.txt van zijn Druid: 01:03 "Feral Charge" bij Bear en Cat; 22:23, na een `/reload`, overal "Feral Charge (Cat)", ook bij Bear.
+- ✅ **De toets werkt, ook met "(Cat)" in Bear Form.** Rob, 29 dec, via Sparring: *"ik had het na de reload geprobeerd"*, en (dictaat): *"Ik kan met E ook op de nee. Je springt dan niet op een vijand, je loopt er hard naartoe. [...] maar dan moet ik wel rage hebben."*
+  Aan het casten is dus NIETS veranderd: de `/cast`-regel houdt de naam die het spel op dat moment geeft, zoals eerst.
+- Waarom de naam wisselt. GEMETEN (DB2 1.60.1.71619): het spel vervangt 1238122 "Feral Charge" (Cat en Bear) in een vorm door 414924 "Feral Charge (Cat)" (alleen Cat) of 16979 "Feral Charge (Bear)" (alleen Bear). Vraag je de spell op naam op, dan krijg je de vervanger.
+- GEBOUWD, alleen naam en plaatje (`KnownRaw`, `ClientName` en `use`, ForeverBlock.lua): de `#showtooltip`-regel, de MH-vensters en de export gebruiken nu altijd de gewone naam en het gewone nummer (1238122). `/mh block why` toont een regel "form" als het spel een spell nu anders noemt. `/reload` is genoeg.
+- Hele soort nagelopen (GEMETEN: alle spells uit MH's lijst tegen aura 332/333): per vorm is alleen Feral Charge zo. Verder wisselen van naam: Claw, Fear, Shadow Bolt, Feint, Remove Lesser Curse en Turn Undead, door een ander effect dan een vorm.
+  Of een speler die effecten nu kan krijgen, is niet nagekeken; naam en plaatje kloppen daar dan ook. De losse macro's (ForeverMacros.lua) zoeken op nummer.
+- Offline: 12 gevallen (zonder vorm, Cat, Bear; Engels en Duits), 0 fouten. In het spel nog niet gezien.
+- Los daarvan, vraag van Rob over C: *"Het is net of hij de laagste rang pakt."* GEMETEN door Sparring (KeyPresses-telling, 01:03 tegen 22:23): Rejuvenation rank 5 van 63 naar 73, rank 1 bleef 130, ranks 2-4 gelijk; Healing Touch rank 6 van 2 naar 3. C pakt in een gevecht dus de hoogste rank. Niets gebouwd.
+
 ## ▶▶▶ 29 dec (Bouwchat 29-12) — Reservekopie van toetsen en macro's: stap 1, alleen de METING (Midnight, NA 6.2.0, alleen op main)
 - Rob, letterlijk, via Sparring 29-12: *"Ja doe maar"*. Eis: eerst meten of het spel ze bij het inloggen al geladen heeft; een te vroege blik mag nooit een valse melding geven of de goede kopie overschrijven.
 - GEBOUWD: `Modules/SettingsBackup.lua` (alleen in `MidnightHelper.toc`; nieuw bestand = spel HERSTARTEN). Schrijft per login een tijdlijn in `ns.db.backupProbe` (nieuwste eerst, max 12): bij ADDON_LOADED, VARIABLES_LOADED, BINDINGS_LOADED, PLAYER_LOGIN,

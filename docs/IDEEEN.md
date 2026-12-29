@@ -26,6 +26,9 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Druid: Feral Charge op E heette na een /reload "Feral Charge (Cat)", ook voor Bear (Forever; gezien door Sparring, 29 dec) — GEBOUWD 29 dec, alleen naam en plaatje, na 6.2.0 · wacht op Robs test
+- Geen verzoek van Rob. De toets werkte gewoon; Rob: *"ik had het na de reload geprobeerd"*. Aan het casten is niets veranderd. Details: NEXT_SESSION, "29 dec … naam en plaatje van Feral Charge op E".
+
 ### What is what: loopt de tijd van Resurrection Sickness door als je weg bent? (Forever; Rob, 29 dec) — OPEN, regel onbekend, zin INGETROKKEN
 - Waarneming 1, Rob via Sparring 28-12: *"oke, nog 1 dingetje, als je ressurecton sickness hebt en je ogt naar een andere character dan blijft het open staan...."* En 29 dec, via Sparring 29-12: *"de res sickness blijft stil staan als je naar een andere character gaat"*.
 - Waarneming 2, Rob via Sparring 29-12, later op 29 dec: *"Oké ik ben vandaag, sinds ik gisteravond afgesloten ben, niet meer in WoW Forever geweest. Ik log nu in op mijn karakter, mijn druid, die nog 5 minuten resurrection sickness had. Ik log nu in en ik zie dat die resurrection sickness helemaal weg is.

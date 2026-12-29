@@ -35,6 +35,11 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 29 dec (Druid: naam en plaatje van Feral Charge op E) — FOREVER, `/reload` is genoeg, geen haast
+De toets zelf werkt (Rob, 29 dec). Alleen de naam en het plaatje zijn aangepast.
+- [ ] Doe `/reload` in Cat Form en ga dan in Bear Form. Op E staat een gewoon plaatje, geen vraagteken, en E werkt nog in beide vormen.
+- [ ] In How you play en What to press heet de spell "Feral Charge", zonder "(Cat)" erachter.
+
 ## 29 dec (meting: wanneer laadt het spel je toetsen en macro's?) — MIDNIGHT, spel helemaal HERSTARTEN (nieuw bestand)
 Dit is alleen een meting. Je ziet niets op je scherm. MH kopieert nog niets en zet nog niets terug.
 - [ ] Sluit het spel helemaal en start Midnight opnieuw. Log in op een character met eigen macro's. Wacht 2 minuten en verander niets aan je toetsen of macro's.
