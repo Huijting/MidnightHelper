@@ -26,9 +26,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### What is what: de tijd van Resurrection Sickness wacht (Forever; Rob, 29 dec) — GEBOUWD 29 dec, na 6.2.0
-- Rob via Sparring 28-12: *"oke, nog 1 dingetje, als je ressurecton sickness hebt en je ogt naar een andere character dan blijft het open staan...."* Bevestigd door Rob, 29 dec, via Sparring 29-12: *"de res sickness blijft stil staan als je naar een andere character gaat"*.
-- Bij "Resurrection Sickness" staat nu dat de tijd alleen loopt als je met deze character speelt. Dat dit in MH komt is advies van Sparring 28-12, niet Robs woorden. De korte teksten (welkomstkaart, doodskaart) zijn gelijk gebleven.
+### What is what: loopt de tijd van Resurrection Sickness door als je weg bent? (Forever; Rob, 29 dec) — OPEN, regel onbekend, zin INGETROKKEN
+- Waarneming 1, Rob via Sparring 28-12: *"oke, nog 1 dingetje, als je ressurecton sickness hebt en je ogt naar een andere character dan blijft het open staan...."* En 29 dec, via Sparring 29-12: *"de res sickness blijft stil staan als je naar een andere character gaat"*.
+- Waarneming 2, Rob via Sparring 29-12, later op 29 dec: *"Oké ik ben vandaag, sinds ik gisteravond afgesloten ben, niet meer in WoW Forever geweest. Ik log nu in op mijn karakter, mijn druid, die nog 5 minuten resurrection sickness had. Ik log nu in en ik zie dat die resurrection sickness helemaal weg is.
+  Dus ik denk dat er toch een bepaalde tijd is als je helemaal uitlogt of zo, dat die dan toch doortelt of in ieder geval op nul begint."*
+- De oorzaak is NIET gemeten: doortellen als je offline bent, wissen na een bepaalde tijd, of een serverherstart.
+- De zin "de tijd loopt alleen als je met deze character speelt" is dezelfde dag weer uit MH gehaald, in alle talen (advies van Sparring 29-12, niet Robs woorden). Er komt pas iets terug als we de regel kennen. Geen release heeft de zin gehad.
 - Spel: F · Voor wie: N (AFGELEID).
 
 ### Druid: Ravage op je balk en in What to press (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test

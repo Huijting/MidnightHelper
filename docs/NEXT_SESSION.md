@@ -24,16 +24,17 @@
 - Daarna: klus 2, de reservekopie van toetsen en macro's (Midnight): zie het blok hierboven.
 
 ## ▶▶▶ 29 dec (Bouwchat 29-12) — Robs uitslagen; ochtendronde; dit bestand gesplitst (alleen docs)
-- Rob via Sparring 29-12: *"Ik was alleen benieuwd naar during,  de smart buff werkt nu en de res sickness blijft stil staan als je naar een andere character gaat"*. Dus: Smart Buff ✅, Resurrection Sickness ✅ (zie het blok hieronder). "during" leest Sparring als Dugi (dictaat): alleen nieuwsgierig, niets bouwen.
+- Rob via Sparring 29-12: *"Ik was alleen benieuwd naar during,  de smart buff werkt nu en de res sickness blijft stil staan als je naar een andere character gaat"*. Dus: Smart Buff ✅. Resurrection Sickness: later die dag door Rob zelf tegengesproken, zie het blok hieronder. "during" leest Sparring als Dugi (dictaat): alleen nieuwsgierig, niets bouwen.
 - Smart Buff nog open (niet door Rob genoemd): de speler als doelwit (rode melding?), niemand onder de muis, en Shift-X/Shift-Z op een laag level. Zie TESTLIJST "28 dec (Smart Buff kiest zelf de rank)".
 - Ochtendronde: geen nieuwe fouten, geen bouwactie. DugiGuides is nieuw geïnstalleerd in Forever en staat overal uit. GEMETEN in zijn code: zonder echte TomTom maakt hij een eigen `TomTom` (`TomTom["DugisGuide-emulation"]`), die MH als TomTom ziet. AFGELEID: dan kunnen er twee pijlen zijn.
 - Gesplitst: alles vanaf "21 dec (Bouwchat 21-12) — de stand" en ouder staat nu bovenaan het archief. De vaste regels over tegoed sparen zijn hier gebleven.
   In die blokken staan ook losse OPEN-punten die de index onderaan niet noemt, zoals betwiste teksten in de dungeongids. Zoek in het archief op "OPEN (B" en "NALEZEN".
 - Geen go voor een release. Vóór de volgende release: controleronde op de Druid- en Rogue-teksten.
 
-## ▶▶▶ 29 dec (Bouwchat 28-12) — Resurrection Sickness: de tijd wacht; stand van Smart Buff (Forever, NA 6.2.0, alleen op main)
-- `FWIW_SICK_B` (What is what) heeft een zin erbij: de tijd loopt alleen als je met deze character speelt. Bron: Rob in het spel, 29 dec, en door hemzelf bevestigd (via Sparring 29-12): *"de res sickness blijft stil staan als je naar een andere character gaat"*. Vertaald door ons in nl/de/fr/es/pt/ru;
-  itIT had deze tekst al niet en toont Engels. `NEWC_FIVE_4` en `FDEATH_COST_FMT` bewust niet veranderd. `/reload` is genoeg.
+## ▶▶▶ 29 dec (Bouwchat 28-12) — Resurrection Sickness (zin weer INGETROKKEN); stand van Smart Buff (Forever, NA 6.2.0, alleen op main)
+- ⛔ INGETROKKEN, zelfde dag (Bouwchat 29-12): de extra zin in `FWIW_SICK_B` (What is what), "de tijd loopt alleen als je met deze character speelt", is weer weg in alle talen. Hij klopte niet volledig. Robs twee waarnemingen:
+  1) even naar een andere character: *"de res sickness blijft stil staan als je naar een andere character gaat"*; 2) een nacht uit het spel, met nog 5 minuten over: *"Ik log nu in en ik zie dat die resurrection sickness helemaal weg is. Dus ik denk dat er toch een bepaalde tijd is als je helemaal uitlogt of zo, dat die dan toch doortelt of in ieder geval op nul begint."*
+  De oorzaak is NIET gemeten (offline doortellen, wissen na een tijd, of een serverherstart). Niets nieuws in de plaats tot we de regel kennen. De site heeft de zin niet via SITE_SEIN gekregen. Volledige woorden: IDEEEN.md. `NEWC_FIVE_4` en `FDEATH_COST_FMT` bewust niet veranderd. `/reload` is genoeg.
 - ✅ **112cd31 (Smart Buff terug in de vorm) GETEST.** Rob, 29 dec, via Sparring 29-12: *"de smart buff werkt nu"*. GEMETEN door Sparring: de macro van zijn Druid heeft nu `/click MHBuff MiddleButton`, dus de nieuwe versie. Dat dit over de weg terug in de vorm gaat, is Sparrings lezing.
 - Wel GEMETEN door Sparring: Smart Buff gaf om 23:08 rank 3 aan een level 11, "worked". Dat past bij `LEVEL_GAP` = 10; level 10 en 20 zelf zijn nog niet gemeten.
 
