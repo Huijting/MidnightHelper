@@ -27,7 +27,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 ## Open — wacht op Rob
 
 ### What is what: de tijd van Resurrection Sickness wacht (Forever; Rob, 29 dec) — GEBOUWD 29 dec, na 6.2.0
-- Rob via Sparring 28-12: *"oke, nog 1 dingetje, als je ressurecton sickness hebt en je ogt naar een andere character dan blijft het open staan...."* Eén waarneming in het spel.
+- Rob via Sparring 28-12: *"oke, nog 1 dingetje, als je ressurecton sickness hebt en je ogt naar een andere character dan blijft het open staan...."* Bevestigd door Rob, 29 dec, via Sparring 29-12: *"de res sickness blijft stil staan als je naar een andere character gaat"*.
 - Bij "Resurrection Sickness" staat nu dat de tijd alleen loopt als je met deze character speelt. Dat dit in MH komt is advies van Sparring 28-12, niet Robs woorden. De korte teksten (welkomstkaart, doodskaart) zijn gelijk gebleven.
 - Spel: F · Voor wie: N (AFGELEID).
 
@@ -58,11 +58,6 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Mark of the Wild, Power Word: Fortitude en Arcane Intellect: de hoogste rank die op het level van de ander werkt, muis eerst, dan doelwit. Test: TESTLIJST "28 dec (Smart Buff kiest zelf de rank)".
 - 28 dec, daarna: bij "too low" onthoudt MH dat tot de volgende `/reload` en kiest een lagere rank, dus de tweede druk werkt. Voorstel van Sparring 28-12, niet Robs woorden. Gebouwd, wacht op zijn test.
 - 28 dec, 's avonds: ook op de buff-toetsen van het blok, met mouseover aan (Druid Shift-X en Shift-Z; Priest en Mage Shift-X in de oude indeling). Advies van Sparring 28-12, niet Robs woorden. Niet voor de groepsversies, zoals Gift of the Wild.
-- Spel: F · Voor wie: N+V (AFGELEID).
-
-### MH Smart Buff zet je terug in je vorm (Forever, Druid; Rob, 23 en 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
-- Rob, 23 dec, voor de buffs van een Druid: *"het liefst ook weer terug in de vorm waar ik uitkom."* Rob, 28 dec, via Sparring 28-12: *"mijn buff die ik gebruikte met mijn druid brengt me niet meer terug in de vorm die il was ?!? ik doe dat met een macro op mijn muisknop"*.
-- De volgende druk zonder vriend onder je muis zet je terug, buiten combat, tot 20 seconden na de buff. Dat wint van een vriend als doelwit (advies van Sparring 28-12). Test: TESTLIJST "28 dec (Smart Buff kiest zelf de rank)".
 - Spel: F · Voor wie: N+V (AFGELEID).
 
 ### Hulp bij loot rolls (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
@@ -3461,6 +3456,10 @@ Stand 15 nov avond: 1 gebouwd (1f521e5), 2 gemeten, 3 rapport + A/B gebouwd (zie
 ## Af — sinds de oude lijsten gebouwd (niet opnieuw voorstellen)
 
 GEMETEN vandaag in de code. Niet gemeten: of het in een release zit en of het in het spel werkt.
+
+- **MH Smart Buff zet je terug in je vorm** (Forever, Druid; Rob, 23 en 28 dec) — 112cd31. Rob, 28 dec: *"mijn buff die ik gebruikte met mijn druid brengt me niet meer terug in de vorm die il was ?!? ik doe dat met een macro op mijn muisknop"*.
+  De volgende druk zonder vriend onder je muis zet je terug, buiten combat, tot 20 seconden na de buff. Dat wint van een vriend als doelwit (advies van Sparring 28-12). Rob getest 29 dec, via Sparring 29-12: *"de smart buff werkt nu"*.
+  Nog niet in een release. Nog niet gemeld (TESTLIJST): de speler als doelwit, en niemand onder de muis.
 
 - **Rolknoppen in onze Twinmap-panelen** (Forever; Rob, 23 dec; klus 19) — `ForeverTwinmap.lua`, a88d829. Robs vraag: *"dan kan ik niet
   meer kiezen tussen beer, kat, healer en die andere vorm. [...] Kunnen wij dat ook?"* Rob getest 23 dec: *"rolknoppen op Twinmap werken ook, de lijst verandert mee :)"*.
