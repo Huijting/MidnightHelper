@@ -1,5 +1,11 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 29 dec (Bouwchat 28-12) — Resurrection Sickness: de tijd wacht; stand van Smart Buff (Forever, NA 6.2.0, alleen op main)
+- `FWIW_SICK_B` (What is what) heeft een zin erbij: de tijd loopt alleen als je met deze character speelt. Bron: Rob in het spel, 29 dec, één waarneming; de lezing "de tijd staat stil" is van Sparring 28-12. Vertaald door ons in nl/de/fr/es/pt/ru;
+  itIT had deze tekst al niet en toont Engels. `NEWC_FIVE_4` en `FDEATH_COST_FMT` bewust niet veranderd. `/reload` is genoeg.
+- 🔴 **112cd31 (Smart Buff terug in de vorm) is nog NIET getest.** Rob zei *"de smart buff werkt goed"*, maar volgens Sparring 28-12 is het spel tussen 23:04 en 00:38 niet herladen, en toont het logboek na 23:13 bij herkende knoppen alleen MH SHIFT-X voor Mark of the Wild.
+- Wel GEMETEN door Sparring: Smart Buff gaf om 23:08 rank 3 aan een level 11, "worked". Dat past bij `LEVEL_GAP` = 10; level 10 en 20 zelf zijn nog niet gemeten.
+
 ## ▶▶▶ 28 dec (Bouwchat 28-12) — Ravage op 3 in Prowl; de buff-macro's met een eigen plaatje; het Smart Buff-logboek hersteld (Forever, NA 6.2.0, alleen op main)
 - Rob via Sparring 28-12, met foto: *"ik kreeg een nieuw spel, onder andere Ravage of Ravage, hoe je het ook noemen wilt. Die komt niet op mijn balk voor, en die komt ook niet bij 'met wat Press voor'. Ik denk: als ik dit toch
   gekregen heb, zou je toch bijna denken: het is beter, moet zijn, dan wat ik had."* En: *"Wat er ook gebeurt, mijn MH Smart Buff blijft een vraagteken geven, ook al pas ik me aan naar het Mark of the Wild-teekentje en netjes opslaan."* Geen go voor een release.

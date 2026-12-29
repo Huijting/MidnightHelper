@@ -6881,7 +6881,9 @@ ns._mhLocales.enUS = {
 	FWIW_REST_B = "When your XP bar is light blue, you are rested: you get double XP for killing monsters. You become rested by spending time in an inn or a city, also when you log out there. Extra in Forever: the perk Well Rested and the Camp Tent.",
 	FWIW_REST_K = "rested, rested xp, rest, xp, experience, inn, city, double xp, blue bar, well rested, camp tent",
 	FWIW_SICK_T = "Resurrection Sickness",
-	FWIW_SICK_B = "When you die, you are a ghost. Walk back to your corpse (your body): then you get no Resurrection Sickness. Up to level 10 the Spirit Healer is free. From level 11, if you let the Spirit Healer bring you back, all your items (bags too) take 25% durability damage (durability = how worn your gear is) and you get Resurrection Sickness: 75% weaker (attributes, damage, armor) for up to 10 minutes.",
+	-- 29 Dec 2026: "the time waits" = Rob in the game (WoW Forever), one observation: the debuff was still there after
+	-- playing another character. Logging out is the same step; not measured with a clock.
+	FWIW_SICK_B = "When you die, you are a ghost. Walk back to your corpse (your body): then you get no Resurrection Sickness. Up to level 10 the Spirit Healer is free. From level 11, if you let the Spirit Healer bring you back, all your items (bags too) take 25% durability damage (durability = how worn your gear is) and you get Resurrection Sickness: 75% weaker (attributes, damage, armor) for up to 10 minutes. The time only runs while you play this character: if you log out or switch to another character, it waits.",
 	FWIW_SICK_K = "death, die, dead, ghost, corpse, spirit healer, resurrection sickness, durability, release spirit",
 	FWIW_CQ_T = "Class quests",
 	FWIW_CQ_B = "Some spells (or ranks) do not come from the trainer but from a quest for your class: only reaching the level is not enough. Examples: Bear Form (druid, 10), the warlock demons, Defensive Stance (warrior, 10) and Tame Beast (hunter, 10).",

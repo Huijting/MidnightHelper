@@ -26,6 +26,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### What is what: de tijd van Resurrection Sickness wacht (Forever; Rob, 29 dec) — GEBOUWD 29 dec, na 6.2.0
+- Rob via Sparring 28-12: *"oke, nog 1 dingetje, als je ressurecton sickness hebt en je ogt naar een andere character dan blijft het open staan...."* Eén waarneming in het spel.
+- Bij "Resurrection Sickness" staat nu dat de tijd alleen loopt als je met deze character speelt. Dat dit in MH komt is advies van Sparring 28-12, niet Robs woorden. De korte teksten (welkomstkaart, doodskaart) zijn gelijk gebleven.
+- Spel: F · Voor wie: N (AFGELEID).
+
 ### Druid: Ravage op je balk en in What to press (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
 - Rob via Sparring 28-12: *"Die komt niet op mijn balk voor, en die komt ook niet bij 'met wat Press voor'. Ik denk: als ik dit toch gekregen heb, zou je toch bijna denken: het is beter, moet zijn, dan wat ik had."*
 - Toets 3 op de balk: ✅ getest door Rob, 28 dec: *"Ja, op mijn balk ging het allemaal goed."*
