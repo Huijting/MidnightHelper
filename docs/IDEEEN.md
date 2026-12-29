@@ -2265,8 +2265,10 @@ lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met d
 - Wat: één regel in de tooltip: welke weapon master en welke stad, de dichtstbijzijnde van jouw kant. Polearms vanaf 20. Stil als je het al kent of als MH het niet zeker weet.
 - Stand: GEBOUWD (Bouwchat 29-12, `/reload`). TESTLIJST "29 dec (wapen-tooltip)".
 
-### Midnight: reservekopie van je toetsen en macro's — ✅ JA, 29 dec, wordt gebouwd
+### Midnight: reservekopie van je toetsen en macro's — ✅ JA, 29 dec, stap 1 (de meting) GEBOUWD, wacht op Robs meting
 - Bron: voorstel van de wachter, 6 dec (hieronder). Rob via Sparring 29-12, letterlijk: *"Ja doe maar"*. Spel: M (Forever misschien later).
+- Stap 1: MH meet bij het inloggen wanneer het spel de toetsen en macro's geladen heeft (`/mh backup`). Nog geen kopie, nog geen vraag, niets terugzetten.
+- Stap 2, na de meting: de kopie, de vraag bij een groot verlies en de knop om terug te zetten. TESTLIJST "29 dec (meting)".
 
 ### Forever: raidgids controleronde + vier nieuwe regels — ✅ JA, GEBOUWD 16 dec, wacht op test
 - Bron: Rob in /mhtest: *"inmiddels zal er wel meer info zijn dus uitzoeken, dat geld voor elke dungeon en raid"*; op de

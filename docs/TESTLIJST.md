@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 29 dec (meting: wanneer laadt het spel je toetsen en macro's?) — MIDNIGHT, spel helemaal HERSTARTEN (nieuw bestand)
+Dit is alleen een meting. Je ziet niets op je scherm. MH kopieert nog niets en zet nog niets terug.
+- [ ] Sluit het spel helemaal en start Midnight opnieuw. Log in op een character met eigen macro's. Wacht 2 minuten en verander niets aan je toetsen of macro's.
+- [ ] Log uit naar het characterscherm en log in op een tweede character. Wacht weer 2 minuten.
+- [ ] Typ daar `/reload`, wacht nog eens 2 minuten en log uit. Zeg dan "gemeten"; de bouwchat leest het bestand.
+- [ ] Wil je zelf kijken: `/mh backup` zegt in de chat wat MH zag.
+
 ## 29 dec (wapen-tooltip: waar leer je dit?) — FOREVER, `/reload` is genoeg
 - [ ] Zet je muis op een wapen dat je class kan leren, maar dat jij nog niet kunt dragen (tas, verkoper of een link in de chat). Onderaan staat een gele regel van MH: welke wapensoort, bij welke weapon master, in welke stad. Klopt het, en is het duidelijk?
 - [ ] Zet je muis op een wapen dat je al kunt dragen: MH zegt niets over leren.

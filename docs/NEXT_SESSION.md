@@ -1,5 +1,15 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 29 dec (Bouwchat 29-12) — Reservekopie van toetsen en macro's: stap 1, alleen de METING (Midnight, NA 6.2.0, alleen op main)
+- Rob, letterlijk, via Sparring 29-12: *"Ja doe maar"*. Eis: eerst meten of het spel ze bij het inloggen al geladen heeft; een te vroege blik mag nooit een valse melding geven of de goede kopie overschrijven.
+- GEBOUWD: `Modules/SettingsBackup.lua` (alleen in `MidnightHelper.toc`; nieuw bestand = spel HERSTARTEN). Schrijft per login een tijdlijn in `ns.db.backupProbe` (nieuwste eerst, max 12): bij ADDON_LOADED, VARIABLES_LOADED, PLAYER_LOGIN,
+  PLAYER_ENTERING_WORLD, UPDATE_BINDINGS, UPDATE_MACROS, op 1 tot 90 seconden in de wereld, en bij uitloggen. Alleen aantallen en een controlegetal, nooit de tekst van een macro. `/mh backup [all]` toont de uitslag; `/mh cleanup` ruimt hem op.
+- Het verandert niets in het spel en vraagt de speler niets. Teksten alleen Engels in de chat (diagnose), dus niets te vertalen.
+- Al bekend: GEMETEN, één login van Rob: 8 seconden na het inloggen klopten de 48 bloktoetsen (`keyBlockKeyCheck`). Over macro's was niets gemeten. Een opmerking in Plumbers code zegt dat UPDATE_MACROS meestal twee keer vóór PLAYER_ENTERING_WORLD komt; dat is een aanwijzing, geen bewijs.
+- WACHT OP ROB: TESTLIJST "29 dec (meting: …)". Daarna `backupProbe` lezen in `_retail_\WTF\Account\JOEYWHATEVER\SavedVariables\MidnightHelper.lua`: vanaf welke rij verandert er niets meer (de logout-rij niet meetellen).
+- STAP 2, plan: kopie per character (accountmacro's en accounttoetsen apart); pas oordelen als de stand een tijd gelijk blijft; bij een groot verlies niet opslaan maar vragen. Een reset geeft de standaardtoetsen terug, niet nul: tel dus bewaarde toetsen die nu iets anders doen.
+  Terugzetten alleen na een klik, buiten combat, alleen wat ontbreekt. Een macro komt terug in de lijst, niet vanzelf op je balk: dat moet eerlijk in het venster staan.
+
 ## ▶▶▶ 29 dec (Bouwchat 29-12) — Wapen-tooltip: waar leer je dit wapen? (Forever, NA 6.2.0, alleen op main)
 - Rob, letterlijk, via Sparring 29-12 (op: eerst de wapen-tooltip, dan de reservekopie, zonder release): *"Ja doe maar"*. Voorstel van de wachter, 22 nov.
 - GEBOUWD: muis op een wapen dat je class kan leren en jij nog niet kent, dan zegt MH bij welke weapon master en in welke stad (de dichtstbijzijnde van jouw kant). Polearms onder 20: "from level 20".
@@ -8,7 +18,7 @@
 - GEMETEN: welke skill bij welke wapensoort hoort (`SpellEquippedItems`, 1.60.1.71619; was op naam afgeleid), en de namen van de weapon masters per taal (Wowhead Forever). Het venster Weapon trainers toont die namen nu ook in es/pt/ru.
   AFGELEID: dat IsPlayerSpell in Forever voor elke wapenskill klopt. Wie wat leert blijft uit gidsen; Robs opgeslagen trainervensters (5 weapon masters) spreken het niet tegen.
 - Offline: 15 gevallen, 378 combinaties (class, kant, soort) en 8 talen, 0 fouten. In het spel nog niet gezien. Vertalingen van ons; Forever heeft geen Italiaanse client.
-- Daarna: klus 2, de reservekopie van toetsen en macro's (Midnight).
+- Daarna: klus 2, de reservekopie van toetsen en macro's (Midnight): zie het blok hierboven.
 
 ## ▶▶▶ 29 dec (Bouwchat 29-12) — Robs uitslagen; ochtendronde; dit bestand gesplitst (alleen docs)
 - Rob via Sparring 29-12: *"Ik was alleen benieuwd naar during,  de smart buff werkt nu en de res sickness blijft stil staan als je naar een andere character gaat"*. Dus: Smart Buff ✅, Resurrection Sickness ✅ (zie het blok hieronder). "during" leest Sparring als Dugi (dictaat): alleen nieuwsgierig, niets bouwen.

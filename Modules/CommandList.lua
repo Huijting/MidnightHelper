@@ -92,7 +92,8 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"presses why", "presses on", "presses off", "presses reset",
 	"blockicons", -- 4 Dec 2026: diagnosis of the empty block squares in a form/stance (ForeverBlock.lua IconRule)
 	"xmas", "xmas test", -- 20 Dec 2026: diagnosis + test of the winter coat and New Year countdown (WinterTheme.lua)
-	"barspec", -- 21 Dec 2026: measurement of empty bars after a load on the second talent set (ForeverBarsProbe.lua)
+	"backup", "backup all", -- 29 Dec 2026: measurement of when macros and keys load at login (SettingsBackup.lua)
+		"barspec", -- 21 Dec 2026: measurement of empty bars after a load on the second talent set (ForeverBarsProbe.lua)
 	"enchants names", -- 23 Dec 2026: names and item ids the shopping list searches with (RaidShoppingList.lua)
 	"infobar why", -- 23 Dec 2026: per part of the info bar what it shows, or why nothing (InfoBar.lua)
 	"twinmap", -- 23 Dec 2026: diagnosis of what goes to Twinmap's second screen (ForeverTwinmap.lua)

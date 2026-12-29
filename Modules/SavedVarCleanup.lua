@@ -58,6 +58,7 @@ local DUMPS = {
 	{ key = "crestSnap", by = "SpotLog.lua" },
 	{ key = "crestRuns", by = "SpotLog.lua" },
 	{ key = "barInventory", by = "BarInventory.lua" },
+	{ key = "backupProbe", by = "SettingsBackup.lua" },
 	{ key = "kicksProbeContext", by = "InterruptScore.lua" },
 	{ key = "kicksProbeLog", by = "InterruptScore.lua" },
 	{ key = "kickProbe", by = "InterruptEventProbe.lua" },

@@ -231,6 +231,7 @@ Modules\EventProbe.lua
 Modules\EventSniffer.lua
 Modules\PetTauntProbe.lua
 Modules\EditModeBackup.lua
+Modules\SettingsBackup.lua
 Modules\BarPreset.lua
 Modules\SlotOwnership.lua
 Modules\ApplyLayout.lua
