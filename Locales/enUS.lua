@@ -9902,6 +9902,8 @@ ns._mhLocales.enUS = {
 	-- "Do this now": a new spell on no action bar (ForeverDoNow.lua, 16 Nov 2026). %s = spell names.
 	FDONOW_NOBAR_FMT = "New, but on no bar yet: %s. Drag it from your spellbook onto a bar.",
 	-- Tooltip lines (ForeverItemTips.lua, 16 Nov 2026). %s = your class / the quest title; %d/%d = have/need.
+	FITEM_LEARN_FMT = "MH: you don't know %s yet. Learn it from a weapon master: %s, %s. /mh weapons shows the way.",
+	FITEM_LEARN_LEVEL_FMT = "MH: from level %d you can learn %s from a weapon master: %s, %s.",
 	FITEM_NEVER_FMT = "MH: a %s can never use this.",
 	FITEM_QUEST_FMT = "MH: needed for your quest \"%s\".",
 	FITEM_QUEST_COUNT_FMT = "MH: needed for your quest \"%s\" (%d/%d).",

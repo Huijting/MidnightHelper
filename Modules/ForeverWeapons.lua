@@ -26,22 +26,23 @@ end
 local PREFIX = "|cffffcc00Midnight Helper:|r "
 
 -- Weapon skills in list order. classes = class bits (Warrior 1, Paladin 2, Hunter 4, Rogue 8, Priest 16, Shaman 64,
--- Mage 128, Warlock 256, Druid 1024) from the Forever SkillRaceClassInfo rows.
+-- Mage 128, Warlock 256, Druid 1024) from the Forever SkillRaceClassInfo rows. sub = the item subclass (class 2) the
+-- skill lets you wear: SpellEquippedItems of that spell, 1.60.1.71619 (GEMETEN, 29 Dec 2026).
 local WEAPONS = {
-	{ spell = 198, key = "mace", classes = 1115 }, -- One-Handed Maces
-	{ spell = 199, key = "mace2", classes = 1091 }, -- Two-Handed Maces
-	{ spell = 196, key = "axe", classes = 79 }, -- One-Handed Axes (Rogue: new in Forever)
-	{ spell = 197, key = "axe2", classes = 71 }, -- Two-Handed Axes
-	{ spell = 201, key = "sword", classes = 399 }, -- One-Handed Swords
-	{ spell = 202, key = "sword2", classes = 7 }, -- Two-Handed Swords
-	{ spell = 200, key = "polearm", classes = 1031, level = 20 }, -- Polearms (Druid: new in Forever)
-	{ spell = 227, key = "staff", classes = 1493 }, -- Staves
-	{ spell = 1180, key = "dagger", classes = 1501 }, -- Daggers
-	{ spell = 15590, key = "fist", classes = 1101 }, -- Fist Weapons
-	{ spell = 264, key = "bow", classes = 13 }, -- Bows
-	{ spell = 5011, key = "crossbow", classes = 13 }, -- Crossbows
-	{ spell = 266, key = "gun", classes = 13 }, -- Guns
-	{ spell = 2567, key = "thrown", classes = 13 }, -- Thrown
+	{ spell = 198, key = "mace", sub = 4, classes = 1115 }, -- One-Handed Maces
+	{ spell = 199, key = "mace2", sub = 5, classes = 1091 }, -- Two-Handed Maces
+	{ spell = 196, key = "axe", sub = 0, classes = 79 }, -- One-Handed Axes (Rogue: new in Forever)
+	{ spell = 197, key = "axe2", sub = 1, classes = 71 }, -- Two-Handed Axes
+	{ spell = 201, key = "sword", sub = 7, classes = 399 }, -- One-Handed Swords
+	{ spell = 202, key = "sword2", sub = 8, classes = 7 }, -- Two-Handed Swords
+	{ spell = 200, key = "polearm", sub = 6, classes = 1031, level = 20 }, -- Polearms (Druid: new in Forever)
+	{ spell = 227, key = "staff", sub = 10, classes = 1493 }, -- Staves
+	{ spell = 1180, key = "dagger", sub = 15, classes = 1501 }, -- Daggers
+	{ spell = 15590, key = "fist", sub = 13, classes = 1101 }, -- Fist Weapons
+	{ spell = 264, key = "bow", sub = 2, classes = 13 }, -- Bows
+	{ spell = 5011, key = "crossbow", sub = 18, classes = 13 }, -- Crossbows
+	{ spell = 266, key = "gun", sub = 3, classes = 13 }, -- Guns
+	{ spell = 2567, key = "thrown", sub = 16, classes = 13 }, -- Thrown
 }
 -- 12 Dec 2026: no fixed price any more (10 silver / Polearms 1 gold were guides, not measured): MeasuredCost below.
 
@@ -66,6 +67,23 @@ local TRAINERS = {
 	{ npc = 11870, name = "Archibald", side = "H", map = 1458, x = 57.3, y = 32.8, city = "UC",
 		teaches = { 201, 202, 1180, 5011, 200 } },
 }
+-- 29 Dec 2026: the name THIS client shows (Wowhead Forever tooltip per locale, GEMETEN; deDE and frFR are the same as enUS).
+local CLIENT_NAMES = {
+	esES = { [11865] = "Buliwyf Petramano", [13084] = "Bixi Tambaleapié", [11866] = "Ilyenia Fuegolunar" },
+	ptBR = { [11865] = "Bulif Manopedra", [13084] = "Bixi Bateagita", [11866] = "Ilyenia Flameluna",
+		[11870] = "Arquibaldo" },
+	ruRU = { [11867] = "Ву Пинг", [11865] = "Бульвайф Крепкорук", [13084] = "Бикси Пошатушка",
+		[11866] = "Илиения Лунное Пламя", [11868] = "Сайок", [2704] = "Ханаши", [11869] = "Ансеква",
+		[11870] = "Арчибальд" },
+}
+CLIENT_NAMES.esMX = CLIENT_NAMES.esES
+do
+	local names = CLIENT_NAMES[GetLocale and GetLocale() or "enUS"]
+	for _, t in ipairs(TRAINERS) do
+		t.name = names and names[t.npc] or t.name
+	end
+end
+
 local TRAINER_BY_NPC = {}
 for _, t in ipairs(TRAINERS) do
 	TRAINER_BY_NPC[t.npc] = t
@@ -678,6 +696,76 @@ local function List(spell)
 	return out, pc
 end
 
+--[[ 29 Dec 2026 (the watcher's idea of 22 Nov, Rob via Sparring: "Ja doe maar"): the tooltip line on a weapon your class can
+	learn and you do not know yet (ForeverItemTips.lua). Returns the line or nil, and always the reason (/mh usedfor).
+	"Known" is IsPlayerSpell on the weapon skill. A client that cannot answer says "no" to everything, and that would be a
+	false "you don't know this". So MH speaks only when the reading proves itself: at least one weapon skill reads as known
+	(every class starts with one), and so does the kind of every weapon you are wearing. ]]
+local WORN_SLOTS = { 16, 17, 18 } -- main hand, off hand, ranged
+
+local function WeaponSub(id)
+	local info = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+	if not (info and id) then
+		return nil
+	end
+	local ok, _, _, _, _, _, classID, subID = pcall(info, id)
+	return ok and classID == 2 and subID or nil
+end
+
+local function KnownReadingFails(mine)
+	local any, bySub = false, {}
+	for _, e in ipairs(mine) do
+		any = any or e.known
+		bySub[e.w.sub] = e
+	end
+	if not any then
+		return "no weapon skill at all reads as known, so MH cannot tell"
+	end
+	for _, slot in ipairs(WORN_SLOTS) do
+		local ok, id = pcall(GetInventoryItemID, "player", slot)
+		if ok and type(id) == "number" and not (issecretvalue and issecretvalue(id)) then
+			local e = bySub[WeaponSub(id) or -1]
+			if e and not e.known then
+				return ("you are wearing %s but it reads as not known, so MH cannot tell"):format(e.name)
+			end
+		end
+	end
+	return nil
+end
+
+function ns.ForeverWeaponLearnLine(sub)
+	local mine, cur = MyWeapons(), nil
+	for _, e in ipairs(mine) do
+		if e.w.sub == sub then
+			cur = e
+		end
+	end
+	if not cur then
+		return nil, "no weapon master skill of your class"
+	end
+	if cur.known then
+		return nil, "you know " .. cur.name
+	end
+	local fails = KnownReadingFails(mine)
+	if fails then
+		return nil, fails
+	end
+	if not Side() then
+		return nil, "cannot read your side (Alliance or Horde)"
+	end
+	local first = List(cur.w.spell)[1]
+	if not first then
+		return nil, "no weapon master on your side teaches " .. cur.name
+	end
+	local lvl = UnitLevel and UnitLevel("player") or 1
+	local who, city = first.t.name, ZoneName(first.t.map)
+	if cur.w.level and lvl < cur.w.level then
+		return ns:L("FITEM_LEARN_LEVEL_FMT"):format(cur.w.level, cur.name, who, city),
+			("%s not known, from level %d, shown: %s"):format(cur.name, cur.w.level, who)
+	end
+	return ns:L("FITEM_LEARN_FMT"):format(cur.name, who, city), ("%s not known, shown: %s"):format(cur.name, who)
+end
+
 local function GoTo(e, what)
 	local t = e.t
 	-- A place we saw this weapon master from beats the rounded list value (ForeverSeenPlaces.lua, Rob 11 Nov 2026).
@@ -1128,6 +1216,9 @@ function ns.ForeverWeaponsSlash(arg)
 			local list = List(e.w.spell)
 			print(("  %s (%d): %s; %d trainer(s) on your side%s"):format(e.name, e.w.spell,
 				e.known and "KNOWN" or "not known", #list, list[1] and (", nearest " .. list[1].t.name) or ""))
+			-- 29 Dec 2026: what the tooltip on such a weapon says, through the same function, with the reason.
+			local line, why = ns.ForeverWeaponLearnLine(e.w.sub)
+			print("    tooltip: " .. (line and ('"' .. line .. '"') or "silent") .. " (" .. why .. ")")
 		end
 		local seen = ns.db and ns.db.foreverWeaponSeen
 		local n = 0

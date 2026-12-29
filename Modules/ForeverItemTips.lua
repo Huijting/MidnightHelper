@@ -1,7 +1,7 @@
 local _, ns = ...
 
 --[[
-	ForeverItemTips.lua — WoW Forever: two extra tooltip lines on items.
+	ForeverItemTips.lua — WoW Forever: three extra tooltip lines on items.
 
 	Rob, 16 Nov 2026 (via sparring, on the small ideas, letterlijk: "allemaal"): IDEEEN O22 and O23.
 	  1. "Your class can never wear/use this" (O22, reason b). The other two reasons of O22 dropped out, measured by
@@ -9,13 +9,15 @@ local _, ns = ...
 	     weak" is not a game rule (Forever food only has a MINIMUM level).
 	     Class masks GEMETEN in SkillRaceClassInfo (wago DB2 wowf 1.60.1.70938): Leather 1103, Mail 3 (+ Hunter/Shaman
 	     from 40 = 71 "ever"), Plate 3 (from 40), Shield 67, Wands 400. Weapons: the class bits of ForeverWeapons.lua
-	     (same table, same measurement); the weapon subclass → skill pairing is by name (AFGELEID). Only "never": a
+	     (same table, same measurement); the weapon subclass → skill pairing: SpellEquippedItems (GEMETEN 29 Dec). Only "never": a
 	     "not yet" (mail before 40) is Blizzard's red line already.
 	  2. "Needed for a quest in your log" (O23). GEMETEN by Rob on 16 Nov: C_QuestLog.GetQuestObjectives gives no item id,
 	     only text, e.g. type "item" "0/1 Riptear's Heart"; and a delivery quest names its item in a "log" objective
 	     ("Take Apothecary Johaan's findings to …", other capitals). Blizzard's tooltip only says "Quest Item" (Rob's test
 	     the same day). So: the item name, case-insensitive and as a whole word, in ANY unfinished objective text of a
 	     quest in your log; "n/m" only for an item objective. Only your own log, no Questie.
+	  3. "You don't know this weapon kind yet: learn it from X in Y" (29 Dec 2026, Rob via Sparring: "Ja doe maar"), on a
+	     weapon your class CAN learn: ns.ForeverWeaponLearnLine (ForeverWeapons.lua). Never together with line 1.
 	Same switch as the "Used for" line (/mh usedfor on|off, ns.db.usedForTip). `/mh usedfor` prints the last decision.
 ]]
 
@@ -75,6 +77,18 @@ local function NeverLine(id)
 		return nil, "your class can use this kind"
 	end
 	return ns:L("FITEM_NEVER_FMT"):format((UnitClass("player"))), "class can never use it"
+end
+
+--- A weapon your class can learn and you do not know yet: where to learn it. Text or nil, and the reason.
+local function LearnLine(id)
+	local cls, sub = ItemClass(id)
+	if cls ~= 2 then
+		return nil, "not a weapon"
+	end
+	if not ns.ForeverWeaponLearnLine then
+		return nil, "ForeverWeapons.lua is not loaded"
+	end
+	return ns.ForeverWeaponLearnLine(sub)
 end
 ns.ForeverItemNeverText = NeverLine -- the loot roll line says it too (ForeverLootRoll.lua)
 
@@ -162,15 +176,24 @@ if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and
 				return
 			end
 			local never, whyN = NeverLine(id)
+			local learn, whyL
+			if never then
+				whyL = "the class line already says never"
+			else
+				learn, whyL = LearnLine(id)
+			end
 			local quest, whyQ = QuestLine(id)
-			last = ("item %d: class line: %s; quest line: %s"):format(id, whyN, whyQ)
+			last = ("item %d: class line: %s; learn line: %s; quest line: %s"):format(id, whyN, whyL, whyQ)
 			if never then
 				tooltip:AddLine(never, 1, 0.45, 0.45, true)
+			end
+			if learn then
+				tooltip:AddLine(learn, 1, 0.82, 0, true)
 			end
 			if quest then
 				tooltip:AddLine(quest, 1, 0.82, 0, true)
 			end
-			if never or quest then
+			if never or learn or quest then
 				tooltip:Show()
 			end
 		end)

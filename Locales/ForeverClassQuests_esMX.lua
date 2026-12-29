@@ -11,6 +11,9 @@ if not es then
 	return
 end
 for k, v in pairs({
+	-- 29 Dec 2026: "Maestro de armas" on esMX, "Maestro armero" on esES (npc 11865 subtitle, Wowhead Forever per locale).
+	FITEM_LEARN_FMT = "MH: aún no conoces %s. Apréndelo con un maestro de armas: %s, %s. /mh weapons te muestra el camino.",
+	FITEM_LEARN_LEVEL_FMT = "MH: a partir del nivel %d puedes aprender %s con un maestro de armas: %s, %s.",
 	-- 28 Dec 2026: loot roll (ForeverLootRoll.lua): esMX says "tiro" (GlobalStrings LOOT_ROLL_ROLLED_NEED, 1.60.1.71619).
 	FROLL_SW = "Veredicto junto a un tiro por botín",
 	FROLL_SW_DESC = "Cuando tu grupo tira por una pieza de equipo, una línea pequeña junto a la ventana del tiro dice cómo es frente a lo que llevas puesto: mejor, más o menos igual, no mejor, o nunca para tu clase. Es el mismo veredicto que en el tooltip del objeto. Si MH no puede juzgar un objeto, lo dice. MH nunca tira por ti. Desactivado: sin línea.",

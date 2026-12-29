@@ -1,5 +1,15 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 29 dec (Bouwchat 29-12) — Wapen-tooltip: waar leer je dit wapen? (Forever, NA 6.2.0, alleen op main)
+- Rob, letterlijk, via Sparring 29-12 (op: eerst de wapen-tooltip, dan de reservekopie, zonder release): *"Ja doe maar"*. Voorstel van de wachter, 22 nov.
+- GEBOUWD: muis op een wapen dat je class kan leren en jij nog niet kent, dan zegt MH bij welke weapon master en in welke stad (de dichtstbijzijnde van jouw kant). Polearms onder 20: "from level 20".
+  `ns.ForeverWeaponLearnLine` (ForeverWeapons.lua), aangeroepen in ForeverItemTips.lua. Nooit samen met de regel "never". Zelfde schakelaar: `/mh usedfor on|off`. `/reload` is genoeg.
+- Stil bij twijfel: MH praat alleen als minstens één wapenskill als bekend leest én de soort van elk gedragen wapen ook. Anders zwijgt hij. De reden staat in `/mh usedfor` (laatste item) en `/mh weapons check` (alle soorten).
+- GEMETEN: welke skill bij welke wapensoort hoort (`SpellEquippedItems`, 1.60.1.71619; was op naam afgeleid), en de namen van de weapon masters per taal (Wowhead Forever). Het venster Weapon trainers toont die namen nu ook in es/pt/ru.
+  AFGELEID: dat IsPlayerSpell in Forever voor elke wapenskill klopt. Wie wat leert blijft uit gidsen; Robs opgeslagen trainervensters (5 weapon masters) spreken het niet tegen.
+- Offline: 15 gevallen, 378 combinaties (class, kant, soort) en 8 talen, 0 fouten. In het spel nog niet gezien. Vertalingen van ons; Forever heeft geen Italiaanse client.
+- Daarna: klus 2, de reservekopie van toetsen en macro's (Midnight).
+
 ## ▶▶▶ 29 dec (Bouwchat 29-12) — Robs uitslagen; ochtendronde; dit bestand gesplitst (alleen docs)
 - Rob via Sparring 29-12: *"Ik was alleen benieuwd naar during,  de smart buff werkt nu en de res sickness blijft stil staan als je naar een andere character gaat"*. Dus: Smart Buff ✅, Resurrection Sickness ✅ (zie het blok hieronder). "during" leest Sparring als Dugi (dictaat): alleen nieuwsgierig, niets bouwen.
 - Smart Buff nog open (niet door Rob genoemd): de speler als doelwit (rode melding?), niemand onder de muis, en Shift-X/Shift-Z op een laag level. Zie TESTLIJST "28 dec (Smart Buff kiest zelf de rank)".

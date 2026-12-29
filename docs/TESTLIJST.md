@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 29 dec (wapen-tooltip: waar leer je dit?) — FOREVER, `/reload` is genoeg
+- [ ] Zet je muis op een wapen dat je class kan leren, maar dat jij nog niet kunt dragen (tas, verkoper of een link in de chat). Onderaan staat een gele regel van MH: welke wapensoort, bij welke weapon master, in welke stad. Klopt het, en is het duidelijk?
+- [ ] Zet je muis op een wapen dat je al kunt dragen: MH zegt niets over leren.
+- [ ] Een wapen dat je class nooit kan gebruiken: alleen de rode regel "can never use this", geen tweede regel.
+- [ ] Onder level 20, op een polearm (als je class die kan leren): er staat "from level 20".
+- [ ] Klopt er iets niet, of zie je niets? Typ meteen daarna `/mh usedfor`: achter "learn line" staat waarom. `/mh weapons check` laat het voor alle wapensoorten zien.
+
 ## 28 dec (Ravage, en het plaatje van de buff-macro) — FOREVER, `/reload` is genoeg
 - [x] Druid met Ravage: ga in Cat Form en dan in Prowl. Toets 3 laat nu Ravage zien. Uit Prowl is het weer Shred. Je hoeft geen Undo + Place te doen.
       ✅ Rob, 28 dec (via Sparring): "Ja, op mijn balk ging het allemaal goed."

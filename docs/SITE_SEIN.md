@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 29 dec 2026 — Wapen-tooltip: waar leer je dit wapen?
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    In de tooltip van een wapen dat je class kan leren maar jij nog niet kent: bij welke weapon master je het leert en in welke stad. (Nog niet getest door Rob.)
+- Knoplabels:     geen
+- Commando's:     /mh usedfor, /mh weapons
+- Spel:           Forever
+
 ## 28 dec 2026 — MH Smart Buff kiest zelf de rank
 - Tag + commit:   geen tag
 - Status:         alleen op main

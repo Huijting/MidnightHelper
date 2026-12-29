@@ -2260,6 +2260,14 @@ gebruiken."* Uitslag (bouwchat 15-11, alleen op main, NIET in het spel gezien):
 Hier komt wat Rob goedkeurt, ook wat hij rechtstreeks in de bouwchat vraagt (Rob, 10 nov: *"ja we willen het op 1
 lijst"*). Gebouwd maar nog niet door Rob in het spel gezien = blijft hier, met de commit erbij. Na zijn test naar **Af**.
 
+### Forever: tooltip op een wapen dat je class wél kan leren, maar jij nog niet kent — ✅ JA, GEBOUWD 29 dec, wacht op test
+- Bron: voorstel van de wachter, 22 nov (hieronder). Rob via Sparring 29-12, letterlijk: *"Ja doe maar"*. Spel: F. Voor wie: vooral de nieuweling.
+- Wat: één regel in de tooltip: welke weapon master en welke stad, de dichtstbijzijnde van jouw kant. Polearms vanaf 20. Stil als je het al kent of als MH het niet zeker weet.
+- Stand: GEBOUWD (Bouwchat 29-12, `/reload`). TESTLIJST "29 dec (wapen-tooltip)".
+
+### Midnight: reservekopie van je toetsen en macro's — ✅ JA, 29 dec, wordt gebouwd
+- Bron: voorstel van de wachter, 6 dec (hieronder). Rob via Sparring 29-12, letterlijk: *"Ja doe maar"*. Spel: M (Forever misschien later).
+
 ### Forever: raidgids controleronde + vier nieuwe regels — ✅ JA, GEBOUWD 16 dec, wacht op test
 - Bron: Rob in /mhtest: *"inmiddels zal er wel meer info zijn dus uitzoeken, dat geld voor elke dungeon en raid"*; op de
   7 voorstellen via Sparring 16-12, letterlijk: *"Advies"*. Spel: F. Voor wie: iedereen die de bazengids opent.
@@ -3622,7 +3630,7 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  in `Modules/Forever*.lua`: geen tooltipregel op het item zelf; `ForeverItemTips.lua:12` zegt alleen
                  "never", een "not yet" laat hij aan Blizzards rode regel. Uitkomst: de hulp bestaat, maar niet op het
                  moment dat je het wapen ziet — dit is dus "vindbaarheid van weapon skills".
-- Rob zegt:      (open)
+- Rob zegt:      JA, 29 dec 2026 (via Sparring 29-12): "Ja doe maar". Staat nu bij "Ja — wordt gebouwd".
 
 ### Forever, hunter: pet-XP en waar je pet een nieuwe vaardigheid leert
 - Voor wie:      nieuweling (hunter)
@@ -3788,7 +3796,7 @@ in de vaste vorm. De bouwchat verplaatst ze naar Open, of naar Nee met reden. Ni
                  gevonden (`KeyBlock.lua:536-540, 689-690, 1369`; `ForeverSmartBuff.lua:126-133`), maar alleen voor eigen
                  wijzigingen. grep `backup|snapshot` in `Modules/*.lua`: alleen `accountSnapshot` (valuta/weekoverzicht).
                  Uitkomst: een algemene reservekopie van toetsen en macro's bestaat niet.
-- Rob zegt:      (open)
+- Rob zegt:      JA, 29 dec 2026 (via Sparring 29-12): "Ja doe maar". Staat nu bij "Ja — wordt gebouwd".
 
 - [2026-12-13] 💡 **Ideeënbus** — 3 voorstellen; gelezen: CurseForge-reacties (API via Exa: één nieuwe, 11 dec),
   GitHub-issues Huijting/MidnightHelper (0 sinds 29 nov), Wowhead Blue Tracker (Forever-hotfixes 1, 7, 8, 9, 10 en
