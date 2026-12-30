@@ -35,7 +35,9 @@ local PAGES = {
 	-- Forever
 	"MidnightHelperForeverChars", "MidnightHelperForeverClassQuestWindow", "MidnightHelperForeverCrates",
 	"MidnightHelperForeverDungeonGuide", "MidnightHelperForeverDungeonQuests", "MidnightHelperForeverDungeons",
-	"MidnightHelperForeverEnchantPanel", "MidnightHelperForeverHowToPlay", "MidnightHelperForeverMyLayout",
+	-- 30 Dec 2026: MidnightHelperForeverEnchantPanel is out: a small helper that opens with the character window, so
+	-- opening that window closed the MH page you were reading.
+	"MidnightHelperForeverHowToPlay", "MidnightHelperForeverMyLayout",
 	"MidnightHelperForeverMacros", "MidnightHelperForeverProfTrainers", "MidnightHelperForeverRanks",
 	"MidnightHelperForeverLearnList", "MidnightHelperForeverRestWindow", "MidnightHelperForeverSkillup",
 	"MidnightHelperForeverTrainer", "MidnightHelperForeverVendors", "MidnightHelperForeverWeapons",

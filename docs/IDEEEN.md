@@ -26,6 +26,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Enchantvenster los van het karakterscherm (fout; Forever; Rob, 30 dec) — GEBOUWD 30 dec, na 6.3.0 · wacht op Robs test
+- Rob, 30 dec via Sparring, met foto: *"eerst nog een vraag, waarom is mijn enchant window los van mijn character scherm, zowel bij de orinele venster als de characterscale addon"*
+- Het venster hangt nu altijd aan het karakterscherm. Slepen mag; MH onthoudt de afstand. Je karakterscherm openen sluit geen andere MH-vensters meer. De vorm is advies van Sparring. Test: TESTLIJST "30 dec (enchantvenster vast aan je karakterscherm)".
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### Do this now: een korte versie, 3 punten in grotere letters (Forever; Rob, 30 dec) — ✅ JA · GEBOUWD 30 dec, in 6.3.0 · gezien door Rob, lijst met punten nog niet
 - Rob over de foto's, 30 dec via Sparring: *"Dit ziet er goed uit, netjes zo."*
 - Erbij op 30 dec: "2 quests to turn in" als je dat kunt doen waar je bent. Rob: *"Is dat slim om te wachten, of is dat misschien slim om het wel gelijk te doen?"* Getest, Rob 30 dec via Sparring: *"ja getest en het werkt"*

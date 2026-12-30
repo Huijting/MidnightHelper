@@ -332,6 +332,7 @@ local function EnsurePanel()
 		return panel
 	end
 	local f = CreateFrame("Frame", "MidnightHelperCodexAdvicePanel", UIParent, "BackdropTemplate")
+	f._mhOwnPlace = true -- beside Blizzard's choice window (Anchor), never a remembered place: see DialogPopup.lua
 	f:SetSize(WIDTH, 200)
 	f:SetFrameStrata("HIGH")
 	f:SetFrameLevel(220)

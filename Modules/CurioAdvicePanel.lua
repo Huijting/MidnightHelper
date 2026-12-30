@@ -111,6 +111,7 @@ local function EnsurePanel()
 	end
 
 	local f = CreateFrame("Frame", "MidnightHelperCurioAdvicePanel", UIParent, "BackdropTemplate")
+	f._mhOwnPlace = true -- beside her window (Anchor), never a remembered place: see DialogPopup.lua
 	local st = SizeStore()
 	f:SetSize(tonumber(st.width) or DEF_W, tonumber(st.height) or DEF_H)
 	f:SetFrameStrata("HIGH")

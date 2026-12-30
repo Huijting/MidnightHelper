@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 30 dec 2026 — enchantvenster vast aan het karakterscherm (herstel)
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Het venster "Gear check: enchants" blijft naast je karakterscherm staan, ook na slepen. Je karakterscherm openen sluit geen andere Midnight Helper-vensters meer. (Nog niet getest door Rob.)
+- Knoplabels:     `FENCH_TITLE`
+- Commando's:     `/mh enchant`
+- Spel:           Forever
+
 ## 30 dec 2026 — 6.3.0 (korte versie Do this now, oordeel bij dobbelen, reservekopie van je toetsen)
 - Tag + commit:   v6.3.0 / adc6f4a
 - Status:         staat op CurseForge (GEMETEN 30 dec 2026, 22:36, CurseForge-API mods/1528577/files: MidnightHelper-v6.3.0.zip id 10750242, 21:28:41 UTC (12.0.7-12.1.7) en MidnightHelper-v6.3.0-forever.zip id 10750275, 21:30:44 UTC (1.60.1), allebei releaseType 1 en status 4; release-actie run 52843158008 groen; GitHub-release heeft beide zips; Wago heeft beide, stable)

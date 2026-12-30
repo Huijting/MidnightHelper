@@ -18,8 +18,10 @@ local _, ns = ...
 	Druid showed "enchanted" on hands and feet: enchant 15 = spell 2831 "Armor +8, Stamina +1", a Light Armor Kit, MEASURED
 	in his SV + DB2). Only an id no spell in this build puts on shows "enchanted".
 	Rob plays with CharacterScape (CharacterForever): it keeps CharacterFrame and only post-hooks. This panel is its own
-	frame on UIParent, placed to the right of CharacterFrame each time it opens; it never touches CharacterFrame's
+	frame on UIParent, anchored to the right of CharacterFrame, so it moves along; it never touches CharacterFrame's
 	children, scripts or size, and it is not refreshed in combat. Shift+scroll scales it (RegisterMidnightDialogPopup).
+	30 Dec 2026 (Rob: "waarom is mijn enchant window los van mijn character scherm"): the general place memory put it back
+	on a fixed spot of the screen after one drag. Now _mhOwnPlace: dragging keeps a DISTANCE to the character window.
 	/mh enchant prints every slot and why. Switch: foreverEnchantCheck (Quiet helpers), on.
 ]]
 
@@ -254,12 +256,43 @@ end
 local panel
 local ROW_H = 18
 local W = 250
+local PANEL_NAME = "MidnightHelperForeverEnchantPanel"
+local DEF_X, DEF_Y = 4, -20
+
+--- Hang the panel on the character window's top right corner: the dragged distance, or the default.
+local function Place()
+	local x, y
+	if ns.GetMidnightWindowOffset then
+		x, y = ns.GetMidnightWindowOffset(PANEL_NAME)
+	end
+	panel:ClearAllPoints()
+	panel:SetPoint("TOPLEFT", CharacterFrame, "TOPRIGHT", x or DEF_X, y or DEF_Y)
+end
+
+--- After a drag: the distance from the character window's top right corner to the panel's top left corner, in the
+--- panel's own units (the two can have a different scale: CharacterScape, Shift+scroll). nil when a place is unreadable.
+local function DraggedOffset()
+	local ok, x, y = pcall(function()
+		local l, t, ps = panel:GetLeft(), panel:GetTop(), panel:GetEffectiveScale()
+		local r, ct, cs = CharacterFrame:GetRight(), CharacterFrame:GetTop(), CharacterFrame:GetEffectiveScale()
+		for _, v in ipairs({ l or false, t or false, ps or false, r or false, ct or false, cs or false }) do
+			if not Readable(v) or type(v) ~= "number" then
+				return nil
+			end
+		end
+		return l - r * cs / ps, t - ct * cs / ps
+	end)
+	if ok and x then
+		return math.floor(x + 0.5), math.floor(y + 0.5)
+	end
+	return nil
+end
 
 local function Build()
 	if panel then
 		return panel
 	end
-	panel = CreateFrame("Frame", "MidnightHelperForeverEnchantPanel", UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
+	panel = CreateFrame("Frame", PANEL_NAME, UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
 	panel:SetSize(W, 60)
 	panel:SetFrameStrata("HIGH")
 	if panel.SetBackdrop then
@@ -281,7 +314,17 @@ local function Build()
 	end)
 	panel:SetScript("OnDragStop", function(self)
 		self:StopMovingOrSizing()
+		-- The client keeps a place of its own for a frame the player moved; this one hangs on the character window.
+		if self.SetUserPlaced then
+			pcall(self.SetUserPlaced, self, false)
+		end
+		local x, y = DraggedOffset()
+		if x and ns.SaveMidnightWindowOffset then
+			ns.SaveMidnightWindowOffset(PANEL_NAME, x, y)
+		end
+		Place()
 	end)
+	panel._mhOwnPlace = true -- before registering: no general place memory (DialogPopup.lua)
 	if ns.RegisterMidnightDialogPopup then
 		ns.RegisterMidnightDialogPopup(panel)
 	end
@@ -349,17 +392,12 @@ local function Fill()
 	last = ("%d line(s) at %s"):format(i, date and date("%H:%M:%S") or "?")
 end
 
-local function Place()
-	Build()
-	panel:ClearAllPoints()
-	panel:SetPoint("TOPLEFT", CharacterFrame, "TOPRIGHT", 4, -20)
-end
-
 local function ShowPanel()
 	if not On() or InFight() or not CharacterFrame then
 		return
 	end
 	local ok, err = pcall(function()
+		Build()
 		Place()
 		Fill()
 		panel:Show()
@@ -474,10 +512,28 @@ function ns.ForeverCharacterKeyText()
 	return key
 end
 
+--- What the panel hangs on now, for /mh enchant: read from the frame itself, not from what MH meant to do.
+local function AnchorText()
+	if not panel then
+		return "not built yet (open your character window)"
+	end
+	local p, rel, rp, x, y = panel:GetPoint(1)
+	if not p then
+		return "no anchor"
+	end
+	local name = rel and rel.GetName and rel:GetName() or "?"
+	local dragged = ns.GetMidnightWindowOffset and ns.GetMidnightWindowOffset(PANEL_NAME)
+	return ("%s on %s %s, %d, %d (%s; %s)"):format(p, tostring(name), tostring(rp), x or 0, y or 0,
+		rel == CharacterFrame and "follows the character window" or "LOOSE from the character window",
+		dragged and "distance from your last drag" or "default distance")
+end
+
 --- /mh enchant in WoW Forever (Midnight has its own in GearEnchantCheck.lua, which does not load here).
 function ns.PrintGearEnchantCheck()
 	print(PREFIX .. ("enchant check: %s (Quiet helpers). Enchanting learned: %s. Panel: %s (last live refresh: %s)."):format(
 		On() and "on" or "off", tostring(Enchanter()), last, lastEvent))
+	local okA, where = pcall(AnchorText)
+	print("  place: " .. (okA and where or ("error: " .. tostring(where))) .. ". /mh windows reset = default place and size.")
 	local ok, rows = pcall(Read)
 	if not ok then
 		print("  error: " .. tostring(rows))

@@ -1,5 +1,15 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 dec (Bouwchat 30-12) — enchantvenster vast aan het karakterscherm HERSTELD (Forever, alleen op main, na 6.3.0)
+- Rob, 30 dec via Sparring, met foto: *"eerst nog een vraag, waarom is mijn enchant window los van mijn character scherm, zowel bij de orinele venster als de characterscale addon"* (gedicteerd; hij bedoelt CharacterScape). De vorm is advies van Sparring, niet Robs woorden.
+- **Oorzaak, GEMETEN** (code, Robs SV en nagespeeld met de echte code): het venster zette zich naast CharacterFrame, en daarna zette de algemene plek-herinnering (`RestorePosition` in DialogPopup.lua, op elke OnShow) het terug op een vaste plek van het scherm. Dat gebeurt na één keer slepen.
+- Nieuw: `frame._mhOwnPlace = true` vóór het registreren = geen plek bewaren of terugzetten; de grootte (Shift+scroll) wel. Robs oude plek wordt genegeerd. Slepen mag: MH bewaart de afstand tot de hoek rechtsboven van het karakterscherm (`dialogOffset`, ook per character) en rekent de schaal van beide vensters mee. `/mh windows reset` wist dat ook.
+- `/mh enchant` heeft een regel "place:" die op het venster zelf leest waar het aan vastzit.
+- **Hele soort nagelopen** (elke SetPoint op een ander venster in Modules/, naast de lijst van vensters met plek-herinnering). Zelfde fout mogelijk: alleen het curio-paneel naast Valeera (Midnight), en alleen als je de grootte sleept en uitlogt terwijl het open staat (AFGELEID, nooit gemeld). Het Codex-paneel kon het niet krijgen (niet te slepen). Beide hebben nu `_mhOwnPlace`. De andere (knoppen, dobbel-oordeel, tekst onder de verwijdervraag) hebben geen plek-herinnering.
+- **Uit PAGES van WindowStack.lua gehaald.** GEMETEN offline: je karakterscherm openen sloot de MH-pagina die open stond, en het venster kreeg een Home-knop. In `7abe118` (27 nov) staat geen reden; de kop van het bestand zegt zelf dat kleine hulpjes er niet in horen.
+- OPEN, keuze: de Codex- en curio-panelen (Midnight) staan om dezelfde reden misschien ook ten onrechte in PAGES. Niet veranderd.
+- GEMETEN offline: 28 controles, 0 fout, met drie schalen van het karakterscherm en de maat van CharacterScape (1040x618); de oude code faalt op dezelfde test. NIET gezien in het spel. `/reload` is genoeg.
+
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — RELEASE 6.3.0 (tag v6.3.0, allebei de spellen)
 - Robs go, via Sparring 30-12, letterlijk: *"go"* (vraag: "Mag de Bouwchat Midnight Helper 6.3.0 nu uitbrengen voor alle spelers, van Midnight en van Forever?"). Tag op adc6f4a, 22:25.
 - **Staat op CurseForge en Wago, GEMETEN 30 dec** (CF-API 22:36; Wago-pagina `addons.wago.io/addons/midnighthelper/versions`): Midnight id 10750242 (12.0.7-12.1.7), Forever id 10750275 (1.60.1), allebei releaseType 1 en status 4. Actie-run 52843158008 groen, GitHub-release heeft beide zips. CurseForge toonde ze pas ongeveer 6 tot 8 minuten na de upload.

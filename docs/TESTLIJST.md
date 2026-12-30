@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 30 dec (enchantvenster vast aan je karakterscherm) — FOREVER, na `/reload`, geen haast
+- [ ] Open je karakterscherm. Het venster "Gear check: enchants" staat er direct rechts naast, niet meer los op je scherm.
+- [ ] Doe hetzelfde met CharacterScape aan, en ook een keer met CharacterScape uit.
+- [ ] Sleep het enchantvenster een stukje. Sluit je karakterscherm en open het weer. Het venster staat op dezelfde afstand van je karakterscherm.
+- [ ] Zet eerst een MH-venster open, bijvoorbeeld Your characters. Open dan je karakterscherm. Het MH-venster blijft open, en op het enchantvenster zit geen knop "Home" meer.
+- [ ] Staat er iets raar? Typ `/mh enchant` en maak een screenshot. Bij "place:" staat waar het venster aan vastzit. `/mh windows reset` zet alle MH-vensters terug op hun gewone plek en grootte.
+
 ## 30 dec (6.3.0: quests inleveren en Rogue-opener) — FOREVER, na `/reload`, geen haast
 ✅ Rob, 30 dec via Sparring: *"ja getest en het werkt"* (hij noemde de onderdelen niet apart)
 - [x] Zet de korte versie van Do this now aan en ga met een klare quest naar de stad of zone waar je hem inlevert. Staat er "2 quests to turn in" (of hoeveel het er zijn) met een vraagteken-icoon, en is "All caught up" weg? Hiervoor heb je de addon QuestieDB nodig.

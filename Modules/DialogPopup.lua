@@ -236,6 +236,12 @@ function ns.RememberMidnightWindowPosition(frame, name)
 	if not (frame and name) or posTracked[frame] then
 		return
 	end
+	-- 30 Dec 2026 (Rob: "waarom is mijn enchant window los van mijn character scherm"): a panel that belongs to another
+	-- window places itself next to it on every show. Restoring a place on UIParent here pulled it loose. Such a panel sets
+	-- frame._mhOwnPlace = true before it is registered: no place saved or restored; Shift+scroll size still is.
+	if frame._mhOwnPlace then
+		return
+	end
 	posTracked[frame] = name
 	if frame:GetScript("OnDragStop") then
 		frame:HookScript("OnDragStop", SavePosition)
@@ -257,6 +263,23 @@ posEv:SetScript("OnEvent", function()
 	end
 end)
 
+--- For a panel with _mhOwnPlace that may be dragged: its distance to the window it belongs to ({ x, y } in the panel's
+--- own units), shared or per character like every place. nil = never dragged. `x` nil forgets it.
+function ns.SaveMidnightWindowOffset(name, x, y)
+	local s = name and WriteStore("dialogOffset")
+	if s then
+		s[name] = x and { x, y } or nil
+	end
+end
+
+function ns.GetMidnightWindowOffset(name)
+	local o = ReadStore("dialogOffset", name)
+	if type(o) == "table" and type(o[1]) == "number" and type(o[2]) == "number" then
+		return o[1], o[2]
+	end
+	return nil
+end
+
 --- /mh windows reset: every window back to its default place and size (after a /reload).
 function ns.ResetMidnightWindowMemory()
 	if ns.db and ns.db.ui then
@@ -264,6 +287,8 @@ function ns.ResetMidnightWindowMemory()
 		ns.db.ui.dialogScale = nil
 		ns.db.ui.dialogPosChar = nil
 		ns.db.ui.dialogScaleChar = nil
+		ns.db.ui.dialogOffset = nil
+		ns.db.ui.dialogOffsetChar = nil
 	end
 end
 
