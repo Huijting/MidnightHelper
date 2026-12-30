@@ -1038,7 +1038,7 @@ Vanaf level 1 (Shadow Bolt en Immolate). Grote vuur- en shadow-klappen, en hij k
 		-- Paladin (17 nov 2026), zelfde band en volgorde als in Modules/ForeverHowToPlay.lua.
 		PALADIN = {
 			{ band = 1, title = "Holy: healer", body = [[
-Vanaf level 1: Holy Light heb je vanaf het begin (Undead Paladins krijgen hem op 2, uit een quest). Een **healer**houdt de groep in leven. De gidsen zijn het oneens over hoe goed Holy alleen levelt: sommige zeggen level als Retribution en heal in dungeons, andere noemen Holy een vrij stevige boom om te levelen, het best met een vriend. De eigen knoppen van de boom komen op 20 (Divine Favor), 25 (Oath of Light), 30 (Holy Shock) en 40 (Light's Vigil).
+Vanaf level 1: Holy Light heb je vanaf het begin (Undead Paladins krijgen hem op 2, uit een quest). Een **healer** houdt de groep in leven. De gidsen zijn het oneens over hoe goed Holy alleen levelt: sommige zeggen level als Retribution en heal in dungeons, andere noemen Holy een vrij stevige boom om te levelen, het best met een vriend. De eigen knoppen van de boom komen op 20 (Divine Favor), 25 (Oath of Light), 30 (Holy Shock) en 40 (Light's Vigil).
 **Simpele volgorde (in een groep):**
 Vóór de pull: Blessing of Wisdom (**Shift-V**, vanaf 14) op jezelf, Blessing of Kings (**Shift-X**, vanaf 20) op de anderen. Aura: Retribution Aura (**Ctrl-2**, vanaf 16) tijdens het levelen; vóór 16 Devotion Aura (**Ctrl-1**). Concentration Aura (**Ctrl-3**, vanaf 22) als casters veel geraakt worden.
 1. Oath of Light (**Shift-R**, vanaf 25) op de tank. Hij duurt 1 uur, en maar één speler kan hem hebben.

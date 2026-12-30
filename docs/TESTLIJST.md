@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 30 dec (Hardcore stap 1) — FOREVER, het spel opnieuw starten (niet alleen `/reload`), geen haast
+Jouw server is geen Hardcore-server. Het belangrijkste is dus dat er voor jou niets verandert.
+- [ ] Start het spel opnieuw en typ `/mh hardcore`. In de chat staat "Hardcore: no" en "nothing changed". Stuur een foto van die regels: daarmee is meteen gemeten wat het spel zegt.
+- [ ] Je toetsen en What to press zijn hetzelfde als altijd.
+- [ ] Typ `/mh hardcore test`. MH doet nu tot `/reload` alsof het een Hardcore-server is. Er komt géén venster over doodgaan; de chat zegt waarom.
+- [ ] Alleen met een Paladin, met de test nog aan: How you play zegt bij level 12 en 30 dat Redemption en Divine Intervention daar geen toets hebben. Duidelijk? Doe daarna `/reload`, dan is alles weer gewoon.
+
 ## 30 dec (Druid: Rake eerder in de rij, Feral Charge beter uitgelegd) — FOREVER, `/reload` is genoeg, geen haast
 - [ ] What to press, als kat: in de rij "Order now" staat Rake (2) nu vóór Claw (1). Ken je Ravage, dan is de rij: Prowl, Ravage, Rake, Shred, Claw, Rip. In Twinmap ook.
 - [ ] What to press, als beer met Feral Charge: bij "Enemy 8 to 25 yards away?" staat nu dat de vijand 4 seconden niet kan bewegen en dat de spell waar hij mee bezig is stopt.

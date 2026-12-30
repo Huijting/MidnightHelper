@@ -133,6 +133,9 @@ end
 --- 24 Nov 2026: the layout this character uses (ForeverBlockClassTable: 12 x 4 or the old block); before, always the
 --- old block's keys, so with 12 x 4 the window named keys the block no longer has (F2 instead of Shift-C).
 local function KeyFor(token, name)
+	if ns.ForeverHardcoreOff and ns.ForeverHardcoreOff(name) then
+		return false -- 30 Dec 2026: no key on a Hardcore realm, on purpose
+	end
 	local cls = ns.FOREVER_BLOCK_CLASSES and ns.FOREVER_BLOCK_CLASSES[token]
 	if ns.ForeverBlockClassTable then
 		local okV, view, vt = pcall(ns.ForeverBlockClassTable)
@@ -251,6 +254,9 @@ local function Compute(level)
 		return best and levelOf[best] and levelOf[best] >= e.l or false
 	end
 	local function Fits(e)
+		if ns.ForeverHardcoreOff and ns.ForeverHardcoreOff(e.n) then
+			return false -- 30 Dec 2026: useless or deadly on a Hardcore realm: no advice to buy it
+		end
 		if e.fac and e.fac ~= faction then
 			return false
 		end

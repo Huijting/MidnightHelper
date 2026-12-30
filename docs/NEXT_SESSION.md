@@ -1,5 +1,17 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 dec (Bouwchat 30-12) — Hardcore stap 1 GEBOUWD: herkenning, Paladin, doodvenster (Forever, NA 6.2.0, alleen op main)
+- Opdracht van Sparring 30-12; Rob: *"Ga je gaan in beide gevallen?"* (gedicteerd; Sparring leest "ga je gang in beide gevallen"). Volledige opdracht: `C:/Users/RobHu/Tools/verhuizing/opdracht-hardcore-seizoen3-raidbuit-3012.md`. Hardcore gaat live op 5 feb 2027 om 00:00. Geen go voor een release.
+- 🔁 Twee NIEUWE bestanden: het spel moet opnieuw starten. Tot dan werkt alles gewoon als altijd.
+- Herkennen: `ns.IsHardcore()` en `ns.IsSelfFound()` in Core.lua vragen het aan het spel (`C_GameRules.IsHardcoreActive`, `C_PlayerInfo.IsSelfFoundActive`). Een ja wordt onthouden, een nee niet: of het antwoord bij het laden al klopt, is NIET gemeten.
+- Op Hardcore anders (`Modules/ForeverHardcore.lua`): Divine Intervention en Redemption hebben geen toets (F3; 12x4 Ctrl-R), geen leeradvies in "New at your trainer" en geen reagens-regel; de Paladin-uitleg zegt het in 8 talen (`ForeverHardcoreTexts.lua`, 5 stukjes per taal); het venster na je dood blijft weg. Een tekst met `<KEY>_HC` wint daar vanzelf (`ns:L`).
+- GEMETEN offline, 8 talen x 2 indelingen: op een gewone server zijn alle toetsen en class-teksten gelijk aan die zonder de Hardcore-bestanden; op Hardcore verandert alleen de Paladin. Syntax goed, class_check 0 FOUT / 0 NAKIJKEN, drift 0. In het spel niet gezien.
+- Het woord "Hardcore" is per taal gemeten (GlobalStrings 1.60.1.71619): frFR Extrême, esMX Extremo, ruRU героический режим, verder Hardcore. Vertalingen van ons.
+- Diagnose: `/mh hardcore`; nadoen tot `/reload`: `/mh hardcore test` (raakt je eigen toetsen niet aan). Nieuwe lint-controle [38]: verandert een class-tekst, dan zegt de lint welke Hardcore-regel mee moet.
+- AFGELEID, niet gezegd door Blizzard: dat Divine Intervention daar als een echte dood telt.
+- Nog niet: "Train all" biedt beide spells nog aan, Redemption-classquest en click-cast (stap 2); Soulstone, Ankh, andere res-spells en teksten over doodgaan (stap 2); Self-Found (stap 3).
+- Meegenomen: ontbrekende spatie in de Nederlandse Paladin-tekst ("**healer**houdt").
+
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — Druid en Rogue: de kleine punten uit de controleronde (Forever, NA 6.2.0, alleen op main)
 - Besluit van Sparring 30-12, geen uitspraak van Rob. Alleen wat beide rondes bevestigen. Geen go voor een release. `/reload` is genoeg.
 - Dirty Deeds: MH zegt nu pas bij 2 van de 2 punten dat Garrote van voren werkt (`ns.ForeverTalentPoints`, ForeverTalentNext.lua; `points` in de Garrote-regel, ForeverHowToPlay.lua). Eerst was 1 punt genoeg, want beide punten hebben hetzelfde nummer. Kan MH de punten niet lezen, dan staat er "van achteren, met beide punten ook van voren". Dat 1 punt niet genoeg is, is NIET gemeten: dit is de veilige zin.

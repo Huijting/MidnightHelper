@@ -6049,6 +6049,7 @@ ns._mhLocales.enUS = {
 	FDEATH_ARROW_ENTRANCE = "Arrow to the entrance",
 	FDEATH_ENTRANCE = "Entrance: %s",
 	FDEATH_SW = "Window after you die",
+	FDEATH_SW_DESC_HC = "Off on Hardcore: death is final there, so there is no run back and no window.",
 	FDEATH_SW_DESC = "How far your corpse is and how long the run takes as a ghost, what the Spirit Healer costs at your level, and an arrow to your corpse.",
 	-- 26 Nov 2026: the click card (ClickCard.lua), Midnight + Forever.
 	FCARD_TITLE = "Which click heals what",

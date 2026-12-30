@@ -73,6 +73,31 @@ do
 	ns.IS_FOREVER = type(toc) == "number" and toc >= 16000 and toc < 20000
 end
 
+--- 30 Dec 2026: is this a WoW Forever Hardcore realm (live 5 Feb 2027)? The client's own answer; false on a normal realm,
+--- on retail and when the call does not exist. A yes is remembered (ns._hcReal), a no is asked again: whether the answer
+--- is already right while the addons load is not measured. ns._hcSim = /mh hardcore test (ForeverHardcore.lua).
+--- ns._hcOn makes ns:L use a text's "<KEY>_HC" version (Locales/Locale.lua).
+function ns.IsHardcore()
+	if not ns.IS_FOREVER then
+		return false
+	end
+	if not (ns._hcReal or ns._hcSim) and C_GameRules and C_GameRules.IsHardcoreActive then
+		local ok, v = pcall(C_GameRules.IsHardcoreActive)
+		ns._hcReal = ok and v == true or nil
+	end
+	ns._hcOn = (ns._hcReal or ns._hcSim) and true or nil
+	return ns._hcOn == true
+end
+
+--- Self-Found: this character may not trade, mail or use the auction house (the client's own answer).
+function ns.IsSelfFound()
+	if not (ns.IS_FOREVER and C_PlayerInfo and C_PlayerInfo.IsSelfFoundActive) then
+		return false
+	end
+	local ok, v = pcall(C_PlayerInfo.IsSelfFoundActive)
+	return ok and v == true
+end
+
 --------------------------------------------------------------------------------
 -- Specialization API: one door, so the old globals can disappear without us noticing
 --------------------------------------------------------------------------------
@@ -3406,6 +3431,12 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 	local ghostArg = (msg:lower() == "ghost") and "" or msg:lower():match("^ghost%s+(.+)$")
 	if ghostArg and ns.ForeverGhostSlash then
 		ns.ForeverGhostSlash(ghostArg)
+		return
+	end
+	-- 30 Dec 2026, WoW Forever: Hardcore realms (ForeverHardcore.lua). Diagnosis + test.
+	local hcArg = (msg:lower() == "hardcore") and "" or msg:lower():match("^hardcore%s+(.+)$")
+	if hcArg and ns.ForeverHardcoreSlash then
+		ns.ForeverHardcoreSlash(hcArg)
 		return
 	end
 	-- 26 Nov 2026, WoW Forever: the walk recorder for MH's Undercity paths (ForeverTravel.lua, step 4). Measurement tool.

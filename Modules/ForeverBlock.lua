@@ -188,6 +188,11 @@ function ClassTableRaw()
 end
 ns.ForeverBlockClassTable = ClassTable
 
+--- 30 Dec 2026: the class tables changed (ForeverHardcore.lua): build the views again.
+function ns.ForeverBlockForgetViews()
+	views, swapViews = {}, {}
+end
+
 local function InSpellBook(id)
 	-- Name lookups should only find spells you have; the spellbook check makes sure (AFGELEID that it is needed).
 	if C_SpellBook and C_SpellBook.FindSpellBookSlotForSpell then
@@ -2151,6 +2156,7 @@ function ns.ForeverBlockUnlisted()
 	end
 	add(cls.toBlockD)
 	add(cls.listed)
+	add(ns.ForeverHardcoreOffList and ns.ForeverHardcoreOffList()) -- 30 Dec 2026: left off on purpose on Hardcore
 	-- 7 Nov 2026: the spellbook gives names in the CLIENT's language; the table's are English. Compare by id too, or a
 	-- German player would see every spell as "not in MH's list".
 	local listedIds = {}

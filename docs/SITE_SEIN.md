@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 30 dec 2026 — Hardcore, stap 1 (Paladin en het venster na je dood)
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Op een Hardcore-server geeft MH de Paladin geen toets voor Divine Intervention en Redemption, en het venster na je dood komt niet. Op gewone servers verandert niets. (Nog niet getest door Rob.)
+- Knoplabels:     geen nieuwe; FDEATH_SW_DESC_HC (alleen op Hardcore)
+- Commando's:     geen voor spelers
+- Spel:           Forever
+
 ## 30 dec 2026 — Druid en Rogue: kleine aanvullingen in de uitleg
 - Tag + commit:   geen tag
 - Status:         alleen op main

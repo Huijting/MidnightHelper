@@ -2795,6 +2795,12 @@ local function DeathUpdate(force, testMap)
 		return
 	end
 	local dead = UnitIsDeadOrGhost and UnitIsDeadOrGhost("player")
+	-- 30 Dec 2026: on a Hardcore realm death is final, so no run back, no Spirit Healer advice and no arrow.
+	if (dead or force) and ns.IsHardcore and ns.IsHardcore() then
+		dpWhy = "Hardcore: death is final there, no run back, so no window"
+		SelfHide(dp)
+		return
+	end
 	if not dead and not force then
 		dpWhy = "alive"
 		dpDismissed = false
@@ -2913,6 +2919,9 @@ function ns.ForeverGhostSlash(arg)
 	local a = (arg or ""):lower()
 	if a == "test" then
 		DeathUpdate(true)
+		if ns.IsHardcore and ns.IsHardcore() then
+			print("|cffffcc00Midnight Helper:|r after-death window: " .. dpWhy)
+		end
 		return
 	end
 	-- Idea 3: /mh ghost test <key> (rfc, dm, sm_gy, ony, ...) = the entrance window for that place, as if you died there.

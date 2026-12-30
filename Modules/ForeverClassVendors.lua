@@ -232,7 +232,7 @@ local function Needs()
 	for _, g in ipairs((ns.FOREVER_CLASS_REAGENTS or {})[token or ""] or {}) do
 		local pick
 		for _, row in ipairs(g) do
-			if Knows(row[1]) then
+			if Knows(row[1]) and not (ns.ForeverHardcoreOff and ns.ForeverHardcoreOff(row[1])) then
 				pick = row
 				if g.mode ~= "rank" then
 					break

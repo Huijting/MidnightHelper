@@ -106,6 +106,8 @@ for k, v in pairs({
 	-- 331 Ola de sanación, 8004 Ola de sanación inferior, 1064 Sanación en cadena, 16188/17116 Presteza de la Naturaleza,
 	-- 36936 Regreso totémico, 437009 Llamado totémico, 408521 Mareas Vivas, 5185 Toque de sanación, 8936 Recrecimiento,
 	-- item 22444 Vid pútrida; and "calabozo". Same texts as the esES lines in Translations2026.lua otherwise.
+	-- 30 Dec 2026: Hardcore = Extremo on this client (GlobalStrings 1.60.1.71619).
+	FDEATH_SW_DESC_HC = "Desactivado en el modo Extremo: allí la muerte es definitiva, así que no hay camino de vuelta ni ventana.",
 	FMAC_C_SHAMAN_HEALWAVE = "Ola de sanación sobre el aliado bajo tu ratón; si no, tu objetivo aliado; si no, tú; Shift = Ola de sanación inferior (desde el nivel 20).",
 	FMAC_C_SHAMAN_TOTEMS = "Coloca los tótems de tu barra de tótems; Shift = Regreso totémico (recogerlos), Ctrl = Llamado totémico (traerlos hacia ti, desde el nivel 22).",
 	FMAC_S_SHAMAN_SWIFTWAVE = "Presteza de la Naturaleza y luego una Ola de sanación instantánea bajo tu ratón; si no, tu objetivo; si no, tú; Shift = Sanación en cadena (desde el nivel 40).",

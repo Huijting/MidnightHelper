@@ -1438,6 +1438,31 @@ def people_in_strings(text: str):
     return out
 
 
+def check_hardcore_texts(root: str):
+    """[38] Every "find" piece in ForeverHardcoreTexts.lua must stand exactly once in that language's text file.
+    @return problems, pairs judged, control_ok (30 Dec 2026)"""
+    src = open(os.path.join(root, "Modules", "ForeverHardcoreTexts.lua"), encoding="utf-8").read().replace("\r\n", "\n")
+    bad, judged, langs = [], 0, 0
+    counts = {}
+    for m in re.finditer(r"^\t(\w{4}) = \{\n(.*?)^\t\},$", src, re.M | re.S):
+        code, body = m.group(1), m.group(2)
+        rel = "Modules/ForeverHowToPlay.lua" if code == "enUS" else f"Locales/ForeverHowToPlay_{code}.lua"
+        text = open(os.path.join(root, rel), encoding="utf-8").read()
+        pairs = re.findall(r'^\t\t\{ "([^"\n]+)",\n\t\t\t"([^"\n]+)" \},$', body, re.M)
+        langs += 1
+        counts[code] = len(pairs)
+        judged += len(pairs)
+        if len(pairs) != body.count("\t\t{ "):
+            bad.append(f"{code}: a line this check cannot read")
+        for i, (find, _) in enumerate(pairs, 1):
+            n = text.count(find)
+            if n != 1:
+                bad.append(f"{code} {i}: {n}x in {rel}: {find[:70]!r}")
+    if len(set(counts.values())) > 1:
+        bad.append(f"not the same number of lines per language: {counts}")
+    return bad, judged, langs == 8 and judged >= 40
+
+
 def check_people_names(root: str):
     """@return hits [(rel, line, name, string)], control_ok, files"""
     ctl = people_in_strings('-- Rob, "Rob"\nx = "a (Rob, live)" --[[ "Cisca" ]]\ny = "rob the Robot"\nz = [[by Cisca]]')
@@ -1877,7 +1902,8 @@ def main() -> int:
     # swaps it in for <KEY> on a 12.1.7+ client (k .. "_1217"). It is live exactly when its
     # base key is. Without this the patch-day texts were listed as dead.
     def _patch_variant_live(k):
-        return k.endswith("_1217") and k[:-len("_1217")] in mentioned
+        # 30 Dec 2026: the same for `<KEY>_HC` (a Hardcore realm, ns._hcOn).
+        return any(k.endswith(s) and k[:-len(s)] in mentioned for s in ("_1217", "_HC"))
     unreachable = sorted(k for k in enus
                          if k not in mentioned
                          and not _patch_variant_live(k)
@@ -2321,6 +2347,18 @@ def main() -> int:
     except Exception as exc:  # noqa: BLE001
         print(f"\n[37] Names in strings: NOT CHECKED — {type(exc).__name__}: {exc}")
         soft += 1
+
+    # [38] The Hardcore versions of the class texts still fit those texts (30 Dec 2026). HARD.
+    try:
+        hb, hb_n, hb_ok = check_hardcore_texts(root)
+        print(f"\n[38] Hardcore text swaps that no longer fit the class texts: {len(hb)}  "
+              f"({hb_n} swaps judged; control {'OK' if hb_ok else 'FAILED'})")
+        for line in hb[:40]:
+            print(f"     HARD  {line}")
+        hard += len(hb) + (0 if hb_ok else 1)
+    except Exception as exc:  # noqa: BLE001
+        print(f"\n[38] Hardcore texts: NOT CHECKED — {type(exc).__name__}: {exc}")
+        hard += 1
 
     print("=" * 70)
     print(f"HARD issues: {hard}   SOFT notes: {soft}")

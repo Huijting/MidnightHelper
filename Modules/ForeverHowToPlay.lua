@@ -1795,6 +1795,14 @@ local function LevelEnglish(text)
 	return enOf[liveSrc[text] or text]
 end
 
+--- 30 Dec 2026: the texts or keys changed (ForeverHardcore.lua): forget what was worked out from the old ones.
+function ns.ForeverHowToForget()
+	enOf, enOfLoc = nil, nil
+	for k in pairs(keyMapCache) do
+		keyMapCache[k] = nil
+	end
+end
+
 local function StartsWithAny(s, list)
 	for _, w in ipairs(list or {}) do
 		if s:sub(1, #w) == w then

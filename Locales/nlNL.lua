@@ -4981,6 +4981,7 @@ ns._mhLocales.nlNL = {
 	FDEATH_ARROW_ENTRANCE = "Pijl naar de ingang",
 	FDEATH_ENTRANCE = "Ingang: %s",
 	FDEATH_SW = "Venster als je dood bent",
+	FDEATH_SW_DESC_HC = "Uit op Hardcore: dood is daar definitief, dus er is geen weg terug en geen venster.",
 	FDEATH_SW_DESC = "Hoe ver je lijk is en hoe lang het lopen als geest duurt, wat de Spirit Healer op jouw level kost, en een pijl naar je lijk.",
 	FCARD_TITLE = "Welke klik healt wat",
 	FCARD_SUB_FMT = "Op je DandersFrames-groepsframes · %s · houd Alt, Ctrl of Shift vast en die laag licht op",
