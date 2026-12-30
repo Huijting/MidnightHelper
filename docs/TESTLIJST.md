@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 30 dec (kaart "Voor Season 3 begint") — MIDNIGHT, na `/reload`, geen haast
+- [ ] Open This Week op een character van het hoogste level. Onder "Your week" staat "Before Season 3 starts (… open)". Er staat een vinkje bij wat je al hebt.
+- [ ] Kloppen de vinkjes met wat jij hebt?
+- [ ] Klik op een regel. Het achievement-venster van het spel gaat open bij dat achievement.
+- [ ] Klik op de knop onderaan de kaart ("Got it — hide"). De kaart is weg. Typ `/mh season show`: hij is terug.
+- [ ] Is de lijst te lang, of zo goed?
+
 ## 30 dec (Hardcore stap 3: Self-Found) — FOREVER, na dezelfde herstart als stap 1, geen haast
 Self-Found is een keuze bij het maken van een character: niet ruilen, geen post van spelers, geen auction house.
 - [ ] Typ `/mh hardcore`. Er staat een regel bij: "Self-Found: no, nothing changed for that".

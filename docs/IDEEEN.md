@@ -138,6 +138,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - **Heeft MH al:** de drie nieuwe Forever-dungeons (Alcaz Prison, Blackmaw Hold, Shaper's Terrace), reputaties, class quests, hunter-pets, beroepen,
   The Coreway Advance, War of Light and Shadow, Lorewalking.
 
+### Kaart "Voor Seizoen 3 begint": wat na Season 2 weg is (Midnight; Sparring 30-12, 30 dec) — GEBOUWD 30 dec · wacht op Robs test
+- Rob zegt: *"Ga je gaan in beide gevallen?"* (30 dec, via Sparring 30-12; gelezen als "ga je gang").
+- Kaart op This Week met een vinkje bij wat je al hebt. Weg te klikken, geen pop-up, geen aftelklok (Blizzard gaf geen einddatum). Test: TESTLIJST "30 dec (kaart "Voor Season 3 begint")".
+- Spel: M · Voor wie: N+V (AFGELEID), alleen op het hoogste level · Werk: klein.
+
 ### Forever Hardcore, live op 5 februari 2027 om 00:00 onze tijd: wat moet MH daar anders doen? (Forever; bouwchat, 25 dec, uit de PTR-wachter van 17 dec) — STAP 1, 2 en 3 GEBOUWD 30 dec · wacht op Robs test
 - Rob zegt: *"Ga je gaan in beide gevallen?"* (30 dec, via Sparring 30-12; gelezen als "ga je gang"). Stap 1 = herkennen, Paladin, venster na je dood. Stap 2 = alles wat iemand terugbrengt, en oude toetsen van MH opruimen. Stap 3 = Self-Found: geen auction house, post of ruilen in de teksten. Test: TESTLIJST "30 dec (Hardcore stap 1)", "(Hardcore stap 2)" en "(Hardcore stap 3: Self-Found)".
 - Dood is daar voorgoed. GEMETEN: MH kent Hardcore niet. Wat daar dan niet klopt: het doodscherm met "run back to your corpse" en de Spirit Healer

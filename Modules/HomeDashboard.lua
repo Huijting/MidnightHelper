@@ -762,6 +762,44 @@ local function BuildLayout()
 		end
 	end
 
+	------------------------------------------------------------------ Before Season 3 starts (30 Dec 2026)
+	-- After the week's own work: nothing on it has a date (Blizzard gave none). Folds, and can be hidden for good.
+	-- Which rows and why: SeasonTransition.lua GetSeason3Card, /mh season.
+	if ns.GetSeason3Card then
+		local ok3, s3 = pcall(ns.GetSeason3Card)
+		if ok3 and s3.show then
+			local function achRow(rows, r)
+				local text = r.name
+				if type(r.reward) == "string" and r.reward ~= "" then
+					text = text .. " - " .. r.reward
+				end
+				line(rows, (r.done and (ICON_DONE .. " ") or "- ") .. text, r.done and COLOR_GOOD or COLOR_SOFT, function()
+					if ns.OpenAchievementWindow then
+						ns.OpenAchievementWindow(r.id)
+					end
+				end)
+			end
+			addFull(function(rows)
+				header(rows, ns:L("S3CARD_HEADER_FMT"):format(s3.open), "season3")
+				line(rows, ns:L("S3CARD_INTRO"), COLOR_DIM)
+				for _, r in ipairs(s3.gone) do
+					achRow(rows, r)
+				end
+				if #s3.rare > 0 then
+					line(rows, ns:L("S3CARD_RARE"), COLOR_DIM)
+					for _, r in ipairs(s3.rare) do
+						achRow(rows, r)
+					end
+				end
+				line(rows, ns:L("S3CARD_PREY"), COLOR_DIM)
+				if not solo then
+					line(rows, ns:L("S3CARD_TELEPORT"), COLOR_DIM)
+				end
+				rows[#rows + 1] = { button = true, text = ns:L("ST_DISMISS"), onClick = ns.DismissSeason3Card }
+			end)
+		end
+	end
+
 	-- Solo: the delve block comes right after "Your week". Its builder is defined further down, so keep the slot now
 	-- and fill it there.
 	local choresSlot

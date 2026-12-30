@@ -1,5 +1,19 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 dec (Bouwchat 30-12) — kaart "Voor Season 3 begint" GEBOUWD (Midnight, NA 6.2.0, alleen op main)
+- Kaart op This Week, na "Your week". Laat zien wat na Season 2 weg is, met een vinkje bij wat je hebt. Inklapbaar en weg te klikken, geen pop-up. Geen go voor een release.
+- Bron: Blizzard, nieuws 24315651. Er staat GEEN einddatum in, dus geen aftelklok. Niet zelf invullen.
+- Code: `ns.SEASON3_CARD` (SeasonTransitionData.lua), `ns.GetSeason3Card` (SeasonTransition.lua), blok in HomeDashboard.lua. Teksten `S3CARD_*`.
+- Alle achievement-nummers GEMETEN in de client (Achievement DB2, 12.1.7.71586). Naam en beloning komen in het spel uit de client zelf, dus in de taal van de speler.
+- Een reeks (Mythic+ rating, raid, PvP-rang, Mist) is één regel: de volgende stap die je nog niet hebt.
+- Solo-stand: geen Mythic+, raid, PvP en geen teleport-regel. Alleen op het hoogste level.
+- Stopt vanzelf: client 12.2 of hoger, of delve-seizoen hoger dan 2. AFGELEID: dat het delve-nummer precies bij de seizoenswissel omgaat, heeft niemand gezien.
+- Bewust weggelaten: titels voor de top-procenten, Serpent Scion (62872), "Sssensational!" (het artikel is daar niet duidelijk), 63334 en 64039 (al voorbij).
+- GEMETEN offline met de echte Home-code en een nagemaakte client: verschijnt, blijft weg bij te laag level, weggeklikt, alles af, volgende patch, delve-seizoen 3; teksten in 9 talen. NIET gezien in het spel. Vertalingen van ons.
+- Diagnose: `/mh season` (onderaan); terughalen: `/mh season show`.
+- Gezien, niet aangepast: de oude kaart "Get ready for Season 2" kan nog verschijnen terwijl Season 2 al maanden loopt. Voorstel: die kaart weghalen; keuze voor Rob.
+- Hierna: de uitleg over raidbuit (Forever), eerst ronde A en B.
+
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — Hardcore stap 3 GEBOUWD: Self-Found (Forever, NA 6.2.0, alleen op main)
 - Hiermee zijn de drie stappen van Hardcore gebouwd. Geen go voor een release.
 - Wat Self-Found is, GEMETEN in de teksten van de client (SELF_FOUND_TOOLTIP_INFO, 1.60.1.71619): niet ruilen met spelers, geen post van of naar spelers, geen auction house; de guild bank is ook dicht. Je kiest het bij het maken van je character en kunt het later alleen uitzetten.
@@ -9,7 +23,6 @@
 - Bewust gelijk gebleven: de kaart over de brievenbus (post van NPC's is onbekend), de zoeker naar het auction house (het gebouw staat er; de regel eronder zegt dat jij het niet kunt gebruiken).
 - GEMETEN offline (Rogue, Druid, Paladin x 8 talen): zonder Self-Found zijn alle teksten gelijk aan zonder de Hardcore-bestanden; mét Self-Found blijven de toetsen gelijk en staat er in de nagelopen teksten geen auction house meer als bron. Syntax goed, drift 0, class_check 0/0. NIET gezien in het spel. Vertalingen van ons; de naam per taal is gemeten.
 - Diagnose: `/mh hardcore`; nadoen tot `/reload`: `/mh hardcore test self`.
-- Hierna: de kaart "Voor Seizoen 3 begint" (Midnight), dan de uitleg over raidbuit (Forever).
 
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — Hardcore stap 2 GEBOUWD: terugkomen uit de dood + oude toetsen opruimen (Forever, NA 6.2.0, alleen op main)
 - Vier besluiten van Sparring 30-12 (geen uitspraken van Rob): geen venster na je dood; de Hearthstone-regel bij de Paladin; "Train all" meenemen; Gift of the Wild weglaten. Geen go voor een release.

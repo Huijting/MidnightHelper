@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 30 dec 2026 — kaart "Before Season 3 starts"
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Op This Week staat een kaart met wat je alleen in Season 2 kunt halen, met een vinkje bij wat je al hebt. Klik op een regel om het achievement te openen. Je kunt de kaart verbergen. (Nog niet getest door Rob.)
+- Knoplabels:     Got it — hide
+- Commando's:     /mh season show
+- Spel:           Midnight
+
 ## 30 dec 2026 — Hardcore, stap 3 (Self-Found)
 - Tag + commit:   geen tag
 - Status:         alleen op main

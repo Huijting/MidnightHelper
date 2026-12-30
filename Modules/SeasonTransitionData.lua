@@ -229,6 +229,40 @@ ns.SEASON_TRANSITION = {
 }
 
 --------------------------------------------------------------------------------
+-- "Before Season 3 starts" (30 Dec 2026; Rob via Sparring 30-12: "ga je gang in beide gevallen").
+-- Source: Blizzard, "Complete Your WoW: Midnight Season 2 Tasks Before Time Runs Out" (news 24315651). It names what
+-- goes away when Season 2 ends and gives NO end date, so there is no countdown here and none may be added on a guess.
+--
+-- Every id is MEASURED in the client's own Achievement table (DB2, 12.1.7.71586); each description says "during
+-- Midnight Season 2" or "before Midnight: Season 2 ends". Names and rewards are read from the client at runtime.
+--   ids   = a ladder, lowest first: one row, the next step you do not have (all done = the last one, ticked)
+--   group = hidden in solo mode (Mythic+, raid, PvP)
+--   rare  = the achievement goes, the reward stays as a low drop chance from nemesis bosses (same article)
+-- Left out on purpose: top-percent titles (nobody can plan those), 62872 Serpent Scion and "Sssensational!" (the
+-- article does not say cleanly what is lost), 63334/64039 (already gone).
+--------------------------------------------------------------------------------
+ns.SEASON3_CARD = {
+	untilInterface = 120200, -- the next season's patch: from here on the card is silent
+	delveSeason = 2, -- C_DelvesUI.GetCurrentDelvesSeasonNumber(), measured 2 on 19 Aug 2026; higher = Season 2 is over
+	rows = {
+		{ key = "ksm", group = true, ids = { 62447, 62448, 62449, 63690 } }, -- Mythic+ rating 2000 / 2500 / 3000 / 3600
+		{ key = "ksc", group = true, ids = { 62446 } }, -- rating 1500, a title of its own
+		{ key = "raid", group = true, ids = { 63650, 63651 } }, -- Ahead of the Curve / Cutting Edge: Ula'tek
+		{ key = "pvp", group = true, ids = { 62926, 62951, 62927, 62952, 62928, 62911, 62929, 62931 } }, -- Combatant I .. Elite
+		{ key = "delve11", ids = { 62897 } },
+		{ key = "delvepoison", ids = { 63332 } },
+		{ key = "delvesolo", ids = { 64118 } },
+		{ key = "delvejourney", ids = { 63433 } },
+		{ key = "prey", ids = { 63611 } },
+		{ key = "catalyst", ids = { 62871 } },
+		{ key = "mist", ids = { 62410, 62411, 62412, 62414, 62416 } }, -- 62413 does not exist
+		{ key = "nemesis", rare = true, ids = { 63326 } },
+		{ key = "soloazta", rare = true, ids = { 63333 } },
+		{ key = "solokindo", rare = true, ids = { 63715 } },
+	},
+}
+
+--------------------------------------------------------------------------------
 -- Shared Season 2 state. Lives HERE, in the data file, because the gates that use
 -- it (DungeonRosterData, RaidCoachData, MythicPlusData, TideboundGrottoCoach) run
 -- at LOAD time and load before the SeasonTransition UI module — so this file is

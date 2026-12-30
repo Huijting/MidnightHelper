@@ -9894,6 +9894,11 @@ ns._mhLocales.nlNL = {
 	ST_PREP_ISLE = "Ontgrendel Coiled Isle",
 	ST_PREP_DELVELINE = "Start de Season 2-delve-questlijn (Valeera, Delver's Hub)",
 	ST_PREP_ALTS = "Level & gear je alts",
+	S3CARD_HEADER_FMT = "Voor Season 3 begint (%d open)",
+	S3CARD_INTRO = "Deze kun je alleen halen zolang Season 2 loopt. Blizzard heeft geen einddatum gegeven. Klik op een regel om te zien wat je ervoor moet doen.",
+	S3CARD_RARE = "Na de season zijn deze achievements weg. De beloning blijft, als kleine kans bij Nemesis-bazen:",
+	S3CARD_PREY = "Prey: de beloningen van de Preyhunter's Journey verdwijnen niet. Na de season verhuizen ze naar Astalor's Sanctum in Silvermoon.",
+	S3CARD_TELEPORT = "Dungeon-teleports: speel een dungeon van Season 2 op Mythic+ 10 of hoger binnen de tijd uit, dan krijg je de teleport. Na de season kan dat pas weer als die dungeon in een latere season terugkomt.",
 	ST_DISMISS = "Begrepen — verbergen",
 
 	-- Loot upgrade tips (tooltip)

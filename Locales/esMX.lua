@@ -497,6 +497,8 @@ for k, v in pairs({
 	HOME_SECTION_RITUAL = "Sitios de ritual",
 	HOME_SECTION_VAULT = "Gran bóveda",
 	HOME_SECTION_VAULTS = "Nuevo: las Bóvedas de Atal'Utek",
+	S3CARD_PREY = "Presa: las recompensas del Viaje de Cazapresa no desaparecen. Después de la temporada estarán en el Sagrario de Astalor, en Ciudad de Lunargenta.",
+	S3CARD_TELEPORT = "Teletransportes de calabozo: completa un calabozo de la temporada 2 en Mítico+ 10 o más, dentro del tiempo, para conseguir su teletransporte. Después de la temporada solo podrás si ese calabozo vuelve en otra temporada.",
 	HOME_SOLO_HIDDEN_NOTE = "Modo solitario: Mítico+, las bandas, el jefe de mundo, los buffs de grupo y la misión semanal de calabozo están ocultos en este plan. Desactívalo con la línea de hasta arriba.",
 	HOME_SOLO_TOGGLE_OFF = "¿Juegas sobre todo en solitario? Haz clic aquí: los abismos van primero y el contenido de grupo se oculta.",
 	HOME_SOLO_TOGGLE_ON = "El modo solitario está activado: abismos primero, contenido de grupo oculto. Haz clic para desactivarlo.",

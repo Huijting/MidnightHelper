@@ -85,6 +85,7 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"partytarget", "partytest", "howtoplay", "playcards", "playkeys", "poison", "poisons", "portal", "portals", "potionkeys", "prey",
 	"profadvice", "profguide", "profids", "profweekly", "ptr", "questdiff", "questgate", "questscan", "range", "smcicons", "bossdiff",
 	"zonegate", "travelwhy", "travel", "questsnap",
+	"season show", -- 30 Dec 2026: test of the "Before Season 3 starts" card (SeasonTransition.lua)
 	"rarecapture", "rarehint", "rarequests", "rarescan", "raretest", "readyall",
 	"craft", "readyboard", "readycheck", "readytest", "readytoggle", "resetdebug", "ritualspy",
 	"roleset", "route", "sba", "simc", "setline", "shards", "shardtest", "shots", "showdown",

@@ -11254,6 +11254,12 @@ ns._mhLocales.enUS = {
 	ST_PREP_ISLE = "Unlock the Coiled Isle",
 	ST_PREP_DELVELINE = "Start the Season 2 delve questline (Valeera, Delver's Hub)",
 	ST_PREP_ALTS = "Level & gear your alts",
+	-- 30 Dec 2026: the "Before Season 3 starts" card (SeasonTransition.lua GetSeason3Card).
+	S3CARD_HEADER_FMT = "Before Season 3 starts (%d open)",
+	S3CARD_INTRO = "You can only earn these while Season 2 runs. Blizzard has not given an end date. Click a line to see what it asks.",
+	S3CARD_RARE = "After the season these achievements are gone. The reward stays, as a small chance from Nemesis bosses:",
+	S3CARD_PREY = "Prey: the rewards of the Preyhunter's Journey do not go away. After the season they move to Astalor's Sanctum in Silvermoon.",
+	S3CARD_TELEPORT = "Dungeon teleports: finish a Season 2 dungeon on Mythic+ 10 or higher, in time, to get its teleport. After the season that only works again if the dungeon returns in a later season.",
 	ST_DISMISS = "Got it — hide",
 
 	-- Loot upgrade tips (tooltip)

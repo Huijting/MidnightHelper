@@ -318,6 +318,122 @@ function ns.GetSeasonTransitionSteps()
 	return steps
 end
 
+-- ---------------------------------------------------------------- "Before Season 3 starts" (30 Dec 2026)
+-- What goes away when Season 2 ends (ns.SEASON3_CARD), as a card on This Week that you can click away. It never pops up.
+local s3Forced = false -- /mh season show, until the next reload or the hide button
+
+--- Is this card's season still running? @return boolean ok, string reason
+local function season3Gate()
+	local card = ns.SEASON3_CARD
+	if ns.IS_FOREVER or not card then
+		return false, "not this game"
+	end
+	if ClientBuild() >= card.untilInterface then
+		return false, ("client build %d: Season 2 is over"):format(ClientBuild())
+	end
+	if C_DelvesUI and type(C_DelvesUI.GetCurrentDelvesSeasonNumber) == "function" then
+		local ok, n = pcall(C_DelvesUI.GetCurrentDelvesSeasonNumber)
+		if ok and type(n) == "number" and n > card.delveSeason then
+			return false, ("delve season %d: Season 2 is over"):format(n)
+		end
+	end
+	if not (ns.IsSeason2Live and ns.IsSeason2Live()) then
+		return false, "Season 2 is not open"
+	end
+	return true, "Season 2 is running"
+end
+
+--- One row: the next step on its ladder this character does not have. nil when the client knows none of the ids.
+local function season3Row(def)
+	local last
+	for i, id in ipairs(def.ids) do
+		local ok, _, name, _, completed, _, _, _, _, _, _, reward = pcall(GetAchievementInfo, id)
+		if ok and name then
+			local row = { key = def.key, id = id, name = name, reward = reward, done = completed and true or false, step = i, steps = #def.ids }
+			-- A higher step you have counts for everything below it.
+			if row.done or not last or last.done then
+				last = row
+			end
+		end
+	end
+	return last
+end
+
+--- The card and the decision. @return table { show, reason, gone = rows, rare = rows, open = n, solo = bool }
+function ns.GetSeason3Card()
+	local solo = ns.IsHomeSoloMode and ns.IsHomeSoloMode() and true or false
+	local out = { show = false, gone = {}, rare = {}, open = 0, solo = solo }
+	local running, why = season3Gate()
+	out.reason = why
+	if not running then
+		return out
+	end
+	for _, def in ipairs(ns.SEASON3_CARD.rows) do
+		if not (solo and def.group) then
+			local row = season3Row(def)
+			if row then
+				local list = def.rare and out.rare or out.gone
+				list[#list + 1] = row
+				if not row.done then
+					out.open = out.open + 1
+				end
+			end
+		end
+	end
+	if #out.gone + #out.rare == 0 then
+		out.reason = "the client gives no achievement names"
+	elseif s3Forced then
+		out.show, out.reason = true, "shown by /mh season show"
+	elseif sdb().dismissedS3 then
+		out.reason = "hidden by you"
+	elseif IsPlayerAtEffectiveMaxLevel and not IsPlayerAtEffectiveMaxLevel() then
+		out.reason = "not at the highest level yet"
+	elseif out.open == 0 then
+		out.reason = "you have everything on it"
+	else
+		out.show = true
+	end
+	return out
+end
+
+function ns.DismissSeason3Card()
+	s3Forced = false
+	sdb().dismissedS3 = true
+	if ns.RefreshHomePanel then
+		ns.RefreshHomePanel()
+	end
+end
+
+local function printSeason3(prefix)
+	local card = ns.GetSeason3Card()
+	print(("%s \"Before Season 3 starts\" card: %s — %s · %d open%s"):format(prefix,
+		card.show and "|cff44ff44shown|r" or "|cffffcc00not shown|r", card.reason, card.open,
+		card.solo and " · solo mode: no Mythic+, raid or PvP" or ""))
+	for _, def in ipairs(ns.SEASON3_CARD and ns.SEASON3_CARD.rows or {}) do
+		local parts = {}
+		for _, id in ipairs(def.ids) do
+			local status, name = achievStatus(id)
+			parts[#parts + 1] = ("%d %s |cff888888[%s]|r"):format(id,
+				status == "done" and "|cff44ff44done|r" or status == "todo" and "|cffffcc00todo|r" or "|cffff5040unknown|r",
+				name or "no name")
+		end
+		print(("     • %s: %s"):format(def.key, table.concat(parts, ", ")))
+	end
+end
+
+--- /mh season show: bring the card back, also when you hid it, are not at the highest level or have everything.
+function ns.ShowSeason3Card()
+	sdb().dismissedS3 = nil
+	s3Forced = true
+	printSeason3(("|cffffcc00%s|r"):format(L("PRINT_PREFIX")))
+	if ns.SelectTab then
+		ns.SelectTab("home")
+	end
+	if ns.RefreshHomePanel then
+		ns.RefreshHomePanel()
+	end
+end
+
 -- ---------------------------------------------------------------- /mh season diagnostic
 --- When does the gate open for THIS player, in their own region?
 ---
@@ -519,4 +635,6 @@ function ns.PrintSeasonTransitionDiagnostics()
 	report("closing (Season 1)", ns.SEASON_TRANSITION.closing)
 	report("prep (Season 2)", ns.SEASON_TRANSITION.prep)
 	print("   Verify each resolved [name] matches the intended reward before it is trusted.")
+	printSeason3(prefix)
+	print("   |cffffffff/mh season show|r brings that card back on This Week.")
 end

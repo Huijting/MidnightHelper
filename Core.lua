@@ -2651,6 +2651,12 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 
+	-- /mh season show — bring back the "Before Season 3 starts" card (SeasonTransition.lua).
+	if msg == "season show" then
+		if ns.ShowSeason3Card then ns.ShowSeason3Card() end
+		return
+	end
+
 	if msg == "season" then
 		if ns.PrintSeasonTransitionDiagnostics then
 			ns.PrintSeasonTransitionDiagnostics()
