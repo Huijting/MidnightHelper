@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 30 dec (proc-meting) — FOREVER, na een HERSTART van het spel (nieuw bestand), geen haast
+Een proc is een gratis extraatje dat soms vanzelf komt na een klap of een spell. Bij de Druid heet hij Clearcasting: je volgende spell kost dan niets.
+- [ ] Neem de **Druid (level 34)** en typ `/mh proctest on`. Bovenin komt een balkje met zes vakjes. Je kunt het slepen.
+- [ ] Heb je Mark of the Wild of Thorns op jezelf? Dan staat daar een plaatje in het vakje, met de tijd eronder. Blijft dat zo **tijdens een gevecht**, en loopt de tijd door?
+- [ ] Vecht een paar keer. Vult het vakje **Clearcasting** zich af en toe, met aftellende seconden (vanaf 15)?
+- [ ] Zie je op dat moment nog iets anders, van het spel zelf: een plaatje naast je poppetje, een gloed om een knop, of een icoontje van de Cooldown Manager? Een screenshot is genoeg.
+- [ ] Typ daarna `/mh proctest` en doe `/reload`. Dan kan de bouwchat het nalezen. Uitzetten: `/mh proctest off`.
+- [ ] Op de **Mage van level 10** kan ook: daar zie je alleen Frost Armor en Arcane Intellect. Procs heeft hij nog niet, dus die vakjes blijven leeg. Dat is goed.
+
 ## 30 dec (tip "eet iets, meer XP") — FOREVER, na een HERSTART van het spel (nieuw bestand), geen haast
 - [ ] Heb gekookt eten in je tassen waarvan de tooltip "experience gained from kills" noemt, en heb geen Well Fed. Open Do this now, buiten een gevecht. Bij de tips staat "No Well Fed buff right now. Use … from your bags …".
 - [ ] Eet het op en blijf zitten tot je Well Fed hebt. De tip is weg. Ook tijdens het eten staat hij er niet.

@@ -3307,6 +3307,18 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 
+	-- /mh proctest [on | off | clear] — WoW Forever: measure what a proc sign would need (ForeverProcProbe.lua; Rob via
+	-- Sparring 30-12, 30 Dec 2026). Diagnosis only, off by default, writes ns.db.procProbe.
+	local procArg = msg:lower() == "proctest" and "" or msg:lower():match("^proctest%s+(.+)$")
+	if procArg then
+		if ns.ForeverProcProbeSlash then
+			ns.ForeverProcProbeSlash(procArg)
+		else
+			print("|cffffcc00Midnight Helper:|r /mh proctest is for WoW: Forever (a new file: restart the game once).")
+		end
+		return
+	end
+
 	-- /mh partytest [clear] — WoW Forever: measure what a party panel would need (ForeverPartyProbe.lua; Rob, 11 Nov
 	-- 2026: "maak die meting maar"). Diagnosis only, writes ns.db.partyProbe.
 	local partyArg = msg:lower() == "partytest" and "" or msg:lower():match("^partytest%s+(.+)$")

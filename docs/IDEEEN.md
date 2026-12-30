@@ -138,6 +138,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - **Heeft MH al:** de drie nieuwe Forever-dungeons (Alcaz Prison, Blackmaw Hold, Shaper's Terrace), reputaties, class quests, hunter-pets, beroepen,
   The Coreway Advance, War of Light and Shadow, Lorewalking.
 
+### Proc-teken: zien dat je proc klaar is (Forever; Sparring 30-12, 30 dec) — METING GEBOUWD 30 dec · wacht op Robs test en keuze
+- Rob via Sparring 30-12: *"Ja, de twee en daarna één."* Eerst alleen meten, nog niets voor spelers.
+- GEMETEN: Blizzards eigen Cooldown Manager volgt in Forever bij alle 9 classes bijna alle procs, standaard zichtbaar. Zelf iets bouwen zou dat vooral overdoen.
+- Keuzes, na de test: (1) MH bouwt geen eigen teken, maar legt de Cooldown Manager uit en zegt het als hij uit staat; (2) MH toont zelf een groot icoon met de tijd; (3) niets doen. Advies van de bouwchat: 1.
+- Meting: `/mh proctest on` (ForeverProcProbe.lua), standaard uit. Test: TESTLIJST "30 dec (proc-meting)". Uitkomsten: NEXT_SESSION, 30 dec.
+
 ### Tip "eet iets, dan geven kills 5% meer XP" (Forever; Sparring 30-12, 30 dec) — GEBOUWD 30 dec · wacht op Robs test
 - Rob zegt: *"Ja, de twee en daarna één."* (30 dec, via Sparring 30-12).
 - Een rustige regel in Do this now als je passend eten in je tassen hebt en geen etensbuff. Test: TESTLIJST "30 dec (tip "eet iets, meer XP")".
