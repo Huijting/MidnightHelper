@@ -26,30 +26,30 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Do this now: een korte versie, 3 punten in grotere letters (Forever; Rob, 30 dec) — ✅ JA · GEBOUWD 30 dec, in 6.3.0 (klaargezet) · gezien door Rob, lijst met punten nog niet
+### Do this now: een korte versie, 3 punten in grotere letters (Forever; Rob, 30 dec) — ✅ JA · GEBOUWD 30 dec, in 6.3.0 · gezien door Rob, lijst met punten nog niet
 - Rob over de foto's, 30 dec via Sparring: *"Dit ziet er goed uit, netjes zo."*
 - Erbij op 30 dec: "2 quests to turn in" als je dat kunt doen waar je bent. Rob: *"Is dat slim om te wachten, of is dat misschien slim om het wel gelijk te doen?"* Getest, Rob 30 dec via Sparring: *"ja getest en het werkt"*
 - Rob, 30 dec via Sparring: *"De grote was niet bedoeld over de knoppen die we hebben, want die knoppen die we hadden of hebben, zijn eigenlijk best wel goed. De grote ging om het 'Do This Now'-venstertje, want er staat best wel veel informatie op. Ja, ik hou het groot te zetten, maar dat neemt dan heel veel ruimte in beslag op mijn 'Do This Now'-window in Wow."* En op het voorstel van Sparring: *"Ik volg jouw advies even op, jouw voorstel"*
 - Standaard uit, aan met het tandwieltje. De rest staat achter "+ nog N". De volgorde en de grenzen koos MH, niet Rob. Test: TESTLIJST "30 dec (korte versie Do this now)".
 - Spel: F · Voor wie: N+V (AFGELEID).
 
-### Scrollknop: onvertaalde scrolls van de Mage op het grote bufficoon (Forever; Rob, 30 dec) — ✅ JA · GEBOUWD 30 dec, na 6.2.0 · klik getest en goed (Rob, 30 dec via Sparring), randgevallen nog open
+### Scrollknop: onvertaalde scrolls van de Mage op het grote bufficoon (Forever; Rob, 30 dec) — ✅ JA · GEBOUWD 30 dec, in 6.3.0 · klik getest en goed (Rob, 30 dec via Sparring), randgevallen nog open
 - Test, Rob: *"Je hebt net drie scrolls gedaan, de doemier van de knop, en dat werkte allemaal."* (gedicteerd; Sparring leest: "Ik heb net drie scrolls gedaan, door middel van de knop").
 - Rob, 30 dec via Sparring: *"Als mage zijnde heb ik Comprehended Scrolls en die kunnen we translator daarmee. Die scrolls heb ik. Kan een mage ook een knop krijgen waarmee hij ze automatisch kan aanklikken, net zoals food buffs en andere buffs die we hebben?"*
 - Eén klik = één scroll, na je buffs en het eten, met een eigen schakelaar. Standaard aan is advies van Sparring, niet Robs woorden. Niet erbij: de vertaalde scroll als buff gebruiken. Test: TESTLIJST "30 dec (scrollknop)".
 
-### Eetknop: het eten voor extra XP op het grote bufficoon (Forever; Rob, 30 dec) — ✅ JA · GEBOUWD 30 dec, na 6.2.0 · wacht op Robs test
+### Eetknop: het eten voor extra XP op het grote bufficoon (Forever; Rob, 30 dec) — ✅ JA · GEBOUWD 30 dec, in 6.3.0 · wacht op Robs test
 - Rob via Sparring 30-12: *"Ik zie inderdaad dat ik in de to-do list dat kan eten, die Food Buff, maar eigenlijk (en misschien komt het dat ik een heel groot scherm heb) staat dat er best wel klein op. Is het niet handiger om dan een knop te maken met de mogelijkheid om die knop ook uit te schakelen, net zoals we eigenlijk met alle andere dingen doen?"*
 - Op het bestaande icoon voor ontbrekende buffs, als laatste, met een eigen schakelaar. Standaard aan is advies van Sparring, niet Robs woorden. Test: TESTLIJST "30 dec (eetknop)".
 - Zijn opmerking dat Do this now klein is: Shift + muiswiel op het venster maakt het groter; dat staat sinds 30 dec bij het tandwieltje. Daarna kwam de korte versie, zie hierboven.
 - Spel: F · Voor wie: N+V (AFGELEID).
 
-### Your characters: hoeveel procent elk character in zijn level is (Forever; Rob, 29 dec) — ✅ AF · GEBOUWD 30 dec, na 6.2.0 · gezien op Robs screenshot van 30 dec (via Sparring 30-12)
+### Your characters: hoeveel procent elk character in zijn level is (Forever; Rob, 29 dec) — ✅ AF · GEBOUWD 30 dec, in 6.3.0 · gezien op Robs screenshot van 30 dec (via Sparring 30-12)
 - Rob via Sparring 30-12, bij een foto van "Your characters": *"wat voor level ze zijn, maar niet hoeveel procent ze zijn in dat level. Kunnen we dat wel weergeven? Dat is voor morgen."*
 - Achter het level staat nu het percentage, zoals in Midnight: "33 (45%)". Niet op het hoogste level, en niets als MH het nog niet weet. Test: TESTLIJST "30 dec (Your characters: procent in je level)".
 - Spel: F · Voor wie: N+V (AFGELEID).
 
-### Druid: Feral Charge op E heette na een /reload "Feral Charge (Cat)", ook voor Bear (Forever; gezien door Sparring, 29 dec) — GEBOUWD 29 dec, alleen naam en plaatje, na 6.2.0 · wacht op Robs test
+### Druid: Feral Charge op E heette na een /reload "Feral Charge (Cat)", ook voor Bear (Forever; gezien door Sparring, 29 dec) — GEBOUWD 29 dec, alleen naam en plaatje, in 6.3.0 · wacht op Robs test
 - Geen verzoek van Rob. De toets werkte gewoon; Rob: *"ik had het na de reload geprobeerd"*. Aan het casten is niets veranderd. Details: NEXT_SESSION, "29 dec … naam en plaatje van Feral Charge op E".
 
 ### What is what: loopt de tijd van Resurrection Sickness door als je weg bent? (Forever; Rob, 29 dec) — OPEN, regel onbekend, zin INGETROKKEN
@@ -60,37 +60,37 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - De zin "de tijd loopt alleen als je met deze character speelt" is dezelfde dag weer uit MH gehaald, in alle talen (advies van Sparring 29-12, niet Robs woorden). Er komt pas iets terug als we de regel kennen. Geen release heeft de zin gehad.
 - Spel: F · Voor wie: N (AFGELEID).
 
-### Druid: Ravage op je balk en in What to press (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
+### Druid: Ravage op je balk en in What to press (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, in 6.3.0 · wacht op Robs test
 - Rob via Sparring 28-12: *"Die komt niet op mijn balk voor, en die komt ook niet bij 'met wat Press voor'. Ik denk: als ik dit toch gekregen heb, zou je toch bijna denken: het is beter, moet zijn, dan wat ik had."*
 - Toets 3 op de balk: ✅ getest door Rob, 28 dec: *"Ja, op mijn balk ging het allemaal goed."*
 - Daarna: *"Nee, ook bij Order Now bij ons zie ik het niet."* Ravage is nu ook een knop in "Order now", in MH en in Twinmap. ✅ Rob, 28 dec: *"de ravage staat nu overal goed"*.
 - Toets 3 is Ravage in Prowl, anders Shred; een eigen regel in What to press. Test: TESTLIJST "28 dec (Ravage, en het plaatje van de buff-macro)".
 - Spel: F · Voor wie: N+V (AFGELEID).
 
-### Rogue: Garrote als knop na Stealth in "Order now" (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, per richting gemaakt op 30 dec, in 6.3.0 (klaargezet) · wacht op Robs test
+### Rogue: Garrote als knop na Stealth in "Order now" (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, per richting gemaakt op 30 dec, in 6.3.0 · wacht op Robs test
 - Sparring 28-12 vroeg: *"Zal ik Garrote als knop na Stealth laten zetten bij de Rogue?"* Rob: *"ja"*.
 - In alle drie de richtingen, vanaf level 14, ook in Twinmap. Test: TESTLIJST "28 dec (Ravage, en het plaatje van de buff-macro)".
 - Controleronde 30 dec: voor Assassination met een dagger (vanaf 18) en Combat (vanaf 26) noemen de gidsen vaak een andere opener. Rob, 30 dec via Sparring: *"Ik neem  B."* Nu: Ambush, Cheap Shot, en bij Subtlety Garrote. Zie NEXT_SESSION, "30 dec … eerste aanval na Stealth per richting".
 - Spel: F · Voor wie: N+V (AFGELEID).
 
-### MH Smart Buff en MH Smart Bless: geen vraagteken meer (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · ✅ Smart Buff goed (Rob 28 dec), Smart Bless nog niet gezien
+### MH Smart Buff en MH Smart Bless: geen vraagteken meer (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, in 6.3.0 · ✅ Smart Buff goed (Rob 28 dec), Smart Bless nog niet gezien
 - Rob via Sparring 28-12: *"Wat er ook gebeurt, mijn MH Smart Buff blijft een vraagteken geven, ook al pas ik me aan naar het Mark of the Wild-teekentje en netjes opslaan."*
 - De macro krijgt het plaatje van je eigen buff of zegen. Test: TESTLIJST, zelfde sectie.
 - Spel: F · Voor wie: N+V (AFGELEID).
 
-### Trainerpagina: tekst past niet, en de Smart Buff-macro is niet te vinden (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
+### Trainerpagina: tekst past niet, en de Smart Buff-macro is niet te vinden (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, in 6.3.0 · wacht op Robs test
 - Rob via Sparring 28-12, gedicteerd: *"die tekst past er niet in. Eigenlijk is het enige wat in die test hoeft: passief of passive"* en *"Maar welke is het? Want ik zie er niet staan."*
 - Eén of twee woorden in het vakje, de uitleg in de tooltip. MH opent het macrovenster op het tweede tabblad met de macro geselecteerd, en zegt dat in de chat. Test: TESTLIJST "28 dec (trainerpagina en macrovenster)".
 - Spel: F · Voor wie: N+V (AFGELEID).
 
-### MH Smart Buff kiest zelf de goede rank (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · ✅ Robs log past bij de grens (28 dec) · buff-toetsen van het blok ook GEBOUWD, wacht op Robs test
+### MH Smart Buff kiest zelf de goede rank (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, in 6.3.0 · ✅ Robs log past bij de grens (28 dec) · buff-toetsen van het blok ook GEBOUWD, wacht op Robs test
 - Rob via Sparring 28-12: *"Dus ik heb rank 4 nu staan. Valt dat te automatiseren, dat hij automatisch de goede rank geeft, of is dat te veel en te lastig werk?"* Op het voorstel: *"ja graag"*.
 - Mark of the Wild, Power Word: Fortitude en Arcane Intellect: de hoogste rank die op het level van de ander werkt, muis eerst, dan doelwit. Test: TESTLIJST "28 dec (Smart Buff kiest zelf de rank)".
 - 28 dec, daarna: bij "too low" onthoudt MH dat tot de volgende `/reload` en kiest een lagere rank, dus de tweede druk werkt. Voorstel van Sparring 28-12, niet Robs woorden. Gebouwd, wacht op zijn test.
 - 28 dec, 's avonds: ook op de buff-toetsen van het blok, met mouseover aan (Druid Shift-X en Shift-Z; Priest en Mage Shift-X in de oude indeling). Advies van Sparring 28-12, niet Robs woorden. Niet voor de groepsversies, zoals Gift of the Wild.
 - Spel: F · Voor wie: N+V (AFGELEID).
 
-### Hulp bij loot rolls (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
+### Hulp bij loot rolls (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, in 6.3.0 · wacht op Robs test
 - Het idee zoals Rob het koos, via Sparring 28-12: *"Hulp bij loot rolls. Bij het dobbelvenster staat dan 'beter dan wat je draagt' of 'niet voor jouw class'. MH kan spullen al vergelijken, dus
   dit lijkt me kleiner werk."* Rob: *"alleen 2"*.
 - Een korte regel naast elk dobbelvenster, hetzelfde oordeel als de tooltip. Kan MH het niet beoordelen, dan zegt het dat. MH dobbelt nooit zelf. Standaard aan (advies van Sparring),

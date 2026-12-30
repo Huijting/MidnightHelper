@@ -1,12 +1,15 @@
 # Midnight Helper — waar we staan
 
-## ▶▶▶ 30 dec (Bouwchat 30-12) — RELEASE 6.3.0 KLAARGEZET, GEEN TAG (allebei de spellen)
-- Rob, 30 dec via Sparring, letterlijk: *"Maak de release sowieso maar klaar. Ik vertrouw erop dat dit allemaal goed gaat. Dat eat-knop hebben we al eerder geprobeerd, want we hebben het al eerder gehad. Dat werkt er samen ook goed met de scrolls voor de mages, dus dat gaat goed. De nieuwe mage-text moet natuurlijk nog die controle krijgen, en voor drie volg je advies. Ik neem  B."* Dat is klaarmaken. De go voor de tag vraagt Sparring apart.
+## ▶▶▶ 30 dec (Bouwchat 30-12) — RELEASE 6.3.0 (tag v6.3.0, allebei de spellen)
+- Robs go, via Sparring 30-12, letterlijk: *"go"* (vraag: "Mag de Bouwchat Midnight Helper 6.3.0 nu uitbrengen voor alle spelers, van Midnight en van Forever?"). Tag op adc6f4a, 22:25.
+- **Staat op CurseForge en Wago, GEMETEN 30 dec** (CF-API 22:36; Wago-pagina `addons.wago.io/addons/midnighthelper/versions`): Midnight id 10750242 (12.0.7-12.1.7), Forever id 10750275 (1.60.1), allebei releaseType 1 en status 4. Actie-run 52843158008 groen, GitHub-release heeft beide zips. CurseForge toonde ze pas ongeveer 6 tot 8 minuten na de upload.
+- Rob, 30 dec via Sparring, letterlijk: *"Maak de release sowieso maar klaar. Ik vertrouw erop dat dit allemaal goed gaat. Dat eat-knop hebben we al eerder geprobeerd, want we hebben het al eerder gehad. Dat werkt er samen ook goed met de scrolls voor de mages, dus dat gaat goed. De nieuwe mage-text moet natuurlijk nog die controle krijgen, en voor drie volg je advies. Ik neem  B."* Dat was klaarmaken.
 - Klaar: versie 6.3.0 in beide tocs, `CHANGELOG_630_1` t/m `_11`, `RELEASE_NOTES.md` = `docs/CURSEFORGE_6.3.0.md`, `CHANGELOG.md`, `CURSEFORGE_DESCRIPTION.md` (Rob plakt die na de release).
-- Nog te doen vóór de tag: Robs go, zijn `/reload` in Forever, dan `run build_gather_seed` en daarna met `--write`. Bij de tag: SITE_SEIN op "getagd".
+- Vóór de tag gedaan: `/reload` in Forever (Rob: *"gedaan"*), gather-seed 196 plekken op 12 kaarten (21 regels erbij). OPEN: Rob plakt `CURSEFORGE_DESCRIPTION.md` op de CurseForge-pagina.
+- **class_check gaf één keer 4 valse FOUT** (Warrior-scherm met Druid-toetsen). GEMETEN: `dump()` schreef altijd naar hetzelfde bestand (`class_check_dump.txt`); start een tweede controle terwijl de eerste nog schrijft, dan krijg je precies zulke gemengde schermen (nagebootst). Alleen: 12 van de 12 keer 0/0. Wie de tweede controle startte is niet gemeten. HERSTELD na de tag: elke run heeft een eigen bestand (met `--keep` nog de vaste naam). `panel_dump.py` schrijft nog wel naar een vaste naam: niet twee keer tegelijk draaien.
 - Nieuwe bestanden sinds 6.2.0, dus een herstart in beide spellen. De proc-meting zit erin maar staat uit en staat niet in de notities.
 - **Controleronde Mage + Rogue (Opus, 30 dec): 0 fout, 2 twijfels.** Spellnamen in alle clienttalen nagemeten in DB2 71619.
-  - Twijfel 1, KEUZE voor Rob (via Sparring), niets veranderd: Subtlety opent bij ons met Garrote. Method (14 nov) en Icy Veins (alleen een zoekfragment) zeggen met een dagger altijd Ambush; Warcraft Tavern heeft voor allebei een build. Onze tekst past bij de Garrote-build.
+  - Twijfel 1, besluit van Sparring (geen uitspraak van Rob): zo laten. Subtlety opent bij ons met Garrote. Method (14 nov) en Icy Veins (alleen een zoekfragment) zeggen met een dagger altijd Ambush; Warcraft Tavern heeft voor allebei een build. Onze tekst past bij de Garrote-build.
   - Twijfel 2: of 1 punt in Dirty Deeds al genoeg is om Garrote van voren te doen, staat nergens. Onze tekst zegt 2 punten, dat is de veilige kant.
   - Het advies Arcane Missiles op 8-13 is AFGELEID uit gemeten cijfers (27-28 schade per seconde tegen 16,8 voor Frostbolt); geen gids noemt het, geen gids zegt dat het fout is.
 - **Controleronde Hardcore (Opus, 30 dec; bron: Blizzards Hardcore-bericht, nr. 24319210): 5 fouten of gaten, allemaal hersteld in alle talen.**
@@ -29,7 +32,7 @@
 - Code: `ORDER_OPENER.ROGUE` en `ORDER_EXTRA.ROGUE.situ` (`opener`, `notOpener`, `dagger`) in ForeverHowToPlay.lua. Er staat altijd maar één opener in de rij.
 - GEMETEN offline: 360 schermen met en 360 zonder dagger, beide toetsenblokken, 0 fouten. NIET gezien in het spel. Vertalingen van ons.
 
-## ▶▶▶ 30 dec (Bouwchat 30-12) — korte versie van Do this now GEBOUWD (Forever, NA 6.2.0, alleen op main)
+## ▶▶▶ 30 dec (Bouwchat 30-12) — korte versie van Do this now GEBOUWD (Forever, zit in 6.3.0)
 - Rob, 30 dec via Sparring: *"De grote was niet bedoeld over de knoppen die we hebben, want die knoppen die we hadden of hebben, zijn eigenlijk best wel goed. De grote ging om het 'Do This Now'-venstertje, want er staat best wel veel informatie op. Ja, ik hou het groot te zetten, maar dat neemt dan heel veel ruimte in beslag op mijn 'Do This Now'-window in Wow."* En op het voorstel: *"Ik volg jouw advies even op, jouw voorstel"* Opdracht: `C:/Users/RobHu/Tools/verhuizing/opdracht-donow-korte-stand-3012.md`.
 - Staat standaard UIT. Aan: tandwieltje op het venster ("Korte versie"), Settings, Quiet helpers in het overzicht, of `/mh donow short on`. Alleen bestaande bestanden: `/reload` is genoeg.
 - Ingeklapt: de 3 belangrijkste punten in een paar woorden met een icoon, in grotere letters. Muis erop = de hele zin. Klik = wat de knop van dat punt doet; een punt zonder knop licht niet op. "+ nog N" klapt alles open, "Minder tonen" klapt weer in. Upgrades met [Wear it] staan er altijd boven en tellen niet mee.
@@ -40,7 +43,7 @@
 - GEMETEN offline met de echte code en een nagemaakte client: 85 controles in 7 talen, de 92 van de scrollknop opnieuw, en de quest-keuze voor Warlock en Paladin van beide facties. NIET gezien in het spel: letters, hoogte, iconen. Vertalingen van ons (Italiaans toont Engels). Geen go voor een release.
 - **Scrollknop getest door Rob** (30 dec via Sparring): *"Je hebt net drie scrolls gedaan, de doemier van de knop, en dat werkte allemaal."* (gedicteerd; Sparring leest: "Ik heb net drie scrolls gedaan, door middel van de knop"). GEMETEN: de klik vertaalt, de knop is weg als de scrolls op zijn, en Comprehension 26 in `/mh scrolls` klopt met het skill-venster (26 / 60). Nog niet gemeten: of de tijdelijke +15 meetelt, en een te moeilijke scroll.
 
-## ▶▶▶ 30 dec (Bouwchat 30-12) — scrollknop voor de Mage GEBOUWD (Forever, NA 6.2.0, alleen op main)
+## ▶▶▶ 30 dec (Bouwchat 30-12) — scrollknop voor de Mage GEBOUWD (Forever, zit in 6.3.0)
 - Rob, 30 dec via Sparring: *"Als mage zijnde heb ik Comprehended Scrolls en die kunnen we translator daarmee. Die scrolls heb ik. Kan een mage ook een knop krijgen waarmee hij ze automatisch kan aanklikken, net zoals food buffs en andere buffs die we hebben?"* Opdracht: `C:/Users/RobHu/Tools/verhuizing/opdracht-scrollknop-3012.md`.
 - Op het bestaande icoon voor ontbrekende buffs, na je buffs en na het eten. Eén klik = Comprehend Scroll (1296017) op één onvertaalde scroll; daarna staat de volgende klaar. Alleen Mage, buiten gevecht, niet op een mount.
 - Code: blok "The scroll button" in ForeverProfGuide.lua (kiezen, schakelaar, diagnose) en `scroll`-regels in MissingBuff.lua (`target-bag` / `target-slot`, zoals onze Disenchant-knop). Vlak voor de klik kijkt MH opnieuw in de tas (PreClick), zodat een verschoven scroll geen ander item raakt.
@@ -52,7 +55,7 @@
 - Tekstgrootte Do this now: de uitleg bij het tandwieltje zegt nu dat Shift + muiswiel het venster groter of kleiner maakt (`FDONOW_GEAR_TIP`, keuze B van Sparring).
 - GEMETEN offline met de echte code en een nagemaakte client: 92 controles in 7 talen, en de 43 van de eetknop opnieuw. In het spel getest door Rob, zie het blok hierboven. Vertalingen van ons. Geen go voor een release.
 - **Controleronde** (onafhankelijke lezer, Opus): geen weg gevonden waarbij een klik iets anders raakt dan een onvertaalde scroll. Verwerkt: (1) de tijdelijke bonus op je skill telt mee (Scroll of Comprehension +15, spell 435563; Blizzards venster telt `rank + modifier`, GEMETEN; of de server hem voor een scroll meetelt is NIET gemeten); (2) een klik telt alleen als mislukt als er geen cast begon, dus weglopen of een schaap worden (warcraft.wiki.gg: de scroll blijft dan in je tas) laat de scroll niet rusten; (3) schuift het icoon door terwijl je de muisknop nog vasthoudt, dan doet loslaten niets (ook bij de eetknop); (4) de Do this now-regel telt alleen scrolls die je nu kunt vertalen; (5) teksten: "Shift + muiswiel" in plaats van "Shift+scroll", en een Spaanse zin.
-## ▶▶▶ 30 dec (Bouwchat 30-12) — eetknop GEBOUWD, en twee punten in de Mage-tekst (Forever, NA 6.2.0, alleen op main)
+## ▶▶▶ 30 dec (Bouwchat 30-12) — eetknop GEBOUWD, en twee punten in de Mage-tekst (Forever, zit in 6.3.0)
 **Eetknop**
 - Rob, 30 dec via Sparring: *"Ik zie inderdaad dat ik in de to-do list dat kan eten, die Food Buff, maar eigenlijk (en misschien komt het dat ik een heel groot scherm heb) staat dat er best wel klein op. Is het niet handiger om dan een knop te maken met de mogelijkheid om die knop ook uit te schakelen, net zoals we eigenlijk met alle andere dingen doen?"* De tip in Do this now heeft hij dus gezien.
 - Geen nieuwe knop: het eten komt op het grote icoon voor ontbrekende buffs (`MissingBuff.lua`), altijd als laatste, na je eigen buffs. Klik = eten. De keuze komt uit dezelfde functie als de tip (`Decide` in ForeverFoodXP.lua).
@@ -70,7 +73,7 @@
 **Controleronde** (onafhankelijke lezer, Opus): feiten in de eetteksten en de Mage-tekst kloppen (GEMETEN in DB2 1.60.1.71619), vertalingen goed. Twee randgevallen in de knop gevonden en opgelost: het icoon verslepen kon het eten opeten (nu eet je pas bij het loslaten van de muisknop, `useOnKeyDown` = false), en Shift, Ctrl of Alt + rechtsklik at ook (`*type2`). Dat slepen nu nooit meer eet, is AFGELEID uit Blizzards code; staat in de testlijst. Bij een steen of olie voor je wapen bestaat datzelfde sleep-risico al langer; niet aangeraakt.
 - Vertalingen van ons. Geen go voor een release.
 
-## ▶▶▶ 30 dec (Bouwchat 30-12) — Mage op laag level: Arcane Missiles is nu stap 2 (Forever, NA 6.2.0, alleen op main)
+## ▶▶▶ 30 dec (Bouwchat 30-12) — Mage op laag level: Arcane Missiles is nu stap 2 (Forever, zit in 6.3.0)
 - Opdracht van Sparring 30-12, onder Robs vaste ja voor bevestigde fouten. Rob koos deze uitwerking niet zelf. Aanleiding, Rob letterlijk (Frost-mage, rond level 10): *"Dan zegt hij Frostbolt en daarna Fireblast, maar ik merk, wanneer ik gewoon Frostbolt doe, daarna gelijk Fireball schiet en als derde Arcane Missile, dat dat veel sneller gaat."*
 - De rij: level 8 en 9 (elke richting) en Frost 10 t/m 13 = Frostbolt > Arcane Missiles > Fire Blast. Fire 10 en 11 = Fireball > Arcane Missiles > Fire Blast. Zonder richting volgt de rij Frost, dus daar ook 10 t/m 13.
 - Hoe: de class-tekst zegt level 8 t/m 11 (Frost: t/m 13), Fire zegt 8 t/m 11 en Frost 8 t/m 13 (8 talen, vertalingen van ons). De rij leest die teksten; `ORDER_UNTIL` in ForeverHowToPlay.lua haalt de stap boven level 13 (Frost) en 11 (Fire) weer weg.
@@ -91,7 +94,7 @@
 - **C. Procs per class:** buff-id's in `WATCH` in ForeverProcProbe.lua (DB2 1.60.1.71619). Vroegste levels via de talentboom (AFGELEID uit de rij): 10 Spirit Tap, Remorseless, Redoubt, Quick Shots; 15 Missile Barrage, Clearcasting (Mage), Elemental Devastation; 20 Elemental Focus, Rapid Killing, Enrage; 25 Heating Up, Nightfall, Infusion of Light, Holy Purpose; 30 Fingers of Frost, Nature's Grace, Eclipse, Bloodthrill, Expose Prey; 35 Maelstrom Weapon. De Druid leert Omen of Clarity op 20 bij de trainer, zonder talent. Alleen gezocht via talenten en Blizzards lijst: procs die alleen de server kent, kunnen ontbreken.
 - GEMETEN offline met een nagemaakte client: 9 classes, aan/uit, in en buiten een gevecht, geheime en lege waarden. Een echte AuraContainer kan dat niet nadoen. NIET gezien in het spel.
 
-## ▶▶▶ 30 dec (Bouwchat 30-12) — tip "eet iets, dan geven kills meer XP" GEBOUWD (Forever, NA 6.2.0, alleen op main)
+## ▶▶▶ 30 dec (Bouwchat 30-12) — tip "eet iets, dan geven kills meer XP" GEBOUWD (Forever, zit in 6.3.0)
 - Rob, 30 dec via Sparring: *"Ja, de twee en daarna één."* Idee gezien in MageKit; geen code of gegevens overgenomen. Geen go voor een release.
 - Nieuw bestand `Modules/ForeverFoodXP.lua` (Camelot-toc, dus een herstart van het spel). Een tip in Do this now, geen to-do: hij opent het venster nooit zelf, want de buff is elke 15 minuten op.
 - GEMETEN (Forever DB2 1.60.1.71619): 108 van onze 126 soorten eten beloven 5% meer XP van kills, 18 niet (`xp = false` in ForeverReadyBoardData.lua). Vier gerechten met clams ontbraken in de lijst en staan er nu in (5525, 5526, 16766, 250081). Alle Well Fed-buffs van dat eten duren 15 minuten. Getoverd eten van een mage belooft niets.
@@ -100,7 +103,7 @@
 - Keuze van het eten: het beste van je level. Een Warrior of Rogue krijgt liever geen casterseten genoemd, een Mage, Priest of Warlock liever geen vechterseten.
 - GEMETEN offline: 24 gevallen en de tekst in 9 talen (Italiaans valt terug op Engels, zoals bij de slaapzak). NIET gezien in het spel. Vertalingen van ons.
 
-## ▶▶▶ 30 dec (Bouwchat 30-12) — oude kaart "Get ready for Season 2" kleiner GEMAAKT (Midnight, NA 6.2.0, alleen op main)
+## ▶▶▶ 30 dec (Bouwchat 30-12) — oude kaart "Get ready for Season 2" kleiner GEMAAKT (Midnight, zit in 6.3.0)
 - Besluit van Sparring 30-12 (keuze C), geen uitspraak van Rob. Geen go voor een release.
 - Zolang Season 2 loopt heet de kaart "Season 2: still to unlock" (`ST_SEASON_HEADER`) en staan er alleen twee regels op die het spel zelf afvinkt: quest 92895 en quest 97454. "Unlock the Coiled Isle" en "Level & gear your alts" staan daar niet meer.
 - Code: eigen lijst `SEASON_TRANSITION.season` (SeasonTransitionData.lua). Fase "prep" en "closing" tonen hetzelfde als eerst.
@@ -109,7 +112,7 @@
 - GEMETEN offline met de echte Home-code en een nagemaakte client: 9 talen, alles af, level 80, weggeklikt, delve-seizoen 3, volgende patch, prep en closing. NIET gezien in het spel. Vertalingen van de kop zijn van ons.
 - Diagnose: `/mh season` zegt of deze kaart er staat, en waarom niet.
 
-## ▶▶▶ 30 dec (Bouwchat 30-12) — uitleg over raidbuit GEBOUWD (Forever, NA 6.2.0, alleen op main)
+## ▶▶▶ 30 dec (Bouwchat 30-12) — uitleg over raidbuit GEBOUWD (Forever, zit in 6.3.0)
 - What is what, groep Dungeons: "Your first raid: how does the loot work?" (`FWIW_RAIDLOOT_*`, onderwerp `RAIDLOOT` in ForeverOverview.lua). Geen go voor een release.
 - Inhoud: Group Loot, Master Loot, SR, HR, MS > OS, +1, wat je vooraf vraagt, korte tijd ruilen. Twee onafhankelijke rondes (A en B).
 - GEMETEN: de namen van de verdeelmanieren en knoppen per taal (GlobalStrings 1.60.1.71619); Loot Method in het menu van je eigen portret (Blizzards UI-code, tak forever, via ronde B); de ruiltekst van de client.
@@ -121,7 +124,7 @@
   - Spelers melden (15-28 dec) dat de leider niemand als Master Looter kan aanwijzen. Niet door ons gezien.
 - GEMETEN offline: de tekst komt in 7 talen en esMX uit de eigen taal, met de laadvolgorde van de Forever-toc. NIET gezien in het spel. Vertalingen van ons.
 
-## ▶▶▶ 30 dec (Bouwchat 30-12) — kaart "Voor Season 3 begint" GEBOUWD (Midnight, NA 6.2.0, alleen op main)
+## ▶▶▶ 30 dec (Bouwchat 30-12) — kaart "Voor Season 3 begint" GEBOUWD (Midnight, zit in 6.3.0)
 - Kaart op This Week, na "Your week". Laat zien wat na Season 2 weg is, met een vinkje bij wat je hebt. Inklapbaar en weg te klikken, geen pop-up. Geen go voor een release.
 - Bron: Blizzard, nieuws 24315651. Er staat GEEN einddatum in, dus geen aftelklok. Niet zelf invullen.
 - Code: `ns.SEASON3_CARD` (SeasonTransitionData.lua), `ns.GetSeason3Card` (SeasonTransition.lua), blok in HomeDashboard.lua. Teksten `S3CARD_*`.
@@ -134,7 +137,7 @@
 - Diagnose: `/mh season` (onderaan); terughalen: `/mh season show`.
 - De oude kaart "Get ready for Season 2" kon nog verschijnen terwijl Season 2 al loopt. Opgelost op 30 dec, zie het blok hierover bovenaan.
 
-## ▶▶▶ 30 dec (Bouwchat 30-12) — Hardcore stap 3 GEBOUWD: Self-Found (Forever, NA 6.2.0, alleen op main)
+## ▶▶▶ 30 dec (Bouwchat 30-12) — Hardcore stap 3 GEBOUWD: Self-Found (Forever, zit in 6.3.0)
 - Hiermee zijn de drie stappen van Hardcore gebouwd. Geen go voor een release.
 - Wat Self-Found is, GEMETEN in de teksten van de client (SELF_FOUND_TOOLTIP_INFO, 1.60.1.71619): niet ruilen met spelers, geen post van of naar spelers, geen auction house; de guild bank is ook dicht. Je kiest het bij het maken van je character en kunt het later alleen uitzetten.
 - Daarom vraagt `ns.IsSelfFound()` (Core.lua) het elke keer opnieuw: een ja wordt NIET onthouden, anders dan bij `ns.IsHardcore()`.
@@ -144,7 +147,7 @@
 - GEMETEN offline (Rogue, Druid, Paladin x 8 talen): zonder Self-Found zijn alle teksten gelijk aan zonder de Hardcore-bestanden; mét Self-Found blijven de toetsen gelijk en staat er in de nagelopen teksten geen auction house meer als bron. Syntax goed, drift 0, class_check 0/0. NIET gezien in het spel. Vertalingen van ons; de naam per taal is gemeten.
 - Diagnose: `/mh hardcore`; nadoen tot `/reload`: `/mh hardcore test self`.
 
-## ▶▶▶ 30 dec (Bouwchat 30-12) — Hardcore stap 2 GEBOUWD: terugkomen uit de dood + oude toetsen opruimen (Forever, NA 6.2.0, alleen op main)
+## ▶▶▶ 30 dec (Bouwchat 30-12) — Hardcore stap 2 GEBOUWD: terugkomen uit de dood + oude toetsen opruimen (Forever, zit in 6.3.0)
 - Vier besluiten van Sparring 30-12 (geen uitspraken van Rob): geen venster na je dood; de Hearthstone-regel bij de Paladin; "Train all" meenemen; Gift of the Wild weglaten. Geen go voor een release.
 - 🔴 GEVONDEN door Sparrings vraag, bevestigd in de code: na stap 1 bleef Divine Intervention staan bij een Paladin die het blok al had. `RefreshExisting` (ForeverBlock.lua) kijkt alleen naar toetsen die nog in de lijst staan. Twee vormen: de macro "MH F3" / "MH CTRL-R", en (met maar één bekende spell op die toets) de gewone spell-knop.
 - OPGELOST (`Sweep`, ForeverHardcore.lua): alleen op een echte Hardcore-server, nooit in gevecht (dan erna), en alleen dingen van MH. Macro's met MH's bloknaam: bij elke login en elke macro-wijziging. De gewone knop: één keer per character, alleen op een plek van het geplaatste blok waar MH's eigen lijst die spell had, nooit op blok D (`ns.db.foreverHcButtons`). Eigen macro's van de speler blijven staan, ook met Divine Intervention erin. Haalt MH iets weg, dan zegt de chat welke spell.
@@ -154,7 +157,7 @@
 - Onbekend: of een ander met een res-spell een dode NPC mag wekken (tip Barrow Deeps, `FDG_BAR_INFO_UMBRINOTH_HOW`). Daarom staat er "brengt geen dode vriend terug", en je kunt de spells zelf nog kopen.
 - Self-Found (stap 3) staat hierboven. De classquest voor Redemption is niet veranderd.
 
-## ▶▶▶ 30 dec (Bouwchat 30-12) — Hardcore stap 1 GEBOUWD: herkenning, Paladin, doodvenster (Forever, NA 6.2.0, alleen op main)
+## ▶▶▶ 30 dec (Bouwchat 30-12) — Hardcore stap 1 GEBOUWD: herkenning, Paladin, doodvenster (Forever, zit in 6.3.0)
 - Opdracht van Sparring 30-12; Rob: *"Ga je gaan in beide gevallen?"* (gedicteerd; Sparring leest "ga je gang in beide gevallen"). Volledige opdracht: `C:/Users/RobHu/Tools/verhuizing/opdracht-hardcore-seizoen3-raidbuit-3012.md`. Hardcore gaat live op 5 feb 2027 om 00:00. Geen go voor een release.
 - 🔁 Twee NIEUWE bestanden: het spel moet opnieuw starten. Tot dan werkt alles gewoon als altijd.
 - Herkennen: `ns.IsHardcore()` en `ns.IsSelfFound()` in Core.lua vragen het aan het spel (`C_GameRules.IsHardcoreActive`, `C_PlayerInfo.IsSelfFoundActive`). Een ja wordt onthouden, een nee niet: of het antwoord bij het laden al klopt, is NIET gemeten.
@@ -166,7 +169,7 @@
 - Stap 2 en 3 staan hierboven.
 - Meegenomen: ontbrekende spatie in de Nederlandse Paladin-tekst ("**healer**houdt").
 
-## ▶▶▶ 30 dec (Bouwchat 30-12) — Druid en Rogue: de kleine punten uit de controleronde (Forever, NA 6.2.0, alleen op main)
+## ▶▶▶ 30 dec (Bouwchat 30-12) — Druid en Rogue: de kleine punten uit de controleronde (Forever, zit in 6.3.0)
 - Besluit van Sparring 30-12, geen uitspraak van Rob. Alleen wat beide rondes bevestigen. Geen go voor een release. `/reload` is genoeg.
 - Dirty Deeds: MH zegt nu pas bij 2 van de 2 punten dat Garrote van voren werkt (`ns.ForeverTalentPoints`, ForeverTalentNext.lua; `points` in de Garrote-regel, ForeverHowToPlay.lua). Eerst was 1 punt genoeg, want beide punten hebben hetzelfde nummer. Kan MH de punten niet lezen, dan staat er "van achteren, met beide punten ook van voren". Dat 1 punt niet genoeg is, is NIET gemeten: dit is de veilige zin.
 - Mana: bij "Een buff geven vanuit Bear, Cat of Travel Form" staat nu dat teruggaan opnieuw mana kost (GEMETEN: 55% van je basis-mana voor Bear en Cat, 20% voor Travel).
@@ -175,7 +178,7 @@
 - WEGGELATEN: Gift of the Wild "alleen je eigen groep". Dat een vriend buiten je groep niets krijgt, is alleen door ronde B afgeleid.
 - Offline: syntax goed, class_check 0 FOUT en 0 NAKIJKEN, drift 0. In het spel niet gezien. Vertalingen van ons.
 
-## ▶▶▶ 30 dec (Bouwchat 30-12) — Controleronde Druid en Rogue: twee fouten hersteld (Forever, NA 6.2.0, alleen op main)
+## ▶▶▶ 30 dec (Bouwchat 30-12) — Controleronde Druid en Rogue: twee fouten hersteld (Forever, zit in 6.3.0)
 - Opdracht van Sparring 30-12, op Robs bericht: *"Ik ga nu vooral even lekker spelen [...] Dus kijk maar wat je kan doen op de achtergrond"*. Alleen wat na 6.2.0 nieuw was of nog geen ronde had. Twee blinde rondes, allebei op Opus: `docs/forever/DRUID_ROGUE_RONDE_A_2026-12-30.md` en `..._RONDE_B_2026-12-30.md`. Geen go voor een release.
 - HERSTELD 1, volgorde van de kat in "Order now": Rake stond achter Claw. Beide rondes, de gidsen en MH's eigen stappen zeggen: eerst Rake. Nu: Prowl, Ravage, Rake, Shred, Claw, Rip; van 24 tot 31 Prowl, Shred, Rake, Claw, Rip (`ORDER_FIRST`, ForeverHowToPlay.lua).
 - HERSTELD 2, Feral Charge: MH zei dat de vijand 4 seconden niet kan casten. GEMETEN (DB2 1.60.1.71619): hij staat 4 seconden vast en de spell waar hij mee bezig is stopt; een silence zit er niet in. Bij de beer staat er nu ook 5 Rage; bij de kat: gratis, houdt niets vast, stopt geen spell, cooldown 30 seconden.
@@ -187,7 +190,7 @@
   - (gebouwd, behalve Gift of the Wild) Aanvullingen, geen fouten: teruggaan in je vorm kost mana; Gift of the Wild (vanaf 50) buft in een groep alleen je groep; bij Smart Buff ontbreekt dat de Druid uit zijn vorm gaat en met nog een druk terug.
 - NIET GEVONDEN: een Forever-bron voor de levelgrens van buffs (level + 10). Icy Veins en Mobalytics gaven 403; het citaat "Icy Veins: always open with Garrote" is dus niet nagekeken.
 
-## ▶▶▶ 30 dec (Bouwchat 30-12) — Reservekopie van toetsen en macro's: stap 2 GEBOUWD (Midnight, NA 6.2.0, alleen op main)
+## ▶▶▶ 30 dec (Bouwchat 30-12) — Reservekopie van toetsen en macro's: stap 2 GEBOUWD (Midnight, zit in 6.3.0)
 - Rob: *"Ja doe maar"* (29 dec) en *"gemeten"* (30 dec, via Sparring 30-12). Geen go voor een release.
 - GEMETEN (`backupProbe`, 3 logins + 1 reload, 3 characters, ook de koude start): toetsen staan er vanaf BINDINGS_LOADED, macro's vanaf UPDATE_MACROS, maar beide veranderden nog één keer in dezelfde seconde als PLAYER_ENTERING_WORLD. Het aantal klopte soms al eerder: een aantal is dus geen bewijs.
   Vanaf de eerste blik daarna (2-3 s in de wereld) bleef alles gelijk tot 90 s; de reload gaf precies de stand van het uitloggen ervoor. Uitgezonderd: Robs klik op "Fix it now" op 16 s. Van de 109 macro-plaatjes gaf het spel van elk het gekozen plaatje.
@@ -206,7 +209,7 @@
 - GEMETEN 30 dec (webhelper, controle: 2403040 laadt wel): de beta-notes van Kaivax zijn weg, op US (2360696) en EU (631316): 404. Een verhuisde of hernoemde draad kwam niet uit de zoekfunctie. Oudere verwijzingen in `docs/forever/` blijven staan als geschiedenis.
 - Nu de goede draad: "PTR Patch 1.60.2 Development Notes", Kaivax, US 2453136 (EU 651768), 16 dec, gesloten en vastgezet. Komt er een nieuwe patch, dan komt er waarschijnlijk weer een nieuwe draad (AFGELEID).
 
-## ▶▶▶ 30 dec (Bouwchat 30-12) — Your characters: hoeveel procent in het level (Forever, NA 6.2.0, alleen op main)
+## ▶▶▶ 30 dec (Bouwchat 30-12) — Your characters: hoeveel procent in het level (Forever, zit in 6.3.0)
 - Rob, letterlijk, 29 dec, via Sparring 30-12, met een foto: *"wat voor level ze zijn, maar niet hoeveel procent ze zijn in dat level. Kunnen we dat wel weergeven? Dat is voor morgen."* Geen go voor een release.
 - GEBOUWD (`Modules/ForeverChars.lua`): "level 33 (45%) Druid", dezelfde vorm als Midnight (AltBoardView.lua). Hoogste level of onbekend = geen percentage. `/reload` is genoeg. Geen nieuwe teksten: het getal gaat in de `%d` van `FCHARS_LEVEL_FMT`.
 - Bewaard als `rec.xp` en `rec.xpMax`, meteen bij elke PLAYER_XP_UPDATE (zonder de 2 seconden wachten). Bij uitloggen leest MH de XP bewust NIET: GEMETEN 12 nov dat het geld en de beroepen dan al leeg zijn; dat XP dat ook is, is AFGELEID. De laatste XP staat er dan al in.
@@ -217,7 +220,7 @@
 - Uitgezocht, niets gebouwd: `FriendMarks.lua:206` (`UnitFullName(u)`). De regie (29 dec) en commit bee8a18 (22 dec) gaan over dezelfde plek. bee8a18 klopt: de aanroep zelf is kaal, maar de naam gaat op regel 207 door `Key()`, en die geeft op regel 34 `nil` bij een secret naam, vóór hij de realm aanraakt.
   Bij `nil` gebeurt er niets met de naam (regels 208-213). De regie-regel "onbewaakt" mag dus dicht; `REGIE.md` is van de regisseur en is hier niet aangepast.
 
-## ▶▶▶ 29 dec (Bouwchat 29-12) — Druid: naam en plaatje van Feral Charge op E (Forever, NA 6.2.0, alleen op main)
+## ▶▶▶ 29 dec (Bouwchat 29-12) — Druid: naam en plaatje van Feral Charge op E (Forever, zit in 6.3.0)
 - Gezien door Sparring 29-12, niet door Rob gemeld. GEMETEN in de macros-cache.txt van zijn Druid: 01:03 "Feral Charge" bij Bear en Cat; 22:23, na een `/reload`, overal "Feral Charge (Cat)", ook bij Bear.
 - ✅ **De toets werkt, ook met "(Cat)" in Bear Form.** Rob, 29 dec, via Sparring: *"ik had het na de reload geprobeerd"*, en (dictaat): *"Ik kan met E ook op de nee. Je springt dan niet op een vijand, je loopt er hard naartoe. [...] maar dan moet ik wel rage hebben."*
   Aan het casten is dus NIETS veranderd: de `/cast`-regel houdt de naam die het spel op dat moment geeft, zoals eerst.
@@ -228,7 +231,7 @@
 - Offline: 12 gevallen (zonder vorm, Cat, Bear; Engels en Duits), 0 fouten. In het spel nog niet gezien.
 - Los daarvan, vraag van Rob over C: *"Het is net of hij de laagste rang pakt."* GEMETEN door Sparring (KeyPresses-telling, 01:03 tegen 22:23): Rejuvenation rank 5 van 63 naar 73, rank 1 bleef 130, ranks 2-4 gelijk; Healing Touch rank 6 van 2 naar 3. C pakt in een gevecht dus de hoogste rank. Niets gebouwd.
 
-## ▶▶▶ 29 dec (Bouwchat 29-12) — Reservekopie van toetsen en macro's: stap 1, alleen de METING (Midnight, NA 6.2.0, alleen op main)
+## ▶▶▶ 29 dec (Bouwchat 29-12) — Reservekopie van toetsen en macro's: stap 1, alleen de METING (Midnight, zit in 6.3.0)
 - Rob, letterlijk, via Sparring 29-12: *"Ja doe maar"*. Eis: eerst meten of het spel ze bij het inloggen al geladen heeft; een te vroege blik mag nooit een valse melding geven of de goede kopie overschrijven.
 - GEBOUWD: `Modules/SettingsBackup.lua` (alleen in `MidnightHelper.toc`; nieuw bestand = spel HERSTARTEN). Schrijft per login een tijdlijn in `ns.db.backupProbe` (nieuwste eerst, max 12): bij ADDON_LOADED, VARIABLES_LOADED, BINDINGS_LOADED, PLAYER_LOGIN,
   PLAYER_ENTERING_WORLD, UPDATE_BINDINGS, UPDATE_MACROS, op 1 tot 90 seconden in de wereld, en bij uitloggen. Alleen aantallen en een controlegetal, nooit de tekst van een macro. `/mh backup [all]` toont de uitslag; `/mh cleanup` ruimt hem op.
@@ -241,7 +244,7 @@
 - STAP 2, plan: kopie per character (accountmacro's en accounttoetsen apart); pas oordelen als de stand een tijd gelijk blijft; bij een groot verlies niet opslaan maar vragen. Een reset geeft de standaardtoetsen terug, niet nul: tel dus bewaarde toetsen die nu iets anders doen.
   Terugzetten alleen na een klik, buiten combat, alleen wat ontbreekt. Een macro komt terug in de lijst, niet vanzelf op je balk: dat moet eerlijk in het venster staan.
 
-## ▶▶▶ 29 dec (Bouwchat 29-12) — Wapen-tooltip: waar leer je dit wapen? (Forever, NA 6.2.0, alleen op main)
+## ▶▶▶ 29 dec (Bouwchat 29-12) — Wapen-tooltip: waar leer je dit wapen? (Forever, zit in 6.3.0)
 - Rob, letterlijk, via Sparring 29-12 (op: eerst de wapen-tooltip, dan de reservekopie, zonder release): *"Ja doe maar"*. Voorstel van de wachter, 22 nov.
 - GEBOUWD: muis op een wapen dat je class kan leren en jij nog niet kent, dan zegt MH bij welke weapon master en in welke stad (de dichtstbijzijnde van jouw kant). Polearms onder 20: "from level 20".
   `ns.ForeverWeaponLearnLine` (ForeverWeapons.lua), aangeroepen in ForeverItemTips.lua. Nooit samen met de regel "never". Zelfde schakelaar: `/mh usedfor on|off`. `/reload` is genoeg.
@@ -259,14 +262,14 @@
   In die blokken staan ook losse OPEN-punten die de index onderaan niet noemt, zoals betwiste teksten in de dungeongids. Zoek in het archief op "OPEN (B" en "NALEZEN".
 - Geen go voor een release. Vóór de volgende release: controleronde op de Druid- en Rogue-teksten.
 
-## ▶▶▶ 29 dec (Bouwchat 28-12) — Resurrection Sickness (zin weer INGETROKKEN); stand van Smart Buff (Forever, NA 6.2.0, alleen op main)
+## ▶▶▶ 29 dec (Bouwchat 28-12) — Resurrection Sickness (zin weer INGETROKKEN); stand van Smart Buff (Forever, zit in 6.3.0)
 - ⛔ INGETROKKEN, zelfde dag (Bouwchat 29-12): de extra zin in `FWIW_SICK_B` (What is what), "de tijd loopt alleen als je met deze character speelt", is weer weg in alle talen. Hij klopte niet volledig. Robs twee waarnemingen:
   1) even naar een andere character: *"de res sickness blijft stil staan als je naar een andere character gaat"*; 2) een nacht uit het spel, met nog 5 minuten over: *"Ik log nu in en ik zie dat die resurrection sickness helemaal weg is. Dus ik denk dat er toch een bepaalde tijd is als je helemaal uitlogt of zo, dat die dan toch doortelt of in ieder geval op nul begint."*
   De oorzaak is NIET gemeten (offline doortellen, wissen na een tijd, of een serverherstart). Niets nieuws in de plaats tot we de regel kennen. De site heeft de zin niet via SITE_SEIN gekregen. Volledige woorden: IDEEEN.md. `NEWC_FIVE_4` en `FDEATH_COST_FMT` bewust niet veranderd. `/reload` is genoeg.
 - ✅ **112cd31 (Smart Buff terug in de vorm) GETEST.** Rob, 29 dec, via Sparring 29-12: *"de smart buff werkt nu"*. GEMETEN door Sparring: de macro van zijn Druid heeft nu `/click MHBuff MiddleButton`, dus de nieuwe versie. Dat dit over de weg terug in de vorm gaat, is Sparrings lezing.
 - Wel GEMETEN door Sparring: Smart Buff gaf om 23:08 rank 3 aan een level 11, "worked". Dat past bij `LEVEL_GAP` = 10; level 10 en 20 zelf zijn nog niet gemeten.
 
-## ▶▶▶ 28 dec (Bouwchat 28-12) — Ravage op 3 in Prowl; de buff-macro's met een eigen plaatje; het Smart Buff-logboek hersteld (Forever, NA 6.2.0, alleen op main)
+## ▶▶▶ 28 dec (Bouwchat 28-12) — Ravage op 3 in Prowl; de buff-macro's met een eigen plaatje; het Smart Buff-logboek hersteld (Forever, zit in 6.3.0)
 - Rob via Sparring 28-12, met foto: *"ik kreeg een nieuw spel, onder andere Ravage of Ravage, hoe je het ook noemen wilt. Die komt niet op mijn balk voor, en die komt ook niet bij 'met wat Press voor'. Ik denk: als ik dit toch
   gekregen heb, zou je toch bijna denken: het is beter, moet zijn, dan wat ik had."* En: *"Wat er ook gebeurt, mijn MH Smart Buff blijft een vraagteken geven, ook al pas ik me aan naar het Mark of the Wild-teekentje en netjes opslaan."* Geen go voor een release.
 - **1. Ravage GEBOUWD.** Toets 3 is Ravage zolang je in Prowl bent, anders Shred, in beide indelingen; zonder Ravage blijft het Shred. Conditie `[stealth,bonusbar:1/2]`, niet `[bonusbar:2]` (dat Prowl balk 2 is, is nooit gemeten).
@@ -321,7 +324,7 @@
 - Offline: 456 controles (Ravage, 8 talen, 2 indelingen) en 4262 (Smart Buff) goed; class_check 0 fout, 0 nakijken. Smart Bless' plaatje is niet los getest. In het spel alleen Ravage op toets 3 gezien (zie boven). `/reload` is genoeg, geen Undo + Place.
 - Voor de volgende release: de class-teksten van de Druid zijn veranderd, dus eerst een controleronde.
 
-## ▶▶▶ 28 dec (Bouwchat 28-12) — trainerpagina: korte woorden; macrovenster op het goede tabblad (Forever, NA 6.2.0, alleen op main)
+## ▶▶▶ 28 dec (Bouwchat 28-12) — trainerpagina: korte woorden; macrovenster op het goede tabblad (Forever, zit in 6.3.0)
 - Rob via Sparring 28-12, gedicteerd: *"die tekst past er niet in. Eigenlijk is het enige wat in die test hoeft: passief of passive"* en, over MH Smart Buff: *"Maar welke is het? Want ik zie er niet staan."* Geen go voor een release.
 - **1. Trainerpagina GEBOUWD.** In het vakje rechts staat nu één of twee woorden (`FTRAIN_PASSIVE`, `FTRAIN_NO_KEY_SHORT`, `FTRAIN_OWN_BAR_SHORT`); de uitleg staat in de tooltip (`whereTip`). De twee "niet op het blok"-teksten
   waren ook te lang. Woord voor passief GEMETEN (GlobalStrings 1.60.1.71619): passive, passiv, passif (de client gebruikt ook "Passive"), pasivo, passivo, пассивная; nl passief. Breedte GEMETEN met het lettertype zelf: hoogstens
@@ -333,7 +336,7 @@
 - NIET gedaan: `InterruptMacros.lua` (Midnight) maakt ook macro's per character en opent het venster op tabblad 1.
 - **Gezien door Rob, 28 dec**: het echte talentkaartje bij een level-up (*"Automatisch kwam er in beeld dat ik een nieuw talent kon doen en ook welke"*) en de rand om dat talent (*"want de gele gloed eromheen ging"*). MH Smart Buff zelf (de rank) is nog NIET getest.
 
-## ▶▶▶ 28 dec (Bouwchat 28-12) — MH Smart Buff kiest zelf de rank (Forever, NA 6.2.0, alleen op main)
+## ▶▶▶ 28 dec (Bouwchat 28-12) — MH Smart Buff kiest zelf de rank (Forever, zit in 6.3.0)
 - Rob via Sparring 28-12: *"Net wil ik één andere speler Mark of the Wild geven, maar dan zegt hij op een gegeven moment: 'target is too low.' Dus ik heb rank 4 nu staan. Valt dat te automatiseren, dat hij
   automatisch de goede rank geeft, of is dat te veel en te lastig werk?"* Op het voorstel (uitzoeken en bouwen in MH Smart Buff, voor Druid, Priest en Mage): *"ja graag"*. Geen go voor een release.
 - **GEBOUWD** in `ForeverSmartBuff.lua`, `/reload` is genoeg. De macro noemt de hoogste rank die werkt op de vriend onder de muis, anders op het doelwit. Hoogste rank = alleen de naam, zoals eerst; lager = `Naam(Rank N)` in de
@@ -349,7 +352,7 @@
   of een lagere rank dan de hoogste, dan is het zo.
 - Het toetsenblok (Shift-X, Shift-Z) doet het sinds dezelfde avond ook, zie de sectie over Ravage hierboven.
 
-## ▶▶▶ 28 dec (Bouwchat 28-12) — oordeel naast het dobbelvenster (Forever, NA 6.2.0, alleen op main)
+## ▶▶▶ 28 dec (Bouwchat 28-12) — oordeel naast het dobbelvenster (Forever, zit in 6.3.0)
 - Robs idee 2, via Sparring 28-12: *"Hulp bij loot rolls. Bij het dobbelvenster staat dan 'beter dan wat je draagt' of 'niet voor jouw class'. MH kan spullen al vergelijken, dus dit lijkt me
   kleiner werk."* en: *"alleen 2"*. Geen go voor een release, tag of versienummer.
 - **GEBOUWD**: `Modules/ForeverLootRoll.lua` (nieuw, dus Forever HERSTARTEN). Een eigen klein venster links van elk dobbelvenster (geen plek: rechts; bij het controllervenster rechts).

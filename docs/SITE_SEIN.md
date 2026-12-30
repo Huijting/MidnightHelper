@@ -33,10 +33,10 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
-## 30 dec 2026 — 6.3.0 klaargezet (nog geen tag)
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee (nog geen go van Rob voor de tag)
+## 30 dec 2026 — 6.3.0 (korte versie Do this now, oordeel bij dobbelen, reservekopie van je toetsen)
+- Tag + commit:   v6.3.0 / adc6f4a
+- Status:         staat op CurseForge (GEMETEN 30 dec 2026, 22:36, CurseForge-API mods/1528577/files: MidnightHelper-v6.3.0.zip id 10750242, 21:28:41 UTC (12.0.7-12.1.7) en MidnightHelper-v6.3.0-forever.zip id 10750275, 21:30:44 UTC (1.60.1), allebei releaseType 1 en status 4; release-actie run 52843158008 groen; GitHub-release heeft beide zips; Wago heeft beide, stable)
+- Mag op de site: ja (Robs go, letterlijk, via Sparring 30-12: "go")
 - Speler ziet:    Zie `RELEASE_NOTES.md` (= `docs/CURSEFORGE_6.3.0.md`). Alle regels van 28 dec (dobbelvenster en Smart Buff) t/m 30 dec hieronder zitten erin.
 - Knoplabels:     zie de regels hieronder
 - Commando's:     /mh backup, /mh donow short on|off
@@ -44,153 +44,153 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 - Let op: na de update het spel herstarten (nieuwe bestanden). **homepage-voorbeeld nakijken**: This Week (Midnight) heeft een nieuwe kaart "Before Season 3 starts" en een kortere Season 2-kaart. Now (Forever) kan een eettip tonen.
 
 ## 30 dec 2026 — Rogue: eerste aanval na Stealth per richting
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee
+- Tag + commit:   v6.3.0
+- Status:         staat op CurseForge (zie de regel 6.3.0 bovenaan)
+- Mag op de site: ja
 - Speler ziet:    In What to press staat na Stealth de aanval die bij je richting past: Assassination met een dagger Ambush (vanaf 18), Combat Cheap Shot (vanaf 26), anders Garrote. Een regel zegt wanneer een andere beter is. (Nog niet getest door Rob.)
 - Knoplabels:     geen
 - Commando's:     geen
 - Spel:           Forever
 
 ## 30 dec 2026 — korte versie van Do this now
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee
+- Tag + commit:   v6.3.0
+- Status:         staat op CurseForge (zie de regel 6.3.0 bovenaan)
+- Mag op de site: ja
 - Speler ziet:    Do this now heeft een korte versie: de 3 belangrijkste punten in grotere letters, met een icoon. De rest staat achter "+ N more". Staat standaard uit; aanzetten met het tandwieltje of in Settings. Met de addon QuestieDB staan ook quests erin die je kunt inleveren waar je bent. (Venster gezien door Rob: "Dit ziet er goed uit, netjes zo."; de inleverregel getest door Rob: "ja getest en het werkt".)
 - Knoplabels:     `FDONOW_SHORT`, `SET_FOREVER_DONOW_SHORT_TITLE`
 - Commando's:     `/mh donow short on|off`
 - Spel:           Forever
 
 ## 30 dec 2026 — scrollknop voor de Mage
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee
+- Tag + commit:   v6.3.0
+- Status:         staat op CurseForge (zie de regel 6.3.0 bovenaan)
+- Mag op de site: ja
 - Speler ziet:    Heeft een Mage onvertaalde scrolls in de tas, dan verschijnen die op het grote icoon voor ontbrekende buffs. Eén klik vertaalt één scroll. Uit te zetten in Settings of met rechtsklik. (Klik getest door Rob.)
 - Knoplabels:     `FSCROLL_BTN_SW`
 - Commando's:     `/mh scrolls`
 - Spel:           Forever
 
 ## 30 dec 2026 — eetknop op het bufficoon
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee
+- Tag + commit:   v6.3.0
+- Status:         staat op CurseForge (zie de regel 6.3.0 bovenaan)
+- Mag op de site: ja
 - Speler ziet:    Heb je geen Well Fed en wel eten dat 5% meer XP van kills geeft, dan verschijnt dat eten op het grote icoon voor ontbrekende buffs. Klik erop om te eten. Uit te zetten in Settings of met rechtsklik. (Knop en klik gezien door Rob.)
 - Knoplabels:     `FFOOD_BTN_SW`
 - Commando's:     `/mh food`
 - Spel:           Forever
 
 ## 30 dec 2026 — tip "eet iets, meer XP"
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee
+- Tag + commit:   v6.3.0
+- Status:         staat op CurseForge (zie de regel 6.3.0 bovenaan)
+- Mag op de site: ja
 - Speler ziet:    In Do this now staat een tip als je geen Well Fed hebt en er eten in je tassen zit dat 5% meer XP van kills geeft. De tip noemt het eten. (Tip gezien door Rob.)
 - Knoplabels:     geen
 - Commando's:     geen
 - Spel:           Forever
 
 ## 30 dec 2026 — kaart "Season 2: still to unlock"
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee
+- Tag + commit:   v6.3.0
+- Status:         staat op CurseForge (zie de regel 6.3.0 bovenaan)
+- Mag op de site: ja
 - Speler ziet:    De kaart "Get ready for Season 2" op This Week is korter geworden: alleen nog de twee quests die je moet doen om Season 2 te openen. Heb je ze af, dan is de kaart weg. (Nog niet getest door Rob.)
 - Knoplabels:     Got it — hide
 - Commando's:     geen
 - Spel:           Midnight
 
 ## 30 dec 2026 — uitleg over raidbuit
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee
+- Tag + commit:   v6.3.0
+- Status:         staat op CurseForge (zie de regel 6.3.0 bovenaan)
+- Mag op de site: ja
 - Speler ziet:    What is what heeft een nieuw stukje: hoe de buit in je eerste raid wordt verdeeld, wat SR en HR betekenen en wat je vooraf vraagt. (Nog niet getest door Rob.)
 - Knoplabels:     Show me
 - Commando's:     geen
 - Spel:           Forever
 
 ## 30 dec 2026 — kaart "Before Season 3 starts"
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee
+- Tag + commit:   v6.3.0
+- Status:         staat op CurseForge (zie de regel 6.3.0 bovenaan)
+- Mag op de site: ja
 - Speler ziet:    Op This Week staat een kaart met wat je alleen in Season 2 kunt halen, met een vinkje bij wat je al hebt. Klik op een regel om het achievement te openen. Je kunt de kaart verbergen. (Nog niet getest door Rob.)
 - Knoplabels:     Got it — hide
 - Commando's:     /mh season show
 - Spel:           Midnight
 
 ## 30 dec 2026 — Hardcore, stap 3 (Self-Found)
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee
+- Tag + commit:   v6.3.0
+- Status:         staat op CurseForge (zie de regel 6.3.0 bovenaan)
+- Mag op de site: ja
 - Speler ziet:    Speel je Self-Found (niet ruilen, geen post van spelers, geen auction house), dan stuurt MH je niet meer naar het auction house en niet naar je andere characters. Voor alle anderen verandert niets. (Nog niet getest door Rob.)
 - Knoplabels:     geen nieuwe
 - Commando's:     /mh hardcore, /mh hardcore test self
 - Spel:           Forever
 
 ## 30 dec 2026 — Hardcore, stap 2 (spells die iemand terugbrengen)
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee
+- Tag + commit:   v6.3.0
+- Status:         staat op CurseForge (zie de regel 6.3.0 bovenaan)
+- Mag op de site: ja
 - Speler ziet:    Op een Hardcore-server geeft MH geen toets, macro of leeradvies voor spells die iemand terugbrengen (Druid, Priest, Shaman, Paladin, Warlock), en de uitleg zegt waarom. Had je zo'n toets van MH al, dan haalt MH hem weg en zegt dat in de chat. "Train all" slaat die spells over. Op gewone servers verandert niets. (Nog niet getest door Rob.)
 - Knoplabels:     geen nieuwe
 - Commando's:     geen voor spelers
 - Spel:           Forever
 
 ## 30 dec 2026 — Hardcore, stap 1 (Paladin en het venster na je dood)
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee
+- Tag + commit:   v6.3.0
+- Status:         staat op CurseForge (zie de regel 6.3.0 bovenaan)
+- Mag op de site: ja
 - Speler ziet:    Op een Hardcore-server geeft MH de Paladin geen toets voor Divine Intervention en Redemption, en het venster na je dood komt niet. Op gewone servers verandert niets. (Nog niet getest door Rob.)
 - Knoplabels:     geen nieuwe; FDEATH_SW_DESC_HC (alleen op Hardcore)
 - Commando's:     geen voor spelers
 - Spel:           Forever
 
 ## 30 dec 2026 — Druid en Rogue: kleine aanvullingen in de uitleg
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee
+- Tag + commit:   v6.3.0
+- Status:         staat op CurseForge (zie de regel 6.3.0 bovenaan)
+- Mag op de site: ja
 - Speler ziet:    Rogue: MH zegt pas bij beide punten in Dirty Deeds dat Garrote van voren werkt. Druid: teruggaan in je vorm kost mana, en bij MH Smart Buff staat wat hij in een dierenvorm doet. (Nog niet getest door Rob.)
 - Knoplabels:     geen nieuwe; gewijzigde zinnen FHOWTO_EARLY_GARROTE_SUB_FMT en FSBUFF_SW_DESC
 - Commando's:     geen
 - Spel:           Forever
 
 ## 30 dec 2026 — Druid: Rake eerder in "Order now", Feral Charge beter uitgelegd
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee
+- Tag + commit:   v6.3.0
+- Status:         staat op CurseForge (zie de regel 6.3.0 bovenaan)
+- Mag op de site: ja
 - Speler ziet:    Als kat staat Rake nu vóór Claw in de rij. Bij Feral Charge staat nu goed wat het doet: als beer staat de vijand 4 seconden vast en stopt de spell waar hij mee bezig is; als kat niet. (Nog niet getest door Rob.)
 - Knoplabels:     geen nieuwe; gewijzigde zin FHOWTO_EARLY_FAR_FMT
 - Commando's:     geen
 - Spel:           Forever
 
 ## 30 dec 2026 — Reservekopie van je toetsen en macro's
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee
+- Tag + commit:   v6.3.0
+- Status:         staat op CurseForge (zie de regel 6.3.0 bovenaan)
+- Mag op de site: ja
 - Speler ziet:    MH bewaart een kopie van je toetsen en macro's. Zijn er bij het inloggen ineens veel weg, dan vraagt MH of je ze terug wilt; één klik zet terug wat ontbreekt. (Nog niet getest door Rob.)
 - Knoplabels:     BACKUP_TITLE, BACKUP_PUT, BACKUP_KEEP
 - Commando's:     /mh backup
 - Spel:           Midnight
 
 ## 30 dec 2026 — Your characters: procent in het level
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee
+- Tag + commit:   v6.3.0
+- Status:         staat op CurseForge (zie de regel 6.3.0 bovenaan)
+- Mag op de site: ja
 - Speler ziet:    Bij elk character staat achter het level hoeveel procent hij in dat level is, bijvoorbeeld "level 33 (45%)". Een character moet daarvoor één keer inloggen. (Nog niet getest door Rob.)
 - Knoplabels:     FCHARS_TITLE
 - Commando's:     /mh alts
 - Spel:           Forever
 
 ## 29 dec 2026 — Wapen-tooltip: waar leer je dit wapen?
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee
+- Tag + commit:   v6.3.0
+- Status:         staat op CurseForge (zie de regel 6.3.0 bovenaan)
+- Mag op de site: ja
 - Speler ziet:    In de tooltip van een wapen dat je class kan leren maar jij nog niet kent: bij welke weapon master je het leert en in welke stad. (Nog niet getest door Rob.)
 - Knoplabels:     geen
 - Commando's:     /mh usedfor, /mh weapons
 - Spel:           Forever
 
 ## 28 dec 2026 — MH Smart Buff kiest zelf de rank
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee
+- Tag + commit:   v6.3.0
+- Status:         staat op CurseForge (zie de regel 6.3.0 bovenaan)
+- Mag op de site: ja
 - Speler ziet:    De macro "MH Smart Buff" (Druid, Priest, Mage) geeft een speler met een laag level de hoogste rank die op die speler werkt. In een gevecht altijd je hoogste rank.
                   Met mouseover aan doen de buff-toetsen van het toetsenblok dat ook voor de speler onder je muis: Druid Shift-X en Shift-Z, Priest en Mage Shift-X (alleen de oude indeling, niet 12 x 4).
                   (De macro werkte 16 keer in Robs log; de toetsen zijn nog niet getest. De levelgrens past bij het log, de rand is niet gemeten.)
@@ -200,9 +200,9 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 - Spel:           Forever
 
 ## 28 dec 2026 — oordeel naast het dobbelvenster
-- Tag + commit:   geen tag
-- Status:         alleen op main
-- Mag op de site: nee
+- Tag + commit:   v6.3.0
+- Status:         staat op CurseForge (zie de regel 6.3.0 bovenaan)
+- Mag op de site: ja
 - Speler ziet:    Dobbelt je groep om gear, dan staat naast het dobbelvenster een korte regel: beter dan wat je draagt, ongeveer gelijk, niet beter, nooit voor jouw class, of dat MH het
                   niet kan beoordelen. MH dobbelt nooit zelf. (Nog niet getest door Rob.)
 - Knoplabels:     FROLL_SW (schakelaar in Quiet helpers)

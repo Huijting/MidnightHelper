@@ -42,7 +42,10 @@ import gamedata as gd  # noqa: E402
 import forever_reagents as fr  # noqa: E402
 
 LUA_DEFAULT = r"C:\Users\RobHu\AppData\Local\Programs\Lua\bin\lua.exe"
-DUMP = os.path.join(gd.CACHE, "class_check_dump.txt")
+# 30 Dec 2026: a file of its own per run. MEASURED: two runs writing the same file mix the classes' screens and give
+# false FOUT lines (a Warrior panel with Druid keys, just before the 6.3.0 tag). --keep keeps the old fixed name.
+DUMP = os.path.join(gd.CACHE, "class_check_dump.txt" if "--keep" in sys.argv
+                    else "class_check_dump_%d.txt" % os.getpid())
 
 # Numbers / cases that are right on purpose, with the reason. Printed, never silently dropped.
 # key: (check, class, English spell name)
