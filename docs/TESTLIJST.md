@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 30 dec (reservekopie van je toetsen en macro's) — MIDNIGHT, `/reload` is genoeg
+Je hoeft niets kwijt te raken om dit te testen. MH maakt per character een kopie, kort nadat je inlogt.
+- [ ] Doe `/reload`, wacht een halve minuut en typ `/mh backup`. Er komt een venster: "Copy from" met datum, het aantal toetsen en macro's, en "Nothing is missing".
+- [ ] Typ `/mh backup test`. Hetzelfde venster zegt nu dat 1 macro weg is ("MH test", die is verzonnen). Is de uitleg duidelijk?
+- [ ] Klik "Put them back" en typ `/macro`. Bij de algemene macro's staat nu "MH test", met een Hearthstone-plaatje of een vraagteken. Gooi hem daarna gewoon weg.
+- [ ] Log een paar keer in en uit, ook op andere characters. Er mag nooit vanzelf een venster komen dat zegt dat er toetsen of macro's weg zijn.
+- [ ] Log in op het character dat nog de oude indeling heeft en klik "Fix it now". Log daarna uit en weer in: MH mag niet zeggen dat je toetsen weg zijn.
+- [ ] Komt het venster toch een keer vanzelf? Klik "Later", typ `/mh backup` en stuur een foto van het venster en van de chat.
+
 ## 30 dec (Your characters: procent in je level) — FOREVER, `/reload` is genoeg
 Een ander character krijgt zijn percentage pas als je er één keer mee inlogt. Tot dan staat er alleen het level.
 - [ ] Doe `/reload` en typ `/mh alts`. Bij het character waarop je speelt staat achter het level het percentage, bijvoorbeeld "level 33 (45%) Druid". Het is hetzelfde getal als bij de XP-balk links in dat venster.
@@ -48,11 +57,8 @@ De toets zelf werkt (Rob, 29 dec). Alleen de naam en het plaatje zijn aangepast.
 - [ ] In How you play en What to press heet de spell "Feral Charge", zonder "(Cat)" erachter.
 
 ## 29 dec (meting: wanneer laadt het spel je toetsen en macro's?) — MIDNIGHT, spel helemaal HERSTARTEN (nieuw bestand)
-Dit is alleen een meting. Je ziet niets op je scherm. MH kopieert nog niets en zet nog niets terug.
-- [ ] Sluit het spel helemaal en start Midnight opnieuw. Log in op een character met eigen macro's. Wacht 2 minuten en verander niets aan je toetsen of macro's.
-- [ ] Log uit naar het characterscherm en log in op een tweede character. Wacht weer 2 minuten.
-- [ ] Typ daar `/reload`, wacht nog eens 2 minuten en log uit. Zeg dan "gemeten"; de bouwchat leest het bestand.
-- [ ] Wil je zelf kijken: `/mh backup` zegt in de chat wat MH zag.
+- [x] De meting.
+      ✅ Rob, 30 dec (via Sparring): "gemeten". Gelezen door de bouwchat: 3 logins en 1 reload, bruikbaar.
 
 ## 29 dec (wapen-tooltip: waar leer je dit?) — FOREVER, `/reload` is genoeg
 - [ ] Zet je muis op een wapen dat je class kan leren, maar dat jij nog niet kunt dragen (tas, verkoper of een link in de chat). Onderaan staat een gele regel van MH: welke wapensoort, bij welke weapon master, in welke stad. Klopt het, en is het duidelijk?

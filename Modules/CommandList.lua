@@ -92,7 +92,7 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"presses why", "presses on", "presses off", "presses reset",
 	"blockicons", -- 4 Dec 2026: diagnosis of the empty block squares in a form/stance (ForeverBlock.lua IconRule)
 	"xmas", "xmas test", -- 20 Dec 2026: diagnosis + test of the winter coat and New Year countdown (WinterTheme.lua)
-	"backup", "backup all", -- 29 Dec 2026: measurement of when macros and keys load at login (SettingsBackup.lua)
+	"backup test", -- 30 Dec 2026: the "your keys or macros are gone" window with one made-up macro (SettingsBackup.lua)
 		"barspec", -- 21 Dec 2026: measurement of empty bars after a load on the second talent set (ForeverBarsProbe.lua)
 	"enchants names", -- 23 Dec 2026: names and item ids the shopping list searches with (RaidShoppingList.lua)
 	"infobar why", -- 23 Dec 2026: per part of the info bar what it shows, or why nothing (InfoBar.lua)
@@ -251,6 +251,7 @@ ns.MH_COMMANDS = {
 		{ cmd = "/mh apply", descKey = "CMDLIST_APPLY", words = "keybinds set keys layout bind undo" },
 		-- 4 Oct 2026: the fixed key block, as a picture (KeyBlock.lua).
 		{ cmd = "/mh block", descKey = "CMDLIST_BLOCK", words = "keyblock key block keyboard layout actionbar action bar" },
+		{ cmd = "/mh backup", descKey = "CMDLIST_BACKUP", words = "backup keys keybinds bindings macros lost gone restore" },
 		-- 8 Nov 2026: what the colours on your MF Nameplates mean (NameplateColors.lua).
 		-- needsMF: only listed (here and in the search bar) when MF Nameplates is loaded (Rob, 8 Nov 2026: "verberg het
 		-- die optie daar ook maar voor mensen zonder die MF nameplates").
@@ -428,7 +429,7 @@ local MIDNIGHT_ONLY = {
 	"bosscard", "roomcard", "hazards", "keys", "items", "surge",
 	"combatlog", "fp", "course", "academy", "craftshop", "keypad", "valeera", "plan", "zone",
 	"binds", "ach", "mount", "wishlist",
-	"weeklies", "crests", "folio", "nodes", "trail", "quest", "npc",
+	"weeklies", "crests", "folio", "nodes", "trail", "quest", "npc", "backup",
 }
 local midnightOnlySet = {}
 for _, w in ipairs(MIDNIGHT_ONLY) do

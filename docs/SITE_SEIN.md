@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 30 dec 2026 — Reservekopie van je toetsen en macro's
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    MH bewaart een kopie van je toetsen en macro's. Zijn er bij het inloggen ineens veel weg, dan vraagt MH of je ze terug wilt; één klik zet terug wat ontbreekt. (Nog niet getest door Rob.)
+- Knoplabels:     BACKUP_TITLE, BACKUP_PUT, BACKUP_KEEP
+- Commando's:     /mh backup
+- Spel:           Midnight
+
 ## 30 dec 2026 — Your characters: procent in het level
 - Tag + commit:   geen tag
 - Status:         alleen op main

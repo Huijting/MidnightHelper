@@ -2837,10 +2837,10 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 
-	-- /mh backup [all] — 29 Dec 2026: when are your macros and keys loaded at login (SettingsBackup.lua, Midnight only).
-	if msg == "backup" or msg == "backup all" then
-		if ns.BackupProbeSlash then
-			ns.BackupProbeSlash(msg == "backup all" and "all" or nil)
+	-- /mh backup [test] — 30 Dec 2026: the spare copy of your keys and macros (SettingsBackup.lua, Midnight only).
+	if msg == "backup" or msg == "backup test" then
+		if ns.BackupSlash then
+			ns.BackupSlash(msg == "backup test" and "test" or nil)
 		else
 			print("|cffffcc00Midnight Helper:|r /mh backup is for Midnight.")
 		end

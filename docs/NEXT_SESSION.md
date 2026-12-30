@@ -1,5 +1,19 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 dec (Bouwchat 30-12) — Reservekopie van toetsen en macro's: stap 2 GEBOUWD (Midnight, NA 6.2.0, alleen op main)
+- Rob: *"Ja doe maar"* (29 dec) en *"gemeten"* (30 dec, via Sparring 30-12). Geen go voor een release.
+- GEMETEN (`backupProbe`, 3 logins + 1 reload, 3 characters, ook de koude start): toetsen staan er vanaf BINDINGS_LOADED, macro's vanaf UPDATE_MACROS, maar beide veranderden nog één keer in dezelfde seconde als PLAYER_ENTERING_WORLD. Het aantal klopte soms al eerder: een aantal is dus geen bewijs.
+  Vanaf de eerste blik daarna (2-3 s in de wereld) bleef alles gelijk tot 90 s; de reload gaf precies de stand van het uitloggen ervoor. Uitgezonderd: Robs klik op "Fix it now" op 16 s. Van de 109 macro-plaatjes gaf het spel van elk het gekozen plaatje.
+- GEBOUWD (`Modules/SettingsBackup.lua`, herschreven; de meetcode is eruit, `/mh cleanup` ruimt `backupProbe` op). `/reload` is genoeg. De kopie staat in `ns.db.backup`: toetsen en macro's elk per account en per character (GUID).
+  Oordeel pas als: BINDINGS_LOADED en UPDATE_MACROS gezien (zonder macro-event pas na 60 s), minstens 10 s in de wereld, en twee blikken met 5 s ertussen gelijk.
+- "Veel" = 10 toetsen of 3 macro's, of alle macro's weg, of elk verschil na een reset naar standaard. Dan bewaart MH niets en vraagt hij het bij het inloggen: "Put them back", "This is right" of "Later" (volgende login weer). Minder dan dat neemt MH stil over als jouw nieuwe stand.
+- Eigen wijziging is geen verlies. GEMETEN in Blizzards UI-code (12.1.7.71586): gewone wijzigingen gaan via SetBinding + SaveBindings, een reset via LoadBindings. Toetsen die via SetBinding gingen (MH, jij, een ander addon) gaan de kopie in; macro's die via DeleteMacro gingen tellen als weggegooid. AFGELEID: dat onze haakjes die aanroepen in het spel ook echt zien.
+- Toetsen van een addon die uit staat zijn niet weg: die blijven in de kopie. AFGELEID uit Blizzards code.
+- Terugzetten alleen na een klik, buiten combat en niet met het macrovenster open; alleen wat ontbreekt. Wat niet lukt (lijst vol) staat in het venster en blijft bewaard. Het venster zegt eerlijk dat een macro niet altijd vanzelf op je balk terugkomt.
+- `/mh backup` = het venster plus de laatste beslissing met reden in de chat. `/mh backup test` = hetzelfde venster en dezelfde knop met één verzonnen macro "MH test".
+- Kent MH niet: toetsen die direct op een spell, macro of knop staan (CLICK/SPELL/MACRO/ITEM); die staan niet in de lijst van het spel (AFGELEID).
+- Offline: 37 proeven, 0 fouten. In het spel nog niet gezien. Vertalingen van ons (7 talen).
+
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — Threadnummer in WATCHER_FOREVER.md vervangen (alleen docs)
 - Rob, letterlijk, 30 dec, via Sparring 30-12, op de vraag of de Bouwchat dit mag aanpassen: *"ja dat mag, , een vraag, hebben we exa exht nodig ?"* Alleen dat ene punt (regel 36) is veranderd.
 - GEMETEN 30 dec (webhelper, controle: 2403040 laadt wel): de beta-notes van Kaivax zijn weg, op US (2360696) en EU (631316): 404. Een verhuisde of hernoemde draad kwam niet uit de zoekfunctie. Oudere verwijzingen in `docs/forever/` blijven staan als geschiedenis.
@@ -32,7 +46,7 @@
   PLAYER_ENTERING_WORLD, UPDATE_BINDINGS, UPDATE_MACROS, op 1 tot 90 seconden in de wereld, en bij uitloggen. Alleen aantallen en een controlegetal, nooit de tekst van een macro. `/mh backup [all]` toont de uitslag; `/mh cleanup` ruimt hem op.
 - Het verandert niets in het spel en vraagt de speler niets. Teksten alleen Engels in de chat (diagnose), dus niets te vertalen.
 - Al bekend: GEMETEN, één login van Rob: 8 seconden na het inloggen klopten de 48 bloktoetsen (`keyBlockKeyCheck`). Over macro's was niets gemeten. Een opmerking in Plumbers code zegt dat UPDATE_MACROS meestal twee keer vóór PLAYER_ENTERING_WORLD komt; dat is een aanwijzing, geen bewijs.
-- WACHT OP ROB: TESTLIJST "29 dec (meting: …)". Daarna `backupProbe` lezen in `_retail_\WTF\Account\JOEYWHATEVER\SavedVariables\MidnightHelper.lua`: vanaf welke rij verandert er niets meer (de logout-rij niet meetellen).
+- ✅ Gemeten door Rob op 30 dec; stap 2 is gebouwd, zie het blok bovenaan.
 - Uitgezocht (mh-research, 29 dec, één ronde). GEMETEN in Blizzards UI-code (12.1.7, 71586): Blizzard wacht zelf op PLAYER_ENTERING_WORLD + VARIABLES_LOADED + BINDINGS_LOADED voor toetsen; voor macro's bestaat zo'n event niet, alleen UPDATE_MACROS. Grens: 120 account + 30 character.
   Het GEKOZEN macro-plaatje leest Blizzard met `C_Macro.GetSelectedMacroIcon(index)`; `GetMacroInfo` geeft het plaatje van nu. De meting telt of dat voor elke macro antwoord geeft. Een vraagteken teruggeven als tekst `"INV_MISC_QUESTIONMARK"`, niet als 134400 (oude forumposts, niet op 12.1.7 getest).
   Een macronummer is geen vaste naam: de lijst staat op alfabet en schuift. NIET GEVONDEN: of een balkknop aan de naam of het nummer van een macro hangt; dat moet in het spel getest worden. Blizzards herstel van 9/10 dec liep volgens spelers met wisselend resultaat; geen blue post die het afsluit.

@@ -58,7 +58,7 @@ local DUMPS = {
 	{ key = "crestSnap", by = "SpotLog.lua" },
 	{ key = "crestRuns", by = "SpotLog.lua" },
 	{ key = "barInventory", by = "BarInventory.lua" },
-	{ key = "backupProbe", by = "SettingsBackup.lua" },
+	{ key = "backupProbe", by = "" }, -- 29-30 Dec 2026, measured and done; ns.db.backup (the copy itself) is NOT a dump
 	{ key = "kicksProbeContext", by = "InterruptScore.lua" },
 	{ key = "kicksProbeLog", by = "InterruptScore.lua" },
 	{ key = "kickProbe", by = "InterruptEventProbe.lua" },
