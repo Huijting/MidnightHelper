@@ -110,7 +110,7 @@ for k, v in pairs({
 	FDEATH_SW_DESC_HC = "Desactivado en el modo Extremo: allí la muerte es definitiva, así que no hay camino de vuelta ni ventana.",
 	FHC_CLEARED_FMT = "En el modo Extremo: MH ha quitado de su tecla un hechizo que allí no te ayuda o te mata: %s.",
 	FTRAIN_ALL_HC_FMT = "No incluido, porque en el modo Extremo no te ayuda: %s. Todavía puedes comprarlo tú mismo.",
-	FWEEK_PVP_FMT_HC = "JcJ: en el modo Extremo los campos de batalla están cerrados, y solo luchas contra otros jugadores después de escribir /pvp.",
+	FWEEK_PVP_FMT_HC = "JcJ: en el modo Extremo los campos de batalla están cerrados. El JcJ solo se activa si escribes /pvp o atacas a un PNJ de la otra facción.",
 	NEWC_FIVE_4_HC = "En el modo Extremo la muerte es definitiva: ningún hechizo ni facultad te trae de vuelta.",
 	FMAC_C_SHAMAN_HEALWAVE = "Ola de sanación sobre el aliado bajo tu ratón; si no, tu objetivo aliado; si no, tú; Shift = Ola de sanación inferior (desde el nivel 20).",
 	FMAC_C_SHAMAN_TOTEMS = "Coloca los tótems de tu barra de tótems; Shift = Regreso totémico (recogerlos), Ctrl = Llamado totémico (traerlos hacia ti, desde el nivel 22).",

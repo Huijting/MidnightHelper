@@ -768,7 +768,7 @@ Ab Stufe 1 (Finsterer Stoß und Ausweiden). Du kämpfst aus der Nähe, mit Dolch
 **Einfache Reihenfolge:**
 1. Ab 20: Gift auf beide Waffen (Gegenstände, auf Block D).
 2. Warte auf volle Energie. Ab 18 (Bereitschaft) kostet dein erster Angriff dann 10 Energie weniger.
-3. Verstohlenheit (**Shift-R**), geh hinter den Gegner. **Verstohlenheit** = schleichen, damit der Gegner dich nicht sieht. Eröffne mit Hinterhalt (**2**, ab 18, Dolch in deiner Haupthand) oder Erdrosseln (**1**, ab 14). Starker Gegner: Fieser Trick (**V**, ab 26), eine Betäubung von 4 Sekunden.
+3. Verstohlenheit (**Shift-R**), geh hinter den Gegner. **Verstohlenheit** = schleichen, damit der Gegner dich nicht sieht. Eröffne mit Hinterhalt (**2**, ab 18, Dolch in deiner Haupthand). Kein Dolch, oder ein Gegner, der lange lebt: Erdrosseln (**1**, ab 14). Starker Gegner: Fieser Trick (**V**, ab 26), eine Betäubung von 4 Sekunden.
 4. Combopunkte: Meucheln (**2**, ab 4), wenn du hinter dem Gegner stehst, sonst Finsterer Stoß (**1**). Verstümmeln (**1**, ab 40), jedes Mal 2 Punkte; danach ist das dein einziger Treffer für Combopunkte.
 5. Scharfe Klinge (**Shift-3**, ab 24), sobald sie bereit ist. Mit Toxin (ab 30) macht jede Scharfe Klinge dein Gift 6 Sekunden lang stärker.
 6. Finisher: Zerhäckseln (**Shift-4**, ab 10) in einem langen Kampf; sonst Ausweiden (**4**) bei 5 Combopunkten. Blutung (**5**, ab 20) auf einen Gegner, der lange lebt (ein Elitegegner, ein Boss).
@@ -788,7 +788,7 @@ Ab Stufe 1 (Finsterer Stoß und Ausweiden). Du kämpfst aus der Nähe, mit Dolch
 Ab Stufe 1 (Finsterer Stoß und Ausweiden). Du musst nicht hinter dem Gegner stehen: Dein wichtigster Treffer ist Finsterer Stoß. Er funktioniert mit jeder Einhandwaffe: Schwert, Axt, Streitkolben, Faustwaffe oder Dolch. Mehrere Guides nennen Kampf den leichtesten Baum, um allein zu leveln. Sie raten zu einer langsamen Waffe in deiner Haupthand und einer schnellen in deiner Nebenhand. Du nutzt **Energie**, die sich von selbst füllt; deine Treffer geben **Combopunkte**, und ein **Finisher** verbraucht sie. Klingenwirbel (frühestens 30) ist das Einzige, was ein Schurke gegen zwei Gegner auf einmal hat.
 **Einfache Reihenfolge:**
 1. Warte auf volle Energie (Bereitschaft, ab 18).
-2. Eröffne aus der Verstohlenheit (**Shift-R**) mit Erdrosseln (**1**, ab 14) von hinter dem Gegner, oder mit Fieser Trick (**V**, ab 26). Einfach hingehen und angreifen ist auch in Ordnung.
+2. Eröffne aus der Verstohlenheit (**Shift-R**) mit Fieser Trick (**V**, ab 26), einer Betäubung von 4 Sekunden; du musst nicht hinter dem Gegner stehen. Vor 26, oder wenn der Gegner nicht betäubt werden kann: Erdrosseln (**1**, ab 14), von hinten. Einfach hingehen und angreifen ist auch in Ordnung.
 3. Finsterer Stoß (**1**) für Combopunkte.
 4. Riposte (**Shift-F1**, ab 20), sobald sie aufleuchtet: Das passiert, nachdem du einen Angriff parierst.
 5. Scharfe Klinge (**Shift-3**, ab 24), wenn sie bereit ist.
@@ -810,7 +810,7 @@ Ab Stufe 1 (Finsterer Stoß und Verstohlenheit). Dieser Baum kämpft aus der Ver
 **Einfache Reihenfolge:**
 1. Verstohlenheit (**Shift-R**). Ein zweiter Humanoid in der Nähe? Kopfnuss (**Shift-Q**, ab 10). Kopfnuss bricht die Verstohlenheit nicht.
 2. Konzentration (**Shift-C**, ab 20): 2 Combopunkte auf dem Gegner. Dann dein erster Treffer.
-3. Erster Treffer: Erdrosseln (**1**, ab 14), von hinten, bis du beide Punkte im Talent Gemeinheiten hast. Es braucht keinen Dolch. Mit Dolch geht auch Hinterhalt (**2**, ab 18) von hinten. Starker Gegner: Fieser Trick (**V**, ab 26), eine Betäubung von 4 Sekunden.
+3. Erster Treffer: Erdrosseln (**1**, ab 14), von hinten, bis du beide Punkte im Talent Gemeinheiten hast. Es braucht keinen Dolch. Mit Dolch, bei einem Gegner, der schnell stirbt: Hinterhalt (**2**, ab 18), von hinten. Starker Gegner: Fieser Trick (**V**, ab 26), eine Betäubung von 4 Sekunden.
 4. Geisterhafter Stoß (**Shift-X**, ab 25) und Scharfe Klinge (**Shift-3**, ab 24), sobald sie bereit sind. Nach Geisterhafter Stoß wirkt Erdrosseln 7 Sekunden lang ohne Verstohlenheit; MHs Taste 1 wechselt dafür nicht, also wirk es von deiner eigenen Leiste.
 5. Combopunkte: Blutsturz (**1**, ab 30); danach ist das dein einziger Treffer für Combopunkte. Davor: Meucheln (**2**, ab 4), wenn du hinter dem Gegner stehst, sonst Finsterer Stoß (**1**).
 6. Finisher: Todesmal (**Q**, ab 40) ist dein wichtigster Finisher, am besten, während Blutung oder Erdrosseln läuft. Vor 40 oder während seiner Abklingzeit: Ausweiden (**4**), wenn der Gegner fast tot ist; Blutung (**5**, ab 20) auf einen Gegner, der lange lebt; Zerhäckseln (**Shift-4**, ab 10) in einem langen Kampf.

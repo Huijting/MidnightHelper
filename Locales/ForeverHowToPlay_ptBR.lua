@@ -767,7 +767,7 @@ A partir do nível 1 (Golpe Sinistro e Eviscerar). Você luta de perto, com adag
 **Ordem simples:**
 1. A partir do 20: veneno nas duas armas (itens, no bloco D).
 2. Espere a Energia cheia. A partir do 18 (Presteza), seu primeiro ataque então custa 10 de Energia a menos.
-3. Furtividade (**Shift-R**), vá para trás do inimigo. **Furtividade** = andar escondido, para o inimigo não ver você. Abra com Emboscar (**2**, a partir do 18, adaga na mão principal) ou Garrote (**1**, a partir do 14). Inimigo forte: Golpe Baixo (**V**, a partir do 26), um atordoamento de 4 segundos.
+3. Furtividade (**Shift-R**), vá para trás do inimigo. **Furtividade** = andar escondido, para o inimigo não ver você. Abra com Emboscar (**2**, a partir do 18, adaga na mão principal). Sem adaga, ou com um inimigo que vai viver muito: Garrote (**1**, a partir do 14). Inimigo forte: Golpe Baixo (**V**, a partir do 26), um atordoamento de 4 segundos.
 4. Pontos de Combo: Punhalada pelas Costas (**2**, a partir do 4) quando você está atrás do inimigo, senão Golpe Sinistro (**1**). Mutilar (**1**, a partir do 40), 2 pontos cada vez; daí em diante é seu único golpe para Pontos de Combo.
 5. Estocar (**Shift-3**, a partir do 24) sempre que estiver pronto. Com Peçonha (a partir do 30), cada Estocar deixa seu veneno mais forte por 6 segundos.
 6. Finalizador: Retalhar (**Shift-4**, a partir do 10) numa luta longa; senão Eviscerar (**4**) com 5 Pontos de Combo. Ruptura (**5**, a partir do 20) num inimigo que vai viver muito (um elite, um chefe).
@@ -787,7 +787,7 @@ A partir do nível 1 (Golpe Sinistro e Eviscerar). Você luta de perto, com adag
 A partir do nível 1 (Golpe Sinistro e Eviscerar). Você não precisa ficar atrás do inimigo: seu golpe principal é Golpe Sinistro. Ele funciona com qualquer arma de uma mão: espada, machado, maça, arma de punho ou adaga. Vários guias dizem que Combate é a árvore mais fácil para subir de nível sozinho. Eles aconselham uma arma lenta na mão principal e uma rápida na outra mão. Você usa **Energia**, que enche sozinha; seus golpes dão **Pontos de Combo**, e um **finalizador** gasta eles. Rajada de Lâminas (no mínimo 30) é a única coisa que um Ladino tem contra dois inimigos de uma vez.
 **Ordem simples:**
 1. Espere a Energia cheia (Presteza, a partir do 18).
-2. Abra da Furtividade (**Shift-R**) com Garrote (**1**, a partir do 14) por trás do inimigo, ou com Golpe Baixo (**V**, a partir do 26). Só chegar e atacar também serve.
+2. Abra da Furtividade (**Shift-R**) com Golpe Baixo (**V**, a partir do 26), um atordoamento de 4 segundos; você não precisa estar atrás do inimigo. Antes do 26, ou se o inimigo não puder ser atordoado: Garrote (**1**, a partir do 14), por trás. Só chegar e atacar também serve.
 3. Golpe Sinistro (**1**) para Pontos de Combo.
 4. Ripostar (**Shift-F1**, a partir do 20) assim que acender: isso acontece depois de você aparar um ataque.
 5. Estocar (**Shift-3**, a partir do 24) quando estiver pronto.
@@ -809,7 +809,7 @@ A partir do nível 1 (Golpe Sinistro e Furtividade). Esta árvore luta a partir 
 **Ordem simples:**
 1. Furtividade (**Shift-R**). Um segundo Humanoide por perto? Aturdir (**Shift-Q**, a partir do 10). Aturdir não quebra a Furtividade.
 2. Premeditação (**Shift-C**, a partir do 20): 2 Pontos de Combo no inimigo. Depois seu primeiro golpe.
-3. Primeiro golpe: Garrote (**1**, a partir do 14), por trás até você ter os dois pontos no talento Vigarice. Ele não precisa de adaga. Com uma adaga, Emboscar (**2**, a partir do 18) por trás também funciona. Inimigo forte: Golpe Baixo (**V**, a partir do 26), um atordoamento de 4 segundos.
+3. Primeiro golpe: Garrote (**1**, a partir do 14), por trás até você ter os dois pontos no talento Vigarice. Ele não precisa de adaga. Com uma adaga, em um inimigo que morre rápido: Emboscar (**2**, a partir do 18), por trás. Inimigo forte: Golpe Baixo (**V**, a partir do 26), um atordoamento de 4 segundos.
 4. Golpe Fantasmagórico (**Shift-X**, a partir do 25) e Estocar (**Shift-3**, a partir do 24) sempre que estiverem prontos. Depois de Golpe Fantasmagórico, Garrote funciona por 7 segundos sem Furtividade; a tecla 1 do MH não muda para isso, então lance-o da sua própria barra.
 5. Pontos de Combo: Hemorragia (**1**, a partir do 30); daí em diante é seu único golpe para Pontos de Combo. Antes disso: Punhalada pelas Costas (**2**, a partir do 4) quando você está atrás do inimigo, senão Golpe Sinistro (**1**).
 6. Finalizador: Marca da Morte (**Q**, a partir do 40) é seu finalizador principal, de preferência enquanto Ruptura ou Garrote está ativo. Antes do 40, ou enquanto está em recarga: Eviscerar (**4**) quando o inimigo está quase morto; Ruptura (**5**, a partir do 20) num inimigo que vai viver muito; Retalhar (**Shift-4**, a partir do 10) numa luta longa.

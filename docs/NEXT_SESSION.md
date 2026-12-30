@@ -1,5 +1,34 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 dec (Bouwchat 30-12) — RELEASE 6.3.0 KLAARGEZET, GEEN TAG (allebei de spellen)
+- Rob, 30 dec via Sparring, letterlijk: *"Maak de release sowieso maar klaar. Ik vertrouw erop dat dit allemaal goed gaat. Dat eat-knop hebben we al eerder geprobeerd, want we hebben het al eerder gehad. Dat werkt er samen ook goed met de scrolls voor de mages, dus dat gaat goed. De nieuwe mage-text moet natuurlijk nog die controle krijgen, en voor drie volg je advies. Ik neem  B."* Dat is klaarmaken. De go voor de tag vraagt Sparring apart.
+- Klaar: versie 6.3.0 in beide tocs, `CHANGELOG_630_1` t/m `_11`, `RELEASE_NOTES.md` = `docs/CURSEFORGE_6.3.0.md`, `CHANGELOG.md`, `CURSEFORGE_DESCRIPTION.md` (Rob plakt die na de release).
+- Nog te doen vóór de tag: Robs go, zijn `/reload` in Forever, dan `run build_gather_seed` en daarna met `--write`. Bij de tag: SITE_SEIN op "getagd".
+- Nieuwe bestanden sinds 6.2.0, dus een herstart in beide spellen. De proc-meting zit erin maar staat uit en staat niet in de notities.
+- **Controleronde Mage + Rogue (Opus, 30 dec): 0 fout, 2 twijfels.** Spellnamen in alle clienttalen nagemeten in DB2 71619.
+  - Twijfel 1, KEUZE voor Rob (via Sparring), niets veranderd: Subtlety opent bij ons met Garrote. Method (14 nov) en Icy Veins (alleen een zoekfragment) zeggen met een dagger altijd Ambush; Warcraft Tavern heeft voor allebei een build. Onze tekst past bij de Garrote-build.
+  - Twijfel 2: of 1 punt in Dirty Deeds al genoeg is om Garrote van voren te doen, staat nergens. Onze tekst zegt 2 punten, dat is de veilige kant.
+  - Het advies Arcane Missiles op 8-13 is AFGELEID uit gemeten cijfers (27-28 schade per seconde tegen 16,8 voor Frostbolt); geen gids noemt het, geen gids zegt dat het fout is.
+- **Controleronde Hardcore (Opus, 30 dec; bron: Blizzards Hardcore-bericht, nr. 24319210): 5 fouten of gaten, allemaal hersteld in alle talen.**
+  - PvP: er stond dat je alleen na /pvp vecht. Ook een NPC van de andere factie aanvallen zet PvP aan (`FWIW_PVP_B_HCNOTE`, `FWEEK_PVP_FMT_HC`).
+  - Ritual of Doom (Warlock 60): nu "niet doen op Hardcore". GEMETEN: 1 van de 5 wordt geofferd. AFGELEID: dat dit daar definitief is.
+  - Self-Found: "andere spelers kunnen je het boek verkopen" (Mage, Priest) en "geef healthstones aan vrienden" (Warlock) weg, want zo'n character kan niet handelen.
+  - Legacy Points van andere realms werken niet op Hardcore (nieuw: `FWIW_LEGACY_B_HCNOTE`). Dungeonslot en Ankh/zaadjes duidelijker.
+  - OPEN: `FDG_BAR_INFO_UMBRINOTH_HOW` zegt dat je een NPC tot leven wekt; of dat op Hardcore kan is onbekend. Hardcore gaat pas 4 feb (VS) open, dus niets hiervan is in het spel gezien.
+  - Vertalingen van ons.
+
+## ▶▶▶ 30 dec (Bouwchat 30-12) — quests om in te leveren in de korte versie van Do this now GEBOUWD (Forever, in 6.3.0)
+- Aanleiding: Robs korte versie zei "All caught up", terwijl er 2 quests klaar waren om in te leveren in Orgrimmar, waar hij stond. Rob: *"Is dat slim om te wachten, of is dat misschien slim om het wel gelijk te doen?"* Besluit van Sparring: nu doen.
+- "2 quests to turn in" (`FDNS_TURNIN_FMT`), alleen als de dichtstbijzijnde inleverplek op de kaart ligt waar je nu bent, en alleen op een vrije plek na de echte punten. Het getal is alle klare quests, net als in de lange zin. Het blijft een tip: het venster gaat er niet vanzelf door open. Geen dubbele telling in "+ nog N".
+- Zonder QuestieDB, of als de plek van jou of de NPC onbekend is: niets, zoals eerst. `/mh donow check` zegt waarom de regel er wel of niet staat.
+- GEMETEN offline met de echte code en een nagemaakte client: 106 controles in 7 talen, en de plaatskeuze apart. In het spel: Rob, 30 dec via Sparring: *"ja getest en het werkt"* (stappen: regel zien, muis erop, klik voor de pijl; hij noemde ze niet apart). Vertalingen van ons. `/reload` is genoeg.
+
+## ▶▶▶ 30 dec (Bouwchat 30-12) — Rogue: eerste aanval na Stealth per richting GEBOUWD (Forever, in 6.3.0)
+- Rob koos B (30 dec, zin hierboven). Uitwerking is het voorstel van de bouwchat.
+- Assassination: vanaf 18 met een dagger Ambush, plus een regel dat Garrote beter is als de vijand lang leeft; zonder dagger, en op 14-17, Garrote. Combat: vanaf 26 Cheap Shot, plus een regel voor vijanden die niet verdoofd kunnen worden; daarvoor Garrote. Subtlety: Garrote, met vanaf 18 een regel over Ambush met een dagger.
+- Code: `ORDER_OPENER.ROGUE` en `ORDER_EXTRA.ROGUE.situ` (`opener`, `notOpener`, `dagger`) in ForeverHowToPlay.lua. Er staat altijd maar één opener in de rij.
+- GEMETEN offline: 360 schermen met en 360 zonder dagger, beide toetsenblokken, 0 fouten. NIET gezien in het spel. Vertalingen van ons.
+
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — korte versie van Do this now GEBOUWD (Forever, NA 6.2.0, alleen op main)
 - Rob, 30 dec via Sparring: *"De grote was niet bedoeld over de knoppen die we hebben, want die knoppen die we hadden of hebben, zijn eigenlijk best wel goed. De grote ging om het 'Do This Now'-venstertje, want er staat best wel veel informatie op. Ja, ik hou het groot te zetten, maar dat neemt dan heel veel ruimte in beslag op mijn 'Do This Now'-window in Wow."* En op het voorstel: *"Ik volg jouw advies even op, jouw voorstel"* Opdracht: `C:/Users/RobHu/Tools/verhuizing/opdracht-donow-korte-stand-3012.md`.
 - Staat standaard UIT. Aan: tandwieltje op het venster ("Korte versie"), Settings, Quiet helpers in het overzicht, of `/mh donow short on`. Alleen bestaande bestanden: `/reload` is genoeg.
@@ -152,8 +181,8 @@
 - HERSTELD 2, Feral Charge: MH zei dat de vijand 4 seconden niet kan casten. GEMETEN (DB2 1.60.1.71619): hij staat 4 seconden vast en de spell waar hij mee bezig is stopt; een silence zit er niet in. Bij de beer staat er nu ook 5 Rage; bij de kat: gratis, houdt niets vast, stopt geen spell, cooldown 30 seconden.
 - `/reload` is genoeg. Offline: class_check 0 FOUT, 0 NAKIJKEN over 3240 schermen; in elke kat-rij met Rake staat hij vóór Claw. In het spel nog niet gezien. Vertalingen van ons.
 - KLOPT volgens beide rondes: Ravage tegen Shred, de opener, Pounce, de levels, Garrote uit Stealth van achteren, Ambush en Cheap Shot. De uitleg over buffen vanuit een diervorm klopt met de code.
-- OPEN, keuzes voor Rob via Sparring, niets gebouwd:
-  - Garrote als vaste knop na Stealth (Rob zei daar 28 dec "ja" op). Assassination met dagger vanaf 18: Ambush voor gewone vijanden, Garrote als hij lang leeft. Combat vanaf 26: Cheap Shot. Subtlety: de gidsen verschillen.
+- Keuzes uit deze ronde:
+  - (Rob koos B op 30 dec, gebouwd, zie bovenaan) Garrote als vaste knop na Stealth (Rob zei daar 28 dec "ja" op). Assassination met dagger vanaf 18: Ambush voor gewone vijanden, Garrote als hij lang leeft. Combat vanaf 26: Cheap Shot. Subtlety: de gidsen verschillen.
   - (gebouwd als veilige zin, zie het blok hierboven) Dirty Deeds: is 1 punt genoeg voor Garrote van voren? De tooltip noemt geen aantal, rankedboost zegt 2. MH zegt het waarschijnlijk al bij 1 punt (AFGELEID). Meten: Rogue met precies 1 punt, voor de vijand staan, Garrote.
   - (gebouwd, behalve Gift of the Wild) Aanvullingen, geen fouten: teruggaan in je vorm kost mana; Gift of the Wild (vanaf 50) buft in een groep alleen je groep; bij Smart Buff ontbreekt dat de Druid uit zijn vorm gaat en met nog een druk terug.
 - NIET GEVONDEN: een Forever-bron voor de levelgrens van buffs (level + 10). Icy Veins en Mobalytics gaven 403; het citaat "Icy Veins: always open with Garrote" is dus niet nagekeken.

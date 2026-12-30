@@ -29,6 +29,7 @@ from Retail to **Forever** and install it there as well. You get help made for l
   is (click it for the nearest vendor who repairs), and a button opens *How you play*. Hunters see their pet there: its
   level, XP and free Training Points, what it can learn right now with Beast Training, or where the next rank comes from.
   Carry a Cozy Sleeping Bag? It tells you when the bag is ready again and its Well-Rested buff is gone.
+  Too much on your screen? The *Short version* shows only the 3 most important things, in bigger letters.
 - **Search, Find and the arrow**: type a trainer, shop, dungeon, class quest or place in the search bar. *Find* lists
   trainers, weapon masters, shops, the bank, the auction house, mailboxes, inns, vendors who repair, zeppelins, boats,
   flight masters and the rares worth the trip, nearest first. The arrow takes the quickest way: the flight paths you
@@ -100,6 +101,9 @@ from Retail to **Forever** and install it there as well. You get help made for l
   in your highest rank, whatever you target, and small icons show the other buffs you miss. It also warns when a buff
   runs out soon, but not while a stronger one from another player is still on you. Buffing others? Mage, Priest,
   Druid and Paladin can switch on a smart buff that buffs the player under your mouse, otherwise your target.
+  The same icon offers food that gives 5% more XP from kills, and the untranslated scrolls of a Mage.
+- **Hardcore and Self-Found**: on a Hardcore realm MH gives no keys or advice for spells that bring someone back, and a
+  Self-Found character is not sent to the auction house.
 - **For enchanters**: a line in the tooltip and a small icon in your bags (Blizzard's bags and Baganator) on every item
   you can disenchant. Hold **Ctrl+Shift** and click it to disenchant it, without looking for the spell first.
 
@@ -108,7 +112,9 @@ from Retail to **Forever** and install it there as well. You get help made for l
 - **Which quest reward to take**: MH marks the reward that is best for your class, or the one that sells for the most.
   Hover any piece of gear and a green line tells you why it beats what you wear: *+3 Strength (main stats for a
   Paladin)*. It counts spell damage and healing, and the enchant on what you wear. Other tooltip lines say when your
-  class can never use an item, and when a quest of yours needs it.
+  class can never use an item, when a quest of yours needs it, and where you learn a weapon you can't use yet.
+- **Rolling for loot?** A short line next to the roll window says if the item is better than what you wear. MH never
+  rolls for you.
 - **Gear check for enchants**: next to your character window, the enchant on every slot, or *no enchant*. Enchanters
   see which ones they can make themselves.
 - **Bags full?** A small window shows what can go, and never suggests your food, ammunition, class reagents, potions,
@@ -218,6 +224,8 @@ who just hit 90 or are coming back after a break:
 - **Your keys**: your key block (the same job on the same key on every character, with one Undo), which spells you
   really press, and your whole keyboard, in one window. In 12 x 4 healers keep their normal heals on 1, 2 and 3 and
   their emergency heal on C, and Ctrl holds your combat potion, health potion, healthstone and trinkets.
+  MH keeps a spare copy of your keys and macros, and offers to put them back when many are gone at login
+  (`/mh backup`).
 - **Missing buffs, in words**: the missing-buff icon names the buff and says what to do.
 - **Rares, treasures and achievements**: the rares and treasures of your zone, and every Midnight achievement you still
   miss, by group (`/mh achlist`). All your characters at a glance in the account snapshot.

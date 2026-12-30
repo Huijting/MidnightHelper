@@ -33,11 +33,30 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 30 dec 2026 — 6.3.0 klaargezet (nog geen tag)
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee (nog geen go van Rob voor de tag)
+- Speler ziet:    Zie `RELEASE_NOTES.md` (= `docs/CURSEFORGE_6.3.0.md`). Alle regels van 28 dec (dobbelvenster en Smart Buff) t/m 30 dec hieronder zitten erin.
+- Knoplabels:     zie de regels hieronder
+- Commando's:     /mh backup, /mh donow short on|off
+- Spel:           allebei
+- Let op: na de update het spel herstarten (nieuwe bestanden). **homepage-voorbeeld nakijken**: This Week (Midnight) heeft een nieuwe kaart "Before Season 3 starts" en een kortere Season 2-kaart. Now (Forever) kan een eettip tonen.
+
+## 30 dec 2026 — Rogue: eerste aanval na Stealth per richting
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    In What to press staat na Stealth de aanval die bij je richting past: Assassination met een dagger Ambush (vanaf 18), Combat Cheap Shot (vanaf 26), anders Garrote. Een regel zegt wanneer een andere beter is. (Nog niet getest door Rob.)
+- Knoplabels:     geen
+- Commando's:     geen
+- Spel:           Forever
+
 ## 30 dec 2026 — korte versie van Do this now
 - Tag + commit:   geen tag
 - Status:         alleen op main
 - Mag op de site: nee
-- Speler ziet:    Do this now heeft een korte versie: de 3 belangrijkste punten in grotere letters, met een icoon. De rest staat achter "+ N more". Staat standaard uit; aanzetten met het tandwieltje of in Settings. (Nog niet getest door Rob.)
+- Speler ziet:    Do this now heeft een korte versie: de 3 belangrijkste punten in grotere letters, met een icoon. De rest staat achter "+ N more". Staat standaard uit; aanzetten met het tandwieltje of in Settings. Met de addon QuestieDB staan ook quests erin die je kunt inleveren waar je bent. (Venster gezien door Rob: "Dit ziet er goed uit, netjes zo."; de inleverregel getest door Rob: "ja getest en het werkt".)
 - Knoplabels:     `FDONOW_SHORT`, `SET_FOREVER_DONOW_SHORT_TITLE`
 - Commando's:     `/mh donow short on|off`
 - Spel:           Forever

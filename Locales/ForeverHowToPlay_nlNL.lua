@@ -759,7 +759,7 @@ Vanaf level 1 (Sinister Strike en Eviscerate). Je vecht van dichtbij, met dolken
 **Simpele volgorde:**
 1. Vanaf 20: gif op beide wapens (items, op blok D).
 2. Wacht op volle Energy. Vanaf 18 (Poised) kost je eerste aanval dan 10 Energy minder.
-3. Stealth (**Shift-R**), loop achter de vijand. **Stealth** = sluipen, zodat de vijand je niet ziet. Open met Ambush (**2**, vanaf 18, dolk in je hoofdhand) of Garrote (**1**, vanaf 14). Sterke vijand: Cheap Shot (**V**, vanaf 26), een stun van 4 seconden.
+3. Stealth (**Shift-R**), loop achter de vijand. **Stealth** = sluipen, zodat de vijand je niet ziet. Open met Ambush (**2**, vanaf 18, dolk in je hoofdhand). Geen dolk, of een vijand die lang leeft: Garrote (**1**, vanaf 14). Sterke vijand: Cheap Shot (**V**, vanaf 26), een stun van 4 seconden.
 4. Combo points: Backstab (**2**, vanaf 4) als je achter de vijand staat, anders Sinister Strike (**1**). Mutilate (**1**, vanaf 40), 2 punten per keer; daarna is dat je enige klap voor combo points.
 5. Shank (**Shift-3**, vanaf 24) steeds als hij klaar is. Met Venom (vanaf 30) maakt elke Shank je gif 6 seconden lang sterker.
 6. Finisher: Slice and Dice (**Shift-4**, vanaf 10) in een lang gevecht; anders Eviscerate (**4**) bij 5 combo points. Rupture (**5**, vanaf 20) op een vijand die lang leeft (een elite, een baas).
@@ -779,7 +779,7 @@ Vanaf level 1 (Sinister Strike en Eviscerate). Je vecht van dichtbij, met dolken
 Vanaf level 1 (Sinister Strike en Eviscerate). Je hoeft niet achter de vijand te staan: je hoofdklap is Sinister Strike. Hij werkt met elk eenhandig wapen: een zwaard, bijl, knots, vuistwapen of dolk. Een aantal gidsen noemt Combat de makkelijkste boom om alleen mee te levelen. Ze raden een langzaam wapen in je hoofdhand aan en een snel wapen in je andere hand. Je gebruikt **Energy**, die vanzelf vol loopt; je klappen geven **combo points**, en een **finisher** gebruikt ze. Blade Flurry (op z'n vroegst 30) is het enige wat een Rogue heeft tegen twee vijanden tegelijk.
 **Simpele volgorde:**
 1. Wacht op volle Energy (Poised, vanaf 18).
-2. Open uit Stealth (**Shift-R**) met Garrote (**1**, vanaf 14) van achter de vijand, of met Cheap Shot (**V**, vanaf 26). Gewoon naar de vijand lopen en aanvallen mag ook.
+2. Open uit Stealth (**Shift-R**) met Cheap Shot (**V**, vanaf 26), een stun van 4 seconden; je hoeft niet achter de vijand te staan. Vóór 26, of als de vijand geen stun kan krijgen: Garrote (**1**, vanaf 14), van achteren. Gewoon naar de vijand lopen en aanvallen mag ook.
 3. Sinister Strike (**1**) voor combo points.
 4. Riposte (**Shift-F1**, vanaf 20) zodra hij oplicht: dat gebeurt nadat je een aanval pareert.
 5. Shank (**Shift-3**, vanaf 24) als hij klaar is.
@@ -801,7 +801,7 @@ Vanaf level 1 (Sinister Strike en Stealth). Deze boom vecht vanuit Stealth: een 
 **Simpele volgorde:**
 1. Stealth (**Shift-R**). Staat er een tweede Humanoid bij? Sap (**Shift-Q**, vanaf 10). Sap breekt Stealth niet.
 2. Premeditation (**Shift-C**, vanaf 20): 2 combo points op de vijand. Daarna je eerste klap.
-3. Eerste klap: Garrote (**1**, vanaf 14), van achteren tot je beide punten in het talent Dirty Deeds hebt. Hij heeft geen dolk nodig. Met een dolk werkt Ambush (**2**, vanaf 18) van achteren ook. Sterke vijand: Cheap Shot (**V**, vanaf 26), een stun van 4 seconden.
+3. Eerste klap: Garrote (**1**, vanaf 14), van achteren tot je beide punten in het talent Dirty Deeds hebt. Hij heeft geen dolk nodig. Met een dolk, bij een vijand die snel doodgaat: Ambush (**2**, vanaf 18), van achteren. Sterke vijand: Cheap Shot (**V**, vanaf 26), een stun van 4 seconden.
 4. Ghostly Strike (**Shift-X**, vanaf 25) en Shank (**Shift-3**, vanaf 24) steeds als ze klaar zijn. Na Ghostly Strike werkt Garrote 7 seconden lang zonder Stealth; MH's toets 1 wisselt daar niet voor, dus cast hem vanaf je eigen balk.
 5. Combo points: Hemorrhage (**1**, vanaf 30); daarna is dat je enige klap voor combo points. Daarvoor: Backstab (**2**, vanaf 4) als je achter de vijand staat, anders Sinister Strike (**1**).
 6. Finisher: Death Mark (**Q**, vanaf 40) is je belangrijkste finisher, het best terwijl Rupture of Garrote loopt. Vóór 40, of als hij op cooldown is: Eviscerate (**4**) als de vijand bijna dood is; Rupture (**5**, vanaf 20) op een vijand die lang leeft; Slice and Dice (**Shift-4**, vanaf 10) in een lang gevecht.

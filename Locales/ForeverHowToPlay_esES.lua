@@ -771,7 +771,7 @@ Desde el nivel 1 (Golpe siniestro y Eviscerar). Luchas cuerpo a cuerpo, con daga
 **Orden sencillo:**
 1. Desde el 20: veneno en las dos armas (objetos, en el bloque D).
 2. Espera a tener la Energía llena. Desde el 18 (Disposición) tu primer ataque cuesta entonces 10 de Energía menos.
-3. Sigilo (**Shift-R**), ponte detrás del enemigo. **Sigilo** = avanzar a escondidas, para que el enemigo no te vea. Abre con Emboscada (**2**, desde el 18, daga en tu mano principal) o Garrote (**1**, desde el 14). Enemigo fuerte: Golpe bajo (**V**, desde el 26), un aturdimiento de 4 segundos.
+3. Sigilo (**Shift-R**), ponte detrás del enemigo. **Sigilo** = avanzar a escondidas, para que el enemigo no te vea. Abre con Emboscada (**2**, desde el 18, daga en tu mano principal). Sin daga, o con un enemigo que vivirá mucho: Garrote (**1**, desde el 14). Enemigo fuerte: Golpe bajo (**V**, desde el 26), un aturdimiento de 4 segundos.
 4. Puntos de combo: Puñalada (**2**, desde el 4) cuando estás detrás del enemigo; si no, Golpe siniestro (**1**). Mutilar (**1**, desde el 40), 2 puntos cada vez; desde entonces es tu único golpe para puntos de combo.
 5. Apuñalar (**Shift-3**, desde el 24) cada vez que esté listo. Con Veneno (desde el 30), cada Apuñalar hace tu veneno más fuerte durante 6 segundos.
 6. Remate: Hacer picadillo (**Shift-4**, desde el 10) en un combate largo; si no, Eviscerar (**4**) con 5 puntos de combo. Ruptura (**5**, desde el 20) contra un enemigo que va a vivir mucho (un élite, un jefe).
@@ -791,7 +791,7 @@ Desde el nivel 1 (Golpe siniestro y Eviscerar). Luchas cuerpo a cuerpo, con daga
 Desde el nivel 1 (Golpe siniestro y Eviscerar). No tienes que estar detrás del enemigo: tu golpe principal es Golpe siniestro. Funciona con cualquier arma de una mano: una espada, un hacha, una maza, un arma de puño o una daga. Varias guías dicen que Combate es el árbol más fácil para subir de nivel en solitario. Aconsejan un arma lenta en tu mano principal y una rápida en la otra mano. Usas **Energía**, que se rellena sola; tus golpes dan **puntos de combo**, y un **remate** los gasta. Ráfaga con espada (como pronto en el 30) es lo único que tiene un Pícaro contra dos enemigos a la vez.
 **Orden sencillo:**
 1. Espera a tener la Energía llena (Disposición, desde el 18).
-2. Abre desde Sigilo (**Shift-R**) con Garrote (**1**, desde el 14) desde detrás del enemigo, o con Golpe bajo (**V**, desde el 26). También está bien acercarte y atacar sin más.
+2. Abre desde Sigilo (**Shift-R**) con Golpe bajo (**V**, desde el 26), un aturdimiento de 4 segundos; no hace falta que estés detrás del enemigo. Antes del 26, o si el enemigo no se puede aturdir: Garrote (**1**, desde el 14), por la espalda. También está bien acercarte y atacar sin más.
 3. Golpe siniestro (**1**) para puntos de combo.
 4. Estocada (**Shift-F1**, desde el 20) en cuanto se ilumine: eso pasa después de que pares un ataque.
 5. Apuñalar (**Shift-3**, desde el 24) cuando esté listo.
@@ -813,7 +813,7 @@ Desde el nivel 1 (Golpe siniestro y Sigilo). Este árbol lucha desde Sigilo: un 
 **Orden sencillo:**
 1. Sigilo (**Shift-R**). ¿Otro humanoide cerca? Zapar (**Shift-Q**, desde el 10). Zapar no rompe el Sigilo.
 2. Premeditación (**Shift-C**, desde el 20): 2 puntos de combo en el enemigo. Luego tu primer golpe.
-3. Primer golpe: Garrote (**1**, desde el 14), por la espalda hasta que tengas los dos puntos en el talento Trabajos sucios. No necesita daga. Con una daga, también sirve Emboscada (**2**, desde el 18) por la espalda. Enemigo fuerte: Golpe bajo (**V**, desde el 26), un aturdimiento de 4 segundos.
+3. Primer golpe: Garrote (**1**, desde el 14), por la espalda hasta que tengas los dos puntos en el talento Trabajos sucios. No necesita daga. Con una daga, contra un enemigo que muere rápido: Emboscada (**2**, desde el 18), por la espalda. Enemigo fuerte: Golpe bajo (**V**, desde el 26), un aturdimiento de 4 segundos.
 4. Golpe fantasmal (**Shift-X**, desde el 25) y Apuñalar (**Shift-3**, desde el 24) cada vez que estén listos. Después de Golpe fantasmal, Garrote funciona durante 7 segundos sin Sigilo; la tecla 1 de MH no cambia para eso, así que lánzalo desde tu propia barra.
 5. Puntos de combo: Hemorragia (**1**, desde el 30); desde entonces es tu único golpe para puntos de combo. Antes: Puñalada (**2**, desde el 4) cuando estás detrás del enemigo; si no, Golpe siniestro (**1**).
 6. Remate: Marca de muerte (**Q**, desde el 40) es tu remate principal, mejor mientras Ruptura o Garrote están activos. Antes del 40, o mientras está en reutilización: Eviscerar (**4**) cuando el enemigo está casi muerto; Ruptura (**5**, desde el 20) contra un enemigo que va a vivir mucho; Hacer picadillo (**Shift-4**, desde el 10) en un combate largo.

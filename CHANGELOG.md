@@ -2,6 +2,25 @@
 
 All notable changes to this project are documented in this file.
 
+## 6.3.0
+
+📌 **KLAARGEZET op 2026-12-30, NOG NIET GETAGD.** Rob via Sparring 30-12, letterlijk: *"Maak de release sowieso maar klaar."* Dat is klaarmaken, geen
+go voor de tag; die vraagt Sparring apart. Minor-bump: nieuwe functies in beide spellen. Vóór de tag nog: Robs go, zijn `/reload` in Forever, dan
+`build_gather_seed`. In-game: CHANGELOG_630_1 t/m _11. `RELEASE_NOTES.md` = `docs/CURSEFORGE_6.3.0.md` (byte-gelijk). Nieuwe bestanden
+(herstart in beide spellen): Modules/SettingsBackup.lua (Midnight); ForeverFoodXP, ForeverHardcore, ForeverHardcoreTexts, ForeverLootRoll,
+ForeverProcProbe (Forever).
+
+- **Forever Do this now**: korte versie (3d66711), met de quests om in te leveren waar je bent; eettip (f377557).
+- **Forever bufficoon**: eten (bf50e61), scrolls van de Mage (f5ea38e).
+- **Forever loot**: oordeel naast het dobbelvenster (7bc4411, f5fa018, 2b44ab9); uitleg raidbuit (d8c450d).
+- **Forever MH Smart Buff**: juiste rank, Druid terug in de vorm (efae9b5, 787dc48, 3e06366, 112cd31).
+- **Forever class-teksten**: Druid (b047adf, 0d2ebca, 99bb3b6, cc74f84), Mage (98345a4, bf50e61), Rogue-opener per richting (d400ae3 en deze commit).
+- **Forever Hardcore en Self-Found**: 118cbf8, 9178b64, b6dfeee.
+- **Forever klein**: trainerpagina en macrovenster (37aeea3), wapen-tooltip (515b838), naam en plaatje in het toetsenblok (929ea7c), procent per
+  character (2ad4862).
+- **Midnight**: reservekopie van toetsen en macro's (b638872, a2c9893, 2c1af05); kaart Season 3 (e330eb7); kortere Season 2-kaart (a74d831).
+- Intern (niet in de spelersnotities): proc-meting `/mh proctest`, standaard uit (12dde5c); wachters, regie, handoff.
+
 ## 6.2.0
 
 📌 **2026-12-28, RELEASE (Rob via Sparring 28-12, letterlijk: "ik heb het geluid al getest en gehoord, mooi, dus bij deze een GO voor een release"; gewone release, geen beta).** Minor-bump: nieuwe

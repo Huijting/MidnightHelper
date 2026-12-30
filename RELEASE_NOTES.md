@@ -1,28 +1,28 @@
-# Midnight Helper 6.2.0
+# Midnight Helper 6.3.0
 
-**Happy New Year! All the best for 2027, and thank you for playing with Midnight Helper.**
-
-See your whole talent order in WoW Forever, and quest lists for three more dungeons. In WoW Forever, restart the game after updating (a `/reload` is not enough: there is a new file).
+A shorter *Do this now*, a second opinion when your group rolls for loot, and a spare copy of your keys in Midnight. Restart the game after updating (a `/reload` is not enough: there are new files).
 
 Want updates sooner? There are regular beta versions. In the CurseForge app, open Midnight Helper and set the release type to **Beta**. Then you get new things first and can help test: `/mh report`, a comment on CurseForge, or the form on midnighthelper.com.
 
-## Both games
-
-- **The Christmas decorations are gone.** The hat, holly and snow now stop after 26 December. The New Year countdown and the fireworks on 31 December stay, and the fireworks now have sound.
-
 ## WoW Forever
 
-- **Talents page.** A new button on the start page. Pick what you want to play and see the whole order: what you have, what comes next and what comes later. There is an order for every specialization except Demonology. For that one we have no good source yet, and the page says so.
-- **A card at a new level.** Do you have a talent point to spend? A small card says where it goes. Switch it off in *Quiet helpers*.
-- **The gold edge around your next talent** is easier to see. It also works in the CharacterScape addon.
-- **More dungeon quests.** Alcaz Prison, Blackmaw Hold and The Shaper's Terrace now have a quest list, with the quests you need to do first outside the dungeon. A few quests were added for other dungeons.
-- **Do this now** can be set to auto, always or off in *Quiet helpers*.
-- **Type a city in the search bar** and the route to it is the first result.
-- **No "!" at your class quest giver?** Midnight Helper tells you when the game's filter for low-level quests may be hiding it.
-- **Druids:** *How you play* now explains how to buff a friend from Bear, Cat or Travel Form, and how to go back to your form.
-- **Tanking stats improved** for Warriors and Druids. The gear advice for Protection Warriors now puts tanking first.
-- **City of Dalaran.** On Horde, the boss guide says which key you need and which quest gives it.
-- **Better places.** The arrow now goes to the right spot for nine rares and a few vendors, and two rares were added.
-- **Twinmap:** Healing Potion and Healthstone now show their icon and key in *What to press*.
+- **A short version of Do this now.** Only the 3 most important things, in a few words and bigger letters, with an icon. Point at a line for the whole sentence, click it to do it. The rest is behind "+ more". With the QuestieDB addon it also shows quests you can turn in where you are. It is off until you choose it: click the gear on the window, then *Short version*.
+- **Rolling for loot.** When your group rolls for gear, a short line next to the roll window says how it compares with what you wear: better, about equal, not better, or never for your class. When Midnight Helper can't judge an item, it says so. It never rolls for you.
+- **Food for extra XP.** Do you have food that gives 5% more XP from kills, and no food buff? Then it shows on the big missing-buff icon. Click it to eat. *Do this now* tells you too. You can switch the icon's food off in the settings.
+- **Mage: translate your scrolls.** Untranslated scrolls in your bags show on that same icon. One click translates one scroll. This has its own switch too.
+- **MH Smart Buff** (Mage, Priest, Druid) now picks a rank that works on a low-level player. A Druid in an animal form leaves the form to buff, and can go back into it with a second press.
+- **What to press:**
+  - *Rogue:* your first attack from Stealth is now its own button, and it fits what you play: Garrote, Ambush or Cheap Shot.
+  - *Druid:* in Cat Form, Ravage has its own button, and Rake comes before Claw. Feral Charge is explained better.
+  - *Mage:* Arcane Missiles is step 2 at low level.
+- **Where do I learn this weapon?** The tooltip of a weapon you can't use yet says which weapon master teaches it, and in which city.
+- **Hardcore and Self-Found.** On a Hardcore realm, Midnight Helper no longer gives you keys or advice for spells that bring someone back. On a Self-Found character it no longer sends you to the auction house. Nothing changes on other realms.
+- **Your characters** shows how far each character is in its level.
+- **Your first raid:** *What is what* explains how the loot is shared, and what SR and HR mean.
+- **Trainer page:** shorter words, so the price is easier to read.
 
-Eight talent orders are adapted from the guides by Garazon on [Classic WoW Forever](https://classicwowforever.com), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+## Midnight
+
+- **Before Season 3 starts.** A new card on *This Week* shows what you can only get in Season 2, with a check mark at what you already have. Click a line to open the achievement. You can hide the card.
+- **A spare copy of your keys and macros.** Are many of them suddenly gone when you log in? Midnight Helper asks if you want them back, and one click restores what is missing. See your copy with `/mh backup`.
+- **The Season 2 card is shorter.** It shows only the quests you still need to unlock Season 2, and goes away when they are done.

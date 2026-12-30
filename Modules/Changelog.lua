@@ -4,6 +4,22 @@ local changelogFrame
 
 local CHANGELOG_ENTRIES = {
 	{
+		version = "6.3.0",
+		lines = {
+			"CHANGELOG_630_1",
+			"CHANGELOG_630_2",
+			"CHANGELOG_630_3",
+			"CHANGELOG_630_4",
+			"CHANGELOG_630_5",
+			"CHANGELOG_630_6",
+			"CHANGELOG_630_7",
+			"CHANGELOG_630_8",
+			"CHANGELOG_630_9",
+			"CHANGELOG_630_10",
+			"CHANGELOG_630_11",
+		},
+	},
+	{
 		version = "6.2.0",
 		-- 28 Dec 2026 (Rob via Sparring 28-12: "ik heb het geluid al getest en gehoord, mooi, dus bij deze een GO voor een release").
 		greet = "CHANGELOG_GREET_2027",

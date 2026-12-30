@@ -589,13 +589,18 @@ local KIND_PRIO = { talent = 1, trainer = 2, riding = 4, ranks = 5, nobar = 6, p
 local SHORT_MAX = 3
 -- For a to-do without its own icon, spell or item.
 local SHORT_ICON = { talent = "Interface\\TargetingFrame\\UI-RaidTargetingIcon_1", ranks = "Interface\\Icons\\INV_Misc_Book_09",
-	classquest = "Interface\\GossipFrame\\AvailableQuestIcon", legacy = "Interface\\Icons\\INV_Misc_Note_01" }
+	classquest = "Interface\\GossipFrame\\AvailableQuestIcon", turnin = "Interface\\GossipFrame\\ActiveQuestIcon", legacy = "Interface\\Icons\\INV_Misc_Note_01" }
 
 --- The to-dos of the short version: the first SHORT_MAX, how many lines are left ("+ N more": the other to-dos and every
 --- tip), and all to-dos in order (/mh donow check). Upgrades in your bags have their own lines and do not count.
+--- 30 Dec 2026 (Sparring, on Rob's "All caught up" with 2 quests to turn in where Rob stood): a tip with `near` takes a place the
+--- to-dos leave free. It stays a tip: it never opens the window by itself (Decision looks at info.now).
 local function ShortPick(info)
-	local all, mount = {}, {}
+	local all, mount, near = {}, {}, {}
 	for _, it in ipairs(info.items or {}) do
+		if it.tip and it.near then
+			near[#near + 1] = it
+		end
 		if not it.tip and it.kind == "classquest" and it.key then
 			mount[it.key] = true
 		end
@@ -616,7 +621,13 @@ local function ShortPick(info)
 	for i = 1, math.min(SHORT_MAX, #all) do
 		top[i] = all[i].it
 	end
-	return top, #all - #top + #(info.tips or {}), all
+	local todo = #top
+	for _, it in ipairs(near) do
+		if #top < SHORT_MAX then
+			top[#top + 1] = it
+		end
+	end
+	return top, #all + #(info.tips or {}) - #top, all, todo
 end
 ns.ForeverDoNowShortPick = ShortPick -- offline test
 
@@ -1123,10 +1134,14 @@ function Collect()
 	-- 23 Nov 2026: a finished quest and who takes it (QuestieDB, only when the player has it). A tip, not a to-do: it
 	-- does not make the window appear by itself.
 	if ns.ForeverQuestieTurnInLine then
-		local okT, line = pcall(ns.ForeverQuestieTurnInLine)
+		local okT, line, count, near = pcall(ns.ForeverQuestieTurnInLine)
 		if okT and type(line) == "string" then
 			out.tips[#out.tips + 1] = line
 			item(line, "turnin", true)
+			if near and type(count) == "number" then
+				short(ns:LN("FDNS_TURNIN_FMT", count, count))
+				out.items[#out.items].near = true
+			end
 			out.actions.turnin = true
 		end
 	end
@@ -2274,13 +2289,21 @@ function ns.ForeverDoNowSlash(arg)
 		-- 30 Dec 2026: the short version, and why these three.
 		print(("  short version: %s%s"):format(ShortOn() and "on" or "off (gear on the window, or /mh donow short on)",
 			ShortOn() and (openAll and ", opened now" or ", folded in") or ""))
-		local top, rest, all = ShortPick(info)
+		local top, rest, all, todo = ShortPick(info)
 		for i, x in ipairs(all) do
 			print(("    %d. [order %d, %s] %s%s%s"):format(i, x.p, tostring(x.it.kind), tostring(x.it.short or x.it.text),
-				i > #top and " -- behind '+ N more'" or "", ns.ForeverDoNowAct(x.it.kind, x.it.key) and "" or " (no click)"))
+				i > todo and " -- behind '+ N more'" or "", ns.ForeverDoNowAct(x.it.kind, x.it.key) and "" or " (no click)"))
 		end
+		local turn = "no finished quest with a known place (/mh questiedb why)"
+		for _, it in ipairs(info.items) do
+			if it.kind == "turnin" then
+				turn = not it.near and "not a line here: the nearest place is on another map"
+					or (#top > todo and "shown: " .. it.short or "no free place, behind '+ N more'")
+			end
+		end
+		print("    quests to turn in: " .. turn)
 		print(("    '+ N more' says %d: %d to-do(s) and %d tip(s); %d upgrade(s) have their own line"):format(rest,
-			#all - #top, #info.tips, #(info.wear or {})))
+			#all - todo, #info.tips - (#top - todo), #(info.wear or {})))
 		-- Legacy perk Talented (17 Nov 2026): what MH read, so a wrong talent level can be traced (silence rule).
 		if ns.ForeverTalentedRank then
 			local r, how = ns.ForeverTalentedRank()
@@ -2336,6 +2359,7 @@ local ev = CreateFrame("Frame")
 for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_LEVEL_UP", "SPELLS_CHANGED", "PLAYER_REGEN_ENABLED",
 	"PLAYER_REGEN_DISABLED", "BAG_UPDATE_DELAYED", "ACTIONBAR_SLOT_CHANGED", "SKILL_LINES_CHANGED", "PLAYER_MONEY",
 	"UNIT_PET", "UPDATE_BINDINGS", "QUEST_LOG_UPDATE", -- QUEST_LOG_UPDATE: class-quest steps (16 Nov 2026; exists in Forever, snapshot)
+	"ZONE_CHANGED_NEW_AREA", -- 30 Dec 2026: the turn-in line depends on the map you are on
 	"PLAYER_DEAD", "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do -- 6 Dec 2026: away while dead or a ghost, back when alive
 	pcall(ev.RegisterEvent, ev, e)
 end

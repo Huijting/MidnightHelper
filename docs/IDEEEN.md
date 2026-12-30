@@ -26,7 +26,9 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Do this now: een korte versie, 3 punten in grotere letters (Forever; Rob, 30 dec) — ✅ JA · GEBOUWD 30 dec, na 6.2.0 · wacht op Robs test
+### Do this now: een korte versie, 3 punten in grotere letters (Forever; Rob, 30 dec) — ✅ JA · GEBOUWD 30 dec, in 6.3.0 (klaargezet) · gezien door Rob, lijst met punten nog niet
+- Rob over de foto's, 30 dec via Sparring: *"Dit ziet er goed uit, netjes zo."*
+- Erbij op 30 dec: "2 quests to turn in" als je dat kunt doen waar je bent. Rob: *"Is dat slim om te wachten, of is dat misschien slim om het wel gelijk te doen?"* Getest, Rob 30 dec via Sparring: *"ja getest en het werkt"*
 - Rob, 30 dec via Sparring: *"De grote was niet bedoeld over de knoppen die we hebben, want die knoppen die we hadden of hebben, zijn eigenlijk best wel goed. De grote ging om het 'Do This Now'-venstertje, want er staat best wel veel informatie op. Ja, ik hou het groot te zetten, maar dat neemt dan heel veel ruimte in beslag op mijn 'Do This Now'-window in Wow."* En op het voorstel van Sparring: *"Ik volg jouw advies even op, jouw voorstel"*
 - Standaard uit, aan met het tandwieltje. De rest staat achter "+ nog N". De volgorde en de grenzen koos MH, niet Rob. Test: TESTLIJST "30 dec (korte versie Do this now)".
 - Spel: F · Voor wie: N+V (AFGELEID).
@@ -65,10 +67,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Toets 3 is Ravage in Prowl, anders Shred; een eigen regel in What to press. Test: TESTLIJST "28 dec (Ravage, en het plaatje van de buff-macro)".
 - Spel: F · Voor wie: N+V (AFGELEID).
 
-### Rogue: Garrote als knop na Stealth in "Order now" (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
+### Rogue: Garrote als knop na Stealth in "Order now" (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, per richting gemaakt op 30 dec, in 6.3.0 (klaargezet) · wacht op Robs test
 - Sparring 28-12 vroeg: *"Zal ik Garrote als knop na Stealth laten zetten bij de Rogue?"* Rob: *"ja"*.
 - In alle drie de richtingen, vanaf level 14, ook in Twinmap. Test: TESTLIJST "28 dec (Ravage, en het plaatje van de buff-macro)".
-- ❓ Controleronde 30 dec: voor Assassination met een dagger (vanaf 18) en Combat (vanaf 26) noemen de gidsen vaak een andere opener. Keuze voor Rob, via Sparring; niets veranderd. Zie NEXT_SESSION, "30 dec … Controleronde Druid en Rogue".
+- Controleronde 30 dec: voor Assassination met een dagger (vanaf 18) en Combat (vanaf 26) noemen de gidsen vaak een andere opener. Rob, 30 dec via Sparring: *"Ik neem  B."* Nu: Ambush, Cheap Shot, en bij Subtlety Garrote. Zie NEXT_SESSION, "30 dec … eerste aanval na Stealth per richting".
 - Spel: F · Voor wie: N+V (AFGELEID).
 
 ### MH Smart Buff en MH Smart Bless: geen vraagteken meer (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · ✅ Smart Buff goed (Rob 28 dec), Smart Bless nog niet gezien

@@ -35,11 +35,19 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 30 dec (6.3.0: quests inleveren en Rogue-opener) — FOREVER, na `/reload`, geen haast
+✅ Rob, 30 dec via Sparring: *"ja getest en het werkt"* (hij noemde de onderdelen niet apart)
+- [x] Zet de korte versie van Do this now aan en ga met een klare quest naar de stad of zone waar je hem inlevert. Staat er "2 quests to turn in" (of hoeveel het er zijn) met een vraagteken-icoon, en is "All caught up" weg? Hiervoor heb je de addon QuestieDB nodig.
+- [x] Klik op die regel: de pijl wijst naar de NPC. Muis erop: de hele zin.
+- [ ] Ga naar een andere zone: de regel is weg en zit weer achter "+ nog …".
+- [ ] **Rogue**, What to press, rij "Order now": na Stealth staat één aanval. Assassination met een dagger vanaf 18: Ambush. Combat vanaf 26: Cheap Shot. Anders Garrote. Onder de rij staat wanneer een andere aanval beter is. Duidelijk?
+
 ## 30 dec (korte versie Do this now) — FOREVER, na `/reload`, geen haast
+✅ Rob, 30 dec via Sparring, bij foto's van het venster dicht en open: *"Dit ziet er goed uit, netjes zo."* Nog niet gemeld: de lijst met gewone korte punten (de inleverregel wel, zie hierboven).
 - [ ] Klik op het tandwieltje van Do this now en dan op "Korte versie". Je ziet nog hooguit 3 punten, elk met een icoon en in grotere letters. Is het venster nu lager, en lees je het makkelijker?
 - [ ] Houd de muis op een punt. De hele zin verschijnt. Klopt het korte zinnetje daarmee?
 - [ ] Klik op een punt dat oplicht, bijvoorbeeld de trainer. Er gebeurt hetzelfde als met de knop in het grote venster.
-- [ ] Klik op "+ nog …" onderaan. Alles staat er weer. Klik op "Minder tonen" en het klapt weer in.
+- [x] (Rob, 30 dec via Sparring, op foto) Klik op "+ nog …" onderaan. Alles staat er weer. Klik op "Minder tonen" en het klapt weer in.
 - [ ] Onderaan staat altijd je geld. Vrije vakjes, durability en post staan er alleen als er iets mee is. Mis je iets?
 - [ ] Heb je een beter item in je tas? Dan staat dat bovenaan met [Aantrekken], ook in de korte versie.
 - [ ] Vind je de juiste 3 punten bovenaan staan? Zo niet: typ `/mh donow check` en maak een screenshot.
@@ -175,7 +183,7 @@ De toets zelf werkt (Rob, 29 dec). Alleen de naam en het plaatje zijn aangepast.
       ✅ Rob, 28 dec (via Sparring): "Ja, op mijn balk ging het allemaal goed."
 - [x] What to press, als kat: in de rij "Order now" staat Ravage (3) nu als eigen knop, na Prowl en vóór Shred (3). Zes knoppen op één rij. In Twinmap staat hij op dezelfde plek.
       ✅ Rob, 28 dec (via Sparring): "de ravage staat nu overal goed" (MH en Twinmap).
-- [ ] Rogue vanaf level 14, What to press: in de rij "Order now" staat Garrote (1) als eigen knop, meteen na Stealth. In Twinmap ook. Onder de rij staat een regel over Garrote, en wat toets 1 buiten Stealth is. Duidelijk?
+- [ ] Rogue, What to press: in de rij "Order now" staat je eerste aanval als eigen knop, meteen na Stealth. In Twinmap ook. (Sinds 30 dec per richting, zie "6.3.0: quests inleveren en Rogue-opener".) Onder de rij staat een regel erover. Duidelijk?
 - [ ] Subtlety met het talent Dirty Deeds: de knop Garrote blijft staan, en de regel zegt dat hij ook van voren werkt.
 - [ ] Sluip achter een vijand en druk 3: Ravage gaat af. Daarna, uit Prowl, is 3 weer Shred.
 - [ ] What to press, als kat: onder "Order now" staat een regel over Ravage vanuit Prowl, met toets 3. Duidelijk?

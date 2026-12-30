@@ -23176,7 +23176,7 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	FWEEK_RAIDS_NONE = "Dieser Charakter ist diese Woche in keinem Schlachtzug gesperrt.",
 	FWEEK_RAID_FMT = "%s: %d von %d Bossen, neu in %s",
 	FWEEK_PVP_FMT = "PvP: Dein Rang kann pro Woche nur um ein festes Stück steigen. Jede Woche ein bisschen ist also besser als viel in einer Woche. Der Kalender zeigt das Schlachtfeld der Woche: Es gibt zusätzliche %s.",
-	FWEEK_PVP_FMT_HC = "PvP: In Hardcore sind die Schlachtfelder geschlossen, und du kämpfst nur gegen andere Spieler, nachdem du /pvp eingegeben hast.",
+	FWEEK_PVP_FMT_HC = "PvP: In Hardcore sind die Schlachtfelder geschlossen. PvP wird nur aktiv, wenn du /pvp eingibst oder einen NSC der anderen Fraktion angreifst.",
 	FWEEK_WRITS = "Berufsaufträge: Jeden Auftrag kannst du nur einmal machen, nicht jeden Tag.",
 	-- 9 Nov 2026: old spell ranks on the bars (Forever). "Rang" measured: wago Spell 5144 NameSubtext deDE, build 1.60.1.70862. Our own translation, not native-checked.
 	FRANK_BTN_FMT = "Leisten anpassen (%d)",
@@ -23474,7 +23474,7 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	FWEEK_RAIDS_NONE = "Ce personnage n'est bloqué dans aucun raid cette semaine.",
 	FWEEK_RAID_FMT = "%s : %d boss sur %d, réinitialisation dans %s",
 	FWEEK_PVP_FMT = "JcJ : ton rang ne peut monter que d'une quantité fixe chaque semaine. Un peu chaque semaine vaut donc mieux que beaucoup en une seule semaine. Le calendrier montre le champ de bataille de la semaine : il rapporte un bonus (%s).",
-	FWEEK_PVP_FMT_HC = "JcJ : en Extrême, les champs de bataille sont fermés, et tu ne combats d'autres joueurs qu'après avoir tapé /pvp.",
+	FWEEK_PVP_FMT_HC = "JcJ : en Extrême, les champs de bataille sont fermés. Le JcJ ne s'active que si tu tapes /pvp ou si tu attaques un PNJ de l'autre faction.",
 	FWEEK_WRITS = "Commandes d'artisanat : tu ne peux faire chaque commande qu'une seule fois, pas chaque jour.",
 	-- 9 Nov 2026: old spell ranks on the bars (Forever). "Rang" measured: wago Spell 5144 NameSubtext frFR, build 1.60.1.70862. Our own translation, not native-checked.
 	FRANK_BTN_FMT = "Màj des barres (%d)",
@@ -23772,7 +23772,7 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	FWEEK_RAIDS_NONE = "Este personaje no tiene ninguna banda bloqueada esta semana.",
 	FWEEK_RAID_FMT = "%s: %d de %d jefes, se reinicia en %s",
 	FWEEK_PVP_FMT = "JcJ: tu rango solo puede subir una cantidad fija cada semana. Así que un poco cada semana es mejor que mucho en una sola semana. El calendario muestra el campo de batalla de la semana: da %s extra.",
-	FWEEK_PVP_FMT_HC = "JcJ: en Hardcore los campos de batalla están cerrados, y solo luchas contra otros jugadores después de escribir /pvp.",
+	FWEEK_PVP_FMT_HC = "JcJ: en Hardcore los campos de batalla están cerrados. El JcJ solo se activa si escribes /pvp o atacas a un PNJ de la otra facción.",
 	FWEEK_WRITS = "Encargos de artesanía: puedes hacer cada encargo solo una vez, no cada día.",
 	-- 9 Nov 2026: old spell ranks on the bars (Forever). "Rango" measured: wago Spell 5144 NameSubtext esES, build 1.60.1.70862. Our own translation, not native-checked.
 	FRANK_BTN_FMT = "Actualizar barras (%d)",
@@ -24071,7 +24071,7 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	FWEEK_RAIDS_NONE = "Este personagem não está preso a nenhuma raide esta semana.",
 	FWEEK_RAID_FMT = "%s: %d de %d chefes, reinicia em %s",
 	FWEEK_PVP_FMT = "JxJ: sua patente só pode subir uma quantidade fixa por semana. Então um pouco toda semana é melhor que muito em uma semana só. O calendário mostra o campo de batalha da semana: ele dá %s extra.",
-	FWEEK_PVP_FMT_HC = "JxJ: no Hardcore os campos de batalha estão fechados, e você só luta contra outros jogadores depois de digitar /pvp.",
+	FWEEK_PVP_FMT_HC = "JxJ: no Hardcore os campos de batalha estão fechados. O JxJ só é ativado quando você digita /pvp ou ataca um PNJ da outra facção.",
 	FWEEK_WRITS = "Encomendas de profissão: você pode fazer cada encomenda só uma vez, não todo dia.",
 	-- 9 Nov 2026: old spell ranks on the bars (Forever). "Grau" measured: wago Spell 5144 NameSubtext ptBR, build 1.60.1.70862. Our own translation, not native-checked.
 	FRANK_BTN_FMT = "Atualizar barras (%d)",
@@ -26439,6 +26439,8 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	-- 30 Dec 2026: the short version of Do this now (ForeverDoNow.lua). FDNS_*: a few words each, the line is narrow.
 	FDNS_TRAINER_FMT = "Lehrer: %d neue Zauber",
 	FDNS_TRAINER_FMT_ONE = "Lehrer: %d neuer Zauber",
+	FDNS_TURNIN_FMT = "%d Quests zum Abgeben",
+	FDNS_TURNIN_FMT_ONE = "%d Quest zum Abgeben",
 	FDNS_TALENT_FMT = "Talent: %s",
 	FDNS_TALENT_ANY = "Talentpunkt zu vergeben",
 	FDNS_RANKS_FMT = "Alter Rang auf deinen Leisten: %d",
@@ -26482,6 +26484,8 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	-- 30 Dec 2026: the short version of Do this now (ForeverDoNow.lua). FDNS_*: a few words each, the line is narrow.
 	FDNS_TRAINER_FMT = "Maître : %d nouveaux sorts",
 	FDNS_TRAINER_FMT_ONE = "Maître : %d nouveau sort",
+	FDNS_TURNIN_FMT = "%d quêtes à rendre",
+	FDNS_TURNIN_FMT_ONE = "%d quête à rendre",
 	FDNS_TALENT_FMT = "Talent : %s",
 	FDNS_TALENT_ANY = "Point de talent à dépenser",
 	FDNS_RANKS_FMT = "Ancien rang sur tes barres : %d",
@@ -26525,6 +26529,8 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	-- 30 Dec 2026: the short version of Do this now (ForeverDoNow.lua). FDNS_*: a few words each, the line is narrow.
 	FDNS_TRAINER_FMT = "Instructor: %d hechizos nuevos",
 	FDNS_TRAINER_FMT_ONE = "Instructor: %d hechizo nuevo",
+	FDNS_TURNIN_FMT = "%d misiones por entregar",
+	FDNS_TURNIN_FMT_ONE = "%d misión por entregar",
 	FDNS_TALENT_FMT = "Talento: %s",
 	FDNS_TALENT_ANY = "Punto de talento por gastar",
 	FDNS_RANKS_FMT = "Rango antiguo en tus barras: %d",
@@ -26568,6 +26574,8 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	-- 30 Dec 2026: the short version of Do this now (ForeverDoNow.lua). FDNS_*: a few words each, the line is narrow.
 	FDNS_TRAINER_FMT = "Treinador: %d feitiços novos",
 	FDNS_TRAINER_FMT_ONE = "Treinador: %d feitiço novo",
+	FDNS_TURNIN_FMT = "%d missões para entregar",
+	FDNS_TURNIN_FMT_ONE = "%d missão para entregar",
 	FDNS_TALENT_FMT = "Talento: %s",
 	FDNS_TALENT_ANY = "Ponto de talento para gastar",
 	FDNS_RANKS_FMT = "Grau antigo nas suas barras: %d",

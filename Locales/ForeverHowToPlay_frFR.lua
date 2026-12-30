@@ -768,7 +768,7 @@ Dès le niveau 1 (Attaque pernicieuse et Eviscération). Tu te bats au corps à 
 **Ordre simple :**
 1. Dès 20 : du poison sur tes deux armes (des objets, sur le bloc D).
 2. Attends d'avoir toute ton Énergie. Dès 18 (En garde), ta première attaque coûte alors 10 Énergie de moins.
-3. Camouflage (**Shift-R**), passe derrière l'ennemi. **Camouflage** = avancer en douce, pour que l'ennemi ne te voie pas. Ouvre avec Embuscade (**2**, dès 18, une dague en main droite) ou Garrot (**1**, dès 14). Ennemi fort : Coup bas (**V**, dès 26), un étourdissement de 4 secondes.
+3. Camouflage (**Shift-R**), passe derrière l'ennemi. **Camouflage** = avancer en douce, pour que l'ennemi ne te voie pas. Ouvre avec Embuscade (**2**, dès 18, une dague en main droite). Pas de dague, ou un ennemi qui vivra longtemps : Garrot (**1**, dès 14). Ennemi fort : Coup bas (**V**, dès 26), un étourdissement de 4 secondes.
 4. Points de combo : Attaque sournoise (**2**, dès 4) quand tu es derrière l'ennemi, sinon Attaque pernicieuse (**1**). Estropier (**1**, dès 40), 2 points à chaque fois ; ensuite c'est ton seul coup pour les points de combo.
 5. Surin (**Shift-3**, dès 24) dès qu'il est prêt. Avec Toxine (dès 30), chaque Surin rend ton poison plus fort pendant 6 secondes.
 6. Coup de grâce : Débiter (**Shift-4**, dès 10) dans un long combat ; sinon Eviscération (**4**) à 5 points de combo. Rupture (**5**, dès 20) sur un ennemi qui va vivre longtemps (un élite, un boss).
@@ -788,7 +788,7 @@ Dès le niveau 1 (Attaque pernicieuse et Eviscération). Tu te bats au corps à 
 Dès le niveau 1 (Attaque pernicieuse et Eviscération). Tu n'as pas besoin d'être derrière l'ennemi : ton coup principal est Attaque pernicieuse. Elle marche avec n'importe quelle arme à une main : une épée, une hache, une masse, une arme de pugilat ou une dague. Plusieurs guides disent que Combat est l'arbre le plus facile pour monter de niveau seul. Ils conseillent une arme lente en main droite et une arme rapide dans ton autre main. Tu utilises l'**Énergie**, qui se remplit toute seule ; tes coups donnent des **points de combo**, et un **coup de grâce** les utilise. Déluge de lames (au plus tôt au niveau 30) est la seule chose qu'un Voleur a contre deux ennemis à la fois.
 **Ordre simple :**
 1. Attends d'avoir toute ton Énergie (En garde, dès 18).
-2. Ouvre depuis le Camouflage (**Shift-R**) avec Garrot (**1**, dès 14) par derrière l'ennemi, ou avec Coup bas (**V**, dès 26). Marcher vers l'ennemi et attaquer, c'est bien aussi.
+2. Ouvre depuis le Camouflage (**Shift-R**) avec Coup bas (**V**, dès 26), un étourdissement de 4 secondes ; pas besoin d'être derrière l'ennemi. Avant 26, ou si l'ennemi ne peut pas être étourdi : Garrot (**1**, dès 14), par derrière. Marcher vers l'ennemi et attaquer, c'est bien aussi.
 3. Attaque pernicieuse (**1**) pour les points de combo.
 4. Riposte (**Shift-F1**, dès 20) dès qu'elle s'illumine : ça arrive après que tu as paré une attaque.
 5. Surin (**Shift-3**, dès 24) quand il est prêt.
@@ -810,7 +810,7 @@ Dès le niveau 1 (Attaque pernicieuse et Camouflage). Cet arbre se bat depuis le
 **Ordre simple :**
 1. Camouflage (**Shift-R**). Un deuxième Humanoïde à côté ? Assommer (**Shift-Q**, dès 10). Assommer ne brise pas le Camouflage.
 2. Préméditation (**Shift-C**, dès 20) : 2 points de combo sur l'ennemi. Puis ton premier coup.
-3. Premier coup : Garrot (**1**, dès 14), par derrière tant que tu n'as pas les deux points dans le talent Coups fourrés. Il n'a pas besoin de dague. Avec une dague, Embuscade (**2**, dès 18) par derrière marche aussi. Ennemi fort : Coup bas (**V**, dès 26), un étourdissement de 4 secondes.
+3. Premier coup : Garrot (**1**, dès 14), par derrière tant que tu n'as pas les deux points dans le talent Coups fourrés. Il n'a pas besoin de dague. Avec une dague, sur un ennemi qui meurt vite : Embuscade (**2**, dès 18), par derrière. Ennemi fort : Coup bas (**V**, dès 26), un étourdissement de 4 secondes.
 4. Frappe fantomatique (**Shift-X**, dès 25) et Surin (**Shift-3**, dès 24) dès qu'ils sont prêts. Après Frappe fantomatique, Garrot marche pendant 7 secondes sans Camouflage ; la touche 1 de MH ne change pas pour ça, alors lance-le depuis ta propre barre.
 5. Points de combo : Hémorragie (**1**, dès 30) ; ensuite c'est ton seul coup pour les points de combo. Avant ça : Attaque sournoise (**2**, dès 4) quand tu es derrière l'ennemi, sinon Attaque pernicieuse (**1**).
 6. Coup de grâce : Marque de mort (**Q**, dès 40) est ton coup de grâce principal, de préférence pendant que Rupture ou Garrot agit. Avant 40, ou pendant son cooldown : Eviscération (**4**) quand l'ennemi est presque mort ; Rupture (**5**, dès 20) sur un ennemi qui va vivre longtemps ; Débiter (**Shift-4**, dès 10) dans un long combat.

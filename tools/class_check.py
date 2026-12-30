@@ -434,7 +434,8 @@ def main():
         # C6: "Spell (**Key**)" on the panel whose key does not cast it
         lab2code = {k["label"]: k["code"] for k in seq}
         for m in label_pat.finditer(s["text"]):
-            name, label = m.group(1).strip(), m.group(2)
+            # 30 Dec 2026: "Open with Garrote (1) instead" = the spell Garrote; only this lead-in goes off
+            name, label = re.sub(r"^Open with ", "", m.group(1).strip()), m.group(2)
             code = lab2code.get(label) or label.upper()
             body = s["macro"].get(code)
             if body is None or not ctl["C6"]:

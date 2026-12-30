@@ -708,17 +708,19 @@ local function TurnIns()
 	return out
 end
 
---- One line for Do this now / the overview, or nil.
+--- One line for Do this now / the overview, or nil. @return line, how many quests, true when the nearest place is on the
+--- map you are on now (30 Dec 2026: only then the short Do this now shows it as a line of its own).
 function ns.ForeverQuestieTurnInLine()
 	local list = TurnIns()
 	local t = list[1]
 	if not t then
 		return nil
 	end
+	local near = t.m == PlayerPos()
 	if #list == 1 then
-		return ns:L("FQDB_TURNIN_FMT"):format(t.title, t.who, ZoneName(t.m))
+		return ns:L("FQDB_TURNIN_FMT"):format(t.title, t.who, ZoneName(t.m)), 1, near
 	end
-	return ns:L("FQDB_TURNIN_MORE_FMT"):format(#list, t.title, t.who, ZoneName(t.m))
+	return ns:L("FQDB_TURNIN_MORE_FMT"):format(#list, t.title, t.who, ZoneName(t.m)), #list, near
 end
 
 --- The "Turn in" button: the arrow to the nearest NPC that takes a finished quest.

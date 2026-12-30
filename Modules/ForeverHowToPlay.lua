@@ -785,7 +785,7 @@ From level 1 (Sinister Strike and Eviscerate). You fight up close, with daggers 
 **Simple order:**
 1. From 20: poison on both weapons (items, on block D).
 2. Wait for full Energy. From 18 (Poised) your first attack then costs 10 Energy less.
-3. Stealth (**Shift-R**), walk behind the enemy. **Stealth** = sneak, so the enemy does not see you. Open with Ambush (**2**, from 18, dagger in your main hand) or Garrote (**1**, from 14). Strong enemy: Cheap Shot (**V**, from 26), a 4-second stun.
+3. Stealth (**Shift-R**), walk behind the enemy. **Stealth** = sneak, so the enemy does not see you. Open with Ambush (**2**, from 18, dagger in your main hand). No dagger, or an enemy that will live long: Garrote (**1**, from 14). Strong enemy: Cheap Shot (**V**, from 26), a 4-second stun.
 4. Combo points: Backstab (**2**, from 4) when you stand behind the enemy, otherwise Sinister Strike (**1**). Mutilate (**1**, from 40), 2 points each time; then it is your only builder.
 5. Shank (**Shift-3**, from 24) whenever it is ready. With Venom (from 30) each Shank makes your poison stronger for 6 seconds.
 6. Finisher: Slice and Dice (**Shift-4**, from 10) in a long fight; otherwise Eviscerate (**4**) with 5 combo points. Rupture (**5**, from 20) on an enemy that will live long (an elite, a boss).
@@ -805,7 +805,7 @@ From level 1 (Sinister Strike and Eviscerate). You fight up close, with daggers 
 From level 1 (Sinister Strike and Eviscerate). You do not need to stand behind the enemy: your main hit is Sinister Strike. It works with any one-handed weapon: a sword, axe, mace, fist weapon or dagger. Several guides call Combat the easiest tree to level alone. They advise a slow weapon in your main hand and a fast one in your other hand. You use **Energy**, which fills up by itself; your hits give **combo points**, and a **finisher** spends them. Blade Flurry (30 at the earliest) is the only thing a Rogue has against two enemies at once.
 **Simple order:**
 1. Wait for full Energy (Poised, from 18).
-2. Open from Stealth (**Shift-R**) with Garrote (**1**, from 14) from behind the enemy, or with Cheap Shot (**V**, from 26). Just walking up and attacking is fine too.
+2. Open from Stealth (**Shift-R**) with Cheap Shot (**V**, from 26), a 4-second stun; you do not have to stand behind the enemy. Before 26, or when the enemy cannot be stunned: Garrote (**1**, from 14), from behind. Just walking up and attacking is fine too.
 3. Sinister Strike (**1**) for combo points.
 4. Riposte (**Shift-F1**, from 20) as soon as it lights up: that happens after you parry an attack.
 5. Shank (**Shift-3**, from 24) when it is ready.
@@ -827,7 +827,7 @@ From level 1 (Sinister Strike and Stealth). This tree fights from Stealth: a str
 **Simple order:**
 1. Stealth (**Shift-R**). A second Humanoid nearby? Sap (**Shift-Q**, from 10). Sap does not break Stealth.
 2. Premeditation (**Shift-C**, from 20): 2 combo points on the enemy. Then your first hit.
-3. First hit: Garrote (**1**, from 14), from behind until you have both points in the Dirty Deeds talent. It needs no dagger. With a dagger, Ambush (**2**, from 18) from behind works too. Strong enemy: Cheap Shot (**V**, from 26), a 4-second stun.
+3. First hit: Garrote (**1**, from 14), from behind until you have both points in the Dirty Deeds talent. It needs no dagger. With a dagger, on an enemy that dies fast: Ambush (**2**, from 18), from behind. Strong enemy: Cheap Shot (**V**, from 26), a 4-second stun.
 4. Ghostly Strike (**Shift-X**, from 25) and Shank (**Shift-3**, from 24) whenever they are ready. After Ghostly Strike, Garrote works for 7 seconds without Stealth; MH's key 1 does not switch for that, so cast it from your own bar.
 5. Combo points: Hemorrhage (**1**, from 30); then it is your only builder. Before that: Backstab (**2**, from 4) when you stand behind the enemy, otherwise Sinister Strike (**1**).
 6. Finisher: Death Mark (**Q**, from 40) is your main finisher, best while Rupture or Garrote is running. Before 40, or while it is on cooldown: Eviscerate (**4**) when the enemy is almost dead; Rupture (**5**, from 20) on an enemy that will live long; Slice and Dice (**Shift-4**, from 10) in a long fight.
@@ -2708,7 +2708,11 @@ local ORDER_BEHIND = {
 -- direction's own row, where its line stands under the row.
 local ORDER_OPENER = {
 	DRUID = { { "Ravage", before = "Shred", form = "cat", state = "prowl" } },
-	ROGUE = { { "Garrote", after = "Stealth", state = "stealth" } },
+	-- 30 Dec 2026 (Rob via Sparring: "Ik neem  B", per direction the best one; DRUID_ROGUE_RONDE_A/B_2026-12-30.md): only
+	-- the first one you can use goes in. Assassination: Ambush with a dagger; Combat: Cheap Shot; else Garrote.
+	ROGUE = { { "Ambush", after = "Stealth", state = "stealth", band = 1, dagger = true },
+		{ "Cheap Shot", after = "Stealth", state = "stealth", band = 2 },
+		{ "Garrote", after = "Stealth", state = "stealth" } },
 }
 
 -- 30 Dec 2026 (controleronde, two blind Opus rounds agree; Method, games.gg, Warcraft Tavern, and MH's own steps 2 and 3):
@@ -2949,12 +2953,19 @@ local ORDER_EXTRA = {
 	ROGUE = { situ = { { "Evasion", "FHOWTO_EARLY_TROUBLE_FMT" },
 		-- 28 Dec 2026: Garrote is a button in the row now (ORDER_OPENER), so its line stands under the row; back = one more
 		-- sentence with what the key casts out of Stealth
-		{ "Garrote", "FHOWTO_EARLY_GARROTE_FMT", band = 1, order = true, back = "FHOWTO_EARLY_OPENER_BACK_FMT" },
-		{ "Garrote", "FHOWTO_EARLY_GARROTE_FMT", band = 2, order = true, back = "FHOWTO_EARLY_OPENER_BACK_FMT" },
+		-- 30 Dec 2026: opener = only while that spell is the opener button; notOpener = only while it is not
+		{ "Garrote", "FHOWTO_EARLY_GARROTE_FMT", band = 1, opener = "Garrote", order = true, back = "FHOWTO_EARLY_OPENER_BACK_FMT" },
+		{ "Garrote", "FHOWTO_EARLY_GARROTE_FMT", band = 2, opener = "Garrote", order = true, back = "FHOWTO_EARLY_OPENER_BACK_FMT" },
+		{ "Ambush", "FHOWTO_EARLY_GARROTE_FMT", band = 1, opener = "Ambush", order = true, back = "FHOWTO_EARLY_OPENER_BACK_FMT" },
+		{ "Garrote", "FHOWTO_EARLY_GARROTE_LONG_FMT", band = 1, opener = "Ambush", order = true },
+		{ "Cheap Shot", "FHOWTO_EARLY_CHEAPSHOT_OPEN_FMT", band = 2, opener = "Cheap Shot", order = true,
+			back = "FHOWTO_EARLY_OPENER_BACK_FMT" },
+		{ "Garrote", "FHOWTO_EARLY_GARROTE_NOSTUN_FMT", band = 2, opener = "Cheap Shot", order = true },
 		{ "Garrote", "FHOWTO_EARLY_GARROTE_SUB_FMT", band = 3, after = { 14082 }, order = true, -- Dirty Deeds (esMX differs: client name)
 			known = { 14082 }, points = { 105745, 2 }, knownKey = "FHOWTO_EARLY_GARROTE_FRONT_FMT", back = "FHOWTO_EARLY_OPENER_BACK_FMT" },
-		{ "Ambush", "FHOWTO_EARLY_AMBUSH_FMT", band = 1 },
-		{ "Cheap Shot", "FHOWTO_EARLY_CHEAPSHOT_FMT" },
+		{ "Ambush", "FHOWTO_EARLY_AMBUSH_FAST_FMT", band = 3, dagger = true, order = true },
+		{ "Ambush", "FHOWTO_EARLY_AMBUSH_FMT", band = 1, notOpener = "Ambush" },
+		{ "Cheap Shot", "FHOWTO_EARLY_CHEAPSHOT_FMT", notOpener = "Cheap Shot" },
 		-- 2 Dec 2026 (stack a rest A+B): Kidney Shot, Gouge, Blind as their own lines; no pair with Cheap Shot (a Rogue
 		-- whose text does not name Cheap Shot would get the Cheap Shot sentence with Kidney Shot in it)
 		{ "Kidney Shot", "FHOWTO_EARLY_KIDNEY_FMT" },
@@ -4013,9 +4024,18 @@ local function EarlyBlock(token, opt)
 			end
 		end
 		-- 28 Dec 2026 (ORDER_OPENER): two steps on one key on purpose, so this goes around the one-step-per-key rule above
+		local opened -- the opener that got its button
 		for _, o in ipairs(ORDER_OPENER[token] or {}) do
 			local st = now.state and now.state[o.state]
 			local k = o.form == form and (o.form or roleBand) and st and st[o[1]]
+			if o.after then
+				-- the key's normal spell not learned yet (Cheap Shot at 26-29, Kidney Shot comes at 30): then it is the
+				-- key's picture spell, so it stands in byEn
+				k = not opened and roleBand and (k or now.byEn[o[1]]) or nil
+				if (o.band and o.band ~= roleBand) or (o.dagger and MainHandDagger() ~= true) then
+					k = nil
+				end
+			end
 			local at
 			for i, x in ipairs(seqK) do
 				if x.en == o[1] then
@@ -4027,6 +4047,7 @@ local function EarlyBlock(token, opt)
 				end
 			end
 			if k and at then
+				opened = o[1]
 				table.insert(seq, at, k.name .. " (**" .. k.label .. "**)")
 				table.insert(seqK, at, k)
 				if data then
@@ -4667,7 +4688,10 @@ local function EarlyBlock(token, opt)
 		for _, s in ipairs(extra.situ or {}) do
 			-- the key's picture spell (or your role's form's spell), or (29 Nov 2026) the same key's other-stance spell when
 			-- your role's text names it. s.form = only for a role in that form (the Bear's Swipe).
-			local k = SituShown(s) and not aoeSkip[s[1]]
+			-- s.opener / s.notOpener / s.dagger (30 Dec 2026): see the Rogue; no opener in the row = the Garrote lines
+			local openOk = (not s.opener or s.opener == (opened or "Garrote")) and not (s.notOpener and s.notOpener == opened)
+				and not (s.dagger and MainHandDagger() == false)
+			local k = openOk and SituShown(s) and not aoeSkip[s[1]]
 				and (K(s[1]) or (named[s[1]] and now.alt and now.alt[s[1]]))
 			-- s.pair = { spell, key } (Shaman N3/N4): both known → one line, two icons, the pair's key; only the second
 			-- known (Earthbind without its Earth Totem) → that one with the line's own key

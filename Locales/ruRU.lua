@@ -6788,6 +6788,8 @@ ns._mhLocales.ruRU = {
 	-- 30 Dec 2026: the short version of Do this now (ForeverDoNow.lua). FDNS_*: a few words each, the line is narrow.
 	FDNS_TRAINER_FMT = "Учитель: новых заклинаний – %d",
 	FDNS_TRAINER_FMT_ONE = "Учитель: новых заклинаний – %d",
+	FDNS_TURNIN_FMT = "Можно сдать заданий: %d",
+	FDNS_TURNIN_FMT_ONE = "Можно сдать заданий: %d",
 	FDNS_TALENT_FMT = "Талант: %s",
 	FDNS_TALENT_ANY = "Есть очко талантов",
 	FDNS_RANKS_FMT = "Старый уровень на панелях: %d",
@@ -7685,7 +7687,7 @@ ns._mhLocales.ruRU = {
 	FWEEK_RAIDS_NONE = "У этого персонажа на этой неделе нет сохранений в рейдах.",
 	FWEEK_RAID_FMT = "%s: %d из %d боссов, сброс через %s",
 	FWEEK_PVP_FMT = "PvP: ваше звание может расти каждую неделю только на определённую величину. Поэтому понемногу каждую неделю лучше, чем много за одну неделю. Календарь показывает поле боя недели: оно приносит бонус (%s).",
-	FWEEK_PVP_FMT_HC = "PvP: в героическом режиме поля боя закрыты, а сражаться с другими игроками можно только после команды /pvp.",
+	FWEEK_PVP_FMT_HC = "PvP: в героическом режиме поля боя закрыты. PvP включается, только если вы введете /pvp или нападете на NPC другой фракции.",
 	FWEEK_WRITS = "Ремесленные заказы: каждый заказ можно выполнить только один раз, а не каждый день.",
 	-- 9 Nov 2026: old spell ranks on the bars (Forever). "Уровень" measured: wago Spell 5144 NameSubtext ruRU, build 1.60.1.70862. Our own translation, not native-checked.
 	FRANK_BTN_FMT = "Обновить панели (%d)",
