@@ -35,9 +35,19 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 30 dec (scrollknop) — FOREVER, na `/reload`, geen haast
+- [ ] Neem je **Mage**, met onvertaalde scrolls in je tas, buiten een gevecht. Mist er geen buff en geen eten, dan staat er een scroll als groot icoon in beeld. Eronder staat wat het doet en hoeveel scrolls je nu kunt lezen.
+- [ ] Sta stil en klik erop. Wordt de scroll vertaald? Daarna staat de volgende klaar, tot ze op zijn.
+- [ ] Typ `/mh scrolls` en maak een screenshot. Staat er een getal bij Comprehension? En klopt dat met je eigen skill?
+- [ ] Loop een keer weg tijdens het vertalen. De scroll moet in je tas blijven, en na een paar seconden kun je weer klikken.
+- [ ] Sleep het icoon naar een andere plek. Er mag dan niets gecast worden.
+- [ ] Klik met rechts op het icoon en zet het uit. Je buffs en je eten komen nog wel. Weer aanzetten: Settings, "Onvertaalde scrolls (Mage)".
+- [ ] Do this now: de regel over scrolls wijst nu naar het icoon. En als je de muis op het tandwieltje houdt, staat er dat Shift + muiswiel het venster groter maakt. Duidelijk?
+
 ## 30 dec (eetknop) — FOREVER, na `/reload`, geen haast
-- [ ] Heb eten in je tassen dat meer XP geeft, geen Well Fed, en geen andere buff die mist. Buiten een gevecht staat het eten nu als groot icoon in beeld, op de plek waar anders je ontbrekende buff staat. Eronder staat wat het doet.
-- [ ] Ga stilstaan en klik erop. Je gaat zitten eten en het icoon is weg. Komt het echt niet even terug voordat je Well Fed hebt?
+- [x] (Rob, 30 dec via Sparring; waarschijnlijk op de versie van vóór bf50e61) Heb eten in je tassen dat meer XP geeft, geen Well Fed, en geen andere buff die mist. Buiten een gevecht staat het eten nu als groot icoon in beeld, op de plek waar anders je ontbrekende buff staat. Eronder staat wat het doet.
+- [x] (Rob, 30 dec via Sparring; waarschijnlijk op de versie van vóór bf50e61) Ga stilstaan en klik erop. Je gaat zitten eten.
+- [ ] Het icoon is weg zodra je eet. Komt het echt niet even terug voordat je Well Fed hebt?
 - [ ] Mist er ook een eigen buff, zoals Arcane Intellect? Dan is die groot, en staat het eten klein ernaast.
 - [ ] Klik er een keer op terwijl je loopt. Snap je wat er gebeurt?
 - [ ] Sleep het eten-icoon naar een andere plek. Het eten moet in je tas blijven.
@@ -49,7 +59,7 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 - [ ] Open How you play op je Mage en kijk bij **Arcane**, stap 4: Arcane Missiles is nu een gewone stap, en meteen als Missile Barrage oplicht. Is dat duidelijk?
 
 ## 30 dec (Mage op laag level) — FOREVER, na `/reload`, geen haast
-- [ ] Neem de **Mage van level 10**, richting **Frost**. In What to press staat nu Frostbolt, dan **Arcane Missiles**, dan Fire Blast. Vanaf level 14 is Arcane Missiles weer weg uit de rij.
+- [ ] Neem de **Mage van level 10**, richting **Frost**. In What to press staat nu Frostbolt, dan **Arcane Missiles**, dan Fire Blast. (Rob, 30 dec: *"Arcane Missiles staat nu op plek 2. Dat klopt."*) Nog te zien: vanaf level 14 is Arcane Missiles weer weg uit de rij.
 - [ ] Vecht een paar keer zo. Gaat het sneller dan met alleen Frostbolt en Fire Blast? En kom je niet te snel zonder mana?
 - [ ] Open How you play. Bij Frost, stap 1, staat waarom: meer schade per seconde, maar het vertraagt de vijand niet en kost meer mana. Is dat duidelijk?
 

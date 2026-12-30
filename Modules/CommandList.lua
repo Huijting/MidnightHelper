@@ -93,6 +93,7 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"presses why", "presses on", "presses off", "presses reset",
 	"proctest", -- 30 Dec 2026: measurement for a proc sign (ForeverProcProbe.lua, Forever only, off by default)
 	"food", -- 30 Dec 2026: diagnosis of the "eat something, more XP" tip (ForeverFoodXP.lua, Forever only)
+	"scrolls", -- 30 Dec 2026: diagnosis of the mage's scroll button (ForeverProfGuide.lua, Forever only)
 	"blockicons", -- 4 Dec 2026: diagnosis of the empty block squares in a form/stance (ForeverBlock.lua IconRule)
 	"xmas", "xmas test", -- 20 Dec 2026: diagnosis + test of the winter coat and New Year countdown (WinterTheme.lua)
 	"backup test", -- 30 Dec 2026: the "your keys or macros are gone" window with one made-up macro (SettingsBackup.lua)

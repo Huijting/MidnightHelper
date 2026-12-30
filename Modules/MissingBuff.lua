@@ -266,6 +266,13 @@ function ns.GetMissingBuffs()
 				list[#list + 1] = food
 			end
 		end
+		-- 30 Dec 2026: and after the food, a mage's untranslated scrolls (ForeverProfGuide.lua, "The scroll button").
+		if ns.ForeverScrollButtonEntry then
+			local ok, scroll = pcall(ns.ForeverScrollButtonEntry)
+			if ok and scroll then
+				list[#list + 1] = scroll
+			end
+		end
 		return list
 	end
 	local out = {}
@@ -634,10 +641,10 @@ local function AddTooltipExtras(tip, f)
 	end
 end
 
---- What a click does, and for food how to switch it off (the right-click menu, see EnsureSecure).
+--- What a click does, and for food and scrolls how to switch it off (the right-click menu, see EnsureSecure).
 local function AddTooltipHint(tip, f)
-	if f._top and f._top.food then
-		tip:AddLine(ns:L("FFOOD_BTN_TIP"), 0.7, 0.7, 0.7, true)
+	if f._top and (f._top.food or f._top.scroll) then
+		tip:AddLine(ns:L(f._top.food and "FFOOD_BTN_TIP" or "FSCROLL_BTN_TIP"), 0.7, 0.7, 0.7, true)
 		if ns.AddSwitchOffHint then
 			ns.AddSwitchOffHint(tip)
 		end
@@ -887,11 +894,57 @@ local function EnsureSecure()
 	-- 30 Dec 2026: right-click on the FOOD entry = "Switch this off" for the food only. ApplySecureCast gives that entry
 	-- an empty type2, so the right button does nothing secure there; every other entry keeps its old right-click.
 	b:SetScript("PostClick", function(self, button, down)
-		if button == "RightButton" and not down and f._top and f._top.food and ns.OpenSwitchOffMenu then
-			ns.OpenSwitchOffMenu(self, { quiet = "FFOOD_BTN_SW", hide = function()
+		local top = f._top
+		if not down and self._mhVoid then
+			self._mhVoid = nil
+			ns.UpdateMissingBuff() -- fills the button again for the next click
+			return
+		end
+		if down or not top then
+			return
+		end
+		if button == "RightButton" and (top.food or top.scroll) and ns.OpenSwitchOffMenu then
+			ns.OpenSwitchOffMenu(self, { quiet = top.food and "FFOOD_BTN_SW" or "FSCROLL_BTN_SW", hide = function()
 				ns.UpdateMissingBuff()
 			end })
+		elseif button == "LeftButton" and top.scroll then
+			if self._mhScroll and ns.ForeverScrollClicked then
+				ns.ForeverScrollClicked(self._mhScroll)
+			end
+			self._mhScroll = nil
+			ns.UpdateMissingBuff()
 		end
+	end)
+	-- 30 Dec 2026: right before a click on a SCROLL, look in the bags again. The icon follows the bags with a small delay,
+	-- so the slot could hold something else by now: point the button at the scroll that is there now, or at nothing.
+	-- Controleronde 30 Dec 2026: a class buff may cast on the way DOWN (ActionButtonUseKeyDown). Does the icon move on to the
+	-- food or a scroll while the button is still held, then letting go must not use that too: one click = one action.
+	local function Kind(e)
+		return e and ((e.food and "food") or (e.scroll and "scroll") or ns.MissingBuffKey(e)) or nil
+	end
+	b:SetScript("PreClick", function(self, button, down)
+		if down then
+			self._mhDown, self._mhVoid = Kind(f._top), nil
+			return
+		end
+		local was, now = self._mhDown, Kind(f._top)
+		self._mhDown = nil
+		if was and was ~= now and f._top and (f._top.food or f._top.scroll)
+			and not (InCombatLockdown and InCombatLockdown()) then
+			ns._mhApplyMissingCast(nil)
+			self._mhVoid, self._mhScroll = true, nil
+			return
+		end
+		if button ~= "LeftButton" or not (f._top and f._top.scroll) or (InCombatLockdown and InCombatLockdown()) then
+			return
+		end
+		local ok, entry = pcall(ns.ForeverScrollButtonEntry)
+		entry = ok and entry or nil
+		ns._mhApplyMissingCast(entry)
+		-- Already casting: this click cannot start anything, so it does not count as a failed try.
+		local okC, cast = pcall(UnitCastingInfo or type, "player")
+		local casting = UnitCastingInfo and okC and type(cast) ~= "nil"
+		self._mhScroll = entry and not casting and entry.item or nil
 	end)
 	SyncSecurePos(b)
 	b:Hide()
@@ -904,6 +957,9 @@ end
 function ns.MissingBuffKey(entry)
 	if not entry then
 		return nil
+	end
+	if entry.scroll then -- the bag slot counts too: the same scroll in another slot is another click
+		return ("scroll:%s:%s:%s"):format(tostring(entry.item), tostring(entry.bag), tostring(entry.slot))
 	end
 	if entry.item then
 		return "item:" .. tostring(entry.item) .. ":" .. tostring(entry.slot)
@@ -929,6 +985,7 @@ local function ApplySecureCast(entry)
 	end
 	-- Item attributes are cleared on every path; only the item branch sets them (16 Nov 2026).
 	b:SetAttribute("item", nil)
+	b:SetAttribute("target-bag", nil)
 	b:SetAttribute("target-slot", nil)
 	b:SetAttribute("unit", nil)
 	b:SetAttribute("type2", nil)
@@ -945,6 +1002,18 @@ local function ApplySecureCast(entry)
 		b:SetAttribute("useOnKeyDown", false)
 		b:SetAttribute("item", "item:" .. tostring(entry.item))
 		b:SetAttribute("spell", nil)
+		b:SetAttribute("macrotext", nil)
+	elseif entry and entry.scroll then
+		-- Untranslated scroll (30 Dec 2026): Comprehend Scroll, aimed at that bag slot. Same attributes as MH's own
+		-- "Disenchant next" (ForeverDisenchant.lua). SecureTemplates.lua (forever, GEMETEN): the slot is only touched when
+		-- the spell is waiting for an item, so the slot alone never uses anything. Right-click and dragging: as with food.
+		b:SetAttribute("type", "spell")
+		b:SetAttribute("type2", "")
+		b:SetAttribute("*type2", "")
+		b:SetAttribute("useOnKeyDown", false)
+		b:SetAttribute("spell", entry.spell)
+		b:SetAttribute("target-bag", entry.bag)
+		b:SetAttribute("target-slot", entry.slot)
 		b:SetAttribute("macrotext", nil)
 	elseif entry and entry.item then
 		-- Forever weapon item (stone/oil/poison, ForeverBuffs.lua): use the item and target the weapon slot in one
@@ -979,6 +1048,7 @@ local function ApplySecureCast(entry)
 	end
 	lastCastSpell = ns.MissingBuffKey(entry)
 end
+ns._mhApplyMissingCast = ApplySecureCast -- for PreClick in EnsureSecure, which is defined above this
 
 local function HideSecure()
 	-- Buiten combat verbergen we de klikknop zelf; in combat doet de state-driver dat.
@@ -1005,6 +1075,9 @@ function ns.MissingBuffSentence(entry, inCombat)
 	if entry.food then -- what it is, what you get, what to do (two lines)
 		return (ns:L("FFOOD_BTN_SAY_FMT"):format(entry.name or "?"))
 	end
+	if entry.scroll then
+		return (ns:L("FSCROLL_BTN_SAY_FMT"):format(entry.name or "?", entry.left or 1))
+	end
 	local key = (entry.textKey or "MBUFF_TXT_MISSING") .. "_SAY"
 	local lead = ns:L(key)
 	if lead == key then
@@ -1020,20 +1093,25 @@ function ns.MissingBuffSentence(entry, inCombat)
 	return s .. " " .. ns:L(click)
 end
 
---- For /mh food: where the food is on screen right now. "big", the name of the entry before it (small icon), or nil.
-function ns.MissingBuffFoodPlace()
+--- For /mh food and /mh scrolls: where that entry ("food" / "scroll") is on screen right now. "big", the name of the
+--- entry on the big icon (this one is small), or nil.
+function ns.MissingBuffPlace(flag)
 	if not (frame and frame:IsShown() and frame._top) then
 		return nil
 	end
-	if frame._top.food then
+	if frame._top[flag] then
 		return "big"
 	end
 	for i, m in ipairs(frame._rest or {}) do
-		if m.food and i <= MAX_EXTRA then
+		if m[flag] and i <= MAX_EXTRA then
 			return frame._top.name or "?"
 		end
 	end
 	return nil
+end
+
+function ns.MissingBuffFoodPlace()
+	return ns.MissingBuffPlace("food")
 end
 
 function ns.UpdateMissingBuff()
@@ -1149,6 +1227,7 @@ ev:RegisterEvent("ZONE_CHANGED_NEW_AREA")
 if ns.IS_FOREVER then
 	pcall(ev.RegisterEvent, ev, "BAG_UPDATE_DELAYED")
 	pcall(ev.RegisterEvent, ev, "WEAPON_ENCHANT_CHANGED")
+	pcall(ev.RegisterEvent, ev, "SKILL_LINES_CHANGED") -- 30 Dec 2026: Comprehension went up, a harder scroll may be next
 end
 
 local function ScheduleUpdate()

@@ -26,6 +26,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Scrollknop: onvertaalde scrolls van de Mage op het grote bufficoon (Forever; Rob, 30 dec) — ✅ JA · GEBOUWD 30 dec, na 6.2.0 · wacht op Robs test
+- Rob, 30 dec via Sparring: *"Als mage zijnde heb ik Comprehended Scrolls en die kunnen we translator daarmee. Die scrolls heb ik. Kan een mage ook een knop krijgen waarmee hij ze automatisch kan aanklikken, net zoals food buffs en andere buffs die we hebben?"*
+- Eén klik = één scroll, na je buffs en het eten, met een eigen schakelaar. Standaard aan is advies van Sparring, niet Robs woorden. Niet erbij: de vertaalde scroll als buff gebruiken. Test: TESTLIJST "30 dec (scrollknop)".
+
 ### Eetknop: het eten voor extra XP op het grote bufficoon (Forever; Rob, 30 dec) — ✅ JA · GEBOUWD 30 dec, na 6.2.0 · wacht op Robs test
 - Rob via Sparring 30-12: *"Ik zie inderdaad dat ik in de to-do list dat kan eten, die Food Buff, maar eigenlijk (en misschien komt het dat ik een heel groot scherm heb) staat dat er best wel klein op. Is het niet handiger om dan een knop te maken met de mogelijkheid om die knop ook uit te schakelen, net zoals we eigenlijk met alle andere dingen doen?"*
 - Op het bestaande icoon voor ontbrekende buffs, als laatste, met een eigen schakelaar. Standaard aan is advies van Sparring, niet Robs woorden. Test: TESTLIJST "30 dec (eetknop)".

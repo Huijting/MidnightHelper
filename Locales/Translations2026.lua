@@ -25943,6 +25943,11 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	FFOOD_BTN_TIP = "Klick zum Essen (außerhalb des Kampfes) · Umschalt+Scrollen zum Skalieren · ziehen zum Bewegen",
 	FFOOD_BTN_SW = "Essen für mehr EP",
 	FFOOD_BTN_SW_DESC = "Das Symbol für fehlende Buffs bietet auch Essen aus deinen Taschen an, das 5% mehr EP durch getötete Gegner gibt. Es kommt zuletzt, nach deinen Klassenbuffs, und nur, solange du keinen Essensbuff hast und noch aufsteigen kannst. Aus: Nur das Essen verschwindet; das Symbol zeigt weiter deine Buffs und der Tipp in „Mach das jetzt“ bleibt. Ist das Symbol für fehlende Buffs aus, bewirkt das hier nichts.",
+	FSCROLL_BTN_SAY_FMT = "Übersetze %s. Schriftrollen, die du jetzt lesen kannst: %d.|nKlick auf das Symbol und bleib stehen, bis der Zauber fertig ist.",
+	FSCROLL_BTN_TIP = "Klick, um diese Schriftrolle zu übersetzen (außerhalb des Kampfes) · Umschalt+Scrollen zum Skalieren · ziehen zum Bewegen",
+	FSCROLL_BTN_SW = "Unübersetzte Schriftrollen (Magier)",
+	FSCROLL_BTN_SW_DESC = "Das Symbol für fehlende Buffs bietet auch die unübersetzten Schriftrollen aus deinen Taschen an, ein Klick pro Schriftrolle. Sie kommen zuletzt, nach deinen Klassenbuffs und dem Essen, und nur, wenn deine Fertigkeit Verständnis hoch genug ist. Aus: Nur die Schriftrollen verschwinden; das Symbol zeigt weiter deine Buffs. Ist das Symbol für fehlende Buffs aus, bewirkt das hier nichts.",
+	FDONOW_COMP_ICON_FMT = "Du kannst jetzt %d Schriftrolle(n) übersetzen: Klick auf das Schriftrollen-Symbol auf deinem Bildschirm, es wirkt %s auf eine Schriftrolle pro Klick. Fehlende Buffs und Essen kommen auf diesem Symbol zuerst.",
 	FFOOD_XP_FMT = "Der Buff „%s“ fehlt gerade. Benutze %s aus deinen Taschen und bleib mindestens 10 Sekunden sitzen: Getötete Gegner geben dann 15 Minuten lang 5%% mehr EP.",
 	FCAMP_BAG_READY_FMT = "%s von deinem Schlafsack ist weg (der eigene EP-Bonus des Schlafsacks, nicht „Erholt“ aus einem Gasthaus). Dein %s ist wieder bereit: Roll ihn aus und leg dich 3 Minuten hinein, für +3%% Erfahrung.",
 	FCAMP_BAG_SLEEP_FMT = "Du bist bei einem Schlafsack: Leg dich hinein. Jede Minute gibt einen Stapel %s (je +1%% Erfahrung); du hast %d von %d.",
@@ -26022,6 +26027,11 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	FFOOD_BTN_TIP = "Clic pour manger (hors combat) · Maj+molette pour redimensionner · glisser pour déplacer",
 	FFOOD_BTN_SW = "Nourriture pour plus d'expérience",
 	FFOOD_BTN_SW_DESC = "L'icône de buff manquant propose aussi la nourriture de tes sacs qui donne 5 % d'expérience en plus en tuant des ennemis. Elle vient en dernier, après tes buffs de classe, et seulement si tu n'as pas de buff de nourriture et que tu peux encore monter de niveau. Désactivé : seule la nourriture disparaît ; l'icône montre toujours tes buffs et le conseil dans « Fais ça maintenant » reste. Si l'icône de buff manquant est désactivée, ceci ne fait rien.",
+	FSCROLL_BTN_SAY_FMT = "Traduis %s. Parchemins que tu peux lire maintenant : %d.|nClique sur l'icône et ne bouge pas jusqu'à la fin de l'incantation.",
+	FSCROLL_BTN_TIP = "Clic pour traduire ce parchemin (hors combat) · Maj+molette pour redimensionner · glisser pour déplacer",
+	FSCROLL_BTN_SW = "Parchemins non traduits (Mage)",
+	FSCROLL_BTN_SW_DESC = "L'icône de buff manquant propose aussi les parchemins non traduits de tes sacs, un clic par parchemin. Ils viennent en dernier, après tes buffs de classe et la nourriture, et seulement si ta compétence Compréhension est assez élevée. Désactivé : seuls les parchemins disparaissent ; l'icône montre toujours tes buffs. Si l'icône de buff manquant est désactivée, ceci ne fait rien.",
+	FDONOW_COMP_ICON_FMT = "Tu peux traduire %d parchemin(s) maintenant : clique sur l'icône de parchemin à l'écran, elle lance %s sur un parchemin par clic. Les buffs manquants et la nourriture passent d'abord sur cette icône.",
 	FFOOD_XP_FMT = "L'effet « %s » te manque. Utilise %s depuis tes sacs et reste au sol sans bouger au moins 10 secondes : tuer des ennemis donne alors 5 %% d'expérience en plus pendant 15 minutes.",
 	FCAMP_BAG_READY_FMT = "%s de ton sac de couchage a disparu (le bonus d'expérience du sac lui-même, pas l'état Reposé d'une auberge). Ton %s est de nouveau prêt : déroule-le et allonge-toi dedans 3 minutes pour +3 %% d'expérience.",
 	FCAMP_BAG_SLEEP_FMT = "Tu es près d'un sac de couchage : allonge-toi dedans. Chaque minute donne un cumul de %s (+1%% d'expérience chacun) ; tu en as %d sur %d.",
@@ -26101,6 +26111,11 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	FFOOD_BTN_TIP = "Clic para comer (fuera de combate) · Mayús+rueda para redimensionar · arrastra para mover",
 	FFOOD_BTN_SW = "Comida para más experiencia",
 	FFOOD_BTN_SW_DESC = "El icono de mejora faltante también ofrece comida de tus bolsas que da un 5 % más de experiencia al matar enemigos. Va en último lugar, después de tus mejoras de clase, y solo si no tienes una mejora de comida y aún puedes subir de nivel. Desactivado: solo desaparece la comida; el icono sigue mostrando tus mejoras y el consejo de «Haz esto ahora» se queda. Si el icono de mejora faltante está desactivado, esto no hace nada.",
+	FSCROLL_BTN_SAY_FMT = "Traduce %s. Pergaminos que puedes leer ahora: %d.|nHaz clic en el icono y no te muevas hasta que termine el lanzamiento.",
+	FSCROLL_BTN_TIP = "Clic para traducir este pergamino (fuera de combate) · Mayús+rueda para redimensionar · arrastra para mover",
+	FSCROLL_BTN_SW = "Pergaminos sin traducir (Mago)",
+	FSCROLL_BTN_SW_DESC = "El icono de mejora faltante también ofrece los pergaminos sin traducir de tus bolsas, un clic por pergamino. Van en último lugar, después de tus mejoras de clase y la comida, y solo si tu habilidad de Comprensión es lo bastante alta. Desactivado: solo desaparecen los pergaminos; el icono sigue mostrando tus mejoras. Si el icono de mejora faltante está desactivado, esto no hace nada.",
+	FDONOW_COMP_ICON_FMT = "Puedes traducir %d pergamino(s) ahora: haz clic en el icono de pergamino de tu pantalla; cada clic lanza %s sobre un pergamino. Las mejoras que faltan y la comida van antes en ese icono.",
 	FFOOD_XP_FMT = "Ahora no tienes el efecto «%s». Usa %s de tus bolsas y quédate en el suelo sin moverte al menos 10 segundos: matar enemigos da un 5 %% más de experiencia durante 15 minutos.",
 	FCAMP_BAG_READY_FMT = "Se acabó %s de tu saco de dormir (la bonificación de experiencia del propio saco, no el estado Descansado de una posada). Tu %s vuelve a estar listo: extiéndelo y túmbate en él 3 minutos para obtener +3 %% de experiencia.",
 	FCAMP_BAG_SLEEP_FMT = "Estás junto a un saco de dormir: túmbate dentro. Cada minuto da una acumulación de %s (+1%% de experiencia cada una); tienes %d de %d.",
@@ -26180,6 +26195,11 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 	FFOOD_BTN_TIP = "Clique para comer (fora de combate) · Shift+scroll para redimensionar · arraste para mover",
 	FFOOD_BTN_SW = "Comida para mais EXP",
 	FFOOD_BTN_SW_DESC = "O ícone de buff faltando também oferece comida das suas bolsas que dá 5% a mais de EXP ao matar inimigos. Ela vem por último, depois dos seus buffs de classe, e só enquanto você não tem um buff de comida e ainda pode subir de nível. Desligado: só a comida some; o ícone continua mostrando os seus buffs e a dica em \"Faça isto agora\" fica. Se o ícone de buff faltando estiver desligado, isto não faz nada.",
+	FSCROLL_BTN_SAY_FMT = "Traduza %s. Pergaminhos que você pode ler agora: %d.|nClique no ícone e fique parado até o lançamento terminar.",
+	FSCROLL_BTN_TIP = "Clique para traduzir este pergaminho (fora de combate) · Shift+scroll para redimensionar · arraste para mover",
+	FSCROLL_BTN_SW = "Pergaminhos não traduzidos (Mago)",
+	FSCROLL_BTN_SW_DESC = "O ícone de buff faltando também oferece os pergaminhos não traduzidos das suas bolsas, um clique por pergaminho. Eles vêm por último, depois dos seus buffs de classe e da comida, e só se a sua habilidade de Compreensão for alta o bastante. Desligado: só os pergaminhos somem; o ícone continua mostrando os seus buffs. Se o ícone de buff faltando estiver desligado, isto não faz nada.",
+	FDONOW_COMP_ICON_FMT = "Você pode traduzir %d pergaminho(s) agora: clique no ícone de pergaminho na tela, ele lança %s em um pergaminho por clique. Buffs faltando e comida vêm antes nesse ícone.",
 	FFOOD_XP_FMT = "Você está sem o efeito \"%s\". Use %s das suas bolsas e fique no chão, sem se mexer, por pelo menos 10 segundos: matar inimigos dá 5%% a mais de EXP por 15 minutos.",
 	FCAMP_BAG_READY_FMT = "%s do seu saco de dormir acabou (o bônus de experiência do próprio saco, não o estado Descansado de uma estalagem). Seu %s está pronto de novo: estenda-o e deite-se nele por 3 minutos para ganhar +3%% de experiência.",
 	FCAMP_BAG_SLEEP_FMT = "Você está perto de um saco de dormir: deite-se nele. Cada minuto dá um acúmulo de %s (+1%% de experiência cada); você tem %d de %d.",
@@ -26409,7 +26429,7 @@ if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
 
 -- 12 Nov 2026: Do this now gear; our own translation (mh-writer), not native-checked.
 if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
-	FDONOW_GEAR_TIP = "Wann dieses Fenster erscheint: nur wenn es etwas zu tun gibt, immer oder aus, und ob es im Kampf stehen bleibt. Das Kreuz blendet es nur bis zum nächsten Einloggen aus.",
+	FDONOW_GEAR_TIP = "Wann dieses Fenster erscheint: nur wenn es etwas zu tun gibt, immer oder aus, und ob es im Kampf stehen bleibt. Das Kreuz blendet es nur bis zum nächsten Einloggen aus. Umschalt + Mausrad auf dem Fenster macht es größer oder kleiner.",
 	-- 5 Dec 2026: keep it up in a fight; our own translation (Bouwchat 05-12), not native-checked.
 	FDONOW_KEEP_COMBAT = "Im Kampf stehen lassen",
 	FDONOW_KEEP_COMBAT_ON = "mach das jetzt: bleibt im Kampf stehen. [Anlegen] wartet, bis der Kampf vorbei ist.",
@@ -26423,7 +26443,7 @@ if ns._mhLocales and ns._mhLocales.deDE then fill("deDE", {
 	FDONOW_CHIP_ALWAYS = "Immer",
 }) end
 if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
-	FDONOW_GEAR_TIP = "Quand cette fenêtre s'affiche : seulement quand il y a quelque chose à faire, toujours, ou désactivé, et si elle reste affichée en combat. La croix la masque seulement jusqu'à ta prochaine connexion.",
+	FDONOW_GEAR_TIP = "Quand cette fenêtre s'affiche : seulement quand il y a quelque chose à faire, toujours, ou désactivé, et si elle reste affichée en combat. La croix la masque seulement jusqu'à ta prochaine connexion. Maj + molette sur la fenêtre l'agrandit ou la réduit.",
 	-- 5 Dec 2026: keep it up in a fight; our own translation (Bouwchat 05-12), not native-checked.
 	FDONOW_KEEP_COMBAT = "La garder en combat",
 	FDONOW_KEEP_COMBAT_ON = "fais ça maintenant : reste affichée en combat. [Équiper] attend la fin du combat.",
@@ -26437,7 +26457,7 @@ if ns._mhLocales and ns._mhLocales.frFR then fill("frFR", {
 	FDONOW_CHIP_ALWAYS = "Toujours",
 }) end
 if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
-	FDONOW_GEAR_TIP = "Cuándo aparece esta ventana: solo cuando hay algo que hacer, siempre o desactivado, y si se queda en pantalla en combate. La cruz solo la oculta hasta tu próxima conexión.",
+	FDONOW_GEAR_TIP = "Cuándo aparece esta ventana: solo cuando hay algo que hacer, siempre o desactivado, y si se queda en pantalla en combate. La cruz solo la oculta hasta tu próxima conexión. Mayús + rueda del ratón sobre la ventana la hace más grande o más pequeña.",
 	-- 5 Dec 2026: keep it up in a fight; our own translation (Bouwchat 05-12), not native-checked.
 	FDONOW_KEEP_COMBAT = "Dejarla en combate",
 	FDONOW_KEEP_COMBAT_ON = "haz esto ahora: se queda en pantalla en combate. [Equipar] espera a que termine el combate.",
@@ -26451,7 +26471,7 @@ if ns._mhLocales and ns._mhLocales.esES then fill("esES", {
 	FDONOW_CHIP_ALWAYS = "Siempre",
 }) end
 if ns._mhLocales and ns._mhLocales.ptBR then fill("ptBR", {
-	FDONOW_GEAR_TIP = "Quando esta janela aparece: só quando há algo para fazer, sempre ou desligado, e se ela fica na tela em combate. O X só a esconde até o seu próximo login.",
+	FDONOW_GEAR_TIP = "Quando esta janela aparece: só quando há algo para fazer, sempre ou desligado, e se ela fica na tela em combate. O X só a esconde até o seu próximo login. Shift + roda do mouse sobre a janela a deixa maior ou menor.",
 	-- 5 Dec 2026: keep it up in a fight; our own translation (Bouwchat 05-12), not native-checked.
 	FDONOW_KEEP_COMBAT = "Manter em combate",
 	FDONOW_KEEP_COMBAT_ON = "faça isto agora: fica na tela em combate. [Equipar] espera o combate acabar.",

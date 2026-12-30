@@ -33,11 +33,20 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 30 dec 2026 — scrollknop voor de Mage
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Heeft een Mage onvertaalde scrolls in de tas, dan verschijnen die op het grote icoon voor ontbrekende buffs. Eén klik vertaalt één scroll. Uit te zetten in Settings of met rechtsklik. (Nog niet getest door Rob.)
+- Knoplabels:     `FSCROLL_BTN_SW`
+- Commando's:     `/mh scrolls`
+- Spel:           Forever
+
 ## 30 dec 2026 — eetknop op het bufficoon
 - Tag + commit:   geen tag
 - Status:         alleen op main
 - Mag op de site: nee
-- Speler ziet:    Heb je geen Well Fed en wel eten dat 5% meer XP van kills geeft, dan verschijnt dat eten op het grote icoon voor ontbrekende buffs. Klik erop om te eten. Uit te zetten in Settings of met rechtsklik. (Nog niet getest door Rob.)
+- Speler ziet:    Heb je geen Well Fed en wel eten dat 5% meer XP van kills geeft, dan verschijnt dat eten op het grote icoon voor ontbrekende buffs. Klik erop om te eten. Uit te zetten in Settings of met rechtsklik. (Knop en klik gezien door Rob.)
 - Knoplabels:     `FFOOD_BTN_SW`
 - Commando's:     `/mh food`
 - Spel:           Forever

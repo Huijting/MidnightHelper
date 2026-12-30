@@ -1944,6 +1944,16 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 
+	-- /mh scrolls — Forever mage: which untranslated scroll the icon offers, else why not (ForeverProfGuide.lua).
+	if msg == "scrolls" then
+		if ns.ForeverScrollSlash then
+			ns.ForeverScrollSlash()
+		else
+			print(("|cffffcc00%s|r the scroll button is a WoW Forever feature."):format(ns:L("PRINT_PREFIX")))
+		end
+		return
+	end
+
 	-- /mh classquest [go] — Forever class quests step by step (ForeverClassQuests.lua, 16 Nov 2026).
 	if msg == "classquest" or msg == "classquest go" then
 		if ns.ForeverClassQuestSlash then

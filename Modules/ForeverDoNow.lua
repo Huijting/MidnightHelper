@@ -624,8 +624,17 @@ function Collect()
 		if nScroll > 0 then
 			local spell = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(1296017)) or "Comprehend Scroll"
 			if ns.ForeverKnowsComprehend and ns.ForeverKnowsComprehend() then
-				local tab = ns.ForeverSpellbookGeneralTab and ns.ForeverSpellbookGeneralTab() or "General"
-				out.now[#out.now + 1] = ns:L("FDONOW_COMP_USE_FMT"):format(nScroll, SpellLink(1296017, spell), tab)
+				-- 30 Dec 2026: the missing-buff icon offers them one by one; then the line points at the icon.
+				local offers, nReady = false, 0
+				if ns.ForeverScrollIconOffers then
+					offers, nReady = ns.ForeverScrollIconOffers()
+				end
+				if offers then
+					out.now[#out.now + 1] = ns:L("FDONOW_COMP_ICON_FMT"):format(nReady, SpellLink(1296017, spell))
+				else
+					local tab = ns.ForeverSpellbookGeneralTab and ns.ForeverSpellbookGeneralTab() or "General"
+					out.now[#out.now + 1] = ns:L("FDONOW_COMP_USE_FMT"):format(nScroll, SpellLink(1296017, spell), tab)
+				end
 				item(out.now[#out.now], "comp", nil, nil, { 1296017 })
 			elseif level >= 6 then
 				out.now[#out.now + 1] = ns:L("FDONOW_COMP_LEARN_FMT"):format(nScroll, SpellLink(1296017, spell))

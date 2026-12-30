@@ -1,5 +1,17 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 dec (Bouwchat 30-12) — scrollknop voor de Mage GEBOUWD (Forever, NA 6.2.0, alleen op main)
+- Rob, 30 dec via Sparring: *"Als mage zijnde heb ik Comprehended Scrolls en die kunnen we translator daarmee. Die scrolls heb ik. Kan een mage ook een knop krijgen waarmee hij ze automatisch kan aanklikken, net zoals food buffs en andere buffs die we hebben?"* Opdracht: `C:/Users/RobHu/Tools/verhuizing/opdracht-scrollknop-3012.md`.
+- Op het bestaande icoon voor ontbrekende buffs, na je buffs en na het eten. Eén klik = Comprehend Scroll (1296017) op één onvertaalde scroll; daarna staat de volgende klaar. Alleen Mage, buiten gevecht, niet op een mount.
+- Code: blok "The scroll button" in ForeverProfGuide.lua (kiezen, schakelaar, diagnose) en `scroll`-regels in MissingBuff.lua (`target-bag` / `target-slot`, zoals onze Disenchant-knop). Vlak voor de klik kijkt MH opnieuw in de tas (PreClick), zodat een verschoven scroll geen ander item raakt.
+- Welke eerst: de scroll die het minst vaak mislukte, dan de makkelijkste, dan de volgorde in de tas. Na 3 mislukte klikken rust die soort 5 minuten.
+- GEMETEN (DB2 1.60.1.71619): benodigde skill per scroll (1 / 15 / 50 / 175, alle 17), Comprehend Scroll richt op een item, de vier andere ids duren 5 seconden. AFGELEID: 1296017 start een van die vier. NIET GEMETEN: of `C_SkillInfo.GetSkillLineInfoByID(3012)` echt een getal geeft. Is de skill niet te lezen, dan biedt MH alleen de scrolls aan die skill 1 vragen, en zegt `/mh scrolls` dat.
+- Eigen schakelaar `FSCROLL_BTN_SW` (`ns.db.foreverScrollButton`), ook met rechtsklik. Standaard AAN is advies van Sparring, geen uitspraak van Rob.
+- Do this now: de scroll-regel wijst naar het icoon als dat een scroll heeft (`FDONOW_COMP_ICON_FMT`). Zijn alle scrolls te moeilijk of staat de knop uit, dan staat de oude regel er nog; die noemt je skill niet.
+- `/mh scrolls`: skill, aantallen, welke scroll, en anders waarom niet.
+- Tekstgrootte Do this now: de uitleg bij het tandwieltje zegt nu dat Shift + muiswiel het venster groter of kleiner maakt (`FDONOW_GEAR_TIP`, keuze B van Sparring).
+- GEMETEN offline met de echte code en een nagemaakte client: 92 controles in 7 talen, en de 43 van de eetknop opnieuw. NIET gezien in het spel. Vertalingen van ons. Geen go voor een release.
+- **Controleronde** (onafhankelijke lezer, Opus): geen weg gevonden waarbij een klik iets anders raakt dan een onvertaalde scroll. Verwerkt: (1) de tijdelijke bonus op je skill telt mee (Scroll of Comprehension +15, spell 435563; Blizzards venster telt `rank + modifier`, GEMETEN; of de server hem voor een scroll meetelt is NIET gemeten); (2) een klik telt alleen als mislukt als er geen cast begon, dus weglopen of een schaap worden (warcraft.wiki.gg: de scroll blijft dan in je tas) laat de scroll niet rusten; (3) schuift het icoon door terwijl je de muisknop nog vasthoudt, dan doet loslaten niets (ook bij de eetknop); (4) de Do this now-regel telt alleen scrolls die je nu kunt vertalen; (5) teksten: "Shift + muiswiel" in plaats van "Shift+scroll", en een Spaanse zin.
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — eetknop GEBOUWD, en twee punten in de Mage-tekst (Forever, NA 6.2.0, alleen op main)
 **Eetknop**
 - Rob, 30 dec via Sparring: *"Ik zie inderdaad dat ik in de to-do list dat kan eten, die Food Buff, maar eigenlijk (en misschien komt het dat ik een heel groot scherm heb) staat dat er best wel klein op. Is het niet handiger om dan een knop te maken met de mogelijkheid om die knop ook uit te schakelen, net zoals we eigenlijk met alle andere dingen doen?"* De tip in Do this now heeft hij dus gezien.
@@ -7,9 +19,9 @@
 - Eigen schakelaar "Eten voor extra XP" (`FFOOD_BTN_SW`, `ns.db.foreverFoodButton`) in Settings en met rechtsklik op het icoon. Uit = alleen het eten weg; de tip blijft. Staat standaard AAN: advies van Sparring, geen uitspraak van Rob. Staat het bufficoon zelf uit, dan is er ook geen eetknop.
 - Weg zodra je eet, en ook op een mount, in een vlucht, in een gevecht en als je dood bent.
 - `/mh food` zegt nu ook of de knop er staat (groot of klein) en waarom niet.
-- GEMETEN offline met de echte code en een nagemaakte client: 43 controles in 7 talen (volgorde, klikgegevens, rechtsklik, schakelaar, elke reden om weg te blijven). NIET gezien in het spel. AFGELEID: geen flikkeren tussen eten en Well Fed; klik je tijdens het lopen, dan geeft het spel zelf een melding.
+- GEMETEN offline met de echte code en een nagemaakte client: 43 controles in 7 talen (volgorde, klikgegevens, rechtsklik, schakelaar, elke reden om weg te blijven). Rob zag de knop in het spel en de klik werkte (30 dec, waarschijnlijk de versie van vóór bf50e61); slepen en de schakelaar nog niet. AFGELEID: geen flikkeren tussen eten en Well Fed; klik je tijdens het lopen, dan geeft het spel zelf een melding.
 **Tekstgrootte van Do this now**
-- GEMETEN in de code: Shift + muiswiel op het venster maakt het 0,6 tot 2 keer zo groot, en MH onthoudt dat. Maar het staat nergens uitgelegd. Niets gebouwd; voorstel ligt bij Sparring.
+- GEMETEN in de code: Shift + muiswiel op het venster maakt het 0,6 tot 2 keer zo groot, en MH onthoudt dat. Sinds de scrollknop-commit staat dat ook in de uitleg van het tandwieltje.
 **Mage-tekst** (Robs vaste ja voor bevestigde fouten; hij koos dit niet zelf)
 - Level 1-3 zonder richting of met Frost: de pagina noemt nu alleen "Fireball (1)", niet meer twee spells op toets 1 (`OneSpellPerKey` in ForeverHowToPlay.lua). Daarna in dezelfde regel "than Frostbolt or Fireball" in plaats van "than those two". GEMETEN offline in 8 talen, met de echte spellnamen.
 - Arcane stap 4 is nu Arcane Missiles als vaste stap, net als in de rij; licht Missile Barrage op, dan meteen.
