@@ -1934,6 +1934,16 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 
+	-- /mh food — Forever: the "eat something, kills give more XP" tip, its decision and why (ForeverFoodXP.lua).
+	if msg == "food" then
+		if ns.ForeverFoodXPSlash then
+			ns.ForeverFoodXPSlash()
+		else
+			print(("|cffffcc00%s|r the food tip is a WoW Forever feature."):format(ns:L("PRINT_PREFIX")))
+		end
+		return
+	end
+
 	-- /mh classquest [go] — Forever class quests step by step (ForeverClassQuests.lua, 16 Nov 2026).
 	if msg == "classquest" or msg == "classquest go" then
 		if ns.ForeverClassQuestSlash then

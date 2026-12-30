@@ -1,5 +1,14 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 dec (Bouwchat 30-12) — tip "eet iets, dan geven kills meer XP" GEBOUWD (Forever, NA 6.2.0, alleen op main)
+- Rob, 30 dec via Sparring: *"Ja, de twee en daarna één."* Idee gezien in MageKit; geen code of gegevens overgenomen. Geen go voor een release.
+- Nieuw bestand `Modules/ForeverFoodXP.lua` (Camelot-toc, dus een herstart van het spel). Een tip in Do this now, geen to-do: hij opent het venster nooit zelf, want de buff is elke 15 minuten op.
+- GEMETEN (Forever DB2 1.60.1.71619): 108 van onze 126 soorten eten beloven 5% meer XP van kills, 18 niet (`xp = false` in ForeverReadyBoardData.lua). Vier gerechten met clams ontbraken in de lijst en staan er nu in (5525, 5526, 16766, 250081). Alle Well Fed-buffs van dat eten duren 15 minuten. Getoverd eten van een mage belooft niets.
+- AFGELEID: de XP-buff zelf (1243969) heeft het kenmerk "verborgen", dus een addon ziet hem waarschijnlijk niet. De tip kijkt daarom naar de zichtbare etensbuffs. `/mh food` meldt de verborgen buff apart.
+- Stil bij: gevecht, dungeon of raid, dood, hoogste level, XP uitgezet, al een etensbuff, bezig met eten of drinken, geen passend eten in de tassen, of één buff die de client niet laat lezen.
+- Keuze van het eten: het beste van je level. Een Warrior of Rogue krijgt liever geen casterseten genoemd, een Mage, Priest of Warlock liever geen vechterseten.
+- GEMETEN offline: 24 gevallen en de tekst in 9 talen (Italiaans valt terug op Engels, zoals bij de slaapzak). NIET gezien in het spel. Vertalingen van ons.
+
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — oude kaart "Get ready for Season 2" kleiner GEMAAKT (Midnight, NA 6.2.0, alleen op main)
 - Besluit van Sparring 30-12 (keuze C), geen uitspraak van Rob. Geen go voor een release.
 - Zolang Season 2 loopt heet de kaart "Season 2: still to unlock" (`ST_SEASON_HEADER`) en staan er alleen twee regels op die het spel zelf afvinkt: quest 92895 en quest 97454. "Unlock the Coiled Isle" en "Level & gear your alts" staan daar niet meer.

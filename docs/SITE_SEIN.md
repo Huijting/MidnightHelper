@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 30 dec 2026 — tip "eet iets, meer XP"
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    In Do this now staat een tip als je geen Well Fed hebt en er eten in je tassen zit dat 5% meer XP van kills geeft. De tip noemt het eten. (Nog niet getest door Rob.)
+- Knoplabels:     geen
+- Commando's:     geen
+- Spel:           Forever
+
 ## 30 dec 2026 — kaart "Season 2: still to unlock"
 - Tag + commit:   geen tag
 - Status:         alleen op main

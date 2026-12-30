@@ -138,6 +138,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - **Heeft MH al:** de drie nieuwe Forever-dungeons (Alcaz Prison, Blackmaw Hold, Shaper's Terrace), reputaties, class quests, hunter-pets, beroepen,
   The Coreway Advance, War of Light and Shadow, Lorewalking.
 
+### Tip "eet iets, dan geven kills 5% meer XP" (Forever; Sparring 30-12, 30 dec) — GEBOUWD 30 dec · wacht op Robs test
+- Rob zegt: *"Ja, de twee en daarna één."* (30 dec, via Sparring 30-12).
+- Een rustige regel in Do this now als je passend eten in je tassen hebt en geen etensbuff. Test: TESTLIJST "30 dec (tip "eet iets, meer XP")".
+- Spel: F · Voor wie: N (AFGELEID), iedereen die nog levelt · Werk: klein.
+
 ### Oude kaart "Get ready for Season 2" kleiner maken (Midnight; besluit van Sparring 30-12, 30 dec) — GEBOUWD 30 dec · wacht op Robs test
 - Geen uitspraak van Rob; Sparring koos C. Tijdens Season 2 alleen nog de twee quests die iets openen, met een nieuwe kop.
 - Test: TESTLIJST "30 dec (kaart "Season 2: dit moet je nog openen")".

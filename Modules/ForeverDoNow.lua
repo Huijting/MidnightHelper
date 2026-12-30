@@ -849,6 +849,15 @@ function Collect()
 			out.actions.camp = true
 		end
 	end
+	-- 30 Dec 2026 (Rob via Sparring 30-12: "Ja, de twee en daarna één", ForeverFoodXP.lua): XP food in your bags and no
+	-- food buff. A tip: it is gone every 15 minutes, so it may never open this window by itself.
+	if ns.ForeverFoodXPLine then
+		local okE, eat = pcall(ns.ForeverFoodXPLine)
+		if okE and eat then
+			out.tips[#out.tips + 1] = eat
+			item(eat, "food", true, nil, nil, "FIRSTAID")
+		end
+	end
 	if ns.ForeverMissingTools then
 		local ok, tools = pcall(ns.ForeverMissingTools)
 		if ok and type(tools) == "table" then

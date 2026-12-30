@@ -114,18 +114,21 @@ ns.FOREVER_CONSUMABLES = {
 		auras_util = { 1249521, 1249907, 1248688, 1294007 },
 		-- Food buffs that are NOT named "Well Fed" (measured).
 		auras_other = { 25661, 470361, 470367, 18125, 18141 }, -- Increased Stamina, Increased Spell Damage, Increased Healing Power, Blessed Sunfruit, Blessed Sunfruit Juice
-		-- 1243969 "Well Fed XP Boost" (+5% kill XP) is an extra, not a combat buff: left out on purpose.
+		-- 1243969 "Well Fed XP Boost" (+5% kill XP) is an extra, not a combat buff: left out of the board on purpose.
+		-- 30 Dec 2026 (ForeverFoodXP.lua): xp = false = this food's own text does NOT promise that XP (GEMETEN on
+		-- 1.60.1.71619: 18 of these; all the others do). Four clam dishes added in the same measurement.
 		items = {
-			{ item = 238639, aura = 1225780, lvl = 55 }, -- Sunrise Omelette: 25 SpD, 55 heal, 10 Sta
-			{ item = 238637, aura = 1225778, lvl = 55 }, -- Prowler Steak: 25 Str, 10 Sta
-			{ item = 238638, aura = 1225779, lvl = 55 }, -- Filet o' Flank: 25 Agi, 10 Sta
+			{ item = 238639, aura = 1225780, lvl = 55, xp = false }, -- Sunrise Omelette: 25 SpD, 55 heal, 10 Sta
+			{ item = 238637, aura = 1225778, lvl = 55, xp = false }, -- Prowler Steak: 25 Str, 10 Sta
+			{ item = 238638, aura = 1225779, lvl = 55, xp = false }, -- Filet o' Flank: 25 Agi, 10 Sta
 			{ item = 267341, aura = 1294007, lvl = 55, util = true }, -- Sweetpaw Jam: speed in Hyjal
 			{ item = 13934, aura = 1249519, lvl = 45 },  -- Mightfish Steak: 40 AP
 			{ item = 249870, aura = 1249927, lvl = 45 }, -- Sage's Tea: 44 healing
 			{ item = 13933, aura = 1249520, lvl = 45 },  -- Lobster Stew: 28 SpD
 			{ item = 13935, aura = 1249520, lvl = 45 },  -- Baked Salmon: 28 SpD
-			{ item = 21023, aura = 25661, lvl = 45, wf = false }, -- Dirge's Kickin' Chimaerok Chops: 25 Sta
+			{ item = 21023, aura = 25661, lvl = 45, wf = false, xp = false }, -- Dirge's Kickin' Chimaerok Chops: 25 Sta
 			{ item = 250068, aura = 1248406, lvl = 45 }, -- Savory Turtle Stew: 20 Sta
+			{ item = 250081, aura = 1248406, lvl = 45 }, -- Clam Linguine: 20 Sta
 			{ item = 250069, aura = 1248420, lvl = 45 }, -- Flank au Poivre: 20 Agi
 			{ item = 250072, aura = 1248420, lvl = 45 }, -- Swiftstrike Steak: 20 Agi
 			{ item = 250066, aura = 1248421, lvl = 45 }, -- Soaring Pamplona: 20 Int
@@ -135,19 +138,20 @@ ns.FOREVER_CONSUMABLES = {
 			{ item = 250070, aura = 1248422, lvl = 45 }, -- Bear Bruscitti: 20 Str
 			{ item = 250071, aura = 1248422, lvl = 45 }, -- Steaming Stag Steak: 20 Str
 			{ item = 249876, aura = 1249926, lvl = 45 }, -- Wicked Smoothie: 20 Spi
-			{ item = 232436, aura = 470361, lvl = 45, wf = false }, -- Darkclaw Bisque: 12 SpD, 10 min
-			{ item = 13810, aura = 18125, lvl = 45, wf = false },   -- Blessed Sunfruit: 10 Str, 10 min
-			{ item = 13813, aura = 18141, lvl = 45, wf = false },   -- Blessed Sunfruit Juice: 10 Spi, 10 min
+			{ item = 232436, aura = 470361, lvl = 45, wf = false, xp = false }, -- Darkclaw Bisque: 12 SpD, 10 min
+			{ item = 13810, aura = 18125, lvl = 45, wf = false, xp = false },   -- Blessed Sunfruit: 10 Str, 10 min
+			{ item = 13813, aura = 18141, lvl = 45, wf = false, xp = false },   -- Blessed Sunfruit Juice: 10 Spi, 10 min
 			{ item = 8957, aura = 1249521, lvl = 45, util = true }, -- Spinefin Halibut: Fishing
-			{ item = 16971, aura = 19710, lvl = 40 },    -- Clamlette Surprise: 12 Sta + 12 Spi
+			{ item = 16971, aura = 19710, lvl = 40, xp = false },    -- Clamlette Surprise: 12 Sta + 12 Spi
 			{ item = 13932, aura = 1249519, lvl = 35 },  -- Poached Sunscale Salmon: 40 AP
 			{ item = 249869, aura = 1249927, lvl = 35 }, -- Sunny Tea: 33 healing
 			{ item = 13927, aura = 1249519, lvl = 35 },  -- Cooked Glossy Mightfish: 30 AP
 			{ item = 6887, aura = 1249520, lvl = 35 },   -- Spotted Yellowtail: 22 SpD
 			{ item = 13931, aura = 1249520, lvl = 35 },  -- Nightfin Soup: 22 SpD
-			{ item = 232438, aura = 470367, lvl = 35, wf = false }, -- Smoked Redgill: 22 healing, 10 min
+			{ item = 232438, aura = 470367, lvl = 35, wf = false, xp = false }, -- Smoked Redgill: 22 healing, 10 min
 			{ item = 12218, aura = 1248406, lvl = 35 },  -- Monster Omelet: 15 Sta
 			{ item = 17222, aura = 1248406, lvl = 35 },  -- Spider Sausage: 15 Sta
+			{ item = 16766, aura = 1248406, lvl = 35 },  -- Undermine Clam Chowder: 15 Sta
 			{ item = 12212, aura = 1248420, lvl = 35 },  -- Jungle Stew: 15 Agi
 			{ item = 18045, aura = 1248420, lvl = 35 },  -- Tender Wolf Steak: 15 Agi
 			{ item = 18254, aura = 1248421, lvl = 35 },  -- Runn Tum Tuber Surprise: 15 Int
@@ -195,6 +199,7 @@ ns.FOREVER_CONSUMABLES = {
 			{ item = 4592, aura = 1249519, lvl = 5 },    -- Longjaw Mud Snapper: 10 AP
 			{ item = 249866, aura = 1249927, lvl = 5 },  -- Royal Tea: 7 healing
 			{ item = 5479, aura = 1248406, lvl = 5 },    -- Crispy Lizard Tail: 3 Sta
+			{ item = 5526, aura = 1248406, lvl = 5 },    -- Clam Chowder: 3 Sta
 			{ item = 12213, aura = 1248406, lvl = 5 },   -- Carrion Surprise: 3 Sta
 			{ item = 250080, aura = 1248406, lvl = 5 },  -- Breakfast Omelette: 3 Sta
 			{ item = 268912, aura = 1248406, lvl = 5 },  -- Expiring Crab Cake: 3 Sta
@@ -220,16 +225,17 @@ ns.FOREVER_CONSUMABLES = {
 			{ item = 787, aura = 1249519, lvl = 1 },     -- Slitherskin Mackerel: 6 AP
 			{ item = 249865, aura = 1249927, lvl = 1 },  -- Peace Tea: 2 healing
 			{ item = 6290, aura = 1249519, lvl = 1 },    -- Brilliant Smallfish: 2 AP
-			{ item = 206177, aura = 19705, lvl = 1 },    -- Pine Nut Butter: 2 Sta + 2 Spi
-			{ item = 7806, aura = 19705, lvl = 1 },      -- Lollipop
-			{ item = 7807, aura = 19705, lvl = 1 },      -- Candy Bar
-			{ item = 7808, aura = 19705, lvl = 1 },      -- Chocolate Square
-			{ item = 11584, aura = 19705, lvl = 0 },     -- Cactus Apple Surprise
-			{ item = 17197, aura = 19705, lvl = 1 },     -- Gingerbread Cookie
-			{ item = 17198, aura = 19705, lvl = 1 },     -- Egg Nog
-			{ item = 20516, aura = 24870, lvl = 0, derived = true }, -- Bobbing Apple (tooltip says well fed; no DB2 link)
-			{ item = 21254, aura = 24870, lvl = 0, derived = true }, -- Winter Veil Cookie (idem)
+			{ item = 206177, aura = 19705, lvl = 1, xp = false },    -- Pine Nut Butter: 2 Sta + 2 Spi
+			{ item = 7806, aura = 19705, lvl = 1, xp = false },      -- Lollipop
+			{ item = 7807, aura = 19705, lvl = 1, xp = false },      -- Candy Bar
+			{ item = 7808, aura = 19705, lvl = 1, xp = false },      -- Chocolate Square
+			{ item = 11584, aura = 19705, lvl = 0, xp = false },     -- Cactus Apple Surprise
+			{ item = 17197, aura = 19705, lvl = 1, xp = false },     -- Gingerbread Cookie
+			{ item = 17198, aura = 19705, lvl = 1, xp = false },     -- Egg Nog
+			{ item = 20516, aura = 24870, lvl = 0, derived = true, xp = false }, -- Bobbing Apple (tooltip says well fed; no DB2 link)
+			{ item = 21254, aura = 24870, lvl = 0, derived = true, xp = false }, -- Winter Veil Cookie (idem)
 			{ item = 3663, aura = 1248406, lvl = 1 },    -- Murloc Fin Soup: 1 Sta
+			{ item = 5525, aura = 1248406, lvl = 1 },    -- Boiled Clams: 1 Sta
 			{ item = 5472, aura = 1248406, lvl = 1 },    -- Kaldorei Spider Kabob: 1 Sta
 			{ item = 5474, aura = 1248406, lvl = 1 },    -- Roasted Kodo Meat: 1 Sta
 			{ item = 6888, aura = 1248406, lvl = 1 },    -- Herb Baked Egg: 1 Sta

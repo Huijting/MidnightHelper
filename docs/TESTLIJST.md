@@ -35,6 +35,11 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 30 dec (tip "eet iets, meer XP") — FOREVER, na een HERSTART van het spel (nieuw bestand), geen haast
+- [ ] Heb gekookt eten in je tassen waarvan de tooltip "experience gained from kills" noemt, en heb geen Well Fed. Open Do this now, buiten een gevecht. Bij de tips staat "No Well Fed buff right now. Use … from your bags …".
+- [ ] Eet het op en blijf zitten tot je Well Fed hebt. De tip is weg. Ook tijdens het eten staat hij er niet.
+- [ ] Typ `/mh food` één keer met en één keer zonder Well Fed, en maak een screenshot. Daar staat ook of de verborgen XP-buff te zien is.
+
 ## 30 dec (kaart "Season 2: dit moet je nog openen") — MIDNIGHT, na `/reload`, geen haast
 - [ ] Open This Week op je main. Heb je beide quests af, dan staat de kaart er niet. Dat is goed. De oude kaart "Klaarmaken voor Season 2" is ook weg.
 - [ ] Open This Week op een character van level 90 dat Season 2 nog niet begonnen is. Je ziet "Season 2: dit moet je nog openen" met één of twee regels, en niet meer "Ontgrendel Coiled Isle" of "Level & gear je alts".

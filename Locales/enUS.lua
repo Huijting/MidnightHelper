@@ -10307,6 +10307,8 @@ ns._mhLocales.enUS = {
 	-- Camping step 1 (ForeverCamp.lua, 17 Nov 2026). %s = the client's names of Welcoming Campfire and Camp Benefits.
 	FCAMP_SIT_FMT = "There is a campfire near you: sit down close to it (crafting is fine, walking is not). After 1 minute of %s you get %s for 1 hour.",
 	FCAMP_BAG_SLEEP_FMT = "You are at a sleeping bag: lie down in it. Every minute gives one stack of %s (+1%% experience each); you have %d of %d.",
+	-- 30 Dec 2026 (ForeverFoodXP.lua): first %s = the client's name of Well Fed, second = the food's item name.
+	FFOOD_XP_FMT = "No %s buff right now. Use %s from your bags and stay seated for at least 10 seconds: kills give 5%% more XP for 15 minutes.",
 	-- 20 Dec 2026 (ForeverCamp.lua BagReadyLine): %1 = the client's name of Well-Rested, %2 = the bag's item name.
 	FCAMP_BAG_READY_FMT = "Your sleeping bag's %s is gone (the bag's own XP buff, not the rested XP from an inn). Your %s is ready again: unroll it and lie in it for 3 minutes for +3%% experience.",
 	FCAMP_BAG_MOUNTED ="You are at a sleeping bag, but on a mount: get off first, you cannot sleep in it while mounted.",
