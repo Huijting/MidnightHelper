@@ -319,7 +319,7 @@ function ns.ForeverWeaponsAdvice()
 	elseif other > 1 then
 		sub = ns:L("FDONOW_WEAP_OTHER_MANY_FMT"):format(other)
 	end
-	return { head = head, sub = sub, now = true,
+	return { head = head, sub = sub, now = true, n = nFit,
 		why = ("%d learnable, %d fit %s -> a to-do; %d other(s) in the small line"):format(n, nFit, tostring(tree), other) }
 end
 

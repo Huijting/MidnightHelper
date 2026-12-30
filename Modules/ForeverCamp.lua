@@ -206,6 +206,7 @@ local function BagReadyLine(st)
 end
 
 --- The "Do this now" line, or nil plus the reason it stays silent.
+--- Third value (30 Dec 2026): which line, for the short version (FDNS_CAMP_<it>): LIE, MOUNT, FIRE or READY.
 --- Order: at a bag ("lie down") > by a campfire ("sit down") > the bag reminder ("your bag is ready").
 function ns.ForeverCampNow()
 	if InCombatLockdown and InCombatLockdown() then
@@ -214,15 +215,15 @@ function ns.ForeverCampNow()
 	local st = ns.ForeverCampState()
 	local bag, bagWhy = BagLine(st)
 	if bag then
-		return bag, bagWhy
+		return bag, bagWhy, Mounted() and "MOUNT" or "LIE"
 	end
 	local camp, campWhy = ns.ForeverCampFireLine(st)
 	if camp then
-		return camp, campWhy
+		return camp, campWhy, "FIRE"
 	end
 	local ready, readyWhy = BagReadyLine(st)
 	if ready then
-		return ready, readyWhy
+		return ready, readyWhy, "READY"
 	end
 	return nil, tostring(campWhy) .. "; " .. tostring(readyWhy)
 end

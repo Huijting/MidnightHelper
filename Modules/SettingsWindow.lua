@@ -67,7 +67,7 @@ local CARDS = {
 			"mh_quickBar", "mh_foreverAskBarLayout" },
 		{ "SETWIN_C_INFOBAR", "home", "mh_infoBar", "mh_infoBarLevel", "mh_infoBarGear", "mh_infoBarBags", "mh_infoBarGold",
 			"mh_infoBarCoords", "mh_infoBarFps", "mh_infoBarPing", "mh_infoBarFight", "mh_infoBarSize" },
-		{ "SETWIN_C_FOREVER", "guide", "mh_foreverDoNowMode", "mh_foreverDoNowKeepCombat", "mh_foreverBrokerText",
+		{ "SETWIN_C_FOREVER", "guide", "mh_foreverDoNowMode", "mh_foreverDoNowKeepCombat", "mh_foreverDoNowShort", "mh_foreverBrokerText",
 			"mh_foreverPartyPanel", "mh_foreverPartyPanelSolo", "mh_foreverWear", "mh_foreverQuestieDb", "mh_foreverToolNeedTip", "mh_foreverRankGlow",
 			"mh_foreverAskDirection" },
 		{ "SETWIN_C_FUN", "events", "mh_dailyTip", "mh_levelUpFireworks", "mh_winterLook", "mh_newYearCountdown", "mh_thanksBuff" },

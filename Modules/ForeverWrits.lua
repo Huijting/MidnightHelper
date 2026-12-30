@@ -265,7 +265,8 @@ function ns.ForeverWritLines()
 			else
 				text = ns:L("FWRIT_DONOW_MAKE_FMT"):format(w.n, name, who, ZoneName(w.map))
 			end
-			out[#out + 1] = { text = text, now = who ~= nil and have >= w.n, key = "writs" }
+			out[#out + 1] = { text = text, now = who ~= nil and have >= w.n, key = "writs",
+				name = ("%d x %s"):format(w.n, name), item = w.item }
 		end
 	end
 	return out

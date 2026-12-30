@@ -33,11 +33,20 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 30 dec 2026 — korte versie van Do this now
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Do this now heeft een korte versie: de 3 belangrijkste punten in grotere letters, met een icoon. De rest staat achter "+ N more". Staat standaard uit; aanzetten met het tandwieltje of in Settings. (Nog niet getest door Rob.)
+- Knoplabels:     `FDONOW_SHORT`, `SET_FOREVER_DONOW_SHORT_TITLE`
+- Commando's:     `/mh donow short on|off`
+- Spel:           Forever
+
 ## 30 dec 2026 — scrollknop voor de Mage
 - Tag + commit:   geen tag
 - Status:         alleen op main
 - Mag op de site: nee
-- Speler ziet:    Heeft een Mage onvertaalde scrolls in de tas, dan verschijnen die op het grote icoon voor ontbrekende buffs. Eén klik vertaalt één scroll. Uit te zetten in Settings of met rechtsklik. (Nog niet getest door Rob.)
+- Speler ziet:    Heeft een Mage onvertaalde scrolls in de tas, dan verschijnen die op het grote icoon voor ontbrekende buffs. Eén klik vertaalt één scroll. Uit te zetten in Settings of met rechtsklik. (Klik getest door Rob.)
 - Knoplabels:     `FSCROLL_BTN_SW`
 - Commando's:     `/mh scrolls`
 - Spel:           Forever

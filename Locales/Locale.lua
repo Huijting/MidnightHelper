@@ -332,7 +332,7 @@ end
 --- niet."): with n == 1 the key `<key>_ONE` is used (same placeholders, same arguments) when this pack or enUS has
 --- it, otherwise the plural key. ns:LN("FRANK_DONE_FMT", done, done) == ns:L(...):format(done) with "1 button".
 --- Keys with a _ONE now: FBAGUP_EMPTY_FMT FBAGUP_TIP_MORE_FMT FBAG_SELL_DONE_FMT FBLOCK_MCLEAN_DONE_FMT
---- FCHARS_TOTAL_COUNT_FMT FCLICK_DONE_FMT FGATHER_ROUTE_START_FMT FGATHER_ROUTE_FEW_FMT FPROF_COUNT_FMT FRANK_DONE_FMT
+--- FCHARS_TOTAL_COUNT_FMT FDNS_TRAINER_FMT FCLICK_DONE_FMT FGATHER_ROUTE_START_FMT FGATHER_ROUTE_FEW_FMT FPROF_COUNT_FMT FRANK_DONE_FMT
 --- FRANK_HOME_FMT FRANK_OFFER_FMT FTRAIN_ALL_CONFIRM_FMT FTRAIN_METERS_FMT FTRAIN_YARDS_FMT FVEND_COUNT_FMT
 --- FWARN_BAGS_AT_FMT (the _ONE keys are built here at runtime, so this list is where the lint can see them).
 function ns:LN(key, n, ...)

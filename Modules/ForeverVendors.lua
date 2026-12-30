@@ -1047,7 +1047,7 @@ function ns.ForeverMissingTools()
 	for _, c in ipairs(CATS) do
 		if c.prof and mine[c.prof] and not HasTool(c) then
 			out[#out + 1] = { key = c.key, prof = ns.ForeverProfName and ns.ForeverProfName(c.prof, mine) or c.prof,
-				tool = CatName(c) }
+				tool = CatName(c), item = c.item }
 		end
 	end
 	return out

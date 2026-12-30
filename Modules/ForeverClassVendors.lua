@@ -264,7 +264,7 @@ function ns.ForeverClassVendorLines()
 		elseif n.have == 0 then
 			seller = seller or Nearest(key)
 			out[#out + 1] = { text = ns:L("FCVEND_NONE_FMT"):format(name, SpellName(n.spell), SellerText(seller),
-				"/mh vendor " .. key), key = key, now = true }
+				"/mh vendor " .. key), key = key, now = true, name = name, item = n.item }
 		elseif n.have < LOW then
 			seller = seller or Nearest(key)
 			out[#out + 1] = { text = ns:L("FCVEND_LOW_FMT"):format(n.have, name, SellerText(seller), "/mh vendor " .. key),
@@ -283,7 +283,8 @@ function ns.ForeverClassVendorLines()
 		if have < limit then
 			local row = Nearest(kind)
 			out[#out + 1] = { text = ns:L(have == 0 and "FCVEND_AMMO_NONE_FMT" or "FCVEND_AMMO_LOW_FMT"):format(have, name,
-				SellerText(row), "/mh vendor " .. kind), key = kind, now = have == 0 }
+				SellerText(row), "/mh vendor " .. kind), key = kind, now = have == 0,
+				name = name, item = best }
 		end
 		why[#why + 1] = ("%s: %d (best for your level: %s)"):format(kind, have, name)
 	else

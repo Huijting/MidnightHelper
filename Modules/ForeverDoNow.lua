@@ -94,6 +94,30 @@ end
 ns.IsForeverDoNowKeepCombatOn = KeepInCombat
 ns.SetForeverDoNowKeepCombat = SetKeepInCombat
 
+-- 30 Dec 2026 (Rob via Sparring 30-12, verbatim: "er staat best wel veel informatie op. Ja, ik hou het groot te zetten,
+-- maar dat neemt dan heel veel ruimte in beslag"; on the proposal: "Ik volg jouw advies even op, jouw voorstel"): the
+-- short version. The 3 most important to-dos in a few words, in bigger letters; the mouse gives the whole sentence, a
+-- click does what that line's button does. "+ N more" opens everything (the window as it was), another click folds it in
+-- again. Money always; bags, durability, mail and supplies only when something is up. Off by default.
+local function ShortOn()
+	return type(ns.db) == "table" and ns.db.foreverDoNowShort == true
+end
+
+local openAll = false -- "+ N more" was clicked; folded in again when the window goes away
+
+local function SetShort(v)
+	if type(ns.db) ~= "table" then
+		return
+	end
+	ns.db.foreverDoNowShort = v and true or nil -- off = the default
+	openAll = false
+	if ns.ForeverDoNowUpdate then
+		pcall(ns.ForeverDoNowUpdate)
+	end
+end
+ns.IsForeverDoNowShortOn = ShortOn
+ns.SetForeverDoNowShort = SetShort
+
 --- Changed here (the gear, /mh donow): Blizzard's panel, MH's settings window and Quiet helpers show the new value.
 local function TellSettings(var, v)
 	if ns.SyncNativeSetting then
@@ -470,6 +494,51 @@ local ACTS = {
 }
 ns.FOREVER_DONOW_ACTS = ACTS
 
+--- What the button of one line does, and its label key; nil = that line has no button. `key`: the vendor key of a "tool"
+--- line, the number of a "wear" line. 30 Dec 2026: moved here from ForeverOverview.lua, so the short version's lines and
+--- the overview's cards do the same.
+function ns.ForeverDoNowAct(kind, key)
+	-- 23 Nov 2026: an upgrade in your bags (ForeverWear.lua): the card's button is "Wear it" for that line.
+	if kind == "wear" and key then
+		return function()
+			if ns.ForeverWearGo then
+				ns.ForeverWearGo(key)
+			end
+		end, (ns.ForeverWearLabel and ns.ForeverWearLabel(key)) or "FWEAR_BTN" -- 27 Nov 2026: a bag says Put it on / Swap
+	end
+	-- 30 Dec 2026: "cast Summon Felsteed once" needs no trainer, so no button; "learn Summon Felsteed / Warhorse" goes to
+	-- that quest, not to an older class quest that is still open.
+	if kind == "riding" and key == "cast" then
+		return nil
+	end
+	if kind == "classquest" and key then
+		return function()
+			if ns.ForeverClassQuestGo then
+				ns.ForeverClassQuestGo(key)
+			end
+		end, "FCQ_BTN"
+	end
+	if kind == "tool" and key then
+		return function()
+			if SlashCmdList and SlashCmdList["MIDNIGHTHELPER"] then
+				SlashCmdList["MIDNIGHTHELPER"]("vendor " .. key)
+			end
+		end, "FOV_GO_SHORT"
+	end
+	local a = ACTS[kind]
+	if not a then
+		return nil
+	end
+	if a.page and not a.fn then
+		return function()
+			if ns.ShowForeverOverviewPage then
+				ns.ShowForeverOverviewPage(a.page)
+			end
+		end, a.label
+	end
+	return a.fn, a.label
+end
+
 -- 14 Dec 2026 (Rob via Sparring 14-12, on "Mogen ze in de addon?": "ja dat mag"): Rob's own icons (ComfyUI; trainer 1,
 -- beroep 1, dungeon 3) in front of the trainer, profession and dungeon lines, here and on the overview's Now card.
 -- Rob's test (Sparring 14-12, Rob: "2 iets groter"): at text height the dungeon icon was a green blur. Now about 1.5x
@@ -490,6 +559,66 @@ function ns.ForeverDoNowIcon(kind, px)
 	px = tonumber(px) or ICON_PX
 	return p and ("|T" .. p .. ":" .. px .. ":" .. px .. "|t ") or ""
 end
+
+local function ItemIcon(id)
+	local f = (C_Item and C_Item.GetItemIconByID) or GetItemIcon
+	if f and id then
+		local ok, t = pcall(f, id)
+		if ok and t then
+			return t
+		end
+	end
+	return "Interface\\Icons\\INV_Misc_QuestionMark"
+end
+
+local function SpellTex(id)
+	if id and C_Spell and C_Spell.GetSpellTexture then
+		local ok, t = pcall(C_Spell.GetSpellTexture, id)
+		if ok and t then
+			return t
+		end
+	end
+	return nil
+end
+
+-- 30 Dec 2026, the short version: which 3 to-dos come first (1 = first). MH's own choice (reported to Rob): a talent point
+-- stays on top (22 Nov, "talent b"), then what makes you stronger or stops you from playing, then what can wait. The
+-- order inside one number is the window's own.
+local KIND_PRIO = { talent = 1, trainer = 2, riding = 4, ranks = 5, nobar = 6, pet = 7, classquest = 8, weapons = 9,
+	twohand = 10, buff = 11, legacy = 12, camp = 13, comp = 14, tool = 15 }
+local SHORT_MAX = 3
+-- For a to-do without its own icon, spell or item.
+local SHORT_ICON = { talent = "Interface\\TargetingFrame\\UI-RaidTargetingIcon_1", ranks = "Interface\\Icons\\INV_Misc_Book_09",
+	classquest = "Interface\\GossipFrame\\AvailableQuestIcon", legacy = "Interface\\Icons\\INV_Misc_Note_01" }
+
+--- The to-dos of the short version: the first SHORT_MAX, how many lines are left ("+ N more": the other to-dos and every
+--- tip), and all to-dos in order (/mh donow check). Upgrades in your bags have their own lines and do not count.
+local function ShortPick(info)
+	local all, mount = {}, {}
+	for _, it in ipairs(info.items or {}) do
+		if not it.tip and it.kind == "classquest" and it.key then
+			mount[it.key] = true
+		end
+	end
+	for i, it in ipairs(info.items or {}) do
+		if not it.tip and it.kind ~= "wear" then
+			-- The class quest line of the same quest as a "Learn: Summon Felsteed" line: one of the two is enough.
+			all[#all + 1] = { it = it, i = i, p = it.chain and mount[it.chain] and 50 or it.prio or KIND_PRIO[it.kind] or 50 }
+		end
+	end
+	table.sort(all, function(a, b)
+		if a.p ~= b.p then
+			return a.p < b.p
+		end
+		return a.i < b.i
+	end)
+	local top = {}
+	for i = 1, math.min(SHORT_MAX, #all) do
+		top[i] = all[i].it
+	end
+	return top, #all - #top + #(info.tips or {}), all
+end
+ns.ForeverDoNowShortPick = ShortPick -- offline test
 
 local Collect -- defined below; ns.ForeverDoNowCollect needs the local
 --- The same lists the window shows, for the overview (pcall'd there).
@@ -517,6 +646,11 @@ function Collect()
 	-- reagent lines are kind "tool", which would link "Profession tools").
 	local function item(text, kind, tip, key, spells, wiw)
 		out.items[#out.items + 1] = { text = text, kind = kind, tip = tip, key = key, spells = spells, wiw = wiw }
+	end
+	-- 30 Dec 2026: the short version's words for the to-do just added; prio and icon only when its kind's own do not fit.
+	local function short(text, prio, icon)
+		local it = out.items[#out.items]
+		it.short, it.prio, it.icon = text, prio, icon
 	end
 	-- 11 Dec 2026 (day plan of Sparring 11-12, job 2): after 2+ hours away, the look back (ForeverWelcomeBack.lua) for 15
 	-- minutes. A tip, first in the list: it never opens the window by itself (no pop-ups, Discord 6 Dec).
@@ -568,12 +702,14 @@ function Collect()
 	if r and #r.now > 0 then
 		out.now[#out.now + 1] = ns:L("HOME_FOREVER_TRAINER_NOW_FMT"):format(#r.now, Money(r.total))
 		item(out.now[#out.now], "trainer")
+		short(ns:LN("FDNS_TRAINER_FMT", #r.now, #r.now))
 		out.actions.trainer = true
 	end
 	local nRank = ns.ForeverRankCount and ns.ForeverRankCount() or 0
 	if nRank > 0 then
 		out.now[#out.now + 1] = (ns.ForeverRankSentence and ns.ForeverRankSentence()) or ns:LN("FRANK_HOME_FMT", nRank, nRank)
 		item(out.now[#out.now], "ranks")
+		short(ns:L("FDNS_RANKS_FMT"):format(nRank))
 		out.actions.ranks = true
 	end
 	-- 10 Dec 2026 (Rob: "Het ontwerp voor Pussy hier wil ik ook graag in 5.18.5 hebben"): your hunter pet has free training
@@ -582,7 +718,7 @@ function Collect()
 	-- te trainen valt"): a to-do only when something can be taught now (or the pet trainer has a new rank); "nothing
 	-- now, the next step is …" is a tip and does not open the window by itself.
 	if ns.ForeverPetLine then
-		local okP, petLine, _, petLow = pcall(ns.ForeverPetLine)
+		local okP, petLine, _, petLow, petWhat = pcall(ns.ForeverPetLine)
 		if okP and type(petLine) == "string" then
 			if petLow then
 				out.tips[#out.tips + 1] = petLine
@@ -590,6 +726,7 @@ function Collect()
 			else
 				out.now[#out.now + 1] = petLine
 				item(petLine, "pet", nil, nil, { 5149 })
+				short(ns:L(petWhat == "trainer" and "FDNS_PET_TRAINER" or "FDNS_PET"))
 			end
 		end
 	end
@@ -605,6 +742,11 @@ function Collect()
 			else
 				out.now[#out.now + 1] = cq
 				item(cq, "classquest")
+				local okQ, p = pcall(ns.ForeverClassQuestNowParts or type, nil)
+				if okQ and type(p) == "table" and p.chain then
+					short(ns:L(p.general and "FCQ_GEN_TITLE_FMT" or "FOV_CQ_TITLE_FMT"):format(p.chain))
+					out.items[#out.items].chain = p.key
+				end
 			end
 			out.actions.classquest = true
 		end
@@ -614,6 +756,7 @@ function Collect()
 		if #noBar > 0 then
 			out.now[#out.now + 1] = ns:L("FDONOW_NOBAR_FMT"):format(table.concat(noBarLinks, ", "))
 			item(out.now[#out.now], "nobar", nil, nil, noBarIds)
+			short(ns:L("FDNS_NOBAR_FMT"):format(noBar[1] .. (#noBar > 1 and (" +" .. (#noBar - 1)) or "")))
 		end
 	end
 	-- 19 Nov 2026 (Rob: he found Comprehend Scroll himself, "Maar dit verrast mij"): an untranslated scroll in your bags
@@ -636,11 +779,13 @@ function Collect()
 					out.now[#out.now + 1] = ns:L("FDONOW_COMP_USE_FMT"):format(nScroll, SpellLink(1296017, spell), tab)
 				end
 				item(out.now[#out.now], "comp", nil, nil, { 1296017 })
+				short(ns:L("FDNS_COMP_FMT"):format(offers and nReady or nScroll))
 			elseif level >= 6 then
 				out.now[#out.now + 1] = ns:L("FDONOW_COMP_LEARN_FMT"):format(nScroll, SpellLink(1296017, spell))
 				-- Its own kind: the overview folds every "trainer" line into its one rich trainer row (ForeverOverview
 				-- NowItems), which would drop this sentence.
 				item(out.now[#out.now], "comp", nil, nil, { 1296017 })
+				short(ns:L("FDNS_LEARN_FMT"):format(spell))
 			end
 		end
 	end
@@ -675,6 +820,9 @@ function Collect()
 		out.now[#out.now + 1] = adv.head
 		item(adv.head, "weapons")
 		out.items[#out.items].sub = adv.sub
+		if adv.n then
+			short(ns:L("FDNS_WEAP_FMT"):format(adv.n))
+		end
 		if adv.sub then
 			out.nowSub = out.nowSub or {}
 			out.nowSub[adv.head] = adv.sub
@@ -692,6 +840,7 @@ function Collect()
 		if okT and line then
 			out.now[#out.now + 1] = line
 			item(line, "talent", nil, nil, spell and { spell } or nil)
+			short(spell and ns:L("FDNS_TALENT_FMT"):format(SpellName(spell)) or ns:L("FDNS_TALENT_ANY"))
 			-- 22 Nov 2026 (Rob via sparring: "kunnen we de talent point meer laten opvallen", then "talent b"): the window
 			-- shows this line on top, in gold (Render). Its button went the same day (Rob: "knop weg", see ACTS).
 			out.talent = line
@@ -728,6 +877,7 @@ function Collect()
 				if level >= 20 then
 					out.now[#out.now + 1] = s
 					item(s, "twohand")
+					short(ns:L("FDNS_LEARN_FMT"):format(SpellName(202)))
 				else
 					out.tips[#out.tips + 1] = s
 					item(s, "twohand", true)
@@ -791,7 +941,8 @@ function Collect()
 			item(out.tips[#out.tips], "riding", true, nil, { 33388 })
 		elseif cls == "PALADIN" then
 			out.now[#out.now + 1] = ns:L("FDONOW_RIDE_PALADIN_ONLY_FMT"):format(horse)
-			item(out.now[#out.now], "classquest")
+			item(out.now[#out.now], "classquest", nil, "warhorse")
+			short(ns:L("FDNS_LEARN_FMT"):format(horse), 4, SpellTex(horseId))
 		elseif level < 40 and cls == "WARLOCK" then
 			out.tips[#out.tips + 1] = ns:L("FDONOW_RIDE_SAVE_WARLOCK_FMT"):format(fel)
 			item(out.tips[#out.tips], "classquest", true)
@@ -800,11 +951,13 @@ function Collect()
 			item(out.tips[#out.tips], "riding", true)
 		elseif cls == "WARLOCK" and not Knows(5784) then
 			out.now[#out.now + 1] = ns:L("FDONOW_RIDE_WARLOCK_ONLY_FMT"):format(fel, ride)
-			item(out.now[#out.now], "classquest")
+			item(out.now[#out.now], "classquest", nil, "felsteed")
+			short(ns:L("FDNS_LEARN_FMT"):format(fel), 4, SpellTex(5784))
 		elseif cls == "WARLOCK" and Knows(5784) then
 			-- Felsteed known, riding not: Blizzard's own fix (9 Nov) is to summon it once.
 			out.now[#out.now + 1] = ns:L("FDONOW_RIDE_FELSTEED_FMT"):format(fel, ride)
-			item(out.now[#out.now], "riding", nil, nil, { 5784 })
+			item(out.now[#out.now], "riding", nil, "cast", { 5784 })
+			short(ns:L("FDNS_CAST_FMT"):format(fel))
 		else
 			local t = ns.ForeverRidingTrainerOf and race and ns.ForeverRidingTrainerOf(race)
 			local zone = t and C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(t.map)
@@ -814,6 +967,7 @@ function Collect()
 				or ns:L("FDONOW_RIDE_ANY_FMT"):format(ride)
 			out.now[#out.now + 1] = s
 			item(s, "riding", nil, nil, { 33388 })
+			short(ns:L("FDNS_LEARN_FMT"):format(ride))
 			out.actions.riding = true
 		end
 	elseif riding and level >= 40 and level <= 41 then
@@ -836,6 +990,9 @@ function Collect()
 				if not e.expiring then
 					out.now[#out.now + 1] = ns.MissingBuffSentence(e, false)
 					item(out.now[#out.now], "buff")
+					-- The icon already asks for it; with the icon off this line is the only one, so then it goes up.
+					local iconOn = ns.IsMissingBuffEnabled and ns.IsMissingBuffEnabled()
+					short(ns.MissingBuffShort and ns.MissingBuffShort(e) or e.name, not iconOn and 3 or nil, e.icon)
 				end
 			end
 		end
@@ -846,15 +1003,23 @@ function Collect()
 		if okL and leg then
 			out.now[#out.now + 1] = leg
 			item(leg, "legacy")
+			local okS, st = pcall(ns.ForeverLegacyState or type, nil)
+			local word = rawget(_G, "LEGACY_REWARD_TRACK_POINTS")
+			if okS and type(st) == "table" and st.available then
+				short(((type(word) == "string" and word ~= "") and word or "Legacy Points") .. ": " .. st.available)
+			end
 			out.actions.legacy = true
 		end
 	end
 	-- 17 Nov 2026 (camping step 1, ForeverCamp.lua): near a fire without a camp buff → "sit down". Silent when unreadable.
 	if ns.ForeverCampNow then
-		local okF, camp = pcall(ns.ForeverCampNow)
+		local okF, camp, _, campKind = pcall(ns.ForeverCampNow)
 		if okF and camp then
 			out.now[#out.now + 1] = camp
 			item(camp, "camp")
+			if campKind then
+				short(ns:L("FDNS_CAMP_" .. campKind), nil, campKind ~= "FIRE" and ItemIcon(211527) or SpellTex(1229739))
+			end
 			out.actions.camp = true
 		end
 	end
@@ -873,6 +1038,7 @@ function Collect()
 			for _, t in ipairs(tools) do
 				out.now[#out.now + 1] = ns:L("FDONOW_TOOL_FMT"):format(t.prof, t.tool, "/mh vendor " .. t.key)
 				item(out.now[#out.now], "tool", false, t.key)
+				short(ns:L("FDNS_BUY_FMT"):format(t.tool), nil, t.item and ItemIcon(t.item))
 				out.actions.tool = out.actions.tool or t.key
 			end
 		end
@@ -886,6 +1052,9 @@ function Collect()
 				local list = r.now and out.now or out.tips
 				list[#list + 1] = r.text
 				item(r.text, "tool", not r.now, r.key, nil, "REAGENTS")
+				if r.now and r.name then
+					short(ns:L("FDNS_OUT_FMT"):format(r.name), 3, ItemIcon(r.item))
+				end
 				if r.now then
 					out.actions.tool = out.actions.tool or r.key
 				end
@@ -901,6 +1070,9 @@ function Collect()
 				local list = r.now and out.now or out.tips
 				list[#list + 1] = r.text
 				item(r.text, "tool", not r.now, r.key, nil, "WRITS")
+				if r.now and r.name then
+					short(ns:L("FDNS_BRING_FMT"):format(r.name), nil, ItemIcon(r.item))
+				end
 				if r.now then
 					out.actions.tool = out.actions.tool or r.key
 				end
@@ -1200,13 +1372,32 @@ local function Build()
 		it.text = it:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 		it.text:SetPoint("LEFT", 2, 0)
 		it:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD")
-		it.isToggle = true
+		it.isToggle, it.labelKey = KeepInCombat, "FDONOW_KEEP_COMBAT"
 		it:SetScript("OnClick", function()
 			menu:Hide()
 			local v = not KeepInCombat()
 			SetKeepInCombat(v)
 			TellSettings("mh_foreverDoNowKeepCombat", v)
 			print(PREFIX .. ns:L(v and "FDONOW_KEEP_COMBAT_ON" or "FDONOW_KEEP_COMBAT_OFF"))
+		end)
+		menu.items[#menu.items + 1] = it
+	end
+	-- 30 Dec 2026: a fifth line, the short version.
+	do
+		local it = CreateFrame("Button", nil, menu)
+		it:SetHeight(18)
+		it:SetPoint("TOPLEFT", 6, -6 - 4 * 18 - 4)
+		it:SetPoint("RIGHT", menu, "RIGHT", -6, 0)
+		it.text = it:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+		it.text:SetPoint("LEFT", 2, 0)
+		it:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight", "ADD")
+		it.isToggle, it.labelKey = ShortOn, "FDONOW_SHORT"
+		it:SetScript("OnClick", function()
+			menu:Hide()
+			local v = not ShortOn()
+			SetShort(v)
+			TellSettings("mh_foreverDoNowShort", v)
+			print(PREFIX .. ns:L(v and "FDONOW_SHORT_ON" or "FDONOW_SHORT_OFF"))
 		end)
 		menu.items[#menu.items + 1] = it
 	end
@@ -1219,7 +1410,7 @@ local function Build()
 		local wMax = 0
 		for _, it in ipairs(menu.items) do
 			if it.isToggle then
-				it.text:SetText((KeepInCombat() and "|cff7fff7f[x]|r " or "[  ] ") .. ns:L("FDONOW_KEEP_COMBAT"))
+				it.text:SetText((it.isToggle() and "|cff7fff7f[x]|r " or "[  ] ") .. ns:L(it.labelKey))
 			else
 				local mark = (Mode() == it.mode) and "|cff7fff7f> |r" or "   "
 				it.text:SetText(mark .. ns:L("FDONOW_MODE_" .. it.mode:upper()))
@@ -1333,6 +1524,12 @@ local function Build()
 			ns.ShowPlayCardWindow()
 		end
 	end)
+	-- Gone = folded in again the next time. IsShown stays true when only the whole screen is hidden (Alt-Z).
+	f:HookScript("OnHide", function(self)
+		if not self:IsShown() then
+			openAll = false
+		end
+	end)
 	f:Hide()
 	-- 17 Nov 2026: style A, like the overview (ForeverStyle.lua S.SkinWindow; Rob: "alle andere vensters ... in
 	-- dezelfde stijl").
@@ -1365,6 +1562,10 @@ local function BagText(f)
 		return
 	end
 	local low = math.max(BAG_LOW, (ns.ForeverBagWarnAt and ns.ForeverBagWarnAt()) or 0)
+	if f._folded and free > low then
+		f.bags:SetText("") -- the short version: only when they are nearly full
+		return
+	end
 	local color = (free == 0 and "|cffff4040") or (free <= low and "|cffff9933") or "|cffffffff"
 	f.bags:SetText(BAG_ICON .. color .. ns:L("FDONOW_BAGS_FREE_FMT"):format(free) .. "|r")
 end
@@ -1436,7 +1637,7 @@ local function DurText(f)
 			low, at = l, a or 25
 		end
 	end
-	if type(low) ~= "number" then
+	if type(low) ~= "number" or (f._folded and low >= at) then -- the short version: only under the warning's limit
 		f.dur:SetText("") -- nothing with durability on (or not readable): no number rather than a wrong one
 		f.durBtn:Hide()
 		return
@@ -1525,17 +1726,6 @@ end
 -- nearest seller in Find (the first red/orange one that has a seller). Own line: on the money row it does not fit (W 300).
 local SUP_COLOR = { red = "|cffff4040", low = "|cffff9933", ok = "|cffffffff" }
 
-local function ItemIcon(id)
-	local f = (C_Item and C_Item.GetItemIconByID) or GetItemIcon
-	if f and id then
-		local ok, t = pcall(f, id)
-		if ok and t then
-			return t
-		end
-	end
-	return "Interface\\Icons\\INV_Misc_QuestionMark"
-end
-
 -- 1 Dec 2026 (controleronde Shaman A T2 + B T1; Sparring for Rob: "optie a"): the click only goes to sellers of a row
 -- that is red or orange AND has a shop. Before, a red Fish Oil (no seller) next to an ok Ankh sent you to Ankh sellers.
 local function SupClickKey(list)
@@ -1601,6 +1791,15 @@ local function SupText(f)
 		local ok, l = pcall(ns.ForeverClassSupplies)
 		list = ok and type(l) == "table" and l or {}
 	end
+	if f._folded then -- the short version: only what is (nearly) out
+		local few = {}
+		for _, x in ipairs(list) do
+			if x.state ~= "ok" then
+				few[#few + 1] = x
+			end
+		end
+		list = few
+	end
 	f.supBtn._list = list
 	if #list == 0 then
 		f.sup:SetText("")
@@ -1623,9 +1822,222 @@ ns.ForeverDoNowSupText = SupText -- offline test
 local WIW_FOR_KIND = { weapons = "WEAPONSKILL", stats = "STATS", comp = "COMP", dualspec = "DUALSPEC", legacy = "LEGACY",
 	camp = "CAMP", tool = "TOOLS", ranks = "RANKS", classquest = "CQ" }
 
-local function Render(info)
+--- Your money at the bottom right, with the bags, the durability and the envelope left of it.
+local function MoneyRow(f)
+	if not f.money then
+		f.money = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+		f.money:SetPoint("BOTTOMRIGHT", -10, 8)
+		f.money:SetJustifyH("RIGHT")
+	end
+	f.money:SetText(Money(GetMoney and GetMoney() or 0))
+	BagText(f)
+	DurText(f)
+	MailText(f)
+end
+
+local MONEY_H = 16
+local lastInfo
+local Render
+
+--- Text in the theme's font at `size` (the short version's letters are bigger than the 10 of the full window).
+local function BigText(parent, size)
+	if ns.ForeverStyle and ns.ForeverStyle.Text then
+		local fs = ns.ForeverStyle.Text(parent, "text", size)
+		fs._mhSkinned = true -- it has the theme's font already
+		return fs
+	end
+	local fs = parent:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+	fs:SetJustifyH("LEFT")
+	return fs
+end
+
+--- A line you can click. It must not get in the way of the window: dragging and the right-click menu still work on it.
+local function LineButton(f)
+	local b = CreateFrame("Button", nil, f)
+	b:SetWidth(W - 16)
+	b:RegisterForClicks("LeftButtonUp")
+	b:RegisterForDrag("LeftButton")
+	b:SetScript("OnDragStart", function()
+		f:StartMoving()
+	end)
+	b:SetScript("OnDragStop", function()
+		f:StopMovingOrSizing()
+		SavePos()
+	end)
+	b:SetScript("OnMouseUp", function(_, button)
+		if button == "RightButton" and ns.OpenSwitchOffMenu and f._mhSwitchOff then
+			ns.OpenSwitchOffMenu(f, f._mhSwitchOff)
+		end
+	end)
+	b.hl = b:CreateTexture(nil, "HIGHLIGHT")
+	b.hl:SetAllPoints()
+	b.hl:SetColorTexture(1, 0.82, 0, 0.12)
+	return b
+end
+
+local function RowEnter(self)
+	local it = self.it
+	if not (GameTooltip and it) then
+		return
+	end
+	GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+	GameTooltip:SetText(tostring(it.text), 1, 1, 1, 1, true)
+	if it.sub then
+		GameTooltip:AddLine(it.sub, 0.6, 0.6, 0.6, true)
+	end
+	local fn, label = ns.ForeverDoNowAct(it.kind, it.key)
+	if fn and label then
+		GameTooltip:AddLine(ns:L("FDNS_CLICK_FMT"):format(ns:L(label)), 0.5, 1, 0.5, true)
+	end
+	GameTooltip:Show()
+end
+
+local function RowLeave(self)
+	if GameTooltip and (not GameTooltip.IsOwned or GameTooltip:IsOwned(self)) then
+		GameTooltip:Hide()
+	end
+end
+
+local function Row(f, i)
+	f.rows = f.rows or {}
+	local b = f.rows[i]
+	if b then
+		return b
+	end
+	b = LineButton(f)
+	b.icon = b:CreateTexture(nil, "ARTWORK")
+	b.icon:SetSize(20, 20)
+	b.icon:SetPoint("LEFT", 2, 0)
+	b.text = BigText(b, 14)
+	b.text:SetPoint("LEFT", 28, 0)
+	b.text:SetWidth(W - 16 - 30)
+	if b.text.SetMaxLines then
+		b.text:SetMaxLines(2)
+	end
+	b:SetScript("OnEnter", RowEnter)
+	b:SetScript("OnLeave", RowLeave)
+	-- The list can change while the button is down: then the click was meant for another line.
+	b:SetScript("OnMouseDown", function(self)
+		self._down = self.it and self.it.text
+	end)
+	b:SetScript("OnClick", function(self)
+		local it = self.it
+		if not it or self._down ~= it.text then
+			return
+		end
+		local fn = ns.ForeverDoNowAct(it.kind, it.key)
+		if fn then
+			RowLeave(self)
+			fn()
+		end
+	end)
+	f.rows[i] = b
+	return b
+end
+
+--- "+ N more" / "Show less", `y` under the top of the window. Returns its height.
+local function MoreRow(f, y, text)
+	if not f.more then
+		f.more = LineButton(f)
+		f.more:SetHeight(20)
+		f.more.text = BigText(f.more, 13)
+		f.more.text:SetPoint("LEFT", 4, 0)
+		f.more:SetScript("OnClick", function()
+			openAll = f._folded == true
+			if lastInfo then
+				Render(lastInfo)
+			end
+		end)
+	end
+	f.more:ClearAllPoints()
+	f.more:SetPoint("TOPLEFT", 8, -y)
+	f.more.text:SetText(GOLD .. text .. "|r")
+	f.more:Show()
+	return 20
+end
+
+local function HideShortParts(f)
+	for _, b in ipairs(f.rows or {}) do
+		RowLeave(b)
+		b.it = nil
+		b:Hide()
+	end
+	if f.big then
+		f.big:Hide()
+	end
+	if f.more then
+		f.more:Hide()
+	end
+end
+
+--- The short version, folded in.
+local function RenderShort(f, info)
+	f.body:SetText("")
+	for _, b in ipairs({ f.btnTrainer, f.btnRanks, f.btnWeapons, f.btnProfs, f.btnClassQuest, f.btnDungeons, f.btnTurnIn,
+		f.btnStuck, f.btnZone, f.btnOverview, f.btnPlay }) do
+		b:Hide()
+	end
+	local top, rest = ShortPick(info)
+	local wear = info.wear or {}
+	local y = 28
+	-- The upgrades keep their own line with [Wear it] and [Not this one]; the window's own link handlers answer it.
+	if not f.big then
+		f.big = BigText(f, 13)
+		f.big:SetPoint("TOPLEFT", 10, -y)
+		f.big:SetWidth(W - 20)
+		f.big:SetSpacing(3)
+	end
+	local lines = {}
+	for _, s in ipairs(wear) do
+		lines[#lines + 1] = s
+	end
+	if #lines == 0 and #top == 0 then
+		lines[1] = GOOD .. ns:L("FDONOW_HEAD_DONE") .. "|r"
+	end
+	f.big:SetText(table.concat(lines, "\n"))
+	f.big:SetShown(#lines > 0)
+	if #lines > 0 then
+		y = y + math.ceil(f.big:GetStringHeight()) + 6
+	end
+	for i, it in ipairs(top) do
+		local b = Row(f, i)
+		local same = b.it and b.it.text == it.text
+		b.it = it
+		b.icon:SetTexture(it.icon or KIND_ICON[it.kind] or (it.spells and SpellTex(it.spells[1])) or SHORT_ICON[it.kind]
+			or "Interface\\Icons\\INV_Misc_Gear_01")
+		b.text:SetText(it.short or it.text)
+		b.hl:SetAlpha(ns.ForeverDoNowAct(it.kind, it.key) and 1 or 0) -- only what you can click lights up
+		b:SetHeight(math.max(24, math.ceil(b.text:GetStringHeight()) + 6))
+		b:ClearAllPoints()
+		b:SetPoint("TOPLEFT", 8, -y)
+		b:Show()
+		y = y + b:GetHeight() + 1
+		if not same and GameTooltip and GameTooltip.IsOwned and GameTooltip:IsOwned(b) then
+			RowEnter(b) -- another line under the mouse: its own sentence
+		end
+	end
+	for i = #top + 1, #(f.rows or {}) do
+		RowLeave(f.rows[i])
+		f.rows[i].it = nil
+		f.rows[i]:Hide()
+	end
+	y = y + MoreRow(f, y + 2, rest > 0 and ns:L("FDNS_MORE_FMT"):format(rest) or ns:L("FDNS_ALL")) + 2
+	local supH = SupText(f) and 16 or 0
+	f._supShown = supH > 0
+	MoneyRow(f)
+	f:SetHeight(y + 10 + MONEY_H + supH)
+end
+
+function Render(info)
 	local f = Build()
+	lastInfo = info
 	f.title:SetText(ns:L("FDONOW_TITLE"))
+	f._folded = ShortOn() and not openAll
+	if f._folded then
+		RenderShort(f, info)
+		return
+	end
+	HideShortParts(f)
 	-- line text → " [?]" for the lines whose kind has a topic (the window's own lists hold the same strings as items)
 	local wiw, ico = {}, {}
 	for _, it in ipairs(info.items or {}) do
@@ -1725,7 +2137,6 @@ local function Render(info)
 	-- 19 Nov 2026 (Rob: "dat ik in dat overzichtje rechts onderin mijn goudvoorraadje krijg ... ik doe nu heel vaak mijn
 	-- tas open om te kijken hoeveel geld ik heb"): your money on its own line at the bottom right (gold, silver and copper
 	-- with coins, ForeverStyle.Money); the buttons sit above it. Refreshed on PLAYER_MONEY (moneyEv below).
-	local MONEY_H = 16
 	local supH = SupText(f) and 16 or 0 -- 1 Dec 2026: the supplies line sits between the buttons and the money
 	f._supShown = supH > 0
 	for i, r in ipairs(rows) do
@@ -1736,17 +2147,11 @@ local function Render(info)
 			e.b:Show()
 		end
 	end
-	if not f.money then
-		f.money = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-		f.money:SetPoint("BOTTOMRIGHT", -10, 8)
-		f.money:SetJustifyH("RIGHT")
-	end
-	f.money:SetText(Money(GetMoney and GetMoney() or 0))
-	BagText(f)
-	DurText(f)
-	MailText(f)
+	MoneyRow(f)
 	local btnH = (#rows > 0) and (#rows * 24 + 6) or 0
-	f:SetHeight(26 + f.body:GetStringHeight() + 12 + btnH + MONEY_H + supH)
+	-- The short version, opened: the same window with the way back between the text and the buttons.
+	local lessH = ShortOn() and (MoreRow(f, 26 + f.body:GetStringHeight() + 6, ns:L("FDNS_LESS")) + 6) or 0
+	f:SetHeight(26 + f.body:GetStringHeight() + 12 + lessH + btnH + MONEY_H + supH)
 end
 
 -- Your money in the corner follows every change (looting, buying, the trainer), without refilling the whole list.
@@ -1820,8 +2225,17 @@ local function Update()
 	local show, why = Decision(info)
 	lastWhy = why
 	if show then
+		local was = win and win:IsShown()
 		Render(info)
 		win:Show()
+		-- The theme's font may only be ready a moment after the first showing (ForeverStyle RefreshFonts): measure again.
+		if not was and ShortOn() then
+			C_Timer.After(0.3, function()
+				if win:IsShown() and lastInfo then
+					Render(lastInfo)
+				end
+			end)
+		end
 	elseif win then
 		win:Hide()
 	end
@@ -1839,6 +2253,11 @@ function ns.ForeverDoNowSlash(arg)
 		SetKeepInCombat(v)
 		TellSettings("mh_foreverDoNowKeepCombat", v)
 		print(PREFIX .. ns:L(v and "FDONOW_KEEP_COMBAT_ON" or "FDONOW_KEEP_COMBAT_OFF"))
+	elseif arg == "short on" or arg == "short off" then
+		local v = (arg == "short on")
+		SetShort(v)
+		TellSettings("mh_foreverDoNowShort", v)
+		print(PREFIX .. ns:L(v and "FDONOW_SHORT_ON" or "FDONOW_SHORT_OFF"))
 	elseif arg == "check" or arg == "why" then
 		local ok, info = pcall(Collect)
 		if not ok then
@@ -1852,6 +2271,16 @@ function ns.ForeverDoNowSlash(arg)
 		print("  Now page (overview): " .. tostring(ns.ForeverOverviewNowWhy and ns.ForeverOverviewNowWhy() or "not loaded"))
 		print(("  keep it up in a fight: %s (in combat now: %s; [Wear it] is grey in a fight)"):format(
 			KeepInCombat() and "on" or "off", tostring(InCombatLockdown and InCombatLockdown() or false)))
+		-- 30 Dec 2026: the short version, and why these three.
+		print(("  short version: %s%s"):format(ShortOn() and "on" or "off (gear on the window, or /mh donow short on)",
+			ShortOn() and (openAll and ", opened now" or ", folded in") or ""))
+		local top, rest, all = ShortPick(info)
+		for i, x in ipairs(all) do
+			print(("    %d. [order %d, %s] %s%s%s"):format(i, x.p, tostring(x.it.kind), tostring(x.it.short or x.it.text),
+				i > #top and " -- behind '+ N more'" or "", ns.ForeverDoNowAct(x.it.kind, x.it.key) and "" or " (no click)"))
+		end
+		print(("    '+ N more' says %d: %d to-do(s) and %d tip(s); %d upgrade(s) have their own line"):format(rest,
+			#all - #top, #info.tips, #(info.wear or {})))
 		-- Legacy perk Talented (17 Nov 2026): what MH read, so a wrong talent level can be traced (silence rule).
 		if ns.ForeverTalentedRank then
 			local r, how = ns.ForeverTalentedRank()

@@ -103,34 +103,7 @@ local function NowItems()
 		return items
 	end
 	nowSig = ns.ForeverDoNowSig and ns.ForeverDoNowSig(info) or nil -- what the card shows now (see ForeverOverviewNowChanged)
-	local ACTS = ns.FOREVER_DONOW_ACTS or {}
-	local function Act(kind, key)
-		-- 23 Nov 2026: an upgrade in your bags (ForeverWear.lua): the card's button is "Wear it" for that line.
-		if kind == "wear" and key then
-			return function()
-				if ns.ForeverWearGo then
-					ns.ForeverWearGo(key)
-				end
-			end, (ns.ForeverWearLabel and ns.ForeverWearLabel(key)) or "FWEAR_BTN" -- 27 Nov 2026: a bag says Put it on / Swap
-		end
-		if kind == "tool" and key then
-			return function()
-				if SlashCmdList and SlashCmdList["MIDNIGHTHELPER"] then
-					SlashCmdList["MIDNIGHTHELPER"]("vendor " .. key)
-				end
-			end, "FOV_GO_SHORT"
-		end
-		local a = ACTS[kind]
-		if not a then
-			return nil
-		end
-		if a.page and not a.fn then
-			return function()
-				ns.ShowForeverOverviewPage(a.page)
-			end, a.label
-		end
-		return a.fn, a.label
-	end
+	local Act = ns.ForeverDoNowAct or function() end -- shared with the window's short version (ForeverDoNow.lua)
 	local rich = {}
 	local r = ns.ForeverTrainerCompute and ns.ForeverTrainerCompute(level)
 	if r and #r.now > 0 then
@@ -1498,6 +1471,10 @@ local QUIET = {
 	Q("SET_FOREVER_DONOW_COMBAT_TITLE", "SET_FOREVER_DONOW_COMBAT_DESC", {
 		get = function() return ns.IsForeverDoNowKeepCombatOn and ns.IsForeverDoNowKeepCombatOn() end,
 		set = function(on) if ns.SetForeverDoNowKeepCombat then ns.SetForeverDoNowKeepCombat(on) end end }),
+	-- 30 Dec 2026 (Rob via Sparring 30-12: "Ik volg jouw advies even op, jouw voorstel"): the short version.
+	Q("SET_FOREVER_DONOW_SHORT_TITLE", "SET_FOREVER_DONOW_SHORT_DESC", {
+		get = function() return ns.IsForeverDoNowShortOn and ns.IsForeverDoNowShortOn() end,
+		set = function(on) if ns.SetForeverDoNowShort then ns.SetForeverDoNowShort(on) end end }),
 	Q("SET_FOREVER_DIRECTION_TITLE", "SET_FOREVER_DIRECTION_DESC", {
 		get = function() return ns.IsForeverDirectionAskOn and ns.IsForeverDirectionAskOn() end,
 		set = function(on) if ns.SetForeverDirectionAsk then ns.SetForeverDirectionAsk(on) end end }),

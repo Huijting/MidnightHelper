@@ -349,7 +349,8 @@ local function Names(list, max)
 	return table.concat(out, ", ")
 end
 
---- The Do this now line, or nil plus the reason; third value true = a tip (nothing to do right now).
+--- The Do this now line, or nil plus the reason; third value true = a tip (nothing to do right now); fourth value
+--- "trainer" = first to the pet trainer (nothing to teach yet).
 function ns.ForeverPetLine()
 	local s = PetState()
 	if s.why then
@@ -379,7 +380,7 @@ function ns.ForeverPetLine()
 	end
 	if #plan.trainerNow > 0 then
 		return head .. " " .. ns:L("FDONOW_PET_TRAINER_NOW_FMT"):format(Names(plan.trainerNow, 6)),
-			"the pet trainer has a rank the hunter does not have yet"
+			"the pet trainer has a rank the hunter does not have yet", false, "trainer"
 	end
 	-- Nothing to do right now. Only worth a line while there are free points (Rob: what do I do with them?).
 	if s.tpFree <= 0 then

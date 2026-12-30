@@ -26,14 +26,20 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Scrollknop: onvertaalde scrolls van de Mage op het grote bufficoon (Forever; Rob, 30 dec) — ✅ JA · GEBOUWD 30 dec, na 6.2.0 · wacht op Robs test
+### Do this now: een korte versie, 3 punten in grotere letters (Forever; Rob, 30 dec) — ✅ JA · GEBOUWD 30 dec, na 6.2.0 · wacht op Robs test
+- Rob, 30 dec via Sparring: *"De grote was niet bedoeld over de knoppen die we hebben, want die knoppen die we hadden of hebben, zijn eigenlijk best wel goed. De grote ging om het 'Do This Now'-venstertje, want er staat best wel veel informatie op. Ja, ik hou het groot te zetten, maar dat neemt dan heel veel ruimte in beslag op mijn 'Do This Now'-window in Wow."* En op het voorstel van Sparring: *"Ik volg jouw advies even op, jouw voorstel"*
+- Standaard uit, aan met het tandwieltje. De rest staat achter "+ nog N". De volgorde en de grenzen koos MH, niet Rob. Test: TESTLIJST "30 dec (korte versie Do this now)".
+- Spel: F · Voor wie: N+V (AFGELEID).
+
+### Scrollknop: onvertaalde scrolls van de Mage op het grote bufficoon (Forever; Rob, 30 dec) — ✅ JA · GEBOUWD 30 dec, na 6.2.0 · klik getest en goed (Rob, 30 dec via Sparring), randgevallen nog open
+- Test, Rob: *"Je hebt net drie scrolls gedaan, de doemier van de knop, en dat werkte allemaal."* (gedicteerd; Sparring leest: "Ik heb net drie scrolls gedaan, door middel van de knop").
 - Rob, 30 dec via Sparring: *"Als mage zijnde heb ik Comprehended Scrolls en die kunnen we translator daarmee. Die scrolls heb ik. Kan een mage ook een knop krijgen waarmee hij ze automatisch kan aanklikken, net zoals food buffs en andere buffs die we hebben?"*
 - Eén klik = één scroll, na je buffs en het eten, met een eigen schakelaar. Standaard aan is advies van Sparring, niet Robs woorden. Niet erbij: de vertaalde scroll als buff gebruiken. Test: TESTLIJST "30 dec (scrollknop)".
 
 ### Eetknop: het eten voor extra XP op het grote bufficoon (Forever; Rob, 30 dec) — ✅ JA · GEBOUWD 30 dec, na 6.2.0 · wacht op Robs test
 - Rob via Sparring 30-12: *"Ik zie inderdaad dat ik in de to-do list dat kan eten, die Food Buff, maar eigenlijk (en misschien komt het dat ik een heel groot scherm heb) staat dat er best wel klein op. Is het niet handiger om dan een knop te maken met de mogelijkheid om die knop ook uit te schakelen, net zoals we eigenlijk met alle andere dingen doen?"*
 - Op het bestaande icoon voor ontbrekende buffs, als laatste, met een eigen schakelaar. Standaard aan is advies van Sparring, niet Robs woorden. Test: TESTLIJST "30 dec (eetknop)".
-- Zijn opmerking dat Do this now klein is: Shift + muiswiel op het venster maakt het groter, maar dat staat nergens. Voorstel ligt bij Sparring.
+- Zijn opmerking dat Do this now klein is: Shift + muiswiel op het venster maakt het groter; dat staat sinds 30 dec bij het tandwieltje. Daarna kwam de korte versie, zie hierboven.
 - Spel: F · Voor wie: N+V (AFGELEID).
 
 ### Your characters: hoeveel procent elk character in zijn level is (Forever; Rob, 29 dec) — ✅ AF · GEBOUWD 30 dec, na 6.2.0 · gezien op Robs screenshot van 30 dec (via Sparring 30-12)

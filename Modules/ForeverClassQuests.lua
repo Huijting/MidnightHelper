@@ -4156,7 +4156,7 @@ function ns.ForeverClassQuestNowParts()
 		return nil
 	end
 	local p = s.place
-	local out = { chain = ChainName(c), level = c.level, kind = s.kind, general = c.general == true, low = c.low == true }
+	local out = { key = c.key, chain = ChainName(c), level = c.level, kind = s.kind, general = c.general == true, low = c.low == true }
 	if p then
 		out.npc = p.npc and NpcName(p) or nil
 		out.zone, out.x, out.y = ZoneName(p.m) .. UpNote(p), p.x, p.y
@@ -4206,7 +4206,7 @@ local function CardData()
 	local c, s = nil, nil
 	if cardPrefer then
 		for _, x in ipairs(MyChains()) do
-			if x.optIn and x.key == cardPrefer then
+			if x.key == cardPrefer then -- an extra, or the mount quest of Do this now's short version
 				local st = Step(x)
 				if st then
 					c, s = x, st
@@ -4626,10 +4626,25 @@ local function FollowWhy(t)
 	end
 end
 
---- The arrow to the current step.
-function ns.ForeverClassQuestGo()
+--- The arrow to the current step. key (30 Dec 2026): that chain when it can be done now ("Learn: Summon Felsteed" in the
+--- short Do this now), else the usual pick. @return ok, the key of the chain that was asked for and found
+function ns.ForeverClassQuestGo(key)
 	-- 6 Dec 2026: with the extras you switched on (the card's button); a class chain still comes first
-	local c, s = NowPick(true)
+	local c, s, own = nil, nil, nil
+	if key then
+		local level = UnitLevel and UnitLevel("player") or 1
+		for _, x in ipairs(MyChains()) do
+			if not own and x.key == key and not NowSkip(x, level) then
+				local st = Step(x)
+				if st then
+					c, s, own = x, st, key
+				end
+			end
+		end
+	end
+	if not c then
+		c, s = NowPick(true)
+	end
 	if not s then
 		follow = nil
 		print(PREFIX .. ns:L("FCQ_NOTHING"))
@@ -4637,9 +4652,9 @@ function ns.ForeverClassQuestGo()
 	end
 	local ok = GoPlace(s.place, StepText(c, s))
 	-- 8 Dec 2026: an extra you chose here (its card's Show the way) is followed as its own chain, like Help me with this
-	follow = ok and { id = StepId(c, s), chain = c.optIn and c or nil } or nil
+	follow = ok and { id = StepId(c, s), chain = (c.optIn or own) and c or nil } or nil
 	FollowWhy(ok and ("following from " .. follow.id) or "not following: the arrow could not be set")
-	return ok
+	return ok, own
 end
 
 --- Called after quest events: move the arrow on when the step changed (klus 11).
@@ -5381,10 +5396,10 @@ end
 --- one way to get it back for a step it already came up for. Wrapped here: it needs cardWake/cqwClosedFor from above.
 do
 	local GoPlain = ns.ForeverClassQuestGo
-	function ns.ForeverClassQuestGo()
-		local ok = GoPlain()
+	function ns.ForeverClassQuestGo(key)
+		local ok, own = GoPlain(key)
 		cqwClosedFor = nil
-		cardPrefer = nil -- the card shows what Do this now points at again
+		cardPrefer = own -- the card shows what Do this now points at again
 		cardWake = "you pressed Show the way"
 		pcall(CQWUpdate)
 		cardWake = nil

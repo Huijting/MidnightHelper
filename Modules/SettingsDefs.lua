@@ -660,6 +660,13 @@ local function Build()
 		end, function(v)
 			if ns.SetForeverDoNowKeepCombat then ns.SetForeverDoNowKeepCombat(v) end
 		end, true)
+		-- 30 Dec 2026 (Rob via Sparring 30-12: "Ik volg jouw advies even op, jouw voorstel"): the short version. Off by
+		-- default; same as /mh donow short on|off and the gear on the window.
+		Toggle("mh_foreverDoNowShort", "SET_FOREVER_DONOW_SHORT_TITLE", "SET_FOREVER_DONOW_SHORT_DESC", function()
+			return ns.IsForeverDoNowShortOn and ns.IsForeverDoNowShortOn()
+		end, function(v)
+			if ns.SetForeverDoNowShort then ns.SetForeverDoNowShort(v) end
+		end, false)
 		-- 23 Dec 2026 (Rob via Sparring 21-12: "Ik volg weer je advies"): the first to-do as text in an info bar (Broker.lua).
 		Toggle("mh_foreverBrokerText", "SET_FOREVER_BARTEXT_TITLE", "SET_FOREVER_BARTEXT_DESC", function()
 			return ns.IsForeverBrokerTextOn and ns.IsForeverBrokerTextOn()

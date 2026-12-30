@@ -35,10 +35,21 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 30 dec (korte versie Do this now) — FOREVER, na `/reload`, geen haast
+- [ ] Klik op het tandwieltje van Do this now en dan op "Korte versie". Je ziet nog hooguit 3 punten, elk met een icoon en in grotere letters. Is het venster nu lager, en lees je het makkelijker?
+- [ ] Houd de muis op een punt. De hele zin verschijnt. Klopt het korte zinnetje daarmee?
+- [ ] Klik op een punt dat oplicht, bijvoorbeeld de trainer. Er gebeurt hetzelfde als met de knop in het grote venster.
+- [ ] Klik op "+ nog …" onderaan. Alles staat er weer. Klik op "Minder tonen" en het klapt weer in.
+- [ ] Onderaan staat altijd je geld. Vrije vakjes, durability en post staan er alleen als er iets mee is. Mis je iets?
+- [ ] Heb je een beter item in je tas? Dan staat dat bovenaan met [Aantrekken], ook in de korte versie.
+- [ ] Vind je de juiste 3 punten bovenaan staan? Zo niet: typ `/mh donow check` en maak een screenshot.
+- [ ] Sleep het venster aan een punt en probeer rechtsklik. Alles werkt zoals eerst. Zet de korte versie daarna uit: het oude venster is terug.
+
 ## 30 dec (scrollknop) — FOREVER, na `/reload`, geen haast
-- [ ] Neem je **Mage**, met onvertaalde scrolls in je tas, buiten een gevecht. Mist er geen buff en geen eten, dan staat er een scroll als groot icoon in beeld. Eronder staat wat het doet en hoeveel scrolls je nu kunt lezen.
-- [ ] Sta stil en klik erop. Wordt de scroll vertaald? Daarna staat de volgende klaar, tot ze op zijn.
-- [ ] Typ `/mh scrolls` en maak een screenshot. Staat er een getal bij Comprehension? En klopt dat met je eigen skill?
+- [x] (Rob, 30 dec via Sparring) Neem je **Mage**, met onvertaalde scrolls in je tas, buiten een gevecht. Mist er geen buff en geen eten, dan staat er een scroll als groot icoon in beeld. Eronder staat wat het doet en hoeveel scrolls je nu kunt lezen.
+- [x] (Rob, 30 dec via Sparring: *"Je hebt net drie scrolls gedaan, de doemier van de knop, en dat werkte allemaal."* (gedicteerd; Sparring leest: "Ik heb net drie scrolls gedaan, door middel van de knop")) Sta stil en klik erop. Wordt de scroll vertaald? Daarna staat de volgende klaar, tot ze op zijn.
+- [x] (Rob, 30 dec via Sparring: `/mh scrolls` zegt 26, het skill-venster zegt 26 / 60) Typ `/mh scrolls` en maak een screenshot. Staat er een getal bij Comprehension? En klopt dat met je eigen skill?
+- [ ] Met de tijdelijke bonus op je skill (+15 van een Scroll of Comprehension): telt `/mh scrolls` die mee? En lukt een scroll die je alleen met die bonus kunt?
 - [ ] Loop een keer weg tijdens het vertalen. De scroll moet in je tas blijven, en na een paar seconden kun je weer klikken.
 - [ ] Sleep het icoon naar een andere plek. Er mag dan niets gecast worden.
 - [ ] Klik met rechts op het icoon en zet het uit. Je buffs en je eten komen nog wel. Weer aanzetten: Settings, "Onvertaalde scrolls (Mage)".

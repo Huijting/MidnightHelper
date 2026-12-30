@@ -1064,6 +1064,18 @@ local function AurasUnreliable()
 	return not ns.Aura.Trusted()
 end
 
+--- Only the first part of the sentence under the icon ("Arcane Intellect is not on you."): the short Do this now (30 Dec 2026).
+function ns.MissingBuffShort(entry)
+	local key = (entry.textKey or "MBUFF_TXT_MISSING") .. "_SAY"
+	local lead = ns:L(key)
+	if lead == key then
+		lead = ns:L("MBUFF_TXT_MISSING_SAY")
+	end
+	local name = entry.name or ("#" .. tostring(entry.spell))
+	local ok, s = pcall(string.format, lead, name)
+	return ok and s or name
+end
+
 --- The line under the icon: what is missing (by name, as this client spells it) and what to do. Out of combat the icon
 --- casts it, so the sentence says "click the icon"; in combat the click layer is hidden (state driver), so it does not.
 --- Each MBUFF_TXT_<kind> has a sentence twin MBUFF_TXT_<kind>_SAY ("%s" = the spell name). Rob, 11 Nov 2026: "Ja, met
