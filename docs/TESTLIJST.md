@@ -42,6 +42,9 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 - [ ] Zet eerst een MH-venster open, bijvoorbeeld Your characters. Open dan je karakterscherm. Het MH-venster blijft open, en op het enchantvenster zit geen knop "Home" meer.
 - [ ] Staat er iets raar? Typ `/mh enchant` en maak een screenshot. Bij "place:" staat waar het venster aan vastzit. `/mh windows reset` zet alle MH-vensters terug op hun gewone plek en grootte.
 
+## 30 dec (Codex-paneel sluit geen vensters meer) — MIDNIGHT, na `/reload`, geen haast
+- [ ] Zet een MH-venster open en open dan de Corrosive Codex. Het adviespaneel komt ernaast, zonder knop "Home". Je MH-venster blijft open.
+
 ## 30 dec (6.3.0: quests inleveren en Rogue-opener) — FOREVER, na `/reload`, geen haast
 ✅ Rob, 30 dec via Sparring: *"ja getest en het werkt"* (hij noemde de onderdelen niet apart)
 - [x] Zet de korte versie van Do this now aan en ga met een klare quest naar de stad of zone waar je hem inlevert. Staat er "2 quests to turn in" (of hoeveel het er zijn) met een vraagteken-icoon, en is "All caught up" weg? Hiervoor heb je de addon QuestieDB nodig.

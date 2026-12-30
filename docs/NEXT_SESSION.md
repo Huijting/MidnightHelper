@@ -7,7 +7,8 @@
 - `/mh enchant` heeft een regel "place:" die op het venster zelf leest waar het aan vastzit.
 - **Hele soort nagelopen** (elke SetPoint op een ander venster in Modules/, naast de lijst van vensters met plek-herinnering). Zelfde fout mogelijk: alleen het curio-paneel naast Valeera (Midnight), en alleen als je de grootte sleept en uitlogt terwijl het open staat (AFGELEID, nooit gemeld). Het Codex-paneel kon het niet krijgen (niet te slepen). Beide hebben nu `_mhOwnPlace`. De andere (knoppen, dobbel-oordeel, tekst onder de verwijdervraag) hebben geen plek-herinnering.
 - **Uit PAGES van WindowStack.lua gehaald.** GEMETEN offline: je karakterscherm openen sloot de MH-pagina die open stond, en het venster kreeg een Home-knop. In `7abe118` (27 nov) staat geen reden; de kop van het bestand zegt zelf dat kleine hulpjes er niet in horen.
-- OPEN, keuze: de Codex- en curio-panelen (Midnight) staan om dezelfde reden misschien ook ten onrechte in PAGES. Niet veranderd.
+- **Codex-paneel (Midnight) ook uit PAGES**, besluit van Sparring 30-12 (geen uitspraak van Rob). GEMETEN offline met de echte code: het openen van de Codex sloot een open MH-pagina en gaf het paneel een Home-knop; na de wijziging niet meer. Het opent alleen samen met Blizzards Codex-venster. Niet gezien in het spel.
+- OPEN, keuze (ligt bij Sparring): het curio-paneel (Midnight) sluit ook een open MH-pagina (GEMETEN offline), maar het opent niet alleen naast Valeera. Het opent ook los: `/mh curios`, de Tools-pagina en het zoekveld, als er voor dit seizoen geen itemlijst is. Daar zijn Back en Home juist nuttig. Niet veranderd.
 - GEMETEN offline: 28 controles, 0 fout, met drie schalen van het karakterscherm en de maat van CharacterScape (1040x618); de oude code faalt op dezelfde test. NIET gezien in het spel. `/reload` is genoeg.
 
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — RELEASE 6.3.0 (tag v6.3.0, allebei de spellen)

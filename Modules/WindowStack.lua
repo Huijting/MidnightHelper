@@ -27,7 +27,9 @@ local HOME = { retail = "MidnightHelperMainUI", forever = "MidnightHelperForever
 local PAGES = {
 	-- both games
 	"MidnightHelperBossWindow", "MidnightHelperInstanceMap", "MidnightHelperAltBoardWindow", "MidnightHelperChangelogFrame",
-	"MidnightHelperCodexAdvicePanel", "MidnightHelperCraftShoppingList", "MidnightHelperCurioAdvicePanel",
+	-- 30 Dec 2026: MidnightHelperCodexAdvicePanel is out: it only ever opens with Blizzard's Codex window, and that closed
+	-- the MH page you were reading. The curio panel stays: it also opens on its own (/mh curios, the Tools page).
+	"MidnightHelperCraftShoppingList", "MidnightHelperCurioAdvicePanel",
 	"MidnightHelperDelveItemsPopup", "MidnightHelperDelveCuriosPopup", "MidnightHelperGearLadder",
 	"MidnightHelperKeyPressesWindow", "MidnightHelperKeysHub", "MidnightHelperKeysKeyboard", "MidnightHelperMidnightAchList",
 	"MidnightHelperMountRun", "MidnightHelperNameplateColors", "MidnightHelperCourseWindow", "MidnightHelperProfGuide",
