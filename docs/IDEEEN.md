@@ -26,7 +26,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Your characters: hoeveel procent elk character in zijn level is (Forever; Rob, 29 dec) — ✅ JA · GEBOUWD 30 dec, na 6.2.0 · wacht op Robs test
+### Your characters: hoeveel procent elk character in zijn level is (Forever; Rob, 29 dec) — ✅ AF · GEBOUWD 30 dec, na 6.2.0 · gezien op Robs screenshot van 30 dec (via Sparring 30-12)
 - Rob via Sparring 30-12, bij een foto van "Your characters": *"wat voor level ze zijn, maar niet hoeveel procent ze zijn in dat level. Kunnen we dat wel weergeven? Dat is voor morgen."*
 - Achter het level staat nu het percentage, zoals in Midnight: "33 (45%)". Niet op het hoogste level, en niets als MH het nog niet weet. Test: TESTLIJST "30 dec (Your characters: procent in je level)".
 - Spel: F · Voor wie: N+V (AFGELEID).

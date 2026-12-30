@@ -46,9 +46,13 @@ Je hoeft niets kwijt te raken om dit te testen. MH maakt per character een kopie
 
 ## 30 dec (Your characters: procent in je level) — FOREVER, `/reload` is genoeg
 Een ander character krijgt zijn percentage pas als je er één keer mee inlogt. Tot dan staat er alleen het level.
-- [ ] Doe `/reload` en typ `/mh alts`. Bij het character waarop je speelt staat achter het level het percentage, bijvoorbeeld "level 33 (45%) Druid". Het is hetzelfde getal als bij de XP-balk links in dat venster.
-- [ ] Dood een vijand of lever een quest in, onthoud het percentage en log in op een ander character. Typ weer `/mh alts`: bij het eerste character staat het percentage van toen je uitlogde.
-- [ ] Een character waarmee je nog niet hebt ingelogd, heeft geen percentage (dus geen 0%).
+✅ GEZIEN 30 dec op Robs screenshot, gelezen door Sparring 30-12. Alleen of je langste naam past, is niet gemeld; dat punt blijft open.
+- [x] Doe `/reload` en typ `/mh alts`. Bij het character waarop je speelt staat achter het level het percentage, bijvoorbeeld "level 33 (45%) Druid". Het is hetzelfde getal als bij de XP-balk links in dat venster.
+      ✅ Druiddude: level 33 (33%), de XP-balk zegt ook 33%.
+- [x] Dood een vijand of lever een quest in, onthoud het percentage en log in op een ander character. Typ weer `/mh alts`: bij het eerste character staat het percentage van toen je uitlogde.
+      ✅ Magieman: level 10 (78%) bleef bewaard na uitloggen.
+- [x] Een character waarmee je nog niet hebt ingelogd, heeft geen percentage (dus geen 0%).
+      ✅ De andere characters tonen geen percentage.
 - [ ] Past de regel, ook bij je langste naam?
 
 ## 29 dec (Druid: naam en plaatje van Feral Charge op E) — FOREVER, `/reload` is genoeg, geen haast
@@ -61,6 +65,7 @@ De toets zelf werkt (Rob, 29 dec). Alleen de naam en het plaatje zijn aangepast.
       ✅ Rob, 30 dec (via Sparring): "gemeten". Gelezen door de bouwchat: 3 logins en 1 reload, bruikbaar.
 
 ## 29 dec (wapen-tooltip: waar leer je dit?) — FOREVER, `/reload` is genoeg
+📌 Nog niet getest. Rob, 30 dec (via Sparring 30-12), letterlijk: *"fyi, wanneer ik een nieuw wapen krijg zal ik die bekijken"*.
 - [ ] Zet je muis op een wapen dat je class kan leren, maar dat jij nog niet kunt dragen (tas, verkoper of een link in de chat). Onderaan staat een gele regel van MH: welke wapensoort, bij welke weapon master, in welke stad. Klopt het, en is het duidelijk?
 - [ ] Zet je muis op een wapen dat je al kunt dragen: MH zegt niets over leren.
 - [ ] Een wapen dat je class nooit kan gebruiken: alleen de rode regel "can never use this", geen tweede regel.

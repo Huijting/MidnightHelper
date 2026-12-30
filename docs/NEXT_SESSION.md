@@ -25,7 +25,8 @@
 - Bewaard als `rec.xp` en `rec.xpMax`, meteen bij elke PLAYER_XP_UPDATE (zonder de 2 seconden wachten). Bij uitloggen leest MH de XP bewust NIET: GEMETEN 12 nov dat het geld en de beroepen dan al leeg zijn; dat XP dat ook is, is AFGELEID. De laatste XP staat er dan al in.
 - Afronding zoals de XP-balk in hetzelfde venster (Midnight rondt naar beneden af; dat scheelt soms 1%).
 - Andere characters krijgen hun percentage pas na één keer inloggen met deze versie. `/mh alts check` toont de bewaarde XP.
-- Offline: 16 gevallen, 0 fouten, en alle packs. Breedte gemeten met MH's lettertypes: gewone namen passen in elke taal; bij heel lange namen valt alleen het eind van de class weg, niet het percentage. In het spel nog niet gezien.
+- Offline: 16 gevallen, 0 fouten, en alle packs. Breedte gemeten met MH's lettertypes: gewone namen passen in elke taal; bij heel lange namen valt alleen het eind van de class weg, niet het percentage.
+- ✅ In het spel gezien op Robs screenshot van 30 dec (gelezen door Sparring 30-12): Druiddude level 33 (33%) = de XP-balk, Magieman level 10 (78%) bleef bewaard na uitloggen, de andere characters zonder percentage. De langste naam is niet gemeld.
 - Uitgezocht, niets gebouwd: `FriendMarks.lua:206` (`UnitFullName(u)`). De regie (29 dec) en commit bee8a18 (22 dec) gaan over dezelfde plek. bee8a18 klopt: de aanroep zelf is kaal, maar de naam gaat op regel 207 door `Key()`, en die geeft op regel 34 `nil` bij een secret naam, vóór hij de realm aanraakt.
   Bij `nil` gebeurt er niets met de naam (regels 208-213). De regie-regel "onbewaakt" mag dus dicht; `REGIE.md` is van de regisseur en is hier niet aangepast.
 
