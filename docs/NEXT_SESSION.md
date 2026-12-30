@@ -1,5 +1,14 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 dec (Bouwchat 30-12) — oude kaart "Get ready for Season 2" kleiner GEMAAKT (Midnight, NA 6.2.0, alleen op main)
+- Besluit van Sparring 30-12 (keuze C), geen uitspraak van Rob. Geen go voor een release.
+- Zolang Season 2 loopt heet de kaart "Season 2: still to unlock" (`ST_SEASON_HEADER`) en staan er alleen twee regels op die het spel zelf afvinkt: quest 92895 en quest 97454. "Unlock the Coiled Isle" en "Level & gear your alts" staan daar niet meer.
+- Code: eigen lijst `SEASON_TRANSITION.season` (SeasonTransitionData.lua). Fase "prep" en "closing" tonen hetzelfde als eerst.
+- Weg als beide af zijn, en als Season 2 voorbij is (zelfde poort als de Season 3-kaart, `season3Gate`). Weggeklikt blijft weggeklikt.
+- Level: 97454 is GEMETEN level 90, dus die regel staat er pas vanaf level 90. Voor 92895 geeft geen bron een level; die regel heeft geen grens.
+- GEMETEN offline met de echte Home-code en een nagemaakte client: 9 talen, alles af, level 80, weggeklikt, delve-seizoen 3, volgende patch, prep en closing. NIET gezien in het spel. Vertalingen van de kop zijn van ons.
+- Diagnose: `/mh season` zegt of deze kaart er staat, en waarom niet.
+
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — uitleg over raidbuit GEBOUWD (Forever, NA 6.2.0, alleen op main)
 - What is what, groep Dungeons: "Your first raid: how does the loot work?" (`FWIW_RAIDLOOT_*`, onderwerp `RAIDLOOT` in ForeverOverview.lua). Geen go voor een release.
 - Inhoud: Group Loot, Master Loot, SR, HR, MS > OS, +1, wat je vooraf vraagt, korte tijd ruilen. Twee onafhankelijke rondes (A en B).
@@ -11,7 +20,6 @@
   - Welke manier standaard aan staat, en wie wanneer niet op Need mag: onbekend.
   - Spelers melden (15-28 dec) dat de leider niemand als Master Looter kan aanwijzen. Niet door ons gezien.
 - GEMETEN offline: de tekst komt in 7 talen en esMX uit de eigen taal, met de laadvolgorde van de Forever-toc. NIET gezien in het spel. Vertalingen van ons.
-- Hierna: de oude kaart "Get ready for Season 2" kleiner maken (keuze C van Sparring).
 
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — kaart "Voor Season 3 begint" GEBOUWD (Midnight, NA 6.2.0, alleen op main)
 - Kaart op This Week, na "Your week". Laat zien wat na Season 2 weg is, met een vinkje bij wat je hebt. Inklapbaar en weg te klikken, geen pop-up. Geen go voor een release.
@@ -24,7 +32,7 @@
 - Bewust weggelaten: titels voor de top-procenten, Serpent Scion (62872), "Sssensational!" (het artikel is daar niet duidelijk), 63334 en 64039 (al voorbij).
 - GEMETEN offline met de echte Home-code en een nagemaakte client: verschijnt, blijft weg bij te laag level, weggeklikt, alles af, volgende patch, delve-seizoen 3; teksten in 9 talen. NIET gezien in het spel. Vertalingen van ons.
 - Diagnose: `/mh season` (onderaan); terughalen: `/mh season show`.
-- Gezien, niet aangepast: de oude kaart "Get ready for Season 2" kan nog verschijnen terwijl Season 2 al maanden loopt. Voorstel: die kaart weghalen; keuze voor Rob.
+- De oude kaart "Get ready for Season 2" kon nog verschijnen terwijl Season 2 al loopt. Opgelost op 30 dec, zie het blok hierover bovenaan.
 
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — Hardcore stap 3 GEBOUWD: Self-Found (Forever, NA 6.2.0, alleen op main)
 - Hiermee zijn de drie stappen van Hardcore gebouwd. Geen go voor een release.

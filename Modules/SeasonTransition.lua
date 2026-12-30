@@ -221,7 +221,7 @@ local function phaseGate()
 	--
 	-- So: a new item is new information, exactly like a new phase. Items the player
 	-- already dismissed stay dismissed; the count only ever grows the card back once.
-	local list = ns.SEASON_TRANSITION and ns.SEASON_TRANSITION[phase == "closing" and "closing" or "prep"]
+	local list = ns.SEASON_TRANSITION and ns.SEASON_TRANSITION[phase]
 	local count = (type(list) == "table") and #list or 0
 	if count > 0 then
 		if type(t.lastItemCount) ~= "number" then
@@ -230,8 +230,11 @@ local function phaseGate()
 			-- (the closing checklist went from three items to five), so recording the
 			-- current count silently would help exactly nobody. Show it once instead;
 			-- the dismiss button is right there and from here on the count decides.
+			-- Not while the season runs: that list only got shorter, so nothing on it is new.
 			t.lastItemCount = count
-			t.dismissedCard = false
+			if phase ~= "season" then
+				t.dismissedCard = false
+			end
 		elseif count > t.lastItemCount then
 			t.lastItemCount = count
 			t.dismissedCard = false
@@ -258,6 +261,28 @@ end
 -- ---------------------------------------------------------------- Home-compatible steps
 local function L(key)
 	return (ns.L and ns:L(key)) or key
+end
+
+--- Is Season 2 still running? Shared by the checklist below (phase "season") and the "Before Season 3 starts" card.
+--- @return boolean ok, string reason
+local function season3Gate()
+	local card = ns.SEASON3_CARD
+	if ns.IS_FOREVER or not card then
+		return false, "not this game"
+	end
+	if ClientBuild() >= card.untilInterface then
+		return false, ("client build %d: Season 2 is over"):format(ClientBuild())
+	end
+	if C_DelvesUI and type(C_DelvesUI.GetCurrentDelvesSeasonNumber) == "function" then
+		local ok, n = pcall(C_DelvesUI.GetCurrentDelvesSeasonNumber)
+		if ok and type(n) == "number" and n > card.delveSeason then
+			return false, ("delve season %d: Season 2 is over"):format(n)
+		end
+	end
+	if not (ns.IsSeason2Live and ns.IsSeason2Live()) then
+		return false, "Season 2 is not open"
+	end
+	return true, "Season 2 is running"
 end
 
 -- color: good (done) | warn (closing todo, door closing) | soft (prep todo) | dim (manual/unknown)
@@ -301,18 +326,25 @@ function ns.GetSeasonTransitionSteps()
 		for _, item in ipairs(ns.SEASON_TRANSITION.closing) do
 			push(item, "warn") -- the door is closing → higher urgency
 		end
+	elseif phase == "season" then
+		-- No rows = no card (HomeDashboard).
+		if season3Gate() then
+			for _, item in ipairs(ns.SEASON_TRANSITION.season) do
+				if not item.minLevel or (UnitLevel("player") or 0) >= item.minLevel then
+					push(item, "soft")
+				end
+			end
+		end
 	else
 		for _, item in ipairs(ns.SEASON_TRANSITION.prep) do
 			push(item, "soft")
 		end
-		if phase == "prep" then
-			-- ST_SEASON_SOON carries a hardcoded Season 2 date, which it may do
-			-- because Blizzard published it on 30 jul. It is only ever shown in the
-			-- "prep" phase -- the window between the patch and the season opening --
-			-- so it retires itself the moment the season goes live. It DOES have to
-			-- be rewritten for Season 3; there is no mechanism that will notice.
-			steps[#steps + 1] = { text = L("ST_SEASON_SOON"), color = "soft" }
-		end
+		-- ST_SEASON_SOON carries a hardcoded Season 2 date, which it may do
+		-- because Blizzard published it on 30 jul. It is only ever shown in the
+		-- "prep" phase -- the window between the patch and the season opening --
+		-- so it retires itself the moment the season goes live. It DOES have to
+		-- be rewritten for Season 3; there is no mechanism that will notice.
+		steps[#steps + 1] = { text = L("ST_SEASON_SOON"), color = "soft" }
 	end
 
 	return steps
@@ -321,27 +353,6 @@ end
 -- ---------------------------------------------------------------- "Before Season 3 starts" (30 Dec 2026)
 -- What goes away when Season 2 ends (ns.SEASON3_CARD), as a card on This Week that you can click away. It never pops up.
 local s3Forced = false -- /mh season show, until the next reload or the hide button
-
---- Is this card's season still running? @return boolean ok, string reason
-local function season3Gate()
-	local card = ns.SEASON3_CARD
-	if ns.IS_FOREVER or not card then
-		return false, "not this game"
-	end
-	if ClientBuild() >= card.untilInterface then
-		return false, ("client build %d: Season 2 is over"):format(ClientBuild())
-	end
-	if C_DelvesUI and type(C_DelvesUI.GetCurrentDelvesSeasonNumber) == "function" then
-		local ok, n = pcall(C_DelvesUI.GetCurrentDelvesSeasonNumber)
-		if ok and type(n) == "number" and n > card.delveSeason then
-			return false, ("delve season %d: Season 2 is over"):format(n)
-		end
-	end
-	if not (ns.IsSeason2Live and ns.IsSeason2Live()) then
-		return false, "Season 2 is not open"
-	end
-	return true, "Season 2 is running"
-end
 
 --- One row: the next step on its ladder this character does not have. nil when the client knows none of the ids.
 local function season3Row(def)
@@ -634,6 +645,20 @@ function ns.PrintSeasonTransitionDiagnostics()
 
 	report("closing (Season 1)", ns.SEASON_TRANSITION.closing)
 	report("prep (Season 2)", ns.SEASON_TRANSITION.prep)
+	report("season (while Season 2 runs)", ns.SEASON_TRANSITION.season)
+	if phase == "season" then
+		local running, why = season3Gate()
+		local steps, open = ns.GetSeasonTransitionSteps(), 0
+		for _, st in ipairs(steps) do
+			if st.color ~= "good" then
+				open = open + 1
+			end
+		end
+		local verdict = not running and why or ns.IsSeasonCardDismissed() and "hidden by you"
+			or #steps == 0 and "no lines for this character" or open == 0 and "both done" or nil
+		print(("   \"%s\" card: %s — %d of %d lines open (level %d)"):format(L("ST_SEASON_HEADER"),
+			verdict and ("|cffffcc00not shown|r, " .. verdict) or "|cff44ff44shown|r", open, #steps, UnitLevel("player") or 0))
+	end
 	print("   Verify each resolved [name] matches the intended reward before it is trusted.")
 	printSeason3(prefix)
 	print("   |cffffffff/mh season show|r brings that card back on This Week.")

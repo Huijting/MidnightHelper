@@ -35,6 +35,11 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 30 dec (kaart "Season 2: dit moet je nog openen") — MIDNIGHT, na `/reload`, geen haast
+- [ ] Open This Week op je main. Heb je beide quests af, dan staat de kaart er niet. Dat is goed. De oude kaart "Klaarmaken voor Season 2" is ook weg.
+- [ ] Open This Week op een character van level 90 dat Season 2 nog niet begonnen is. Je ziet "Season 2: dit moet je nog openen" met één of twee regels, en niet meer "Ontgrendel Coiled Isle" of "Level & gear je alts".
+- [ ] Zie je niets en snap je niet waarom: typ `/mh season`. Daar staat de reden.
+
 ## 30 dec (uitleg over raidbuit) — FOREVER, na `/reload`, geen haast
 - [ ] Open het Forever-venster, What is what, groep Dungeons. Onder "Raids en de raid lock" staat "Je eerste raid: hoe gaat het met de buit?". Is het duidelijk, en niet te lang?
 - [ ] Zit je in een groep: klik met rechts op je eigen portret en kijk bij Loot Method. Welke manieren staan er, en welke staat aan? Een screenshot is genoeg.

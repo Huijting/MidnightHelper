@@ -11227,6 +11227,7 @@ ns._mhLocales.enUS = {
 	-- Season transition (Spec 05) — S1→S2 checklist
 	ST_TITLE = "Season transition",
 	ST_CLOSE_HEADER = "Wrap up Season 1 before Season 2",
+	ST_SEASON_HEADER = "Season 2: still to unlock",
 	ST_PREP_HEADER = "Get ready for Season 2",
 	ST_SEASON_SOON = "Season 2 opens the week of 18 August",
 	ST_CLOSE_KSM = "Keystone Master (Season 1 mount)",

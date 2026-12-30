@@ -9865,6 +9865,7 @@ ns._mhLocales.nlNL = {
 	-- Season transition (Spec 05) — S1→S2 checklist
 	ST_TITLE = "Seizoensovergang",
 	ST_CLOSE_HEADER = "Season 1 afronden vóór Season 2 begint",
+	ST_SEASON_HEADER = "Season 2: dit moet je nog openen",
 	ST_PREP_HEADER = "Klaarmaken voor Season 2",
 	ST_SEASON_SOON = "Season 2 opent in de week van 18 augustus",
 	ST_CLOSE_KSM = "Keystone Master (Season 1-mount)",

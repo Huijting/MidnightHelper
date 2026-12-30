@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 30 dec 2026 — kaart "Season 2: still to unlock"
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    De kaart "Get ready for Season 2" op This Week is korter geworden: alleen nog de twee quests die je moet doen om Season 2 te openen. Heb je ze af, dan is de kaart weg. (Nog niet getest door Rob.)
+- Knoplabels:     Got it — hide
+- Commando's:     geen
+- Spel:           Midnight
+
 ## 30 dec 2026 — uitleg over raidbuit
 - Tag + commit:   geen tag
 - Status:         alleen op main

@@ -564,7 +564,8 @@ local function BuildLayout()
 		if okS and type(sSteps) == "table" and #sSteps > 0 and not allDone then
 			local colorMap = { good = COLOR_GOOD, warn = COLOR_WARN, soft = COLOR_SOFT, dim = COLOR_DIM, prog = COLOR_PROG }
 			local phase = ns.GetSeasonPhase and ns.GetSeasonPhase() or "closing"
-			local headerKey = (phase == "closing") and "ST_CLOSE_HEADER" or "ST_PREP_HEADER"
+			local headerKey = (phase == "closing") and "ST_CLOSE_HEADER" or (phase == "season") and "ST_SEASON_HEADER"
+				or "ST_PREP_HEADER"
 			addFull(function(rows)
 				header(rows, ns:L(headerKey))
 				-- 🔴 THE SAME NUMBERING BUG AS THE ROUTINE LIST BELOW, in the block

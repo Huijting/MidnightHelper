@@ -138,6 +138,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - **Heeft MH al:** de drie nieuwe Forever-dungeons (Alcaz Prison, Blackmaw Hold, Shaper's Terrace), reputaties, class quests, hunter-pets, beroepen,
   The Coreway Advance, War of Light and Shadow, Lorewalking.
 
+### Oude kaart "Get ready for Season 2" kleiner maken (Midnight; besluit van Sparring 30-12, 30 dec) — GEBOUWD 30 dec · wacht op Robs test
+- Geen uitspraak van Rob; Sparring koos C. Tijdens Season 2 alleen nog de twee quests die iets openen, met een nieuwe kop.
+- Test: TESTLIJST "30 dec (kaart "Season 2: dit moet je nog openen")".
+- Spel: M · Voor wie: N+T (AFGELEID): wie Season 2 nog niet begonnen is · Werk: klein.
+
 ### Uitleg "Je eerste raid: hoe gaat het met de buit?" (Forever; Sparring 30-12, 30 dec) — GEBOUWD 30 dec · wacht op Robs test
 - Rob zegt: *"Ga je gaan in beide gevallen?"* (30 dec, via Sparring 30-12; gelezen als "ga je gang").
 - Een stukje bij What is what: HR, SR, Master Loot, Group Loot en wat je vooraf vraagt. Test: TESTLIJST "30 dec (uitleg over raidbuit)".

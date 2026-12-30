@@ -226,6 +226,14 @@ ns.SEASON_TRANSITION = {
 		--- to a quest nobody is offering yet.
 		{ id = "s2_delveline", textKey = "ST_PREP_DELVELINE", quest = 97454 },
 	},
+	-- Phase C — while Season 2 runs (30 Dec 2026, decided by Sparring 30-12): only the two unlocks the game itself can
+	-- tick off; the hand-ticked "isle" and "alts" lines are run-up advice. Gone when Season 2 is over (season3Gate).
+	-- minLevel: 97454 is a level 90 quest (measured, tooltip data 30 Dec). For 92895 no source gives a level, so that
+	-- line has no condition.
+	season = {
+		{ id = "leadin", textKey = "ST_PREP_LEADIN", quest = 92895 },
+		{ id = "s2_delveline", textKey = "ST_PREP_DELVELINE", quest = 97454, minLevel = 90 },
+	},
 }
 
 --------------------------------------------------------------------------------
