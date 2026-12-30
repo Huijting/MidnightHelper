@@ -1174,6 +1174,11 @@ function ns.ForeverDirectionTalents(cls, band)
 	return out
 end
 
+--- 30 Dec 2026: a macro for a spell that brings nobody back on a Hardcore realm is not offered there.
+local function HardcoreOff(id)
+	return ns.ForeverHardcoreOff and ns.ForeverHardcoreOff(id) or false
+end
+
 --- The rows for this character: the fixed ones, one per active racial it knows, then its class macros.
 local function Rows()
 	local rows = {}
@@ -1199,7 +1204,7 @@ local function Rows()
 	local _, token = UnitClass("player")
 	local first = true
 	for _, c in ipairs(CLASS_MACROS) do
-		if c.class == token and (not c.talent or TopKnown(c.need)) then
+		if c.class == token and (not c.talent or TopKnown(c.need)) and not HardcoreOff(c.need) then
 			if first then
 				rows[#rows + 1] = { header = true, key = "c_header" }
 				first = false
@@ -1211,7 +1216,7 @@ local function Rows()
 	local picked, credit = {}, false
 	for pass = 1, 2 do -- your spec first, then talent rows of the other trees
 		for _, c in ipairs(SPEC_MACROS) do
-			if c.class == token and ((pass == 1) == (c.spec == band)) then
+			if c.class == token and ((pass == 1) == (c.spec == band)) and not HardcoreOff(c.need) then
 				if (c.talent and TopKnown(c.need)) or (not c.talent and c.spec == band) then
 					picked[#picked + 1] = c
 					credit = credit or c.credit == "cwf"

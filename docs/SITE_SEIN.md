@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 30 dec 2026 — Hardcore, stap 2 (spells die iemand terugbrengen)
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Op een Hardcore-server geeft MH geen toets, macro of leeradvies voor spells die iemand terugbrengen (Druid, Priest, Shaman, Paladin, Warlock), en de uitleg zegt waarom. Had je zo'n toets van MH al, dan haalt MH hem weg en zegt dat in de chat. "Train all" slaat die spells over. Op gewone servers verandert niets. (Nog niet getest door Rob.)
+- Knoplabels:     geen nieuwe
+- Commando's:     geen voor spelers
+- Spel:           Forever
+
 ## 30 dec 2026 — Hardcore, stap 1 (Paladin en het venster na je dood)
 - Tag + commit:   geen tag
 - Status:         alleen op main

@@ -35,6 +35,12 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 30 dec (Hardcore stap 2) — FOREVER, na dezelfde herstart als stap 1, geen haast
+- [ ] Zonder test: je toetsen, je macro's en "Train all" bij een trainer zijn hetzelfde als altijd. Er komt geen melding over Hardcore in de chat.
+- [ ] Typ `/mh hardcore test`. Open Now, What is what: "Resurrection Sickness" heet nu "Doodgaan op Hardcore" en zegt dat dood definitief is. Bij de raids staat er bovenaan een regel over Hardcore bij. Duidelijk?
+- [ ] Alleen met een Druid, Priest, Shaman of Warlock, met de test nog aan: How you play zegt dat Revive / Resurrection / Ancestral Spirit / Create Soulstone daar niets terugbrengt. Doe daarna `/reload`.
+- [ ] (kan pas vanaf 5 februari, op een Hardcore-server) Paladin: op F3 staat geen Divine Intervention meer. `/mh hardcore` zegt wat MH heeft weggehaald.
+
 ## 30 dec (Hardcore stap 1) — FOREVER, het spel opnieuw starten (niet alleen `/reload`), geen haast
 Jouw server is geen Hardcore-server. Het belangrijkste is dus dat er voor jou niets verandert.
 - [ ] Start het spel opnieuw en typ `/mh hardcore`. In de chat staat "Hardcore: no" en "nothing changed". Stuur een foto van die regels: daarmee is meteen gemeten wat het spel zegt.

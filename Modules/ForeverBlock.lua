@@ -2486,6 +2486,7 @@ local function AllBlockKeys()
 	end
 	return allKeys
 end
+ns.ForeverAllBlockKeys = AllBlockKeys -- 30 Dec 2026: ForeverHardcore.lua asks it BEFORE it takes spells off their keys
 
 --- "MH SHIFT-X" -> "SHIFT-X", nil; "MH CTRL-R 28B" -> "CTRL-R", "28B"; anything else -> nil.
 local function ParseBlockName(name)

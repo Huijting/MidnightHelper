@@ -1902,8 +1902,8 @@ def main() -> int:
     # swaps it in for <KEY> on a 12.1.7+ client (k .. "_1217"). It is live exactly when its
     # base key is. Without this the patch-day texts were listed as dead.
     def _patch_variant_live(k):
-        # 30 Dec 2026: the same for `<KEY>_HC` (a Hardcore realm, ns._hcOn).
-        return any(k.endswith(s) and k[:-len(s)] in mentioned for s in ("_1217", "_HC"))
+        # 30 Dec 2026: the same for `<KEY>_HC` and `<KEY>_HCNOTE` (a Hardcore realm, ns._hcOn).
+        return any(k.endswith(s) and k[:-len(s)] in mentioned for s in ("_1217", "_HC", "_HCNOTE"))
     unreachable = sorted(k for k in enus
                          if k not in mentioned
                          and not _patch_variant_live(k)

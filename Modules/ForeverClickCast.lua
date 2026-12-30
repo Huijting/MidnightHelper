@@ -72,6 +72,20 @@ local KEEP_EXTRA = {
 	DRUID = { M = { "Wild Growth" }, SM = { "Rebirth" }, SR = { "Innervate" } },
 }
 
+--- 30 Dec 2026: on a Hardcore realm the spells that bring nobody back leave their click. @return the list or nil
+local function HardcoreKeep(list)
+	if not (list and ns.ForeverHardcoreOff and ns.IsHardcore and ns.IsHardcore()) then
+		return list
+	end
+	local out = {}
+	for _, n in ipairs(list) do
+		if not ns.ForeverHardcoreOff(n) then
+			out[#out + 1] = n
+		end
+	end
+	return out[1] and out or nil
+end
+
 --- The names wanted on this click, in this mode (nil = none).
 local function WantFor(cls, code, keepLeft)
 	local heal = HEAL[cls or ""]
@@ -81,12 +95,12 @@ local function WantFor(cls, code, keepLeft)
 	if keepLeft then
 		local extra = KEEP_EXTRA[cls or ""]
 		if extra and extra[code] then
-			return extra[code]
+			return HardcoreKeep(extra[code])
 		end
 		local src = OFFHEAL_FROM[code]
-		return src and heal[src] or nil
+		return HardcoreKeep(src and heal[src] or nil)
 	end
-	return heal[code]
+	return HardcoreKeep(heal[code])
 end
 
 local why = "not looked yet" -- for /mh clickheal

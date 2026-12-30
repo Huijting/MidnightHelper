@@ -1,5 +1,15 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 dec (Bouwchat 30-12) — Hardcore stap 2 GEBOUWD: terugkomen uit de dood + oude toetsen opruimen (Forever, NA 6.2.0, alleen op main)
+- Vier besluiten van Sparring 30-12 (geen uitspraken van Rob): geen venster na je dood; de Hearthstone-regel bij de Paladin; "Train all" meenemen; Gift of the Wild weglaten. Geen go voor een release.
+- 🔴 GEVONDEN door Sparrings vraag, bevestigd in de code: na stap 1 bleef Divine Intervention staan bij een Paladin die het blok al had. `RefreshExisting` (ForeverBlock.lua) kijkt alleen naar toetsen die nog in de lijst staan. Twee vormen: de macro "MH F3" / "MH CTRL-R", en (met maar één bekende spell op die toets) de gewone spell-knop.
+- OPGELOST (`Sweep`, ForeverHardcore.lua): alleen op een echte Hardcore-server, nooit in gevecht (dan erna), en alleen dingen van MH. Macro's met MH's bloknaam: bij elke login en elke macro-wijziging. De gewone knop: één keer per character, alleen op een plek van het geplaatste blok waar MH's eigen lijst die spell had, nooit op blok D (`ns.db.foreverHcButtons`). Eigen macro's van de speler blijven staan, ook met Divine Intervention erin. Haalt MH iets weg, dan zegt de chat welke spell.
+- Zonder toets, leeradvies, kant-en-klare macro en klik-heal: Rebirth, Revive, Resurrection, Ancestral Spirit, Redemption, Divine Intervention, Create Soulstone; Reincarnation geen leeradvies en geen Ankh. "Train all" slaat ze over en noemt ze in de tooltip. Blizzard noemt Reincarnation en Soulstone bij naam; de rest is AFGELEID uit "no spell or ability". Revive Pet (Hunter) is niet aangeraakt: daar is niets over bekend.
+- Teksten: 15 stukjes class-tekst erbij per taal (nu 20 x 8 talen). `_HC`-teksten voor doodgaan, Five things, PvP van de week en de reputatie van een battleground. NIEUW: `<KEY>_HCNOTE` in `ns:L` = een korte regel BOVEN de gewone tekst (reagentia, durability, raids, PvP). Heeft enUS zo'n sleutel, dan moeten alle talen hem hebben, anders ziet een Duitser Engels. Vertalingen van ons.
+- GEMETEN offline (6 classes x 8 talen x 2 indelingen): op een gewone server is alles gelijk aan zonder de Hardcore-bestanden, en de opruimer doet daar niets. Opruimen nagespeeld met 4 classes: in gevecht niets, erna alleen MH's macro's en knop, een tweede keer verandert niets. Syntax goed, drift 0, class_check 0/0. "Train all", de klik-heals en de kant-en-klare macro's zijn NIET nagespeeld, alleen de code en de syntax. NIET gezien in het spel; kan pas echt op een Hardcore-server.
+- Onbekend: of een ander met een res-spell een dode NPC mag wekken (tip Barrow Deeps, `FDG_BAR_INFO_UMBRINOTH_HOW`). Daarom staat er "brengt geen dode vriend terug", en je kunt de spells zelf nog kopen.
+- Nog niet: Self-Found (stap 3). De classquest voor Redemption is niet veranderd.
+
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — Hardcore stap 1 GEBOUWD: herkenning, Paladin, doodvenster (Forever, NA 6.2.0, alleen op main)
 - Opdracht van Sparring 30-12; Rob: *"Ga je gaan in beide gevallen?"* (gedicteerd; Sparring leest "ga je gang in beide gevallen"). Volledige opdracht: `C:/Users/RobHu/Tools/verhuizing/opdracht-hardcore-seizoen3-raidbuit-3012.md`. Hardcore gaat live op 5 feb 2027 om 00:00. Geen go voor een release.
 - 🔁 Twee NIEUWE bestanden: het spel moet opnieuw starten. Tot dan werkt alles gewoon als altijd.
@@ -9,7 +19,7 @@
 - Het woord "Hardcore" is per taal gemeten (GlobalStrings 1.60.1.71619): frFR Extrême, esMX Extremo, ruRU героический режим, verder Hardcore. Vertalingen van ons.
 - Diagnose: `/mh hardcore`; nadoen tot `/reload`: `/mh hardcore test` (raakt je eigen toetsen niet aan). Nieuwe lint-controle [38]: verandert een class-tekst, dan zegt de lint welke Hardcore-regel mee moet.
 - AFGELEID, niet gezegd door Blizzard: dat Divine Intervention daar als een echte dood telt.
-- Nog niet: "Train all" biedt beide spells nog aan, Redemption-classquest en click-cast (stap 2); Soulstone, Ankh, andere res-spells en teksten over doodgaan (stap 2); Self-Found (stap 3).
+- Stap 2 staat hierboven. Nog niet: Self-Found (stap 3).
 - Meegenomen: ontbrekende spatie in de Nederlandse Paladin-tekst ("**healer**houdt").
 
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — Druid en Rogue: de kleine punten uit de controleronde (Forever, NA 6.2.0, alleen op main)

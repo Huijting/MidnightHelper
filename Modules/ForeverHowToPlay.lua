@@ -3785,6 +3785,9 @@ local function EarlyBlock(token, opt)
 		end
 		-- s.needs = a spell id (a talent: Eclipse) the line only makes sense with; the row skip above does not wait for it
 		local function SituShown(s)
+			if ns.ForeverHardcoreOff and ns.ForeverHardcoreOff(s[1]) then
+				return false -- 30 Dec 2026, Hardcore: it brings nobody back (SituActive stays true, so it is no step either)
+			end
 			return SituActive(s) and (not s.needs or KnownAny(type(s.needs) == "table" and s.needs or { s.needs }))
 		end
 		-- 28 Nov 2026 (Fable check B4): only when a spell that starts it is known; a Hunter under 4 (no Serpent Sting,

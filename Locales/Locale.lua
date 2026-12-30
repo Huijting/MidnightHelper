@@ -275,8 +275,14 @@ local key1217 = setmetatable({}, { __index = function(t, k)
 end })
 
 --- 30 Dec 2026: the same for a WoW Forever Hardcore realm: "<KEY>_HC" (ns._hcOn is set by ns.IsHardcore, Core.lua).
+--- "<KEY>_HCNOTE" is for a long text that mostly stays true there: the note stands above the normal text.
 local keyHC = setmetatable({}, { __index = function(t, k)
 	local v = k .. "_HC"
+	t[k] = v
+	return v
+end })
+local keyHCNote = setmetatable({}, { __index = function(t, k)
+	local v = k .. "_HCNOTE"
 	t[k] = v
 	return v
 end })
@@ -297,6 +303,11 @@ function ns:L(key)
 		local s3 = pack and pack[k3] or fb and fb[k3]
 		if s3 then
 			return s3
+		end
+		local k4 = keyHCNote[key]
+		local note = pack and pack[k4] or fb and fb[k4]
+		if note then
+			return note .. "|n|n" .. (pack and pack[key] or fb and fb[key] or key)
 		end
 	end
 	local s = pack and pack[key] or fb and fb[key] or key

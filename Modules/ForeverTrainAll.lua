@@ -137,10 +137,17 @@ end
 
 --- What one click buys now: the available rows the purse covers, in the trainer's order.
 local function Plan(rows)
-	local p = { rows = {}, cost = 0, short = 0 }
+	local p = { rows = {}, cost = 0, short = 0, off = {} }
 	local left = Purse()
+	-- 30 Dec 2026: on a Hardcore realm the spells that bring nobody back are left out (p.off, for the tooltip)
+	local hc = ns.ForeverHardcoreClientNames and ns.ForeverHardcoreClientNames()
 	for _, r in ipairs(rows) do
-		if r.state == "available" then
+		if r.state == "available" and hc and hc[r.name] then
+			if not p.off[r.name] then
+				p.off[r.name] = true
+				p.off[#p.off + 1] = r.name
+			end
+		elseif r.state == "available" then
 			if r.cost <= left then
 				left = left - r.cost
 				p.rows[#p.rows + 1] = r
@@ -294,6 +301,9 @@ local function Tip(self)
 	if p.short > 0 then
 		GameTooltip:AddLine(ns:L("FTRAIN_ALL_SHORT_FMT"):format(p.short), 1, 0.35, 0.35, true)
 	end
+	if #p.off > 0 then
+		GameTooltip:AddLine(ns:L("FTRAIN_ALL_HC_FMT"):format(table.concat(p.off, ", ")), 0.75, 0.75, 0.75, true)
+	end
 	GameTooltip:Show()
 end
 
@@ -392,6 +402,9 @@ function ns.ForeverTrainAllSlash(arg)
 	end
 	print(("  %d rows read, %d available, %d you can pay now (%s), %d more than your money covers."):format(
 		#rows, avail, #p.rows, Money(p.cost), p.short))
+	if #p.off > 0 then
+		print("  left out on Hardcore: " .. table.concat(p.off, ", "))
+	end
 	if #rows == 0 then
 		print("  zero rows: the window's filter may hide them (the dropdown at the top: Available).")
 	end
