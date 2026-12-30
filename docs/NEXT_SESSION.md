@@ -1,5 +1,15 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 dec (Bouwchat 30-12) — Mage op laag level: Arcane Missiles is nu stap 2 (Forever, NA 6.2.0, alleen op main)
+- Opdracht van Sparring 30-12, onder Robs vaste ja voor bevestigde fouten. Rob koos deze uitwerking niet zelf. Aanleiding, Rob letterlijk (Frost-mage, rond level 10): *"Dan zegt hij Frostbolt en daarna Fireblast, maar ik merk, wanneer ik gewoon Frostbolt doe, daarna gelijk Fireball schiet en als derde Arcane Missile, dat dat veel sneller gaat."*
+- De rij: level 8 en 9 (elke richting) en Frost 10 t/m 13 = Frostbolt > Arcane Missiles > Fire Blast. Fire 10 en 11 = Fireball > Arcane Missiles > Fire Blast. Zonder richting volgt de rij Frost, dus daar ook 10 t/m 13.
+- Hoe: de class-tekst zegt level 8 t/m 11 (Frost: t/m 13), Fire zegt 8 t/m 11 en Frost 8 t/m 13 (8 talen, vertalingen van ons). De rij leest die teksten; `ORDER_UNTIL` in ForeverHowToPlay.lua haalt de stap boven level 13 (Frost) en 11 (Fire) weer weg.
+- GEMETEN (rondes A en B, tooltips en DB2 1.60.1.71619): Arcane Missiles rank 1 = 3x27 in 3 s, 85 mana; Frostbolt rank 2 = 29 in 1,8 s, 35 mana; Fireball rank 2 = 36 + DoT in 2 s, 45 mana. AFGELEID (twee rekenmodellen): 2 tot 4 seconden sneller per vijand.
+- GEMETEN offline met de echte code: 3840 toestanden (level 1-60, drie richtingen en geen richting, met en zonder talenten, wand en trainerbezoek, beide toetsenblokken). Alleen de bedoelde levels veranderden; de rij voor meer vijanden, Keep on en de losse regels zijn gelijk. class_check: 0 FOUT, 0 NAKIJKEN (twee uitzonderingen erbij, omdat de tekst "level 8 to 13" zegt en niet "from"). NIET gezien in het spel.
+- Controleronde (onafhankelijke lezer, Opus): geen fouten in de feiten, vertalingen of code. Twee leespunten verwerkt: de levels in de class-tekst en de richtingteksten zijn nu gelijk aan de rij. AFGELEID: per punt schade is Arcane Missiles niet duurder in mana, per cast en per seconde wel.
+- Niet gemeten en dus niet beloofd: hoeveel je van Arcane Missiles verliest als je geraakt wordt.
+- Alleen nagekeken, NIET gebouwd (ligt bij Sparring): (1) level 1-3 met richting Frost: de pagina zegt "Frostbolt (1) or Fireball (1)", twee keer dezelfde toets; de rij zelf is goed (alleen Fireball). (2) Frost vanaf 26 zonder het talent Ice Lance: Cone of Cold is stap 2 tegen één vijand; dat is op 4 dec bewust zo gelaten (`skipNeeds`). (3) De Arcane-tekst noemt Arcane Missiles alleen bij Missile Barrage, terwijl de rij hem vanaf level 10 altijd als stap toont.
+
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — proc-teken: ALLEEN EEN METING gebouwd (Forever, alleen op main), wacht op Robs test en keuze
 - Rob, 30 dec via Sparring: *"Ja, de twee en daarna één."* Dit is de tweede klus: eerst meten, niets voor spelers. Idee gezien in MageKit; geen code of gegevens overgenomen.
 - Nieuw bestand `Modules/ForeverProcProbe.lua` (Camelot-toc, dus een herstart). `/mh proctest on|off|clear`, zonder woord = verslag. Staat bij iedereen UIT. Schrijft `ns.db.procProbe[class]`.

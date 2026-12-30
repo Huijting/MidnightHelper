@@ -178,7 +178,7 @@ El Mago se queda atrás y lanza magia de fuego, de escarcha y arcana. Mantiene a
 - **V** = Nova de Escarcha (10): congela a todos los enemigos a menos de 10 metros a tu alrededor, hasta 8 segundos. El daño puede romperlo, también tu propia Ventisca (desde el 13 de noviembre). Reutilización de 25 segundos.
 - Conjurar agua (4) y Conjurar comida (6) no están en el bloque. Van en tus propias teclas Alt (bloque D). Haz agua y comida entre combates; lo que conjuras desaparece si pasas más de 15 minutos desconectado. Justo después de aprender un rango nuevo de tu instructor solo hace 2 por lanzamiento; eso sube unos 2 cada nivel, hasta 20. (Los rangos de nivel 60 hacen 10: Conjurar comida viene de un libro y Conjurar agua de una misión de clase.) La comida conjurada nunca te deja **Bien alimentado**: para eso, come comida cocinada cuyo tooltip diga que te deja bien alimentado (no toda la comida cocinada lo hace).]] },
 		{ "Orden sencillo", [[
-Descarga de Escarcha (2) o Bola de Fuego (1) mientras el enemigo se acerca. Explosión de Fuego (5) cuando esté lista. ¿El enemigo está cerca de ti? Nova de Escarcha (V), apártate y sigue lanzando.]] },
+Descarga de Escarcha (2) o Bola de Fuego (1) mientras el enemigo se acerca. En los niveles 8 a 11 (Escarcha: hasta 13), después Misiles Arcanos (3): más daño por segundo que esos dos, pero no ralentizan al enemigo y cuestan más maná. Explosión de Fuego (5) cuando esté lista. ¿El enemigo está cerca de ti? Nova de Escarcha (V), apártate y sigue lanzando.]] },
 		{ "Lo que llega después", [[
 - 12: Caída lenta en Shift-R (gasta una Pluma ligera). 14: Deflagración Arcana en Shift-2 (golpea a varios enemigos). 16: Fogonazo en Shift-4.
 - 12: Empapar magia, sobre ti o sobre alguien de tu grupo, durante 10 minutos: los golpes mágicos (fuego, escarcha, sombras y similares, no los golpes de arma) hacen algo menos de daño, pero las sanaciones sobre ese jugador también curan algo menos. Útil en solitario contra enemigos que lanzan hechizos. 18: Amplificar magia hace lo contrario: más daño de la magia, más sanación. Los dos van en tus propias teclas Alt (bloque D).
@@ -660,7 +660,7 @@ Varios enemigos: Nova de Escarcha (**V**), y luego Deflagración Arcana (**Shift
 Desde el nivel 1 (Bola de Fuego). Piroexplosión es un talento, como pronto en el 20. El juego de Fuego de verdad empieza con Calentamiento (como pronto en el 25); antes, Piroexplosión solo sirve para abrir. Las guías dicen que Fuego hace más daño contra un solo enemigo, y que sube de nivel rápido pero con más riesgo que Escarcha: no tiene congelaciones propias. Un **crítico** es un golpe de suerte, más fuerte.
 **Orden sencillo:**
 1. Abre desde lejos con Piroexplosión (**4**, desde el 20). Antes: Bola de Fuego (**1**).
-2. Bola de Fuego (**1**) como tu hechizo normal.
+2. Bola de Fuego (**1**) como tu hechizo normal. Después Misiles Arcanos (**3**, niveles 8 a 11): más daño por segundo que Bola de Fuego, pero cuestan más maná.
 3. Explosión de Fuego (**5**, desde el 6) cada vez que esté lista. Desde el 25, cada Explosión de Fuego te da una acumulación de Calentamiento.
 4. ¿Tres acumulaciones de Calentamiento (desde el 25)? Piroexplosión (**4**).
 5. Enemigo cerca: Chamuscar (**Ctrl-1**, desde el 22) en lugar de Bola de Fuego, o Nova de Escarcha (**V**, desde el 10) y apártate. Desde el 30: Ola explosiva (**F3**) mientras el enemigo siga justo a tu lado (solo alcanza a tu alrededor).
@@ -681,7 +681,7 @@ Varios enemigos: Nova de Escarcha (**V**), apártate, y luego Fogonazo (**Shift-
 			{ band = 3, title = "Escarcha: daño a distancia", body = [[
 Desde el nivel 4 (Descarga de Escarcha); Nova de Escarcha llega en el 10. Lanza de hielo es un talento, como pronto en el 20. Para subir de nivel es la primera opción de la mayoría de las guías: dicen que es la más segura. Empieza a funcionar de verdad hacia el 30. **Congelado** = el enemigo está congelado en su sitio y no puede moverse.
 **Orden sencillo:**
-1. Descarga de Escarcha (**2**) desde lo más lejos que puedas. Cada golpe ralentiza al enemigo.
+1. Descarga de Escarcha (**2**) desde lo más lejos que puedas. Cada golpe ralentiza al enemigo. Después Misiles Arcanos (**3**, niveles 8 a 13): más daño por segundo, pero no ralentizan al enemigo y cuestan más maná.
 2. ¿El enemigo está Congelado (por Nova de Escarcha, o por el talento Mordiescarcha)? Lanza de hielo (**F**, desde el 20).
 3. ¿El enemigo está cerca? Nova de Escarcha (**V**, desde el 10), apártate, Descarga de Escarcha, y luego Lanza de hielo.
 4. ¿Se ilumina Dedos de Escarcha (desde el 30)? Lanza de hielo.

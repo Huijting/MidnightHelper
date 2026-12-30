@@ -138,6 +138,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - **Heeft MH al:** de drie nieuwe Forever-dungeons (Alcaz Prison, Blackmaw Hold, Shaper's Terrace), reputaties, class quests, hunter-pets, beroepen,
   The Coreway Advance, War of Light and Shadow, Lorewalking.
 
+### Mage op laag level: Arcane Missiles als stap 2 (Forever; Sparring 30-12, 30 dec) — GEBOUWD 30 dec · wacht op Robs test
+- Rob zegt: *"Dan zegt hij Frostbolt en daarna Fireblast, maar ik merk, wanneer ik gewoon Frostbolt doe, daarna gelijk Fireball schiet en als derde Arcane Missile, dat dat veel sneller gaat."* (30 dec, via Sparring 30-12). De uitwerking is van Sparring, onder de vaste ja voor bevestigde fouten; Rob koos die niet zelf.
+- Level 8 en 9 elke richting, Frost 10 t/m 13, Fire 10 en 11. Test: TESTLIJST "30 dec (Mage op laag level)".
+- Spel: F · Voor wie: N (AFGELEID), elke Mage onder level 14 · Werk: klein.
+
 ### Proc-teken: zien dat je proc klaar is (Forever; Sparring 30-12, 30 dec) — METING GEBOUWD 30 dec · wacht op Robs test en keuze
 - Rob via Sparring 30-12: *"Ja, de twee en daarna één."* Eerst alleen meten, nog niets voor spelers.
 - GEMETEN: Blizzards eigen Cooldown Manager volgt in Forever bij alle 9 classes bijna alle procs, standaard zichtbaar. Zelf iets bouwen zou dat vooral overdoen.

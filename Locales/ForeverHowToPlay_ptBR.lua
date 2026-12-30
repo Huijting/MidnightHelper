@@ -174,7 +174,7 @@ O Mago fica atrás e lança magia de fogo, de gelo e arcana. Ele mantém os inim
 - **V** = Nova Congelante (10): congela todo inimigo a até 10 jardas ao seu redor, por até 8 segundos. Dano pode quebrar o efeito, também a sua própria Nevasca (desde 13 de novembro). Recarga de 25 segundos.
 - Conjurar Água (4) e Conjurar Comida (6) não estão no bloco. Elas vão em teclas Alt suas (bloco D). Faça água e comida entre as lutas; o que você conjura some quando você fica deslogado por mais de 15 minutos. Logo depois de aprender um grau novo com o seu instrutor, ela só faz 2 por lançamento; isso sobe uns 2 a cada nível, até 20. (Os graus de nível 60 fazem 10: Conjurar Comida vem de um livro, Conjurar Água de uma missão de classe.) Comida conjurada nunca deixa você **Bem Alimentado**: para isso, coma comida cozinhada cuja dica de tela diga que deixa você bem alimentado (nem toda comida cozinhada faz isso).]] },
 		{ "Ordem simples", [[
-Seta de Gelo (2) ou Bola de Fogo (1) enquanto o inimigo vem. Impacto de Fogo (5) quando estiver pronto. Inimigo perto de você? Nova Congelante (V), afaste-se, continue lançando.]] },
+Seta de Gelo (2) ou Bola de Fogo (1) enquanto o inimigo vem. Nos níveis 8 a 11 (Gelo: até 13), depois Mísseis Arcanos (3): mais dano por segundo do que esses dois, mas não deixam o inimigo lento e custam mais mana. Impacto de Fogo (5) quando estiver pronto. Inimigo perto de você? Nova Congelante (V), afaste-se, continue lançando.]] },
 		{ "O que vem depois", [[
 - 12: Queda Lenta no Shift-R (custa uma Pluma). 14: Explosão Arcana no Shift-2 (atinge vários inimigos). 16: Golpe Flamejante no Shift-4.
 - 12: Atenuar Magia, em você ou em alguém do seu grupo, por 10 minutos: golpes mágicos (fogo, gelo, sombra e parecidos, não golpes de arma) causam um pouco menos de dano, mas as curas nesse jogador também curam um pouco menos. Útil sozinho contra inimigos que lançam feitiços. 18: Amplificar Magia faz o contrário: mais dano de magia, mais cura. Os dois vão em teclas Alt suas (bloco D).
@@ -656,7 +656,7 @@ Vários inimigos: Nova Congelante (**V**), depois Explosão Arcana (**Shift-2**,
 A partir do nível 1 (Bola de Fogo). Ignimpacto é um talento, no mínimo nível 20. O jogo de Fogo de verdade começa com Aquecendo (no mínimo 25); antes disso, Ignimpacto só serve para abrir. Os guias dizem que Fogo causa o maior dano em um inimigo, e sobe de nível rápido, mas com mais risco que Gelo: ele não tem congelamentos próprios. Um **crítico** é um golpe de sorte, mais forte.
 **Ordem simples:**
 1. Abra de longe com Ignimpacto (**4**, a partir do 20). Antes disso: Bola de Fogo (**1**).
-2. Bola de Fogo (**1**) como seu feitiço normal.
+2. Bola de Fogo (**1**) como seu feitiço normal. Depois Mísseis Arcanos (**3**, níveis 8 a 11): mais dano por segundo do que Bola de Fogo, mas custam mais mana.
 3. Impacto de Fogo (**5**, a partir do 6) sempre que estiver pronto. A partir do 25, cada Impacto de Fogo dá um acúmulo de Aquecendo.
 4. Três acúmulos de Aquecendo (a partir do 25)? Ignimpacto (**4**).
 5. Inimigo perto: Calcinar (**Ctrl-1**, a partir do 22) em vez de Bola de Fogo, ou Nova Congelante (**V**, a partir do 10) e afaste-se. A partir do 30: Onda de Impacto (**F3**) enquanto o inimigo ainda estiver bem ao seu lado (só atinge ao seu redor).
@@ -677,7 +677,7 @@ Vários inimigos: Nova Congelante (**V**), se afaste, depois Golpe Flamejante (*
 			{ band = 3, title = "Gelo: dano à distância", body = [[
 A partir do nível 4 (Seta de Gelo); Nova Congelante vem no 10. Lança de Gelo é um talento, no mínimo nível 20. Para subir de nível, é a primeira escolha da maioria dos guias: eles dizem que é a mais segura. Ela pega ritmo de verdade por volta do 30. **Congelado** = o inimigo está congelado no lugar e não pode se mover.
 **Ordem simples:**
-1. Seta de Gelo (**2**) do mais longe que puder. Cada acerto deixa o inimigo lento.
+1. Seta de Gelo (**2**) do mais longe que puder. Cada acerto deixa o inimigo lento. Depois Mísseis Arcanos (**3**, níveis 8 a 13): mais dano por segundo, mas não deixam o inimigo lento e custam mais mana.
 2. Inimigo Congelado (por Nova Congelante, ou pelo talento Queimadura de Frio)? Lança de Gelo (**F**, a partir do 20).
 3. Inimigo perto? Nova Congelante (**V**, a partir do 10), afaste-se, Seta de Gelo, depois Lança de Gelo.
 4. Dedos Glaciais acendeu (a partir do 30)? Lança de Gelo.

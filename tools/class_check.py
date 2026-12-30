@@ -68,6 +68,9 @@ IGNORE_ROLE = {
     ("C10", "HUNTER", "Survival", "Aimed Shot"): "side remark: Strider Kick shares a cooldown with it",
     ("C10", "HUNTER", "Survival", "Multi-Shot"): "side remark: Strider Kick shares a cooldown with it",
     ("C10", "ROGUE", "Subtlety", "Evasion"): "side remark: Preparation (from 30) makes it ready again",
+    # 30 Dec 2026: the text names the levels in words ("level 8 to 11" / "level 8 to 13", ORDER_UNTIL), no "from 8"
+    ("C10", "MAGE", "Fire", "Arcane Missiles"): "the text says 'level 8 to 11' (a step only then)",
+    ("C10", "MAGE", "Frost", "Arcane Missiles"): "the text says 'level 8 to 13' (a step only then)",
 }
 
 # Spells that give Rage at once: a Rage step after one of these is fine (Enrage, GEMETEN ronde B 30 Nov; Bloodrage and

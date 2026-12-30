@@ -176,7 +176,7 @@ Le Mage reste à distance et lance de la magie de feu, de givre et des arcanes. 
 - **V** = Nova de givre (10) : gèle chaque ennemi à 10 mètres autour de toi, jusqu'à 8 secondes. Les dégâts peuvent la briser, aussi ton propre Blizzard (depuis le 13 nov.). Cooldown de 25 secondes.
 - Invocation d'eau (4) et Invocation de nourriture (6) ne sont pas sur le bloc. Elles vont sur tes propres touches Alt (bloc D). Fais de l'eau et de la nourriture entre les combats ; ce que tu invoques disparaît quand tu restes déconnecté plus de 15 minutes. Juste après avoir appris un nouveau rang chez ton maître, elle n'en fait que 2 par incantation ; ça augmente d'environ 2 par niveau, jusqu'à 20. (Les rangs du niveau 60 en font 10 : Invocation de nourriture vient d'un livre, Invocation d'eau d'une quête de classe.) La nourriture invoquée ne te rend jamais **Bien nourri** : pour ça, mange de la nourriture cuisinée dont l'infobulle dit qu'elle te rend Bien nourri (ce n'est pas le cas de toute la nourriture cuisinée).]] },
 		{ "Ordre simple", [[
-Eclair de givre (2) ou Boule de feu (1) pendant que l'ennemi approche. Trait de feu (5) quand il est prêt. L'ennemi est près de toi ? Nova de givre (V), recule, et continue à lancer tes sorts.]] },
+Eclair de givre (2) ou Boule de feu (1) pendant que l'ennemi approche. Aux niveaux 8 à 11 (Givre : jusqu'à 13), ensuite Projectiles des arcanes (3) : plus de dégâts par seconde que ces deux sorts, mais ils ne ralentissent pas l'ennemi et coûtent plus de mana. Trait de feu (5) quand il est prêt. L'ennemi est près de toi ? Nova de givre (V), recule, et continue à lancer tes sorts.]] },
 		{ "Ce qui vient plus tard", [[
 - 12 : Chute lente sur Shift-R (coûte une Plume légère). 14 : Explosion des arcanes sur Shift-2 (frappe plusieurs ennemis). 16 : Choc de flammes sur Shift-4.
 - 12 : Atténuation de la magie, sur toi ou sur quelqu'un de ton groupe, pendant 10 minutes : les coups magiques (feu, givre, ombre et autres, pas les coups d'arme) font un peu moins de dégâts, mais les soins sur ce joueur soignent aussi un peu moins. Pratique en solo contre les ennemis qui lancent des sorts. 18 : Amplification de la magie fait l'inverse : plus de dégâts de la magie, plus de soins. Les deux vont sur tes propres touches Alt (bloc D).
@@ -657,7 +657,7 @@ Plusieurs ennemis : Nova de givre (**V**), puis Explosion des arcanes (**Shift-2
 Dès le niveau 1 (Boule de feu). Explosion pyrotechnique est un talent, au plus tôt au niveau 20. Le vrai jeu Feu commence avec Réchauffement (au plus tôt au niveau 25) ; avant ça, Explosion pyrotechnique sert seulement à ouvrir. Les guides disent que Feu fait le plus de dégâts sur un ennemi, et monte vite de niveau, mais avec plus de risque que Givre : il n'a pas de gel à lui. Un **critique** est un coup chanceux, plus fort.
 **Ordre simple :**
 1. Ouvre de loin avec Explosion pyrotechnique (**4**, dès 20). Avant ça : Boule de feu (**1**).
-2. Boule de feu (**1**) comme sort normal.
+2. Boule de feu (**1**) comme sort normal. Ensuite Projectiles des arcanes (**3**, niveaux 8 à 11) : plus de dégâts par seconde que Boule de feu, mais ils coûtent plus de mana.
 3. Trait de feu (**5**, dès 6) dès qu'il est prêt. Dès 25, chaque Trait de feu donne un cumul de Réchauffement.
 4. Trois cumuls de Réchauffement (dès 25) ? Explosion pyrotechnique (**4**).
 5. Ennemi proche : Brûlure (**Ctrl-1**, dès 22) au lieu de Boule de feu, ou Nova de givre (**V**, dès 10) et recule. Dès 30 : Vague explosive (**F3**) tant que l'ennemi est encore juste à côté de toi (elle ne touche qu'autour de toi).
@@ -678,7 +678,7 @@ Plusieurs ennemis : Nova de givre (**V**), éloigne-toi, puis Choc de flammes (*
 			{ band = 3, title = "Givre : dégâts à distance", body = [[
 Dès le niveau 4 (Eclair de givre) ; Nova de givre arrive au 10. Javelot de glace est un talent, au plus tôt au niveau 20. Pour monter de niveau, c'est le premier choix de la plupart des guides : ils le disent le plus sûr. Il démarre vraiment vers le 30. **Gelé** = l'ennemi est gelé sur place et ne peut pas bouger.
 **Ordre simple :**
-1. Eclair de givre (**2**) d'aussi loin que possible. Chaque coup ralentit l'ennemi.
+1. Eclair de givre (**2**) d'aussi loin que possible. Chaque coup ralentit l'ennemi. Ensuite Projectiles des arcanes (**3**, niveaux 8 à 13) : plus de dégâts par seconde, mais ils ne ralentissent pas l'ennemi et coûtent plus de mana.
 2. Ennemi Gelé (par Nova de givre, ou par le talent Morsure de givre) ? Javelot de glace (**F**, dès 20).
 3. Ennemi proche ? Nova de givre (**V**, dès 10), recule, Eclair de givre, puis Javelot de glace.
 4. Doigts de givre s'illumine (dès 30) ? Javelot de glace.

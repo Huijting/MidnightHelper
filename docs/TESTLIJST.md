@@ -35,6 +35,11 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 30 dec (Mage op laag level) — FOREVER, na `/reload`, geen haast
+- [ ] Neem de **Mage van level 10**, richting **Frost**. In What to press staat nu Frostbolt, dan **Arcane Missiles**, dan Fire Blast. Vanaf level 14 is Arcane Missiles weer weg uit de rij.
+- [ ] Vecht een paar keer zo. Gaat het sneller dan met alleen Frostbolt en Fire Blast? En kom je niet te snel zonder mana?
+- [ ] Open How you play. Bij Frost, stap 1, staat waarom: meer schade per seconde, maar het vertraagt de vijand niet en kost meer mana. Is dat duidelijk?
+
 ## 30 dec (proc-meting) — FOREVER, na een HERSTART van het spel (nieuw bestand), geen haast
 Een proc is een gratis extraatje dat soms vanzelf komt na een klap of een spell. Bij de Druid heet hij Clearcasting: je volgende spell kost dan niets.
 - [ ] Neem de **Druid (level 34)** en typ `/mh proctest on`. Bovenin komt een balkje met zes vakjes. Je kunt het slepen.

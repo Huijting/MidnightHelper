@@ -167,7 +167,7 @@ De Mage staat achteraan en cast fire-, frost- en arcane-magie. Hij houdt vijande
 - **V** = Frost Nova (10): bevriest elke vijand binnen 10 yards om je heen, tot 8 seconden lang. Schade kan het breken, ook je eigen Blizzard (sinds 13 nov). Cooldown 25 seconden.
 - Conjure Water (4) en Conjure Food (6) staan niet op het blok. Ze komen op je eigen Alt-toetsen (blok D). Maak water en eten tussen gevechten; wat je zo maakt is weg als je langer dan 15 minuten uitgelogd bent. Vlak nadat je een nieuwe rank bij je trainer leert, maakt hij er maar 2 per cast; dat groeit met ongeveer 2 per level, tot 20. (De ranks op level 60 maken er 10: Conjure Food komt uit een boek, Conjure Water uit een class-quest.) Gemaakt eten maakt je nooit **Well Fed**: eet daarvoor gekookt eten waarvan de tooltip zegt dat het je Well Fed maakt (niet elk gekookt eten doet dat).]] },
 		{ "Simpele volgorde", [[
-Frostbolt (2) of Fireball (1) terwijl de vijand aankomt. Fire Blast (5) als hij klaar is. Vijand dicht bij je? Frost Nova (V), stap weg, en cast verder.]] },
+Frostbolt (2) of Fireball (1) terwijl de vijand aankomt. Op level 8 t/m 11 (Frost: t/m 13) daarna Arcane Missiles (3): meer schade per seconde dan die twee, maar het vertraagt de vijand niet en het kost meer mana. Fire Blast (5) als hij klaar is. Vijand dicht bij je? Frost Nova (V), stap weg, en cast verder.]] },
 		{ "Wat er later komt", [[
 - 12: Slow Fall op Shift-R (kost een Light Feather). 14: Arcane Explosion op Shift-2 (raakt meerdere vijanden). 16: Flamestrike op Shift-4.
 - 12: Dampen Magic, op jezelf of op iemand in je groep, voor 10 minuten: magische klappen (fire, frost, shadow en dergelijke, geen wapenklappen) doen wat minder schade, maar heals op die speler healen ook wat minder. Handig in je eentje tegen vijanden die casten. 18: Amplify Magic doet het omgekeerde: meer schade van magie, meer healing. Ze komen allebei op je eigen Alt-toetsen (blok D).
@@ -647,7 +647,7 @@ Meerdere vijanden: Frost Nova (**V**), dan Arcane Explosion (**Shift-2**, vanaf 
 Vanaf level 1 (Fireball). Pyroblast is een talent, op z'n vroegst 20. Het echte Fire-spel begint met Heating Up (op z'n vroegst 25); daarvoor is Pyroblast alleen een opener. De gidsen zeggen dat Fire de meeste schade doet op één vijand, en snel levelt maar met meer risico dan Frost: hij heeft geen eigen bevriezingen. **Crit** = een sterkere geluksklap.
 **Simpele volgorde:**
 1. Open van ver met Pyroblast (**4**, vanaf 20). Daarvoor: Fireball (**1**).
-2. Fireball (**1**) als je gewone spell.
+2. Fireball (**1**) als je gewone spell. Daarna Arcane Missiles (**3**, level 8 t/m 11): meer schade per seconde dan Fireball, maar het kost meer mana.
 3. Fire Blast (**5**, vanaf 6) steeds als hij klaar is. Vanaf 25 geeft elke Fire Blast een Heating Up-stack.
 4. Drie Heating Up-stacks (vanaf 25)? Pyroblast (**4**).
 5. Vijand dichtbij: Scorch (**Ctrl-1**, vanaf 22) in plaats van Fireball, of Frost Nova (**V**, vanaf 10) en stap weg. Vanaf 30: Blast Wave (**F3**) zolang de vijand nog vlak naast je staat (hij raakt alleen om je heen).
@@ -668,7 +668,7 @@ Meerdere vijanden: Frost Nova (**V**), stap weg, dan Flamestrike (**Shift-4**, v
 			{ band = 3, title = "Frost: schade van een afstand", body = [[
 Vanaf level 4 (Frostbolt); Frost Nova komt op 10. Ice Lance is een talent, op z'n vroegst 20. Om te levelen is dit de eerste keus van de meeste gidsen: ze noemen hem de veiligste. Hij komt echt op gang rond 30. **Frozen** = de vijand is op zijn plek bevroren en kan niet lopen.
 **Simpele volgorde:**
-1. Frostbolt (**2**) van zo ver mogelijk. Elke treffer vertraagt de vijand.
+1. Frostbolt (**2**) van zo ver mogelijk. Elke treffer vertraagt de vijand. Daarna Arcane Missiles (**3**, level 8 t/m 13): meer schade per seconde, maar het vertraagt de vijand niet en het kost meer mana.
 2. Vijand Frozen (door Frost Nova, of door het talent Frostbite)? Ice Lance (**F**, vanaf 20).
 3. Vijand dichtbij? Frost Nova (**V**, vanaf 10), stap weg, Frostbolt, dan Ice Lance.
 4. Licht Fingers of Frost op (vanaf 30)? Ice Lance.

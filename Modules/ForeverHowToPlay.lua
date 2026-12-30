@@ -182,7 +182,7 @@ The Mage stands back and casts fire, frost and arcane magic. It keeps enemies aw
 - **V** = Frost Nova (10): freezes every enemy within 10 yards around you, for up to 8 seconds. Damage can break it, also your own Blizzard (since 13 Nov). Cooldown 25 seconds.
 - Conjure Water (4) and Conjure Food (6) are not on the block. They go on your own Alt keys (block D). Make water and food between fights; what you conjure is gone when you are logged out for more than 15 minutes. Right after you learn a new rank from your trainer it makes only 2 per cast; that grows by about 2 each level, up to 20. (The level-60 ranks make 10: Conjure Food comes from a book, Conjure Water from a class quest.) Conjured food never makes you **Well Fed**: for that, eat cooked food whose tooltip says well fed (not every cooked food does).]] },
 		{ "Simple order", [[
-Frostbolt (2) or Fireball (1) as the enemy comes in. Fire Blast (5) when it is ready. Enemy close to you? Frost Nova (V), step away, keep casting.]] },
+Frostbolt (2) or Fireball (1) as the enemy comes in. At level 8 to 11 (Frost: to 13), then Arcane Missiles (3): more damage per second than those two, but it does not slow the enemy and it costs more mana. Fire Blast (5) when it is ready. Enemy close to you? Frost Nova (V), step away, keep casting.]] },
 		{ "What comes later", [[
 - 12: Slow Fall on Shift-R (costs a Light Feather). 14: Arcane Explosion on Shift-2 (hits several enemies). 16: Flamestrike on Shift-4.
 - 12: Dampen Magic, on yourself or someone in your group, for 10 minutes: magic hits (fire, frost, shadow and the like, not weapon hits) do a bit less damage, but heals on that player heal a bit less too. Handy alone against enemies that cast. 18: Amplify Magic does the opposite: more damage from magic, more healing. Both go on your own Alt keys (block D).
@@ -673,7 +673,7 @@ Several enemies: Frost Nova (**V**), then Arcane Explosion (**Shift-2**, from 14
 From level 1 (Fireball). Pyroblast is a talent, 20 at the earliest. The real Fire play starts with Heating Up (25 at the earliest); before that, Pyroblast is only an opener. The guides say Fire does the most damage on one enemy, and levels fast but with more risk than Frost: it has no freezes of its own. A **crit** is a lucky, stronger hit.
 **Simple order:**
 1. Open from far away with Pyroblast (**4**, from 20). Before that: Fireball (**1**).
-2. Fireball (**1**) as your normal spell.
+2. Fireball (**1**) as your normal spell. Then Arcane Missiles (**3**, level 8 to 11): more damage per second than Fireball, but it costs more mana.
 3. Fire Blast (**5**, from 6) whenever it is ready. From 25 each Fire Blast gives a Heating Up stack.
 4. Three Heating Up stacks (from 25)? Pyroblast (**4**).
 5. Enemy close: Scorch (**Ctrl-1**, from 22) instead of Fireball, or Frost Nova (**V**, from 10) and step away. From 30: Blast Wave (**F3**) while the enemy is still right next to you (it only hits around you).
@@ -694,7 +694,7 @@ Several enemies: Frost Nova (**V**), step away, then Flamestrike (**Shift-4**, f
 		{ band = 3, title = "Frost: damage from a distance", body = [[
 From level 4 (Frostbolt); Frost Nova comes at 10. Ice Lance is a talent, 20 at the earliest. For levelling it is the first choice of most guides: they call it the safest. It really gets going around 30. **Frozen** = the enemy is frozen in place and cannot move.
 **Simple order:**
-1. Frostbolt (**2**) from as far away as you can. Every hit slows the enemy.
+1. Frostbolt (**2**) from as far away as you can. Every hit slows the enemy. Then Arcane Missiles (**3**, level 8 to 13): more damage per second, but it does not slow the enemy and it costs more mana.
 2. Enemy Frozen (by Frost Nova, or by the Frostbite talent)? Ice Lance (**F**, from 20).
 3. Enemy close? Frost Nova (**V**, from 10), step away, Frostbolt, then Ice Lance.
 4. Fingers of Frost lights up (from 30)? Ice Lance.
@@ -2698,6 +2698,14 @@ local ORDER_FIRST = {
 	DRUID = { { "Rake", after = "Ravage", before = "Claw" } },
 }
 
+-- 30 Dec 2026 (Sparring 30-12, two rounds A + B; tooltips and DB2 71619 GEMETEN, the kill times AFGELEID): Arcane Missiles
+-- rank 1 (8) does 27 a second, Frostbolt rank 2 16, Fireball rank 2 18 + its DoT. So it is step 2 at 8-9 (the class text's
+-- row), for Frost up to 13 and for Fire up to 11 (the texts name those levels). ORDER_UNTIL = above `to` that step
+-- leaves that direction's row again.
+local ORDER_UNTIL = {
+	MAGE = { { "Arcane Missiles", band = 2, to = 11 }, { "Arcane Missiles", band = 3, to = 13 } },
+}
+
 --- true/false = the main hand is / is not a dagger; nil = unreadable (then nothing leaves the row)
 local function MainHandDagger()
 	local id = GetInventoryItemID and GetInventoryItemID("player", 16)
@@ -3824,6 +3832,11 @@ local function EarlyBlock(token, opt)
 			end
 			if SituActive(s) and s.pair then
 				skip[s.pair[1]] = true
+			end
+		end
+		for _, u in ipairs(ORDER_UNTIL[token] or {}) do
+			if roleBand == u.band and lvl > u.to then
+				skip[u[1]] = true
 			end
 		end
 		-- 30 Nov 2026 (Warrior check F5/N4, Rob: "Ik volg uiteraard weer jouw advies"): Charge works in Battle Stance only

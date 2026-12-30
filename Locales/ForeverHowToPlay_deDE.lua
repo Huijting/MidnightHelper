@@ -175,7 +175,7 @@ Der Magier steht hinten und wirkt Feuer-, Frost- und Arkanmagie. Er hält Gegner
 - **V** = Frostnova (10): friert jeden Gegner im Umkreis von 10 Metern um dich ein, bis zu 8 Sekunden lang. Schaden kann es brechen, auch dein eigener Blizzard (seit dem 13. Nov.). Abklingzeit 25 Sekunden.
 - Wasser herbeizaubern (4) und Essen herbeizaubern (6) liegen nicht auf dem Block. Sie kommen auf deine eigenen Alt-Tasten (Block D). Mach Wasser und Essen zwischen den Kämpfen; was du herbeizauberst, ist weg, wenn du länger als 15 Minuten ausgeloggt bist. Direkt nachdem du einen neuen Rang bei deinem Lehrer lernst, macht er nur 2 pro Zauber; das wächst um etwa 2 pro Stufe, bis 20. (Die Ränge auf Stufe 60 machen 10: Essen herbeizaubern bekommst du aus einem Buch, Wasser herbeizaubern aus einer Klassenquest.) Herbeigezaubertes Essen macht dich nie **Satt**: Dafür iss gekochtes Essen, bei dem im Tooltip steht, dass es dich satt macht (nicht jedes gekochte Essen tut das).]] },
 		{ "Einfache Reihenfolge", [[
-Frostblitz (2) oder Feuerball (1), während der Gegner herankommt. Feuerschlag (5), wenn er bereit ist. Gegner nah bei dir? Frostnova (V), geh ein Stück weg, zaubere weiter.]] },
+Frostblitz (2) oder Feuerball (1), während der Gegner herankommt. Auf Stufe 8 bis 11 (Frost: bis 13) danach Arkane Geschosse (3): mehr Schaden pro Sekunde als diese beiden, aber sie verlangsamen den Gegner nicht und kosten mehr Mana. Feuerschlag (5), wenn er bereit ist. Gegner nah bei dir? Frostnova (V), geh ein Stück weg, zaubere weiter.]] },
 		{ "Was später kommt", [[
 - 12: Langsamer Fall auf Shift-R (kostet eine Leichte Feder). 14: Arkane Explosion auf Shift-2 (trifft mehrere Gegner). 16: Flammenstoß auf Shift-4.
 - 12: Magie dämpfen, auf dich oder jemanden in deiner Gruppe, für 10 Minuten: magische Treffer (Feuer, Frost, Schatten und Ähnliches, keine Waffentreffer) machen etwas weniger Schaden, aber Heilungen auf diesen Spieler heilen auch etwas weniger. Praktisch, wenn du allein gegen Gegner kämpfst, die zaubern. 18: Magie verstärken macht das Gegenteil: mehr Schaden durch Magie, mehr Heilung. Beide kommen auf deine eigenen Alt-Tasten (Block D).
@@ -657,7 +657,7 @@ Mehrere Gegner: Frostnova (**V**), dann Arkane Explosion (**Shift-2**, ab 14). W
 Ab Stufe 1 (Feuerball). Pyroschlag ist ein Talent, frühestens 20. Das echte Feuer-Spiel beginnt mit Aufwärmen (frühestens 25); davor ist Pyroschlag nur ein Eröffner. Die Guides sagen, Feuer macht den meisten Schaden auf einen Gegner und levelt schnell, aber mit mehr Risiko als Frost: Es hat kein eigenes Einfrieren. Ein **kritischer Treffer** ist ein glücklicher, stärkerer Treffer.
 **Einfache Reihenfolge:**
 1. Eröffne aus der Ferne mit Pyroschlag (**4**, ab 20). Davor: Feuerball (**1**).
-2. Feuerball (**1**) als dein normaler Zauber.
+2. Feuerball (**1**) als dein normaler Zauber. Danach Arkane Geschosse (**3**, Stufe 8 bis 11): mehr Schaden pro Sekunde als Feuerball, aber sie kosten mehr Mana.
 3. Feuerschlag (**5**, ab 6), sobald er bereit ist. Ab 25 gibt jeder Feuerschlag einen Stapel Aufwärmen.
 4. Drei Stapel Aufwärmen (ab 25)? Pyroschlag (**4**).
 5. Gegner nah: Versengen (**Ctrl-1**, ab 22) statt Feuerball, oder Frostnova (**V**, ab 10) und geh ein Stück weg. Ab 30: Druckwelle (**F3**), solange der Gegner noch direkt neben dir steht (sie trifft nur um dich herum).
@@ -678,7 +678,7 @@ Mehrere Gegner: Frostnova (**V**), geh ein Stück weg, dann Flammenstoß (**Shif
 			{ band = 3, title = "Frost: Schaden aus der Ferne", body = [[
 Ab Stufe 4 (Frostblitz); Frostnova kommt mit 10. Eislanze ist ein Talent, frühestens 20. Zum Leveln ist Frost die erste Wahl der meisten Guides: Sie nennen ihn den sichersten. Richtig in Fahrt kommt er um 30. **Eingefroren** = der Gegner ist an seinem Platz festgefroren und kann sich nicht bewegen.
 **Einfache Reihenfolge:**
-1. Frostblitz (**2**) aus so großer Entfernung wie möglich. Jeder Treffer verlangsamt den Gegner.
+1. Frostblitz (**2**) aus so großer Entfernung wie möglich. Jeder Treffer verlangsamt den Gegner. Danach Arkane Geschosse (**3**, Stufe 8 bis 13): mehr Schaden pro Sekunde, aber sie verlangsamen den Gegner nicht und kosten mehr Mana.
 2. Gegner eingefroren (durch Frostnova oder durch das Talent Erfrierung)? Eislanze (**F**, ab 20).
 3. Gegner nah? Frostnova (**V**, ab 10), geh ein Stück weg, Frostblitz, dann Eislanze.
 4. Eisige Finger leuchtet auf (ab 30)? Eislanze.
