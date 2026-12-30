@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 30 dec 2026 — Druid: Rake eerder in "Order now", Feral Charge beter uitgelegd
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Als kat staat Rake nu vóór Claw in de rij. Bij Feral Charge staat nu goed wat het doet: als beer staat de vijand 4 seconden vast en stopt de spell waar hij mee bezig is; als kat niet. (Nog niet getest door Rob.)
+- Knoplabels:     geen nieuwe; gewijzigde zin FHOWTO_EARLY_FAR_FMT
+- Commando's:     geen
+- Spel:           Forever
+
 ## 30 dec 2026 — Reservekopie van je toetsen en macro's
 - Tag + commit:   geen tag
 - Status:         alleen op main

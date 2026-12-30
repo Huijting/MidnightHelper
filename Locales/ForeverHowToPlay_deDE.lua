@@ -486,7 +486,7 @@ Vor dem Kampf, als Zauberwirker: Mal der Wildnis (**Shift-X**) und Dornen (**Shi
 7. Knurren (**F**), wenn ein Gegner jemand anderen schlägt.
 **Alle 10 Stufen:**
 - 10: Bärengestalt (**Ctrl-1**), Zermalmen (**1**) und Knurren (**F**) mit der Quest; Demoralisierendes Gebrüll (**Shift-2**) bei deinem Lehrer. Danach Wutanfall (**Q**) mit 12, Hieb (**V**) mit 14, Prankenhieb (**4**) mit 16, Feenfeuer (**5**) mit 18. Zermalmen bekommt alle 8 Stufen einen stärkeren Rang (18, 26, 34, 42, 50, 58).
-- 20: Wilde Attacke (**E**, ein Talent): Du stürmst auf den Gegner zu, er kann sich 4 Sekunden nicht bewegen und nicht zaubern. Abklingzeit 15 Sekunden. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
+- 20: Wilde Attacke (**E**, ein Talent): Du stürmst auf den Gegner zu und er kann sich 4 Sekunden nicht bewegen. Hat er gerade gezaubert, wird dieser Zauber abgebrochen. Kostet 5 Wut. Abklingzeit 15 Sekunden. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
 - 30: Rudelführer (ein Talent). Davor: Aufschlitzen (**2**, ein Talent) mit 25, Herausforderndes Gebrüll (**Shift-F**) mit 28.
 - 40: Terrorbärengestalt ersetzt Bärengestalt auf **Ctrl-1**. Urtümlicher Biss (**3**, ein Talent). Davor: Rasende Regeneration (**X**) mit 36: macht aus Wut Gesundheit.
 - 50: stärkere Ränge von Urtümlicher Biss, Aufschlitzen und Zermalmen. Baumrinde (**Z**) mit 44.
@@ -506,7 +506,7 @@ Vor dem Kampf, als Zauberwirker: Mal der Wildnis (**Shift-X**) und Dornen (**Shi
 5. Machtverschiebung (**Q**, ab 40), wenn deine Energie unter 50 ist.
 **Alle 10 Stufen:**
 - 10: nichts Neues für diese Rolle (die Katze kommt mit 20).
-- 20: Katzengestalt (**Ctrl-2**), Klaue (**1**), Zerfetzen (**4**), Schleichen (**Shift-R**) mit der Quest; Schreddern (**3**, von hinten) bei deinem Lehrer. Wilde Attacke (**E**, ein Talent): Als Katze springst du hinter den Gegner. Omen der Klarsicht ist passiv: keine Taste.
+- 20: Katzengestalt (**Ctrl-2**), Klaue (**1**), Zerfetzen (**4**), Schleichen (**Shift-R**) mit der Quest; Schreddern (**3**, von hinten) bei deinem Lehrer. Wilde Attacke (**E**, ein Talent): Als Katze springst du hinter den Gegner. Das kostet nichts, hält den Gegner aber nicht fest und bricht keinen Zauber ab. Abklingzeit 30 Sekunden. Omen der Klarsicht ist passiv: keine Taste.
 - 30: Rudelführer (ein Talent). Davor: Krallenhieb (**2**) und Wilder Biss (**X**) mit 24, Spurt (**R**) mit 26, Ducken (**F**) mit 28.
 - 40: Machtverschiebung (**Q**, ein Talent): kostet Mana (über die Hälfte deines Grundmanas) und gibt 40 Energie, Abklingzeit 8 Sekunden, nur als Katze. Davor: Verheeren (**3**, solange du schleichst) mit 32, Anspringen (**V**, aus Schleichen und hinter dem Gegner, eine Betäubung) mit 36. Die Talentstufen hier sind die frühesten; ein Perk kann sie bis zu 5 Stufen früher bringen.
 - 50: stärkere Ränge von Wilder Biss, Zerfetzen und Schreddern; nichts Neues für diese Rolle.

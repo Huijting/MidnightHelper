@@ -35,6 +35,11 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 30 dec (Druid: Rake eerder in de rij, Feral Charge beter uitgelegd) — FOREVER, `/reload` is genoeg, geen haast
+- [ ] What to press, als kat: in de rij "Order now" staat Rake (2) nu vóór Claw (1). Ken je Ravage, dan is de rij: Prowl, Ravage, Rake, Shred, Claw, Rip. In Twinmap ook.
+- [ ] What to press, als beer met Feral Charge: bij "Enemy 8 to 25 yards away?" staat nu dat de vijand 4 seconden niet kan bewegen en dat de spell waar hij mee bezig is stopt.
+- [ ] How you play, Druid, bij Bear en bij Cat, regel "20": Feral Charge noemt nu ook wat het kost en wat het als kat niet doet. Duidelijk?
+
 ## 30 dec (reservekopie van je toetsen en macro's) — MIDNIGHT, `/reload` is genoeg
 Je hoeft niets kwijt te raken om dit te testen. MH maakt per character een kopie, kort nadat je inlogt.
 - [ ] Doe `/reload`, wacht een halve minuut en typ `/mh backup`. Er komt een venster: "Copy from" met datum, het aantal toetsen en macro's, en "Nothing is missing".

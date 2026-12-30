@@ -313,7 +313,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_ORDER = "Ordem agora:",
 	FHOWTO_EARLY_ORDER1 = "Ordem agora, 1 inimigo:",
 	FHOWTO_EARLY_ECLIPSE_FMT = "%s (3 pontos)? Uma %s, depois dois %s (%s).",
-	FHOWTO_EARLY_FAR_FMT = "Inimigo entre 8 e 25 metros? %s (%s): você investe contra ele, e ele não pode se mover nem lançar feitiços por 4 segundos.",
+	FHOWTO_EARLY_FAR_FMT = "Inimigo entre 8 e 25 metros? %s (%s): você investe contra ele. Ele não pode se mover por 4 segundos, e o feitiço que ele estiver lançando é interrompido.",
 	FHOWTO_EARLY_SOLO_FMT = "Sozinho, ninguém para curar? Suba de nível na forma normal: %s, depois %s (%s).",
 	FHOWTO_EARLY_KEEP_CASTER = "(na forma normal, antes da forma de urso ou felina)",
 	FHOWTO_EARLY_FF_CAT_FMT ="Inimigo duro? %s (%s) sempre que você não estiver em Espreitar, por exemplo logo depois da sua abertura. Não durante Espreitar: ele quebra Espreitar.",

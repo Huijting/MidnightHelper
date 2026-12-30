@@ -1,5 +1,17 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 dec (Bouwchat 30-12) — Controleronde Druid en Rogue: twee fouten hersteld (Forever, NA 6.2.0, alleen op main)
+- Opdracht van Sparring 30-12, op Robs bericht: *"Ik ga nu vooral even lekker spelen [...] Dus kijk maar wat je kan doen op de achtergrond"*. Alleen wat na 6.2.0 nieuw was of nog geen ronde had. Twee blinde rondes, allebei op Opus: `docs/forever/DRUID_ROGUE_RONDE_A_2026-12-30.md` en `..._RONDE_B_2026-12-30.md`. Geen go voor een release.
+- HERSTELD 1, volgorde van de kat in "Order now": Rake stond achter Claw. Beide rondes, de gidsen en MH's eigen stappen zeggen: eerst Rake. Nu: Prowl, Ravage, Rake, Shred, Claw, Rip; van 24 tot 31 Prowl, Shred, Rake, Claw, Rip (`ORDER_FIRST`, ForeverHowToPlay.lua).
+- HERSTELD 2, Feral Charge: MH zei dat de vijand 4 seconden niet kan casten. GEMETEN (DB2 1.60.1.71619): hij staat 4 seconden vast en de spell waar hij mee bezig is stopt; een silence zit er niet in. Bij de beer staat er nu ook 5 Rage; bij de kat: gratis, houdt niets vast, stopt geen spell, cooldown 30 seconden.
+- `/reload` is genoeg. Offline: class_check 0 FOUT, 0 NAKIJKEN over 3240 schermen; in elke kat-rij met Rake staat hij vóór Claw. In het spel nog niet gezien. Vertalingen van ons.
+- KLOPT volgens beide rondes: Ravage tegen Shred, de opener, Pounce, de levels, Garrote uit Stealth van achteren, Ambush en Cheap Shot. De uitleg over buffen vanuit een diervorm klopt met de code.
+- OPEN, keuzes voor Rob via Sparring, niets gebouwd:
+  - Garrote als vaste knop na Stealth (Rob zei daar 28 dec "ja" op). Assassination met dagger vanaf 18: Ambush voor gewone vijanden, Garrote als hij lang leeft. Combat vanaf 26: Cheap Shot. Subtlety: de gidsen verschillen.
+  - Dirty Deeds: is 1 punt genoeg voor Garrote van voren? De tooltip noemt geen aantal, rankedboost zegt 2. MH zegt het waarschijnlijk al bij 1 punt (AFGELEID). Meten: Rogue met precies 1 punt, voor de vijand staan, Garrote.
+  - Aanvullingen, geen fouten: teruggaan in je vorm kost mana; Gift of the Wild (vanaf 50) buft in een groep alleen je groep; bij Smart Buff ontbreekt dat de Druid uit zijn vorm gaat en met nog een druk terug.
+- NIET GEVONDEN: een Forever-bron voor de levelgrens van buffs (level + 10). Icy Veins en Mobalytics gaven 403; het citaat "Icy Veins: always open with Garrote" is dus niet nagekeken.
+
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — Reservekopie van toetsen en macro's: stap 2 GEBOUWD (Midnight, NA 6.2.0, alleen op main)
 - Rob: *"Ja doe maar"* (29 dec) en *"gemeten"* (30 dec, via Sparring 30-12). Geen go voor een release.
 - GEMETEN (`backupProbe`, 3 logins + 1 reload, 3 characters, ook de koude start): toetsen staan er vanaf BINDINGS_LOADED, macro's vanaf UPDATE_MACROS, maar beide veranderden nog één keer in dezelfde seconde als PLAYER_ENTERING_WORLD. Het aantal klopte soms al eerder: een aantal is dus geen bewijs.

@@ -477,7 +477,7 @@ Vóór het gevecht, als caster: Mark of the Wild (**Shift-X**) en Thorns (**Shif
 7. Growl (**F**) als een vijand iemand anders slaat.
 **Per 10 levels:**
 - 10: Bear Form (**Ctrl-1**), Maul (**1**) en Growl (**F**) met de quest; Demoralizing Roar (**Shift-2**) bij je trainer. Daarna Enrage (**Q**) op 12, Bash (**V**) op 14, Swipe (**4**) op 16, Faerie Fire (**5**) op 18. Maul krijgt elke 8 levels een sterkere rank (18, 26, 34, 42, 50, 58).
-- 20: Feral Charge (**E**, een talent): je stormt op de vijand af, hij kan 4 seconden niet bewegen en niet casten. Cooldown 15 seconden. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
+- 20: Feral Charge (**E**, een talent): je stormt op de vijand af en hij kan 4 seconden niet bewegen. Was hij aan het casten, dan stopt die spell. Kost 5 Rage. Cooldown 15 seconden. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
 - 30: Leader of the Pack (een talent). Daarvoor: Lacerate (**2**, een talent) op 25, Challenging Roar (**Shift-F**) op 28.
 - 40: Dire Bear Form vervangt Bear Form op **Ctrl-1**. Primal Bite (**3**, een talent). Daarvoor: Frenzied Regeneration (**X**) op 36: maakt van Rage health.
 - 50: sterkere ranks van Primal Bite, Lacerate en Maul. Barkskin (**Z**) op 44.
@@ -497,7 +497,7 @@ Vóór het gevecht, als caster: Mark of the Wild (**Shift-X**) en Thorns (**Shif
 5. Shifting Power (**Q**, vanaf 40) als je Energy onder de 50 is.
 **Per 10 levels:**
 - 10: niets nieuws voor deze rol (de Cat komt op 20).
-- 20: Cat Form (**Ctrl-2**), Claw (**1**), Rip (**4**), Prowl (**Shift-R**) met de quest; Shred (**3**, van achteren) bij je trainer. Feral Charge (**E**, een talent): als Cat spring je achter de vijand. Omen of Clarity is passief: geen toets.
+- 20: Cat Form (**Ctrl-2**), Claw (**1**), Rip (**4**), Prowl (**Shift-R**) met de quest; Shred (**3**, van achteren) bij je trainer. Feral Charge (**E**, een talent): als Cat spring je achter de vijand. Dat is gratis, maar het houdt de vijand niet vast en stopt geen spell. Cooldown 30 seconden. Omen of Clarity is passief: geen toets.
 - 30: Leader of the Pack (een talent). Daarvoor: Rake (**2**) en Ferocious Bite (**X**) op 24, Dash (**R**) op 26, Cower (**F**) op 28.
 - 40: Shifting Power (**Q**, een talent): kost mana (ruim de helft van je basismana) en geeft 40 Energy, cooldown 8 seconden, alleen als Cat. Daarvoor: Ravage (**3**, zolang je in Prowl bent) op 32, Pounce (**V**, vanuit Prowl en achter de vijand, een stun) op 36. Talent-levels hier zijn op z'n vroegst; een perk kan ze tot 5 levels eerder maken.
 - 50: sterkere ranks van Ferocious Bite, Rip en Shred; niets nieuws voor deze rol.

@@ -343,7 +343,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_ORDER = "Orden ahora:",
 	FHOWTO_EARLY_ORDER1 = "Orden ahora, 1 enemigo:",
 	FHOWTO_EARLY_ECLIPSE_FMT = "¿%s (3 puntos)? Una %s y luego dos %s (%s).",
-	FHOWTO_EARLY_FAR_FMT = "¿Enemigo a entre 8 y 25 metros? %s (%s): cargas contra él y no puede moverse ni lanzar hechizos durante 4 segundos.",
+	FHOWTO_EARLY_FAR_FMT = "¿Enemigo a entre 8 y 25 metros? %s (%s): cargas contra él. No puede moverse durante 4 segundos y, si está lanzando un hechizo, se interrumpe.",
 	FHOWTO_EARLY_SOLO_FMT = "¿Solo, sin nadie a quien sanar? Sube de nivel en forma normal: %s y luego %s (%s).",
 	FHOWTO_EARLY_KEEP_CASTER = "(en forma normal, antes de la forma de oso o felina)",
 	FHOWTO_EARLY_FF_CAT_FMT ="¿Enemigo duro? %s (%s) siempre que no estés en Acechar, por ejemplo justo después de tu apertura. No durante Acechar: lo rompe.",

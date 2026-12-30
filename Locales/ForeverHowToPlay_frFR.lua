@@ -487,7 +487,7 @@ Avant le combat, sous ta forme normale : Marque du fauve (**Shift-X**) et Epines
 7. Grondement (**F**) quand un ennemi frappe quelqu'un d'autre.
 **Tous les 10 niveaux :**
 - 10 : Forme d’ours (**Ctrl-1**), Mutiler (**1**) et Grondement (**F**) avec la quête ; Rugissement démoralisant (**Shift-2**) chez ton maître de classe. Puis Enrager (**Q**) au niveau 12, Sonner (**V**) au 14, Balayage (**4**) au 16, Lucioles (**5**) au 18. Mutiler gagne un rang plus puissant tous les 8 niveaux (18, 26, 34, 42, 50, 58).
-- 20 : Charge farouche (**E**, un talent) : tu charges l'ennemi, il ne peut ni bouger ni lancer de sort pendant 4 secondes. Cooldown 15 secondes. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
+- 20 : Charge farouche (**E**, un talent) : tu charges l'ennemi et il ne peut pas bouger pendant 4 secondes. S'il lançait un sort, ce sort est interrompu. Coûte 5 Rage. Cooldown 15 secondes. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
 - 30 : Chef de la meute (un talent). Avant ça : Lacérer (**2**, un talent) au 25, Rugissement provocateur (**Shift-F**) au 28.
 - 40 : Forme d’ours redoutable remplace Forme d’ours sur **Ctrl-1**. Morsure primordiale (**3**, un talent). Avant ça : Régénération frénétique (**X**) au 36 : transforme la Rage en vie.
 - 50 : rangs plus forts de Morsure primordiale, Lacérer et Mutiler. Ecorce (**Z**) au 44.
@@ -507,7 +507,7 @@ Avant le combat, sous ta forme normale : Marque du fauve (**Shift-X**) et Epines
 5. Puissance fluctuante (**Q**, dès 40) quand ton Énergie est sous 50.
 **Tous les 10 niveaux :**
 - 10 : rien de nouveau pour ce rôle (le félin arrive au 20).
-- 20 : Forme de félin (**Ctrl-2**), Griffe (**1**), Déchirure (**4**), Rôder (**Shift-R**) avec la quête ; Lambeau (**3**, par derrière) chez ton maître de classe. Charge farouche (**E**, un talent) : en félin, tu bondis derrière l'ennemi. Augure de clarté est passif : pas de touche.
+- 20 : Forme de félin (**Ctrl-2**), Griffe (**1**), Déchirure (**4**), Rôder (**Shift-R**) avec la quête ; Lambeau (**3**, par derrière) chez ton maître de classe. Charge farouche (**E**, un talent) : en félin, tu bondis derrière l'ennemi. C'est gratuit, mais ça n'immobilise pas l'ennemi et n'interrompt pas de sort. Cooldown 30 secondes. Augure de clarté est passif : pas de touche.
 - 30 : Chef de la meute (un talent). Avant ça : Griffure (**2**) et Morsure féroce (**X**) au 24, Célérité (**R**) au 26, Dérobade (**F**) au 28.
 - 40 : Puissance fluctuante (**Q**, un talent) : coûte du mana (plus de la moitié de ton mana de base) et donne 40 Énergie, cooldown 8 secondes, en félin seulement. Avant ça : Ravage (**3**, tant que tu es en Rôder) au 32, Traquenard (**V**, depuis Rôder et dans le dos de l'ennemi, un étourdissement) au 36. Les niveaux de talent indiqués ici sont les plus tôt possibles ; un avantage peut les avancer jusqu'à 5 niveaux.
 - 50 : rangs plus forts de Morsure féroce, Déchirure et Lambeau ; rien de nouveau pour ce rôle.

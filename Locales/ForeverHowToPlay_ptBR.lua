@@ -485,7 +485,7 @@ Antes da luta, como conjurador: Marca do Indomado (**Shift-X**) e Espinhos (**Sh
 7. Rosnar (**F**) quando um inimigo bate em outra pessoa.
 **A cada 10 níveis:**
 - 10: Forma de Urso (**Ctrl-1**), Malho (**1**) e Rosnar (**F**) com a missão; Rugido Desmoralizante (**Shift-2**) com o treinador da sua classe. Depois Enfurecer (**Q**) no 12, Trombar (**V**) no 14, Patada (**4**; mais tarde Revés) no 16, Fogo Feérico (**5**) no 18. Malho ganha um grau mais forte a cada 8 níveis (18, 26, 34, 42, 50, 58).
-- 20: Investida Feral (**E**, um talento): você avança no inimigo, e ele não pode se mover nem lançar feitiços por 4 segundos. Recarga de 15 segundos. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
+- 20: Investida Feral (**E**, um talento): você avança no inimigo, e ele não pode se mover por 4 segundos. Se ele estava lançando um feitiço, esse feitiço é interrompido. Custa 5 de Raiva. Recarga de 15 segundos. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
 - 30: Líder do Bando (um talento). Antes disso: Lacerar (**2**, um talento) no 25, Rugido Desafiador (**Shift-F**) no 28.
 - 40: Forma de Urso Hediondo substitui a Forma de Urso no **Ctrl-1**. Mordida Primeva (**3**, um talento). Antes disso: Regeneração Frenética (**X**) no 36: transforma Raiva em vida.
 - 50: graus mais fortes de Mordida Primeva, Lacerar e Malho. Pele de Árvore (**Z**) no 44.
@@ -505,7 +505,7 @@ Antes da luta, como conjurador: Marca do Indomado (**Shift-X**) e Espinhos (**Sh
 5. Poder Cambiante (**Q**, a partir do 40) quando sua Energia está abaixo de 50.
 **A cada 10 níveis:**
 - 10: nada novo para esta função (o felino chega no 20).
-- 20: Forma de Felino (**Ctrl-2**), Garra (**1**), Rasgar (**4**), Espreitar (**Shift-R**) com a missão; Despedaçar (**3**, por trás) com o treinador da sua classe. Investida Feral (**E**, um talento): como felino, você salta para trás do inimigo. Presságio de Clareza é passivo: não tem tecla.
+- 20: Forma de Felino (**Ctrl-2**), Garra (**1**), Rasgar (**4**), Espreitar (**Shift-R**) com a missão; Despedaçar (**3**, por trás) com o treinador da sua classe. Investida Feral (**E**, um talento): como felino, você salta para trás do inimigo. É de graça, mas não prende o inimigo nem interrompe feitiços. Recarga de 30 segundos. Presságio de Clareza é passivo: não tem tecla.
 - 30: Líder do Bando (um talento). Antes disso: Estraçalhar (**2**) e Mordida Feroz (**X**) no 24, Arremetida (**R**) no 26, Acovardar (**F**) no 28.
 - 40: Poder Cambiante (**Q**, um talento): custa mana (mais da metade da sua mana base) e dá 40 de Energia, recarga de 8 segundos, só como felino. Antes disso: Assolar (**3**, enquanto você estiver em Espreitar) no 32, Pulo do Gato (**V**, a partir de Espreitar e por trás do inimigo, um atordoamento) no 36. Os níveis de talento aqui são os mais cedo possíveis; uma vantagem pode adiantá-los em até 5 níveis.
 - 50: graus mais fortes de Mordida Feroz, Rasgar e Despedaçar; nada novo para esta função.

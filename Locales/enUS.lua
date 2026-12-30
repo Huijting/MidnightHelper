@@ -9979,7 +9979,7 @@ ns._mhLocales.enUS = {
 	-- Charge on a far enemy (T11), Resto alone (F3), the Druid's buffs only as a caster (T1)
 	-- the spell names in ECLIPSE (Eclipse, Wrath) and SOLO (Moonfire) come from the client (ORDER_EXTRA `names`)
 	FHOWTO_EARLY_ECLIPSE_FMT = "%s (3 points)? One %s, then two %s (%s).",
-	FHOWTO_EARLY_FAR_FMT = "Enemy 8 to 25 yards away? %s (%s): you charge it, it cannot move or cast for 4 seconds.",
+	FHOWTO_EARLY_FAR_FMT = "Enemy 8 to 25 yards away? %s (%s): you charge it. It cannot move for 4 seconds, and a spell it is casting stops.",
 	FHOWTO_EARLY_SOLO_FMT = "Alone, nobody to heal? Level as a caster: %s, then %s (%s).",
 	FHOWTO_EARLY_KEEP_CASTER = "(as a caster, before Bear or Cat Form)",
 	-- 30 Nov 2026: a form you reached by level but get from a class quest (Rob, Druid 20 without Cat Form)

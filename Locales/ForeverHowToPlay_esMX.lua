@@ -487,7 +487,7 @@ Antes del combate, como lanzador: Marca de lo Salvaje (**Shift-X**) y Espinas (*
 7. Bramido (**F**) cuando un enemigo golpea a otra persona.
 **Cada 10 niveles:**
 - 10: Forma de oso (**Ctrl-1**), Magullar (**1**) y Bramido (**F**) con la misión; Rugido desmoralizador (**Shift-2**) de tu instructor. Luego Enfurecer (**Q**) en el 12, Azote (**V**) en el 14, Flagelo (**4**) en el 16, Fuego feérico (**5**) en el 18. Magullar gana un rango más fuerte cada 8 niveles (18, 26, 34, 42, 50, 58).
-- 20: Carga feral (**E**, un talento): cargas contra el enemigo y no puede moverse ni lanzar hechizos durante 4 segundos. Reutilización de 15 segundos. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
+- 20: Carga feral (**E**, un talento): cargas contra el enemigo y no puede moverse durante 4 segundos. Si estaba lanzando un hechizo, ese hechizo se interrumpe. Cuesta 5 de Ira. Reutilización de 15 segundos. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 30: Líder de la manada (un talento). Antes: Lacerar (**2**, un talento) en el 25, Rugido desafiante (**Shift-F**) en el 28.
 - 40: Forma de oso temible sustituye a Forma de oso en **Ctrl-1**. Mordedura primigenia (**3**, un talento). Antes: Regeneración frenética (**X**) en el 36: convierte la Ira en salud.
 - 50: rangos más fuertes de Mordedura primigenia, Lacerar y Magullar. Piel de corteza (**Z**) en el 44.
@@ -507,7 +507,7 @@ Antes del combate, como lanzador: Marca de lo Salvaje (**Shift-X**) y Espinas (*
 5. Poder cambiante (**Q**, desde el 40) cuando tu Energía está por debajo de 50.
 **Cada 10 niveles:**
 - 10: nada nuevo para este rol (el felino llega en el 20).
-- 20: Forma felina (**Ctrl-2**), Zarpa (**1**), Destripar (**4**), Acechar (**Shift-R**) con la misión; Triturar (**3**, por la espalda) de tu instructor. Carga feral (**E**, un talento): como felino saltas detrás del enemigo. Augurio de claridad es pasivo: no tiene tecla.
+- 20: Forma felina (**Ctrl-2**), Zarpa (**1**), Destripar (**4**), Acechar (**Shift-R**) con la misión; Triturar (**3**, por la espalda) de tu instructor. Carga feral (**E**, un talento): como felino saltas detrás del enemigo. Es gratis, pero no inmoviliza al enemigo ni interrumpe hechizos. Reutilización de 30 segundos. Augurio de claridad es pasivo: no tiene tecla.
 - 30: Líder de la manada (un talento). Antes: Arañazo (**2**) y Mordedura feroz (**X**) en el 24, Carrerilla (**R**) en el 26, Agazapar (**F**) en el 28.
 - 40: Poder cambiante (**Q**, un talento): cuesta maná (más de la mitad de tu maná base) y da 40 de Energía, reutilización de 8 segundos, solo como felino. Antes: Devastar (**3**, mientras estés en Acechar) en el 32, Abalanzarse (**V**, desde Acechar y por la espalda del enemigo, un aturdimiento) en el 36. Los niveles de talento de aquí son los más tempranos; una ventaja puede adelantarlos hasta 5 niveles.
 - 50: rangos más fuertes de Mordedura feroz, Destripar y Triturar; nada nuevo para este rol.

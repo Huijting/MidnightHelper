@@ -52,6 +52,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 ### Rogue: Garrote als knop na Stealth in "Order now" (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · wacht op Robs test
 - Sparring 28-12 vroeg: *"Zal ik Garrote als knop na Stealth laten zetten bij de Rogue?"* Rob: *"ja"*.
 - In alle drie de richtingen, vanaf level 14, ook in Twinmap. Test: TESTLIJST "28 dec (Ravage, en het plaatje van de buff-macro)".
+- ❓ Controleronde 30 dec: voor Assassination met een dagger (vanaf 18) en Combat (vanaf 26) noemen de gidsen vaak een andere opener. Keuze voor Rob, via Sparring; niets veranderd. Zie NEXT_SESSION, "30 dec … Controleronde Druid en Rogue".
 - Spel: F · Voor wie: N+V (AFGELEID).
 
 ### MH Smart Buff en MH Smart Bless: geen vraagteken meer (Forever; Rob, 28 dec) — ✅ JA · GEBOUWD 28 dec, na 6.2.0 · ✅ Smart Buff goed (Rob 28 dec), Smart Bless nog niet gezien

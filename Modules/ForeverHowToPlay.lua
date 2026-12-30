@@ -502,7 +502,7 @@ Before the fight, as a caster: Mark of the Wild (**Shift-X**) and Thorns (**Shif
 7. Growl (**F**) when an enemy hits someone else.
 **Per 10 levels:**
 - 10: Bear Form (**Ctrl-1**), Maul (**1**) and Growl (**F**) with the quest; Demoralizing Roar (**Shift-2**) at your trainer. Then Enrage (**Q**) at 12, Bash (**V**) at 14, Swipe (**4**) at 16, Faerie Fire (**5**) at 18. Maul gets a stronger rank every 8 levels (18, 26, 34, 42, 50, 58).
-- 20: Feral Charge (**E**, a talent): you charge the enemy, it cannot move and cannot cast for 4 seconds. Cooldown 15 seconds. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
+- 20: Feral Charge (**E**, a talent): you charge the enemy and it cannot move for 4 seconds. If it was casting, that spell is stopped. Costs 5 Rage. Cooldown 15 seconds. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 30: Leader of the Pack (a talent). Before that: Lacerate (**2**, a talent) at 25, Challenging Roar (**Shift-F**) at 28.
 - 40: Dire Bear Form replaces Bear Form on **Ctrl-1**. Primal Bite (**3**, a talent). Before that: Frenzied Regeneration (**X**) at 36: turns Rage into health.
 - 50: stronger ranks of Primal Bite, Lacerate and Maul. Barkskin (**Z**) at 44.
@@ -522,7 +522,7 @@ Before the fight, as a caster: Mark of the Wild (**Shift-X**) and Thorns (**Shif
 5. Shifting Power (**Q**, from 40) when your Energy is under 50.
 **Per 10 levels:**
 - 10: nothing new for this role (the cat comes at 20).
-- 20: Cat Form (**Ctrl-2**), Claw (**1**), Rip (**4**), Prowl (**Shift-R**) with the quest; Shred (**3**, from behind) at your trainer. Feral Charge (**E**, a talent): as a cat you leap behind the enemy. Omen of Clarity is passive: no key.
+- 20: Cat Form (**Ctrl-2**), Claw (**1**), Rip (**4**), Prowl (**Shift-R**) with the quest; Shred (**3**, from behind) at your trainer. Feral Charge (**E**, a talent): as a cat you leap behind the enemy. That is free, but it does not hold the enemy or stop a spell. Cooldown 30 seconds. Omen of Clarity is passive: no key.
 - 30: Leader of the Pack (a talent). Before that: Rake (**2**) and Ferocious Bite (**X**) at 24, Dash (**R**) at 26, Cower (**F**) at 28.
 - 40: Shifting Power (**Q**, a talent): costs mana (more than half your base mana) and gives 40 Energy, cooldown 8 seconds, cat only. Before that: Ravage (**3**, while you are in Prowl) at 32, Pounce (**V**, from Prowl and behind the enemy, a stun) at 36. Talent levels here are the earliest; a perk can bring them up to 5 levels sooner.
 - 50: stronger ranks of Ferocious Bite, Rip and Shred; nothing new for this role.
@@ -2683,6 +2683,13 @@ local ORDER_OPENER = {
 	ROGUE = { { "Garrote", after = "Stealth", state = "stealth" } },
 }
 
+-- 30 Dec 2026 (controleronde, two blind Opus rounds agree; Method, games.gg, Warcraft Tavern, and MH's own steps 2 and 3):
+-- Rake comes before Claw. The row read Shred and Claw from the opener sentence, so Rake ended up behind them. Rake goes
+-- right after Ravage (then Shred is no opener any more), else right before Claw (Shred stays the opener).
+local ORDER_FIRST = {
+	DRUID = { { "Rake", after = "Ravage", before = "Claw" } },
+}
+
 --- true/false = the main hand is / is not a dagger; nil = unreadable (then nothing leaves the row)
 local function MainHandDagger()
 	local id = GetInventoryItemID and GetInventoryItemID("player", 16)
@@ -3980,6 +3987,27 @@ local function EarlyBlock(token, opt)
 				table.insert(seqK, at, k)
 				if data then
 					table.insert(data.seq, at, k)
+				end
+			end
+		end
+		-- 30 Dec 2026 (ORDER_FIRST): the bleed before the builder; after the opener, so the opener keeps its place
+		for _, m in ipairs(ORDER_FIRST[token] or {}) do
+			local from, opener, builder
+			for i, k in ipairs(seqK) do
+				if k.en == m[1] then
+					from = from or i
+				elseif k.en == m.after then
+					opener = opener or i
+				elseif k.en == m.before then
+					builder = builder or i
+				end
+			end
+			local to = opener and opener + 1 or builder
+			if from and to and from > to then
+				table.insert(seq, to, table.remove(seq, from))
+				table.insert(seqK, to, table.remove(seqK, from))
+				if data then
+					table.insert(data.seq, to, table.remove(data.seq, from))
 				end
 			end
 		end
