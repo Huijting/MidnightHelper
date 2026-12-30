@@ -2501,6 +2501,7 @@ local WIW_TOPICS = {
 	-- 1 Dec 2026 (Rob via Sparring: "dat ik niet weer tegen diezelfde vragen aanloop"): 7 beginner topics; only what
 	-- two independent rounds agreed on (C:\Users\RobHu\Tools\verhuizing\algemeen3-9-beide-eens-01-12.md).
 	{ id = "GROUPFIND", show = "dungeons" },
+	{ id = "RAIDLOOT", show = "week" }, -- 30 Dec 2026: HR, SR, Master Loot, Group Loot and what to ask
 	{ id = "COLORS", show = "dungeons" },
 	{ id = "BAGS", show = { find = "general" } },
 	{ id = "ARMOR40", show = "trainer" },
@@ -2576,7 +2577,7 @@ local WIW_GROUPS = {
 		"POISONS" },
 	{ "FOV_TAB_LEGACY", "achievements", "LEGACY", "TALENTED", "CAMP", "SLEEPBAG" },
 	{ "FOV_G_FIGHT", "raids", "STATS", "WEAPONSKILL", "AUTOATTACK", "DISPEL", "ARMOR40" },
-	{ "FOV_TAB_DUNG", "dungeons", "GROUPFIND", "DUNGEONWORDS", "TRIBUTE", "RAIDS" },
+	{ "FOV_TAB_DUNG", "dungeons", "GROUPFIND", "DUNGEONWORDS", "TRIBUTE", "RAIDS", "RAIDLOOT" },
 	{ "FOV_SUB_REP", "currency", "FAVOR", "TRADE", "REPUTATION", "PVP", "COINS" },
 	{ "FOV_TAB_PROFS", "professions", "WRITS", "CRATES", "POUCH", "TOOLS", "FIRSTAID" },
 }

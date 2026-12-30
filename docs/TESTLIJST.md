@@ -35,6 +35,12 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 30 dec (uitleg over raidbuit) — FOREVER, na `/reload`, geen haast
+- [ ] Open het Forever-venster, What is what, groep Dungeons. Onder "Raids en de raid lock" staat "Je eerste raid: hoe gaat het met de buit?". Is het duidelijk, en niet te lang?
+- [ ] Zit je in een groep: klik met rechts op je eigen portret en kijk bij Loot Method. Welke manieren staan er, en welke staat aan? Een screenshot is genoeg.
+- [ ] Ben jij de leider: kun je iemand als Master Looter kiezen?
+- [ ] Komt er een rolvenster: maak een screenshot van de knoppen.
+
 ## 30 dec (kaart "Voor Season 3 begint") — MIDNIGHT, na `/reload`, geen haast
 - [ ] Open This Week op een character van het hoogste level. Onder "Your week" staat "Before Season 3 starts (… open)". Er staat een vinkje bij wat je al hebt.
 - [ ] Kloppen de vinkjes met wat jij hebt?

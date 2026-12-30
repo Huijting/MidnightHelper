@@ -1,5 +1,18 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 dec (Bouwchat 30-12) — uitleg over raidbuit GEBOUWD (Forever, NA 6.2.0, alleen op main)
+- What is what, groep Dungeons: "Your first raid: how does the loot work?" (`FWIW_RAIDLOOT_*`, onderwerp `RAIDLOOT` in ForeverOverview.lua). Geen go voor een release.
+- Inhoud: Group Loot, Master Loot, SR, HR, MS > OS, +1, wat je vooraf vraagt, korte tijd ruilen. Twee onafhankelijke rondes (A en B).
+- GEMETEN: de namen van de verdeelmanieren en knoppen per taal (GlobalStrings 1.60.1.71619); Loot Method in het menu van je eigen portret (Blizzards UI-code, tak forever, via ronde B); de ruiltekst van de client.
+- Uit bronnen, niet gemeten: SR en HR (gidsen en spelers in Forever). MS > OS is AFGELEID uit algemeen WoW-gebruik; +1 komt uit één Forever-oproep. Daarom staat er "usually" bij die twee.
+- Bewust weggelaten:
+  - GDKP: geen geschreven bericht van Blizzard over Forever gevonden. Wel een gesproken antwoord van een ontwikkelaar (17 sep) via andere sites. Pas noemen als Blizzard het zelf opschrijft.
+  - "2 uur ruilen": alleen gidsen, een addon en spelers zeggen dat voor Forever. De tekst zegt "a short time".
+  - Welke manier standaard aan staat, en wie wanneer niet op Need mag: onbekend.
+  - Spelers melden (15-28 dec) dat de leider niemand als Master Looter kan aanwijzen. Niet door ons gezien.
+- GEMETEN offline: de tekst komt in 7 talen en esMX uit de eigen taal, met de laadvolgorde van de Forever-toc. NIET gezien in het spel. Vertalingen van ons.
+- Hierna: de oude kaart "Get ready for Season 2" kleiner maken (keuze C van Sparring).
+
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — kaart "Voor Season 3 begint" GEBOUWD (Midnight, NA 6.2.0, alleen op main)
 - Kaart op This Week, na "Your week". Laat zien wat na Season 2 weg is, met een vinkje bij wat je hebt. Inklapbaar en weg te klikken, geen pop-up. Geen go voor een release.
 - Bron: Blizzard, nieuws 24315651. Er staat GEEN einddatum in, dus geen aftelklok. Niet zelf invullen.
@@ -12,7 +25,6 @@
 - GEMETEN offline met de echte Home-code en een nagemaakte client: verschijnt, blijft weg bij te laag level, weggeklikt, alles af, volgende patch, delve-seizoen 3; teksten in 9 talen. NIET gezien in het spel. Vertalingen van ons.
 - Diagnose: `/mh season` (onderaan); terughalen: `/mh season show`.
 - Gezien, niet aangepast: de oude kaart "Get ready for Season 2" kan nog verschijnen terwijl Season 2 al maanden loopt. Voorstel: die kaart weghalen; keuze voor Rob.
-- Hierna: de uitleg over raidbuit (Forever), eerst ronde A en B.
 
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — Hardcore stap 3 GEBOUWD: Self-Found (Forever, NA 6.2.0, alleen op main)
 - Hiermee zijn de drie stappen van Hardcore gebouwd. Geen go voor een release.

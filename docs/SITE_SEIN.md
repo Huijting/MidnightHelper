@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 30 dec 2026 — uitleg over raidbuit
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    What is what heeft een nieuw stukje: hoe de buit in je eerste raid wordt verdeeld, wat SR en HR betekenen en wat je vooraf vraagt. (Nog niet getest door Rob.)
+- Knoplabels:     Show me
+- Commando's:     geen
+- Spel:           Forever
+
 ## 30 dec 2026 — kaart "Before Season 3 starts"
 - Tag + commit:   geen tag
 - Status:         alleen op main

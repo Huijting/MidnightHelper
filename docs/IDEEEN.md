@@ -138,6 +138,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - **Heeft MH al:** de drie nieuwe Forever-dungeons (Alcaz Prison, Blackmaw Hold, Shaper's Terrace), reputaties, class quests, hunter-pets, beroepen,
   The Coreway Advance, War of Light and Shadow, Lorewalking.
 
+### Uitleg "Je eerste raid: hoe gaat het met de buit?" (Forever; Sparring 30-12, 30 dec) — GEBOUWD 30 dec · wacht op Robs test
+- Rob zegt: *"Ga je gaan in beide gevallen?"* (30 dec, via Sparring 30-12; gelezen als "ga je gang").
+- Een stukje bij What is what: HR, SR, Master Loot, Group Loot en wat je vooraf vraagt. Test: TESTLIJST "30 dec (uitleg over raidbuit)".
+- Spel: F · Voor wie: N (AFGELEID), alleen zichtbaar als je het opent · Werk: klein.
+
 ### Kaart "Voor Seizoen 3 begint": wat na Season 2 weg is (Midnight; Sparring 30-12, 30 dec) — GEBOUWD 30 dec · wacht op Robs test
 - Rob zegt: *"Ga je gaan in beide gevallen?"* (30 dec, via Sparring 30-12; gelezen als "ga je gang").
 - Kaart op This Week met een vinkje bij wat je al hebt. Weg te klikken, geen pop-up, geen aftelklok (Blizzard gaf geen einddatum). Test: TESTLIJST "30 dec (kaart "Voor Season 3 begint")".
