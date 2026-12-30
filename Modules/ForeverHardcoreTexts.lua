@@ -356,3 +356,56 @@ ns.FOREVER_HARDCORE_TEXTS = {
 			"Божественный щит и Божественная защита имеют общее время восстановления, поэтому они на одной клавише (Z). В героическом режиме нельзя использовать Камень возвращения, пока на вас Благословение защиты, Божественная защита или Божественный щит." },
 	},
 }
+
+-- Self-Found (30 Dec 2026): the class texts without the auction house, the same way. The client: "Buy or sell from the
+-- auction house" is one of the things such a character cannot do (GlobalStrings SELF_FOUND_TOOLTIP_INFO).
+ns.FOREVER_SELFFOUND_TEXTS = {
+	enUS = {
+		{ "pick it with Herbalism or buy it on the Auction House.",
+			"pick it with Herbalism." },
+		{ "(Book: Gift of the Wild; it is not bound, so you can also buy it on the Auction House)",
+			"(Book: Gift of the Wild)" },
+	},
+	nlNL = {
+		{ "pluk het met Herbalism of koop het op het Auction House.",
+			"pluk het met Herbalism." },
+		{ "(Book: Gift of the Wild; het is niet gebonden, dus je kunt het ook op het Auction House kopen)",
+			"(Book: Gift of the Wild)" },
+	},
+	deDE = {
+		{ "Sammle es mit Kräuterkunde oder kauf es im Auktionshaus.",
+			"Sammle es mit Kräuterkunde." },
+		{ "(Buch: Gabe der Wildnis; es ist nicht gebunden, also kannst du es auch im Auktionshaus kaufen)",
+			"(Buch: Gabe der Wildnis)" },
+	},
+	frFR = {
+		{ "cueille-la avec Herboristerie ou achète-la à l'Hôtel des ventes.",
+			"cueille-la avec Herboristerie." },
+		{ "(Livre : Don du fauve ; il n'est pas lié, donc tu peux aussi l'acheter à l'Hôtel des ventes)",
+			"(Livre : Don du fauve)" },
+	},
+	esES = {
+		{ "recógela con Herboristería o cómprala en la Casa de subastas.",
+			"recógela con Herboristería." },
+		{ "(Libro: Obsequio de las fieras; no está ligado, así que también puedes comprarlo en la Casa de subastas)",
+			"(Libro: Obsequio de las fieras)" },
+	},
+	esMX = {
+		{ "recógela con Herboristería o cómprala en la Casa de subastas.",
+			"recógela con Herboristería." },
+		{ "(Libro: Don de lo Salvaje; no está ligado, así que también puedes comprarlo en la Casa de subastas)",
+			"(Libro: Don de lo Salvaje)" },
+	},
+	ptBR = {
+		{ "colha com Herborismo ou compre na Casa de leilões.",
+			"colha com Herborismo." },
+		{ "(Livro: Dádiva do Indomado; ele não é vinculado, então você também pode comprá-lo na Casa de leilões)",
+			"(Livro: Dádiva do Indomado)" },
+	},
+	ruRU = {
+		{ "соберите ее с Травничеством или купите в Аукционном доме.",
+			"соберите ее с Травничеством." },
+		{ "(Книга: дар леса; она не персональная, поэтому ее можно и купить на аукционе)",
+			"(Книга: дар леса)" },
+	},
+}

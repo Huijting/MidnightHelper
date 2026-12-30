@@ -1,5 +1,16 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 dec (Bouwchat 30-12) — Hardcore stap 3 GEBOUWD: Self-Found (Forever, NA 6.2.0, alleen op main)
+- Hiermee zijn de drie stappen van Hardcore gebouwd. Geen go voor een release.
+- Wat Self-Found is, GEMETEN in de teksten van de client (SELF_FOUND_TOOLTIP_INFO, 1.60.1.71619): niet ruilen met spelers, geen post van of naar spelers, geen auction house; de guild bank is ook dicht. Je kiest het bij het maken van je character en kunt het later alleen uitzetten.
+- Daarom vraagt `ns.IsSelfFound()` (Core.lua) het elke keer opnieuw: een ja wordt NIET onthouden, anders dan bij `ns.IsHardcore()`.
+- Anders bij Self-Found: 21 teksten per taal met `<KEY>_SF` (class quests, Now, What is what, brieven, stad) noemen geen auction house of andere spelers meer als bron; 2 stukjes class-tekst (Rogue, Druid; `ns.FOREVER_SELFFOUND_TEXTS`); geen Auctionator-prijs bij de skill-up-hulp; geen "je andere character heeft dit". `ns:L` kijkt eerst naar `_SF`, dan `_HC`. Heeft enUS zo'n sleutel, dan moeten alle talen hem hebben.
+- `ForeverChars.lua` bewaart per character of het Self-Found is. Een alt met een beroep die Self-Found is, telt niet mee als iemand die je iets kan sturen (`AltProfTip.lua`). Dat geldt ook op je gewone characters, maar alleen als je zo'n alt hebt.
+- Bewust gelijk gebleven: de kaart over de brievenbus (post van NPC's is onbekend), de zoeker naar het auction house (het gebouw staat er; de regel eronder zegt dat jij het niet kunt gebruiken).
+- GEMETEN offline (Rogue, Druid, Paladin x 8 talen): zonder Self-Found zijn alle teksten gelijk aan zonder de Hardcore-bestanden; mét Self-Found blijven de toetsen gelijk en staat er in de nagelopen teksten geen auction house meer als bron. Syntax goed, drift 0, class_check 0/0. NIET gezien in het spel. Vertalingen van ons; de naam per taal is gemeten.
+- Diagnose: `/mh hardcore`; nadoen tot `/reload`: `/mh hardcore test self`.
+- Hierna: de kaart "Voor Seizoen 3 begint" (Midnight), dan de uitleg over raidbuit (Forever).
+
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — Hardcore stap 2 GEBOUWD: terugkomen uit de dood + oude toetsen opruimen (Forever, NA 6.2.0, alleen op main)
 - Vier besluiten van Sparring 30-12 (geen uitspraken van Rob): geen venster na je dood; de Hearthstone-regel bij de Paladin; "Train all" meenemen; Gift of the Wild weglaten. Geen go voor een release.
 - 🔴 GEVONDEN door Sparrings vraag, bevestigd in de code: na stap 1 bleef Divine Intervention staan bij een Paladin die het blok al had. `RefreshExisting` (ForeverBlock.lua) kijkt alleen naar toetsen die nog in de lijst staan. Twee vormen: de macro "MH F3" / "MH CTRL-R", en (met maar één bekende spell op die toets) de gewone spell-knop.
@@ -8,7 +19,7 @@
 - Teksten: 15 stukjes class-tekst erbij per taal (nu 20 x 8 talen). `_HC`-teksten voor doodgaan, Five things, PvP van de week en de reputatie van een battleground. NIEUW: `<KEY>_HCNOTE` in `ns:L` = een korte regel BOVEN de gewone tekst (reagentia, durability, raids, PvP). Heeft enUS zo'n sleutel, dan moeten alle talen hem hebben, anders ziet een Duitser Engels. Vertalingen van ons.
 - GEMETEN offline (6 classes x 8 talen x 2 indelingen): op een gewone server is alles gelijk aan zonder de Hardcore-bestanden, en de opruimer doet daar niets. Opruimen nagespeeld met 4 classes: in gevecht niets, erna alleen MH's macro's en knop, een tweede keer verandert niets. Syntax goed, drift 0, class_check 0/0. "Train all", de klik-heals en de kant-en-klare macro's zijn NIET nagespeeld, alleen de code en de syntax. NIET gezien in het spel; kan pas echt op een Hardcore-server.
 - Onbekend: of een ander met een res-spell een dode NPC mag wekken (tip Barrow Deeps, `FDG_BAR_INFO_UMBRINOTH_HOW`). Daarom staat er "brengt geen dode vriend terug", en je kunt de spells zelf nog kopen.
-- Nog niet: Self-Found (stap 3). De classquest voor Redemption is niet veranderd.
+- Self-Found (stap 3) staat hierboven. De classquest voor Redemption is niet veranderd.
 
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — Hardcore stap 1 GEBOUWD: herkenning, Paladin, doodvenster (Forever, NA 6.2.0, alleen op main)
 - Opdracht van Sparring 30-12; Rob: *"Ga je gaan in beide gevallen?"* (gedicteerd; Sparring leest "ga je gang in beide gevallen"). Volledige opdracht: `C:/Users/RobHu/Tools/verhuizing/opdracht-hardcore-seizoen3-raidbuit-3012.md`. Hardcore gaat live op 5 feb 2027 om 00:00. Geen go voor een release.
@@ -19,7 +30,7 @@
 - Het woord "Hardcore" is per taal gemeten (GlobalStrings 1.60.1.71619): frFR Extrême, esMX Extremo, ruRU героический режим, verder Hardcore. Vertalingen van ons.
 - Diagnose: `/mh hardcore`; nadoen tot `/reload`: `/mh hardcore test` (raakt je eigen toetsen niet aan). Nieuwe lint-controle [38]: verandert een class-tekst, dan zegt de lint welke Hardcore-regel mee moet.
 - AFGELEID, niet gezegd door Blizzard: dat Divine Intervention daar als een echte dood telt.
-- Stap 2 staat hierboven. Nog niet: Self-Found (stap 3).
+- Stap 2 en 3 staan hierboven.
 - Meegenomen: ontbrekende spatie in de Nederlandse Paladin-tekst ("**healer**houdt").
 
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — Druid en Rogue: de kleine punten uit de controleronde (Forever, NA 6.2.0, alleen op main)

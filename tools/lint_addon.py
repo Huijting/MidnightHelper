@@ -1444,13 +1444,16 @@ def check_hardcore_texts(root: str):
     src = open(os.path.join(root, "Modules", "ForeverHardcoreTexts.lua"), encoding="utf-8").read().replace("\r\n", "\n")
     bad, judged, langs = [], 0, 0
     counts = {}
-    for m in re.finditer(r"^\t(\w{4}) = \{\n(.*?)^\t\},$", src, re.M | re.S):
-        code, body = m.group(1), m.group(2)
+    # two lists in one file: FOREVER_HARDCORE_TEXTS and FOREVER_SELFFOUND_TEXTS
+    lists = re.findall(r"^ns\.(\w+) = \{\n(.*?)^\}$", src, re.M | re.S)
+    blocks = [(name, m.group(1), m.group(2)) for name, part in lists
+              for m in re.finditer(r"^\t(\w{4}) = \{\n(.*?)^\t\},$", part, re.M | re.S)]
+    for name, code, body in blocks:
         rel = "Modules/ForeverHowToPlay.lua" if code == "enUS" else f"Locales/ForeverHowToPlay_{code}.lua"
         text = open(os.path.join(root, rel), encoding="utf-8").read()
         pairs = re.findall(r'^\t\t\{ "([^"\n]+)",\n\t\t\t"([^"\n]+)" \},$', body, re.M)
         langs += 1
-        counts[code] = len(pairs)
+        counts.setdefault(name, {})[code] = len(pairs)
         judged += len(pairs)
         if len(pairs) != body.count("\t\t{ "):
             bad.append(f"{code}: a line this check cannot read")
@@ -1458,9 +1461,10 @@ def check_hardcore_texts(root: str):
             n = text.count(find)
             if n != 1:
                 bad.append(f"{code} {i}: {n}x in {rel}: {find[:70]!r}")
-    if len(set(counts.values())) > 1:
-        bad.append(f"not the same number of lines per language: {counts}")
-    return bad, judged, langs == 8 and judged >= 40
+    for name, per in counts.items():
+        if len(set(per.values())) > 1:
+            bad.append(f"{name}: not the same number of lines per language: {per}")
+    return bad, judged, len(lists) == 2 and langs == 16 and judged >= 176
 
 
 def check_people_names(root: str):
@@ -1902,8 +1906,9 @@ def main() -> int:
     # swaps it in for <KEY> on a 12.1.7+ client (k .. "_1217"). It is live exactly when its
     # base key is. Without this the patch-day texts were listed as dead.
     def _patch_variant_live(k):
-        # 30 Dec 2026: the same for `<KEY>_HC` and `<KEY>_HCNOTE` (a Hardcore realm, ns._hcOn).
-        return any(k.endswith(s) and k[:-len(s)] in mentioned for s in ("_1217", "_HC", "_HCNOTE"))
+        # 30 Dec 2026: the same for `<KEY>_HC` and `<KEY>_HCNOTE` (a Hardcore realm, ns._hcOn) and `<KEY>_SF`
+        # (a Self-Found character, ns._sfOn).
+        return any(k.endswith(s) and k[:-len(s)] in mentioned for s in ("_1217", "_HC", "_HCNOTE", "_SF"))
     unreachable = sorted(k for k in enus
                          if k not in mentioned
                          and not _patch_variant_live(k)

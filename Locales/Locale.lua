@@ -287,6 +287,13 @@ local keyHCNote = setmetatable({}, { __index = function(t, k)
 	return v
 end })
 
+--- "<KEY>_SF": the same for a Self-Found character (ns._sfOn is set by ns.IsSelfFound, Core.lua): no auction house there.
+local keySF = setmetatable({}, { __index = function(t, k)
+	local v = k .. "_SF"
+	t[k] = v
+	return v
+end })
+
 function ns:L(key)
 	local loc = self:GetEffectiveLocaleCode()
 	local pack = ns._mhLocales and ns._mhLocales[loc]
@@ -296,6 +303,13 @@ function ns:L(key)
 		local s2 = pack and pack[k2] or fb and fb[k2]
 		if s2 then
 			return s2
+		end
+	end
+	if ns._sfOn and type(key) == "string" then
+		local k5 = keySF[key]
+		local s5 = pack and pack[k5] or fb and fb[k5]
+		if s5 then
+			return s5
 		end
 	end
 	if ns._hcOn and type(key) == "string" then

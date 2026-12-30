@@ -109,6 +109,9 @@ local function Reach(rec, guid)
 	if not ns.IS_FOREVER then
 		return "ok", "Midnight: Warband bank"
 	end
+	if rec.selfFound then -- 30 Dec 2026: "Recipient is self-found and cannot receive mail." (GlobalStrings, Forever)
+		return "realm", "Self-Found: gets no mail"
+	end
 	local myRealm = GetRealmName and GetRealmName()
 	local okF, myFac = pcall(function()
 		return UnitFactionGroup and UnitFactionGroup("player")
@@ -563,6 +566,10 @@ if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and
 		local ok, err = pcall(function()
 			local id = type(data) == "table" and data.id
 			if type(id) ~= "number" or not Readable(id) then
+				return
+			end
+			if ns.IsSelfFound and ns.IsSelfFound() then
+				last = ("item %d: no line, this character is Self-Found and cannot send mail"):format(id)
 				return
 			end
 			local can, why = Sendable(id, data)

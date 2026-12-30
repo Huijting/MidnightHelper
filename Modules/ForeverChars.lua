@@ -43,6 +43,16 @@ local function Store()
 	return ns.db.foreverChars
 end
 
+--- Is one of your characters (its full name) Self-Found, as saved at its last login? Such a character gets no mail.
+function ns.ForeverCharIsSelfFound(name)
+	for _, rec in pairs(type(ns.db) == "table" and type(ns.db.foreverChars) == "table" and ns.db.foreverChars or {}) do
+		if type(rec) == "table" and rec.selfFound and rec.name == name then
+			return true
+		end
+	end
+	return false
+end
+
 local function MyGUID()
 	local g = UnitGUID and UnitGUID("player")
 	return Readable(g) and g or nil
@@ -154,6 +164,8 @@ local function Snap(why)
 	if Readable(fac) and (fac == "Horde" or fac == "Alliance") then
 		rec.faction = fac
 	end
+	-- 30 Dec 2026: Self-Found gets no mail, so the item tooltips on your other characters leave this one out (AltProfTip.lua).
+	rec.selfFound = ns.IsSelfFound and ns.IsSelfFound() and not ns._sfSim or nil
 	SaveLevel(rec)
 	local money = GetMoney and GetMoney()
 	if Readable(money) then

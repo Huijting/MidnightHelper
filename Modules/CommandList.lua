@@ -160,7 +160,7 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	-- 26 Nov 2026: the after-death window's diagnosis and test (ForeverTravel.lua); the switch is in Quiet helpers.
 	"ghost", "ghost why", "ghost test",
 	-- 30 Dec 2026: Hardcore realms, diagnosis and test (ForeverHardcore.lua).
-	"hardcore", "hardcore test",
+	"hardcore", "hardcore test", "hardcore test self",
 	-- 6 Dec 2026: the flight countdown's diagnosis and test (ForeverFlightTimer.lua); the switch is in Quiet helpers.
 	"flighttimer", "flighttimer test", "flighttimer stop", "flighttimer force on", "flighttimer force off",
 	-- 6 Dec 2026: the mail envelope's diagnosis and test (ForeverVendors.lua).

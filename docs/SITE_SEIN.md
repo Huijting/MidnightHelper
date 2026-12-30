@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 30 dec 2026 — Hardcore, stap 3 (Self-Found)
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Speel je Self-Found (niet ruilen, geen post van spelers, geen auction house), dan stuurt MH je niet meer naar het auction house en niet naar je andere characters. Voor alle anderen verandert niets. (Nog niet getest door Rob.)
+- Knoplabels:     geen nieuwe
+- Commando's:     /mh hardcore, /mh hardcore test self
+- Spel:           Forever
+
 ## 30 dec 2026 — Hardcore, stap 2 (spells die iemand terugbrengen)
 - Tag + commit:   geen tag
 - Status:         alleen op main

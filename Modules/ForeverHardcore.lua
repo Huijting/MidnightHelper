@@ -10,11 +10,15 @@ local _, ns = ...
 	(ForeverHardcoreTexts.lua), and the after-death window stays away (ForeverTravel.lua).
 	Step 2 (30 Dec 2026): every spell that brings someone back (Druid, Priest, Shaman, Warlock), also in the ready-made
 	macros, the click heals and Train all; and a key MH filled BEFORE this version is cleaned (Sweep below).
+	Step 3 (30 Dec 2026): a Self-Found character (no trade, no mail with other players, no auction house, no guild bank;
+	GlobalStrings SELF_FOUND_TOOLTIP_INFO and ERR_GUILD_BANK_SELF_FOUND, Forever 1.60.1.71619): texts without the auction
+	house ("<KEY>_SF" and the class texts), no auction price in Skill up, nothing about your other characters on items.
 	Not measured in the game yet: whether the client already gives the right answer while the addons load. So it is asked
 	at load, at PLAYER_LOGIN and at every PLAYER_ENTERING_WORLD; a yes is remembered, a no never.
 
 	/mh hardcore        what the client says, what MH decided and why, what was changed
 	/mh hardcore test   pretend this is a Hardcore realm until /reload. Your own key block and macros are NOT touched.
+	/mh hardcore test self   the same, and this character is Self-Found
 ]]
 
 if not ns.IS_FOREVER then
@@ -221,20 +225,21 @@ local function ReplaceIn(t, find, repl)
 	return n
 end
 
-local function SwapTexts()
-	if textsDone then
-		return
-	end
-	textsDone = true
+local sfDone, sfHits = false, 0
+
+--- @param all ns.FOREVER_HARDCORE_TEXTS or ns.FOREVER_SELFFOUND_TEXTS
+--- @return how many texts changed
+local function SwapAll(all, what)
+	local total = 0
 	local function one(code, tables)
-		for i, pair in ipairs((ns.FOREVER_HARDCORE_TEXTS or {})[code] or {}) do
+		for i, pair in ipairs((all or {})[code] or {}) do
 			local n = 0
 			for _, t in ipairs(tables) do
 				n = n + ReplaceIn(t, pair[1], pair[2])
 			end
-			hits = hits + n
+			total = total + n
 			if n ~= 1 then
-				missed[#missed + 1] = ("%s %d (%dx)"):format(code, i, n)
+				missed[#missed + 1] = ("%s%s %d (%dx)"):format(what, code, i, n)
 			end
 		end
 	end
@@ -244,6 +249,22 @@ local function SwapTexts()
 	end
 	if ns.ForeverHowToForget then
 		ns.ForeverHowToForget()
+	end
+	return total
+end
+
+local function SwapTexts()
+	if not textsDone then
+		textsDone = true
+		hits = SwapAll(ns.FOREVER_HARDCORE_TEXTS, "")
+	end
+end
+
+--- Self-Found: the class texts without the auction house. Switched off in the game later? Back to normal after /reload.
+local function SwapSelfFound()
+	if not sfDone then
+		sfDone = true
+		sfHits = SwapAll(ns.FOREVER_SELFFOUND_TEXTS, "Self-Found ")
 	end
 end
 
@@ -387,6 +408,9 @@ end
 
 --------------------------------------------------------------------------------
 local function Apply()
+	if ns.IsSelfFound and ns.IsSelfFound() then
+		SwapSelfFound()
+	end
 	if not (ns.IsHardcore and ns.IsHardcore()) then
 		return
 	end
@@ -420,9 +444,23 @@ local function Ask(tbl, name, ...)
 	return ok and tostring(v) or ("error: " .. tostring(v))
 end
 
---- /mh hardcore [test]
+--- /mh hardcore [test [self]]
 function ns.ForeverHardcoreSlash(arg)
-	if (arg or ""):lower() == "test" then
+	arg = (arg or ""):lower():gsub("%s+", " "):gsub("^ ", ""):gsub(" $", "")
+	if arg == "test self" then
+		if ns.IsSelfFound() and not ns._sfSim then
+			print(P .. "this character IS Self-Found, nothing to pretend. /mh hardcore says what was changed.")
+			return
+		end
+		ns._sfSim = true
+		ns._hcSim = not ns._hcReal and true or nil
+		Apply()
+		print(P .. "test: MH now acts as for a Self-Found character on a Hardcore realm, until /reload. Look at: the first wand "
+			.. "tip, What is what (Bags, Waylaid Crates, writs), Find (Auction House), a class quest item, Skill up (no auction "
+			.. "price), and item tooltips (nothing about your other characters). Your own key block and macros are not touched.")
+		return
+	end
+	if arg == "test" then
 		if ns._hcReal then
 			print(P .. "this IS a Hardcore realm, nothing to pretend. /mh hardcore says what was changed.")
 			return
@@ -443,9 +481,15 @@ function ns.ForeverHardcoreSlash(arg)
 	print(P .. ("Hardcore: %s (%s)"):format(hc and "YES" or "no", why))
 	print(("  client: IsHardcoreActive %s; IsSelfFoundAllowed %s; IsSelfFoundActive %s"):format(
 		Ask(C_GameRules, "IsHardcoreActive"), Ask(C_GameRules, "IsSelfFoundAllowed"), Ask(C_PlayerInfo, "IsSelfFoundActive")))
-	print("  Self-Found: " .. ((ns.IsSelfFound and ns.IsSelfFound()) and "YES" or "no"))
+	local sf = ns.IsSelfFound and ns.IsSelfFound()
+	print("  Self-Found: " .. (sf and ("YES" .. (ns._sfSim and " (pretending, until /reload)" or "")
+		.. (": no auction house in the texts (class texts changed: %d), no auction price, nothing about your other characters")
+			:format(sfHits)) or "no, nothing changed for that"))
+	if sf and not hc and #missed > 0 then
+		print("  NOT found once: " .. table.concat(missed, ", "))
+	end
 	if not hc then
-		print("  nothing changed: MH is the same as always")
+		print(sf and "  nothing changed for Hardcore" or "  nothing changed: MH is the same as always")
 		return
 	end
 	print("  spells without a key or training advice: " .. table.concat(ns.ForeverHardcoreOffList(), ", "))

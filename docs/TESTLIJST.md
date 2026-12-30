@@ -35,6 +35,12 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 30 dec (Hardcore stap 3: Self-Found) — FOREVER, na dezelfde herstart als stap 1, geen haast
+Self-Found is een keuze bij het maken van een character: niet ruilen, geen post van spelers, geen auction house.
+- [ ] Typ `/mh hardcore`. Er staat een regel bij: "Self-Found: no, nothing changed for that".
+- [ ] Typ `/mh hardcore test self`. Open Now, What is what en de class quests: het auction house staat er niet meer als plek om iets te kopen. Duidelijk?
+- [ ] Doe `/reload`. Daarna zijn alle teksten weer zoals altijd.
+
 ## 30 dec (Hardcore stap 2) — FOREVER, na dezelfde herstart als stap 1, geen haast
 - [ ] Zonder test: je toetsen, je macro's en "Train all" bij een trainer zijn hetzelfde als altijd. Er komt geen melding over Hardcore in de chat.
 - [ ] Typ `/mh hardcore test`. Open Now, What is what: "Resurrection Sickness" heet nu "Doodgaan op Hardcore" en zegt dat dood definitief is. Bij de raids staat er bovenaan een regel over Hardcore bij. Duidelijk?

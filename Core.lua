@@ -89,13 +89,20 @@ function ns.IsHardcore()
 	return ns._hcOn == true
 end
 
---- Self-Found: this character may not trade, mail or use the auction house (the client's own answer).
+--- Self-Found: this character may not trade, mail other players or use the auction house (the client's own answer). Asked
+--- again every time: a player can switch it off in the game (GlobalStrings SELF_FOUND_TOOLTIP_INFO), never on again.
+--- ns._sfOn makes ns:L use a text's "<KEY>_SF" version; ns._sfSim = /mh hardcore test self.
 function ns.IsSelfFound()
-	if not (ns.IS_FOREVER and C_PlayerInfo and C_PlayerInfo.IsSelfFoundActive) then
-		return false
+	local on = false
+	if ns.IS_FOREVER then
+		on = ns._sfSim == true
+		if not on and C_PlayerInfo and C_PlayerInfo.IsSelfFoundActive then
+			local ok, v = pcall(C_PlayerInfo.IsSelfFoundActive)
+			on = ok and v == true
+		end
 	end
-	local ok, v = pcall(C_PlayerInfo.IsSelfFoundActive)
-	return ok and v == true
+	ns._sfOn = on or nil
+	return on
 end
 
 --------------------------------------------------------------------------------

@@ -999,6 +999,9 @@ local function UnitPrice(item)
 	if v then
 		return v[1] / v[2], "vendor"
 	end
+	if ns.IsSelfFound and ns.IsSelfFound() then
+		return nil -- 30 Dec 2026: a Self-Found character cannot buy at the auction house
+	end
 	local api = _G.Auctionator and _G.Auctionator.API and _G.Auctionator.API.v1
 	if api and api.GetAuctionPriceByItemID then
 		local ok, p = pcall(api.GetAuctionPriceByItemID, "MidnightHelper", item)

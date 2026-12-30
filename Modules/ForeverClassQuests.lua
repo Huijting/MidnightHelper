@@ -4347,6 +4347,10 @@ function ns.ForeverCQItemBody(item, need)
 		out[#out + 1] = (have >= need and "|cff7fff7f" or "|cffffd100") .. ns:L("FCQ_TIP_HAVE_FMT"):format(math.min(have, need),
 			need) .. "|r"
 	end
+	-- 30 Dec 2026: a Self-Found character gets no mail from your other characters, so what they have is no help.
+	if ns.IsSelfFound and ns.IsSelfFound() then
+		return table.concat(out, "\n")
+	end
 	-- 26 Nov 2026 (Rob: one of his characters "is een alliance en die kan dus niks naar mij toesturen. Dus dat moet … vermelden"):
 	-- EVERY character (Syndicator asked without its faction/realm filter), yours that can mail first, the others grey with
 	-- why. Faction: Syndicator.API.GetCharacter(name-realm).details.faction (GEMETEN in Syndicator Initialize.lua:86);
@@ -4380,7 +4384,7 @@ function ns.ForeverCQItemBody(item, need)
 			for _, c in ipairs(info.characters) do
 				local n = (c.bags or 0) + (c.bank or 0) + (c.mail or 0)
 				local self_ = (c.character == me or c.character == meFull) and (not myRealm or c.realmNormalized == myRealm)
-				if n > 0 and not self_ then
+				if n > 0 and not self_ and not (ns.ForeverCharIsSelfFound and ns.ForeverCharIsSelfFound(c.character)) then
 					local fac
 					if api.GetCharacter and c.realmNormalized then
 						local okC, d = pcall(api.GetCharacter, c.character .. "-" .. c.realmNormalized)
