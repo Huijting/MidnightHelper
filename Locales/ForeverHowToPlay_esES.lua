@@ -178,7 +178,7 @@ El Mago se queda atrás y lanza magia de fuego, de escarcha y arcana. Mantiene a
 - **V** = Nova de Escarcha (10): congela a todos los enemigos a menos de 10 metros a tu alrededor, hasta 8 segundos. El daño puede romperlo, también tu propia Ventisca (desde el 13 de noviembre). Reutilización de 25 segundos.
 - Conjurar agua (4) y Conjurar comida (6) no están en el bloque. Van en tus propias teclas Alt (bloque D). Haz agua y comida entre combates; lo que conjuras desaparece si pasas más de 15 minutos desconectado. Justo después de aprender un rango nuevo de tu instructor solo hace 2 por lanzamiento; eso sube unos 2 cada nivel, hasta 20. (Los rangos de nivel 60 hacen 10: Conjurar comida viene de un libro y Conjurar agua de una misión de clase.) La comida conjurada nunca te deja **Bien alimentado**: para eso, come comida cocinada cuyo tooltip diga que te deja bien alimentado (no toda la comida cocinada lo hace).]] },
 		{ "Orden sencillo", [[
-Descarga de Escarcha (2) o Bola de Fuego (1) mientras el enemigo se acerca. En los niveles 8 a 11 (Escarcha: hasta 13), después Misiles Arcanos (3): más daño por segundo que esos dos, pero no ralentizan al enemigo y cuestan más maná. Explosión de Fuego (5) cuando esté lista. ¿El enemigo está cerca de ti? Nova de Escarcha (V), apártate y sigue lanzando.]] },
+Descarga de Escarcha (2) o Bola de Fuego (1) mientras el enemigo se acerca. En los niveles 8 a 11 (Escarcha: hasta 13), después Misiles Arcanos (3): más daño por segundo que Descarga de Escarcha o Bola de Fuego, pero no ralentizan al enemigo y cuestan más maná. Explosión de Fuego (5) cuando esté lista. ¿El enemigo está cerca de ti? Nova de Escarcha (V), apártate y sigue lanzando.]] },
 		{ "Lo que llega después", [[
 - 12: Caída lenta en Shift-R (gasta una Pluma ligera). 14: Deflagración Arcana en Shift-2 (golpea a varios enemigos). 16: Fogonazo en Shift-4.
 - 12: Empapar magia, sobre ti o sobre alguien de tu grupo, durante 10 minutos: los golpes mágicos (fuego, escarcha, sombras y similares, no los golpes de arma) hacen algo menos de daño, pero las sanaciones sobre ese jugador también curan algo menos. Útil en solitario contra enemigos que lanzan hechizos. 18: Amplificar magia hace lo contrario: más daño de la magia, más sanación. Los dos van en tus propias teclas Alt (bloque D).
@@ -640,7 +640,7 @@ Desde el nivel 8 (Misiles Arcanos). Explosión Arcana es un talento, como pronto
 1. Abre con Descarga de Escarcha (**2**): así el enemigo llega despacio.
 2. Cólera Arcana (**Shift-F1**, desde el 25) cada vez que esté lista.
 3. Explosión Arcana (**1**, desde el 20): una o dos, contra un jefe hasta cuatro. Cada una hace que la siguiente cueste más maná.
-4. ¿Se ilumina Tromba de misiles (desde el 15)? Misiles Arcanos (**3**) enseguida: gratis y el doble de rápido.
+4. Misiles Arcanos (**3**). ¿Se ilumina Tromba de misiles (desde el 15)? Entonces enseguida: gratis y el doble de rápido.
 5. ¿El enemigo está cerca de ti? Nova de Escarcha (**V**, desde el 10), apártate.
 6. Casi muerto: tu varita (**Ctrl-3**, hasta el 40) o Explosión de Fuego (**5**).
 7. Enemigo duro o jefe: Presencia mental (**Shift-3**, desde el 30), y luego Cólera Arcana para un gran golpe instantáneo. Desde el 40 también Poder Arcano (**Q**).

@@ -26,6 +26,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Eetknop: het eten voor extra XP op het grote bufficoon (Forever; Rob, 30 dec) — ✅ JA · GEBOUWD 30 dec, na 6.2.0 · wacht op Robs test
+- Rob via Sparring 30-12: *"Ik zie inderdaad dat ik in de to-do list dat kan eten, die Food Buff, maar eigenlijk (en misschien komt het dat ik een heel groot scherm heb) staat dat er best wel klein op. Is het niet handiger om dan een knop te maken met de mogelijkheid om die knop ook uit te schakelen, net zoals we eigenlijk met alle andere dingen doen?"*
+- Op het bestaande icoon voor ontbrekende buffs, als laatste, met een eigen schakelaar. Standaard aan is advies van Sparring, niet Robs woorden. Test: TESTLIJST "30 dec (eetknop)".
+- Zijn opmerking dat Do this now klein is: Shift + muiswiel op het venster maakt het groter, maar dat staat nergens. Voorstel ligt bij Sparring.
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### Your characters: hoeveel procent elk character in zijn level is (Forever; Rob, 29 dec) — ✅ AF · GEBOUWD 30 dec, na 6.2.0 · gezien op Robs screenshot van 30 dec (via Sparring 30-12)
 - Rob via Sparring 30-12, bij een foto van "Your characters": *"wat voor level ze zijn, maar niet hoeveel procent ze zijn in dat level. Kunnen we dat wel weergeven? Dat is voor morgen."*
 - Achter het level staat nu het percentage, zoals in Midnight: "33 (45%)". Niet op het hoogste level, en niets als MH het nog niet weet. Test: TESTLIJST "30 dec (Your characters: procent in je level)".

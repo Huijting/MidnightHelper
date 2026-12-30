@@ -1,5 +1,23 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 dec (Bouwchat 30-12) — eetknop GEBOUWD, en twee punten in de Mage-tekst (Forever, NA 6.2.0, alleen op main)
+**Eetknop**
+- Rob, 30 dec via Sparring: *"Ik zie inderdaad dat ik in de to-do list dat kan eten, die Food Buff, maar eigenlijk (en misschien komt het dat ik een heel groot scherm heb) staat dat er best wel klein op. Is het niet handiger om dan een knop te maken met de mogelijkheid om die knop ook uit te schakelen, net zoals we eigenlijk met alle andere dingen doen?"* De tip in Do this now heeft hij dus gezien.
+- Geen nieuwe knop: het eten komt op het grote icoon voor ontbrekende buffs (`MissingBuff.lua`), altijd als laatste, na je eigen buffs. Klik = eten. De keuze komt uit dezelfde functie als de tip (`Decide` in ForeverFoodXP.lua).
+- Eigen schakelaar "Eten voor extra XP" (`FFOOD_BTN_SW`, `ns.db.foreverFoodButton`) in Settings en met rechtsklik op het icoon. Uit = alleen het eten weg; de tip blijft. Staat standaard AAN: advies van Sparring, geen uitspraak van Rob. Staat het bufficoon zelf uit, dan is er ook geen eetknop.
+- Weg zodra je eet, en ook op een mount, in een vlucht, in een gevecht en als je dood bent.
+- `/mh food` zegt nu ook of de knop er staat (groot of klein) en waarom niet.
+- GEMETEN offline met de echte code en een nagemaakte client: 43 controles in 7 talen (volgorde, klikgegevens, rechtsklik, schakelaar, elke reden om weg te blijven). NIET gezien in het spel. AFGELEID: geen flikkeren tussen eten en Well Fed; klik je tijdens het lopen, dan geeft het spel zelf een melding.
+**Tekstgrootte van Do this now**
+- GEMETEN in de code: Shift + muiswiel op het venster maakt het 0,6 tot 2 keer zo groot, en MH onthoudt dat. Maar het staat nergens uitgelegd. Niets gebouwd; voorstel ligt bij Sparring.
+**Mage-tekst** (Robs vaste ja voor bevestigde fouten; hij koos dit niet zelf)
+- Level 1-3 zonder richting of met Frost: de pagina noemt nu alleen "Fireball (1)", niet meer twee spells op toets 1 (`OneSpellPerKey` in ForeverHowToPlay.lua). Daarna in dezelfde regel "than Frostbolt or Fireball" in plaats van "than those two". GEMETEN offline in 8 talen, met de echte spellnamen.
+- Arcane stap 4 is nu Arcane Missiles als vaste stap, net als in de rij; licht Missile Barrage op, dan meteen.
+- De rijen zelf zijn niet veranderd (3840 toestanden). class_check 0/0; de checker kent Missile Barrage nu als passief talent.
+- Nog zo: in de losse uitleg per richting staan op level 1-3 bij Fire nog steeds Frostbolt en Fireball allebei op toets 1. Die uitleg geldt pas vanaf level 10.
+**Controleronde** (onafhankelijke lezer, Opus): feiten in de eetteksten en de Mage-tekst kloppen (GEMETEN in DB2 1.60.1.71619), vertalingen goed. Twee randgevallen in de knop gevonden en opgelost: het icoon verslepen kon het eten opeten (nu eet je pas bij het loslaten van de muisknop, `useOnKeyDown` = false), en Shift, Ctrl of Alt + rechtsklik at ook (`*type2`). Dat slepen nu nooit meer eet, is AFGELEID uit Blizzards code; staat in de testlijst. Bij een steen of olie voor je wapen bestaat datzelfde sleep-risico al langer; niet aangeraakt.
+- Vertalingen van ons. Geen go voor een release.
+
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — Mage op laag level: Arcane Missiles is nu stap 2 (Forever, NA 6.2.0, alleen op main)
 - Opdracht van Sparring 30-12, onder Robs vaste ja voor bevestigde fouten. Rob koos deze uitwerking niet zelf. Aanleiding, Rob letterlijk (Frost-mage, rond level 10): *"Dan zegt hij Frostbolt en daarna Fireblast, maar ik merk, wanneer ik gewoon Frostbolt doe, daarna gelijk Fireball schiet en als derde Arcane Missile, dat dat veel sneller gaat."*
 - De rij: level 8 en 9 (elke richting) en Frost 10 t/m 13 = Frostbolt > Arcane Missiles > Fire Blast. Fire 10 en 11 = Fireball > Arcane Missiles > Fire Blast. Zonder richting volgt de rij Frost, dus daar ook 10 t/m 13.
@@ -8,7 +26,7 @@
 - GEMETEN offline met de echte code: 3840 toestanden (level 1-60, drie richtingen en geen richting, met en zonder talenten, wand en trainerbezoek, beide toetsenblokken). Alleen de bedoelde levels veranderden; de rij voor meer vijanden, Keep on en de losse regels zijn gelijk. class_check: 0 FOUT, 0 NAKIJKEN (twee uitzonderingen erbij, omdat de tekst "level 8 to 13" zegt en niet "from"). NIET gezien in het spel.
 - Controleronde (onafhankelijke lezer, Opus): geen fouten in de feiten, vertalingen of code. Twee leespunten verwerkt: de levels in de class-tekst en de richtingteksten zijn nu gelijk aan de rij. AFGELEID: per punt schade is Arcane Missiles niet duurder in mana, per cast en per seconde wel.
 - Niet gemeten en dus niet beloofd: hoeveel je van Arcane Missiles verliest als je geraakt wordt.
-- Alleen nagekeken, NIET gebouwd (ligt bij Sparring): (1) level 1-3 met richting Frost: de pagina zegt "Frostbolt (1) or Fireball (1)", twee keer dezelfde toets; de rij zelf is goed (alleen Fireball). (2) Frost vanaf 26 zonder het talent Ice Lance: Cone of Cold is stap 2 tegen één vijand; dat is op 4 dec bewust zo gelaten (`skipNeeds`). (3) De Arcane-tekst noemt Arcane Missiles alleen bij Missile Barrage, terwijl de rij hem vanaf level 10 altijd als stap toont.
+- Punt 1 en 3 zijn later op 30 dec GEBOUWD, zie het blok hierboven; punt 2 blijft zo. Toen nagekeken: (1) level 1-3 met richting Frost: de pagina zegt "Frostbolt (1) or Fireball (1)", twee keer dezelfde toets; de rij zelf is goed (alleen Fireball). (2) Frost vanaf 26 zonder het talent Ice Lance: Cone of Cold is stap 2 tegen één vijand; dat is op 4 dec bewust zo gelaten (`skipNeeds`). (3) De Arcane-tekst noemt Arcane Missiles alleen bij Missile Barrage, terwijl de rij hem vanaf level 10 altijd als stap toont.
 
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — proc-teken: ALLEEN EEN METING gebouwd (Forever, alleen op main), wacht op Robs test en keuze
 - Rob, 30 dec via Sparring: *"Ja, de twee en daarna één."* Dit is de tweede klus: eerst meten, niets voor spelers. Idee gezien in MageKit; geen code of gegevens overgenomen.

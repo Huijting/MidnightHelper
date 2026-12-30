@@ -176,7 +176,7 @@ Le Mage reste à distance et lance de la magie de feu, de givre et des arcanes. 
 - **V** = Nova de givre (10) : gèle chaque ennemi à 10 mètres autour de toi, jusqu'à 8 secondes. Les dégâts peuvent la briser, aussi ton propre Blizzard (depuis le 13 nov.). Cooldown de 25 secondes.
 - Invocation d'eau (4) et Invocation de nourriture (6) ne sont pas sur le bloc. Elles vont sur tes propres touches Alt (bloc D). Fais de l'eau et de la nourriture entre les combats ; ce que tu invoques disparaît quand tu restes déconnecté plus de 15 minutes. Juste après avoir appris un nouveau rang chez ton maître, elle n'en fait que 2 par incantation ; ça augmente d'environ 2 par niveau, jusqu'à 20. (Les rangs du niveau 60 en font 10 : Invocation de nourriture vient d'un livre, Invocation d'eau d'une quête de classe.) La nourriture invoquée ne te rend jamais **Bien nourri** : pour ça, mange de la nourriture cuisinée dont l'infobulle dit qu'elle te rend Bien nourri (ce n'est pas le cas de toute la nourriture cuisinée).]] },
 		{ "Ordre simple", [[
-Eclair de givre (2) ou Boule de feu (1) pendant que l'ennemi approche. Aux niveaux 8 à 11 (Givre : jusqu'à 13), ensuite Projectiles des arcanes (3) : plus de dégâts par seconde que ces deux sorts, mais ils ne ralentissent pas l'ennemi et coûtent plus de mana. Trait de feu (5) quand il est prêt. L'ennemi est près de toi ? Nova de givre (V), recule, et continue à lancer tes sorts.]] },
+Eclair de givre (2) ou Boule de feu (1) pendant que l'ennemi approche. Aux niveaux 8 à 11 (Givre : jusqu'à 13), ensuite Projectiles des arcanes (3) : plus de dégâts par seconde qu'Eclair de givre ou Boule de feu, mais ils ne ralentissent pas l'ennemi et coûtent plus de mana. Trait de feu (5) quand il est prêt. L'ennemi est près de toi ? Nova de givre (V), recule, et continue à lancer tes sorts.]] },
 		{ "Ce qui vient plus tard", [[
 - 12 : Chute lente sur Shift-R (coûte une Plume légère). 14 : Explosion des arcanes sur Shift-2 (frappe plusieurs ennemis). 16 : Choc de flammes sur Shift-4.
 - 12 : Atténuation de la magie, sur toi ou sur quelqu'un de ton groupe, pendant 10 minutes : les coups magiques (feu, givre, ombre et autres, pas les coups d'arme) font un peu moins de dégâts, mais les soins sur ce joueur soignent aussi un peu moins. Pratique en solo contre les ennemis qui lancent des sorts. 18 : Amplification de la magie fait l'inverse : plus de dégâts de la magie, plus de soins. Les deux vont sur tes propres touches Alt (bloc D).
@@ -637,7 +637,7 @@ Dès le niveau 8 (Projectiles des arcanes). Déflagration des arcanes est un tal
 1. Ouvre avec Eclair de givre (**2**) : l'ennemi arrive alors lentement.
 2. Colère des arcanes (**Shift-F1**, dès 25) dès qu'elle est prête.
 3. Déflagration des arcanes (**1**, dès 20) : une ou deux, sur un boss jusqu'à quatre. Chacune fait coûter plus de mana à la suivante.
-4. Barrage de projectiles (dès 15) s'illumine ? Projectiles des arcanes (**3**) tout de suite : gratuit et deux fois plus rapide.
+4. Projectiles des arcanes (**3**). Barrage de projectiles (dès 15) s'illumine ? Alors tout de suite : gratuit et deux fois plus rapide.
 5. L'ennemi est près de toi ? Nova de givre (**V**, dès 10), recule.
 6. Presque mort : ta baguette (**Ctrl-3**, jusqu'au 40) ou Trait de feu (**5**).
 7. Ennemi coriace ou boss : Présence spirituelle (**Shift-3**, dès 30), puis Colère des arcanes pour un gros coup instantané. Dès 40, aussi Pouvoir des arcanes (**Q**).

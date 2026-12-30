@@ -1724,6 +1724,11 @@ local QUIET = {
 	Q("SET_MBUFF_TOGGLE_TITLE", "SET_MBUFF_TOGGLE_DESC", {
 		get = function() return ns.IsMissingBuffEnabled and ns.IsMissingBuffEnabled() end,
 		set = function(on) if ns.SetMissingBuffEnabled then ns.SetMissingBuffEnabled(on) end end }),
+	-- 30 Dec 2026 (Rob via Sparring 30-12: a button "met de mogelijkheid om die knop ook uit te schakelen"): food on that
+	-- same icon (ForeverFoodXP.lua). Off = only the food goes; the buffs stay.
+	Q("FFOOD_BTN_SW", "FFOOD_BTN_SW_DESC", {
+		get = function() return ns.IsForeverFoodButtonOn and ns.IsForeverFoodButtonOn() end,
+		set = function(on) if ns.SetForeverFoodButton then ns.SetForeverFoodButton(on) end end }),
 	-- 10 Dec 2026: window / short notice / off (PickupUpgrade.lua). `cycle` = a menu of choices: 1 = window, 2 = notice, 3 = off.
 	{ title = "SET_PICKUP_TITLE", tip = "SET_PICKUP_MODE_DESC", cycle = { 1, 2, 3 },
 		get = function()
@@ -1838,6 +1843,7 @@ local QUIET_WORDS = {
 	SET_CS_IMPORTANT_TITLE = "cast casts important dangerous warning enemy spell",
 	SET_CS_SPEAK_TITLE = "cast casts speak voice tts text to speech dangerous warning",
 	SET_MBUFF_TOGGLE_TITLE = "buff buffs missing icon reminder",
+	FFOOD_BTN_SW = "food eat eating xp experience well fed button icon buff",
 	SET_PICKUP_TITLE = "upgrade loot bag bags gear notice better",
 	SET_ARROWSIZE_TITLE = "arrow size bigger smaller route",
 	SET_ARROWUNIT_TITLE = "arrow meters metres yards distance route",
@@ -1886,7 +1892,7 @@ local QUIET_GROUPS = {
 			"FPARTY_DUR_SW", "SET_MARK_TOGGLE_TITLE" },
 		{ "SETWIN_C_OTHER", "tier", "FPULL_SW", "FRANGE_SW", "FSHIELD_SW", "FTOUR_OFFER_SW" } },
 	{ "FOV_Q_HEAD_BUFFS", "academy", { "FOV_Q_HEAD_BUFFS", "FCLICK_HEAD" },
-		{ "FOV_Q_HEAD_BUFFS", "academy", "SET_MBUFF_TOGGLE_TITLE", "SET_BLESSTIP_TITLE", "FBLESS_BTN_SW", "FSBUFF_SW",
+		{ "FOV_Q_HEAD_BUFFS", "academy", "SET_MBUFF_TOGGLE_TITLE", "FFOOD_BTN_SW", "SET_BLESSTIP_TITLE", "FBLESS_BTN_SW", "FSBUFF_SW",
 			"SET_THANKS_TITLE" },
 		{ "FCLICK_HEAD", "macros", "FCLICK_SW", "FCLICK_KEEP_SW", "FCARD_OPEN", "FCARD_FADE_SW" } },
 	{ "FOV_Q_HEAD_SCREEN", "toolbox", { "FOV_Q_HEAD_SCREEN" },

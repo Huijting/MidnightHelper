@@ -451,7 +451,8 @@ def main():
         # 30 Nov 2026 (Warrior check T13): passive talents the texts name but ForeverSpellIds does not know. They only end
         # the span of the name before them ("Defensive Stance … With Vanguard (from 25)" is Vanguard's 25, not the stance's).
         # 11 Dec 2026: + Maelstrom Weapon ("Lightning Bolt at 5 stacks of Maelstrom Weapon (from 35)" is the talent's 35).
-        stop_words = {"Vanguard", "Bastion", "Improved Slam", "Tactical Mastery", "Eclipse", "Maelstrom Weapon"}
+        # 30 Dec 2026: + Missile Barrage ("Arcane Missiles (3). Missile Barrage (from 15) lights up?" is the talent's 15).
+        stop_words = {"Vanguard", "Bastion", "Improved Slam", "Tactical Mastery", "Eclipse", "Maelstrom Weapon", "Missile Barrage"}
         allnames = sorted(set(ids) | stop_words, key=len, reverse=True)
         for r in roles:
             m = re.search(r"\*\*Simple order[^\n]*\*\*\n(.*?)\n\*\*", r["body"], re.S)

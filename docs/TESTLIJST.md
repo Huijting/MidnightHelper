@@ -35,6 +35,19 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 30 dec (eetknop) — FOREVER, na `/reload`, geen haast
+- [ ] Heb eten in je tassen dat meer XP geeft, geen Well Fed, en geen andere buff die mist. Buiten een gevecht staat het eten nu als groot icoon in beeld, op de plek waar anders je ontbrekende buff staat. Eronder staat wat het doet.
+- [ ] Ga stilstaan en klik erop. Je gaat zitten eten en het icoon is weg. Komt het echt niet even terug voordat je Well Fed hebt?
+- [ ] Mist er ook een eigen buff, zoals Arcane Intellect? Dan is die groot, en staat het eten klein ernaast.
+- [ ] Klik er een keer op terwijl je loopt. Snap je wat er gebeurt?
+- [ ] Sleep het eten-icoon naar een andere plek. Het eten moet in je tas blijven.
+- [ ] Klik met rechts op het grote eten-icoon en zet het uit. Je buffs moeten het icoon nog wel krijgen. Weer aanzetten: Settings, "Eten voor extra XP".
+- [ ] Zie je niets en snap je niet waarom: typ `/mh food`. Onderaan staat "food button" met de reden.
+- [ ] Do this now te klein? Zet je muis op het venster, houd **Shift** vast en draai aan het muiswiel. Is het zo groot genoeg?
+
+## 30 dec (Mage-tekst) — FOREVER, na `/reload`, geen haast
+- [ ] Open How you play op je Mage en kijk bij **Arcane**, stap 4: Arcane Missiles is nu een gewone stap, en meteen als Missile Barrage oplicht. Is dat duidelijk?
+
 ## 30 dec (Mage op laag level) — FOREVER, na `/reload`, geen haast
 - [ ] Neem de **Mage van level 10**, richting **Frost**. In What to press staat nu Frostbolt, dan **Arcane Missiles**, dan Fire Blast. Vanaf level 14 is Arcane Missiles weer weg uit de rij.
 - [ ] Vecht een paar keer zo. Gaat het sneller dan met alleen Frostbolt en Fire Blast? En kom je niet te snel zonder mana?
@@ -50,7 +63,7 @@ Een proc is een gratis extraatje dat soms vanzelf komt na een klap of een spell.
 - [ ] Op de **Mage van level 10** kan ook: daar zie je alleen Frost Armor en Arcane Intellect. Procs heeft hij nog niet, dus die vakjes blijven leeg. Dat is goed.
 
 ## 30 dec (tip "eet iets, meer XP") — FOREVER, na een HERSTART van het spel (nieuw bestand), geen haast
-- [ ] Heb gekookt eten in je tassen waarvan de tooltip "experience gained from kills" noemt, en heb geen Well Fed. Open Do this now, buiten een gevecht. Bij de tips staat "No Well Fed buff right now. Use … from your bags …".
+- [x] (Rob zag de tip in het spel, 30 dec, via Sparring) Heb gekookt eten in je tassen waarvan de tooltip "experience gained from kills" noemt, en heb geen Well Fed. Open Do this now, buiten een gevecht. Bij de tips staat "No Well Fed buff right now. Use … from your bags …".
 - [ ] Eet het op en blijf zitten tot je Well Fed hebt. De tip is weg. Ook tijdens het eten staat hij er niet.
 - [ ] Typ `/mh food` één keer met en één keer zonder Well Fed, en maak een screenshot. Daar staat ook of de verborgen XP-buff te zien is.
 

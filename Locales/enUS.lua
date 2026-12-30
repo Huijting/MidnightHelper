@@ -10309,6 +10309,11 @@ ns._mhLocales.enUS = {
 	FCAMP_BAG_SLEEP_FMT = "You are at a sleeping bag: lie down in it. Every minute gives one stack of %s (+1%% experience each); you have %d of %d.",
 	-- 30 Dec 2026 (ForeverFoodXP.lua): first %s = the client's name of Well Fed, second = the food's item name.
 	FFOOD_XP_FMT = "No %s buff right now. Use %s from your bags and stay seated for at least 10 seconds: kills give 5%% more XP for 15 minutes.",
+	-- 30 Dec 2026: the same food on the missing-buff icon (MissingBuff.lua). %s = the food's item name; |n = second line.
+	FFOOD_BTN_SAY_FMT = "Eat %s: 5%% more XP from kills for 15 minutes.|nClick the icon and stay seated for at least 10 seconds.",
+	FFOOD_BTN_TIP = "Click to eat (out of combat) · Shift+scroll to resize · drag to move",
+	FFOOD_BTN_SW = "Food for extra XP",
+	FFOOD_BTN_SW_DESC = "The missing-buff icon also offers food from your bags that gives 5% more XP from kills. It comes last, after your class buffs, and only while you have no food buff and can still level. Off: only the food goes away; the icon keeps showing your buffs and the tip in Do this now stays. If the missing-buff icon is off, this does nothing.",
 	-- 20 Dec 2026 (ForeverCamp.lua BagReadyLine): %1 = the client's name of Well-Rested, %2 = the bag's item name.
 	FCAMP_BAG_READY_FMT = "Your sleeping bag's %s is gone (the bag's own XP buff, not the rested XP from an inn). Your %s is ready again: unroll it and lie in it for 3 minutes for +3%% experience.",
 	FCAMP_BAG_MOUNTED ="You are at a sleeping bag, but on a mount: get off first, you cannot sleep in it while mounted.",

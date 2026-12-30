@@ -175,7 +175,7 @@ Der Magier steht hinten und wirkt Feuer-, Frost- und Arkanmagie. Er hält Gegner
 - **V** = Frostnova (10): friert jeden Gegner im Umkreis von 10 Metern um dich ein, bis zu 8 Sekunden lang. Schaden kann es brechen, auch dein eigener Blizzard (seit dem 13. Nov.). Abklingzeit 25 Sekunden.
 - Wasser herbeizaubern (4) und Essen herbeizaubern (6) liegen nicht auf dem Block. Sie kommen auf deine eigenen Alt-Tasten (Block D). Mach Wasser und Essen zwischen den Kämpfen; was du herbeizauberst, ist weg, wenn du länger als 15 Minuten ausgeloggt bist. Direkt nachdem du einen neuen Rang bei deinem Lehrer lernst, macht er nur 2 pro Zauber; das wächst um etwa 2 pro Stufe, bis 20. (Die Ränge auf Stufe 60 machen 10: Essen herbeizaubern bekommst du aus einem Buch, Wasser herbeizaubern aus einer Klassenquest.) Herbeigezaubertes Essen macht dich nie **Satt**: Dafür iss gekochtes Essen, bei dem im Tooltip steht, dass es dich satt macht (nicht jedes gekochte Essen tut das).]] },
 		{ "Einfache Reihenfolge", [[
-Frostblitz (2) oder Feuerball (1), während der Gegner herankommt. Auf Stufe 8 bis 11 (Frost: bis 13) danach Arkane Geschosse (3): mehr Schaden pro Sekunde als diese beiden, aber sie verlangsamen den Gegner nicht und kosten mehr Mana. Feuerschlag (5), wenn er bereit ist. Gegner nah bei dir? Frostnova (V), geh ein Stück weg, zaubere weiter.]] },
+Frostblitz (2) oder Feuerball (1), während der Gegner herankommt. Auf Stufe 8 bis 11 (Frost: bis 13) danach Arkane Geschosse (3): mehr Schaden pro Sekunde als Frostblitz oder Feuerball, aber sie verlangsamen den Gegner nicht und kosten mehr Mana. Feuerschlag (5), wenn er bereit ist. Gegner nah bei dir? Frostnova (V), geh ein Stück weg, zaubere weiter.]] },
 		{ "Was später kommt", [[
 - 12: Langsamer Fall auf Shift-R (kostet eine Leichte Feder). 14: Arkane Explosion auf Shift-2 (trifft mehrere Gegner). 16: Flammenstoß auf Shift-4.
 - 12: Magie dämpfen, auf dich oder jemanden in deiner Gruppe, für 10 Minuten: magische Treffer (Feuer, Frost, Schatten und Ähnliches, keine Waffentreffer) machen etwas weniger Schaden, aber Heilungen auf diesen Spieler heilen auch etwas weniger. Praktisch, wenn du allein gegen Gegner kämpfst, die zaubern. 18: Magie verstärken macht das Gegenteil: mehr Schaden durch Magie, mehr Heilung. Beide kommen auf deine eigenen Alt-Tasten (Block D).
@@ -637,7 +637,7 @@ Ab Stufe 8 (Arkane Geschosse). Arkanschlag ist ein Talent, frühestens 20; bis d
 1. Eröffne mit Frostblitz (**2**): Der Gegner kommt dann langsam.
 2. Arkaner Zorn (**Shift-F1**, ab 25), sobald er bereit ist.
 3. Arkanschlag (**1**, ab 20): einer oder zwei, auf einem Boss bis zu vier. Jeder macht den nächsten teurer an Mana.
-4. Geschosssalve (ab 15) leuchtet auf? Sofort Arkane Geschosse (**3**): kostenlos und doppelt so schnell.
+4. Arkane Geschosse (**3**). Geschosssalve (ab 15) leuchtet auf? Dann sofort: kostenlos und doppelt so schnell.
 5. Gegner nah bei dir? Frostnova (**V**, ab 10), geh ein Stück weg.
 6. Fast tot: dein Zauberstab (**Ctrl-3**, bis 40) oder Feuerschlag (**5**).
 7. Zäher Gegner oder Boss: Geistesgegenwart (**Shift-3**, ab 30), dann Arkaner Zorn für einen großen spontanen Treffer. Ab 40 auch Arkane Macht (**Q**).

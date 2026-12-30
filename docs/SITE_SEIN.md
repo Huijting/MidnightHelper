@@ -33,11 +33,20 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 30 dec 2026 — eetknop op het bufficoon
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Heb je geen Well Fed en wel eten dat 5% meer XP van kills geeft, dan verschijnt dat eten op het grote icoon voor ontbrekende buffs. Klik erop om te eten. Uit te zetten in Settings of met rechtsklik. (Nog niet getest door Rob.)
+- Knoplabels:     `FFOOD_BTN_SW`
+- Commando's:     `/mh food`
+- Spel:           Forever
+
 ## 30 dec 2026 — tip "eet iets, meer XP"
 - Tag + commit:   geen tag
 - Status:         alleen op main
 - Mag op de site: nee
-- Speler ziet:    In Do this now staat een tip als je geen Well Fed hebt en er eten in je tassen zit dat 5% meer XP van kills geeft. De tip noemt het eten. (Nog niet getest door Rob.)
+- Speler ziet:    In Do this now staat een tip als je geen Well Fed hebt en er eten in je tassen zit dat 5% meer XP van kills geeft. De tip noemt het eten. (Tip gezien door Rob.)
 - Knoplabels:     geen
 - Commando's:     geen
 - Spel:           Forever

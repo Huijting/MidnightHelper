@@ -257,7 +257,16 @@ function ns.GetMissingBuffs()
 	-- WoW Forever: its own list, ranks and choices (ForeverBuffs.lua; Rob, 8 Nov 2026). The icon and click-to-cast
 	-- below are the same for both games.
 	if ns.IS_FOREVER and ns.GetForeverMissingBuffs then
-		return ns.GetForeverMissingBuffs()
+		local list = ns.GetForeverMissingBuffs()
+		-- 30 Dec 2026: food that gives more XP comes LAST (ForeverFoodXP.lua). Added here and not in GetForeverMissingBuffs:
+		-- Do this now reads that one and already has its own line for it.
+		if ns.ForeverFoodButtonEntry then
+			local ok, food = pcall(ns.ForeverFoodButtonEntry)
+			if ok and food then
+				list[#list + 1] = food
+			end
+		end
+		return list
 	end
 	local out = {}
 	local classToken = select(2, UnitClass("player"))
@@ -625,6 +634,18 @@ local function AddTooltipExtras(tip, f)
 	end
 end
 
+--- What a click does, and for food how to switch it off (the right-click menu, see EnsureSecure).
+local function AddTooltipHint(tip, f)
+	if f._top and f._top.food then
+		tip:AddLine(ns:L("FFOOD_BTN_TIP"), 0.7, 0.7, 0.7, true)
+		if ns.AddSwitchOffHint then
+			ns.AddSwitchOffHint(tip)
+		end
+	else
+		tip:AddLine(ns:L("MBUFF_TIP_HINT"), 0.7, 0.7, 0.7, true)
+	end
+end
+
 local MAX_EXTRA = 5
 
 --- The small icons to the right of the big one: what is missing after this one (display only; the big icon casts).
@@ -755,7 +776,7 @@ local function EnsureFrame()
 		if (self._spellId or self._itemId) and GameTooltip then
 			GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 			ns._mhSetEntryTooltip(GameTooltip, self._spellId, self._itemId)
-			GameTooltip:AddLine(ns:L("MBUFF_TIP_HINT"), 0.7, 0.7, 0.7, true)
+			AddTooltipHint(GameTooltip, self)
 			AddTooltipExtras(GameTooltip, self)
 			GameTooltip:Show()
 		end
@@ -853,7 +874,7 @@ local function EnsureSecure()
 		if (f._spellId or f._itemId) and GameTooltip then
 			GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
 			ns._mhSetEntryTooltip(GameTooltip, f._spellId, f._itemId)
-			GameTooltip:AddLine(ns:L("MBUFF_TIP_HINT"), 0.7, 0.7, 0.7, true)
+			AddTooltipHint(GameTooltip, f)
 			AddTooltipExtras(GameTooltip, f)
 			GameTooltip:Show()
 		end
@@ -861,6 +882,15 @@ local function EnsureSecure()
 	b:SetScript("OnLeave", function()
 		if GameTooltip then
 			GameTooltip:Hide()
+		end
+	end)
+	-- 30 Dec 2026: right-click on the FOOD entry = "Switch this off" for the food only. ApplySecureCast gives that entry
+	-- an empty type2, so the right button does nothing secure there; every other entry keeps its old right-click.
+	b:SetScript("PostClick", function(self, button, down)
+		if button == "RightButton" and not down and f._top and f._top.food and ns.OpenSwitchOffMenu then
+			ns.OpenSwitchOffMenu(self, { quiet = "FFOOD_BTN_SW", hide = function()
+				ns.UpdateMissingBuff()
+			end })
 		end
 	end)
 	SyncSecurePos(b)
@@ -901,7 +931,22 @@ local function ApplySecureCast(entry)
 	b:SetAttribute("item", nil)
 	b:SetAttribute("target-slot", nil)
 	b:SetAttribute("unit", nil)
-	if entry and entry.item then
+	b:SetAttribute("type2", nil)
+	b:SetAttribute("*type2", nil)
+	b:SetAttribute("useOnKeyDown", nil)
+	if entry and entry.food then
+		-- Food (30 Dec 2026): just use the item. No target-slot (that is for a stone or oil on a weapon). type2 = "" is
+		-- Blizzard's own "no action" (SecureTemplates.lua ATTRIBUTE_NOOP): the right-click opens the menu instead.
+		b:SetAttribute("type", "item")
+		b:SetAttribute("type2", "")
+		-- Controleronde 30 Dec 2026: "*type2" = the same with Shift, Ctrl or Alt held. useOnKeyDown false = eat when the
+		-- mouse button comes UP, whatever ActionButtonUseKeyDown says: else dragging the icon away would eat the food.
+		b:SetAttribute("*type2", "")
+		b:SetAttribute("useOnKeyDown", false)
+		b:SetAttribute("item", "item:" .. tostring(entry.item))
+		b:SetAttribute("spell", nil)
+		b:SetAttribute("macrotext", nil)
+	elseif entry and entry.item then
 		-- Forever weapon item (stone/oil/poison, ForeverBuffs.lua): use the item and target the weapon slot in one
 		-- secure click. SecureTemplates.lua (forever branch, GEMETEN by mh-research): after the action, when the
 		-- cursor wants an item target, "target-slot" is used. That it works in the game: AFGELEID until Rob clicks it.
@@ -957,6 +1002,9 @@ function ns.MissingBuffSentence(entry, inCombat)
 	if not entry then
 		return ""
 	end
+	if entry.food then -- what it is, what you get, what to do (two lines)
+		return (ns:L("FFOOD_BTN_SAY_FMT"):format(entry.name or "?"))
+	end
 	local key = (entry.textKey or "MBUFF_TXT_MISSING") .. "_SAY"
 	local lead = ns:L(key)
 	if lead == key then
@@ -970,6 +1018,22 @@ function ns.MissingBuffSentence(entry, inCombat)
 	end
 	local click = (entry.item and not inCombat) and "MBUFF_SAY_CLICK_ITEM" or (inCombat and "MBUFF_SAY_IN_COMBAT" or "MBUFF_SAY_CLICK")
 	return s .. " " .. ns:L(click)
+end
+
+--- For /mh food: where the food is on screen right now. "big", the name of the entry before it (small icon), or nil.
+function ns.MissingBuffFoodPlace()
+	if not (frame and frame:IsShown() and frame._top) then
+		return nil
+	end
+	if frame._top.food then
+		return "big"
+	end
+	for i, m in ipairs(frame._rest or {}) do
+		if m.food and i <= MAX_EXTRA then
+			return frame._top.name or "?"
+		end
+	end
+	return nil
 end
 
 function ns.UpdateMissingBuff()

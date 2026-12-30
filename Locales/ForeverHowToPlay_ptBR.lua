@@ -174,7 +174,7 @@ O Mago fica atrás e lança magia de fogo, de gelo e arcana. Ele mantém os inim
 - **V** = Nova Congelante (10): congela todo inimigo a até 10 jardas ao seu redor, por até 8 segundos. Dano pode quebrar o efeito, também a sua própria Nevasca (desde 13 de novembro). Recarga de 25 segundos.
 - Conjurar Água (4) e Conjurar Comida (6) não estão no bloco. Elas vão em teclas Alt suas (bloco D). Faça água e comida entre as lutas; o que você conjura some quando você fica deslogado por mais de 15 minutos. Logo depois de aprender um grau novo com o seu instrutor, ela só faz 2 por lançamento; isso sobe uns 2 a cada nível, até 20. (Os graus de nível 60 fazem 10: Conjurar Comida vem de um livro, Conjurar Água de uma missão de classe.) Comida conjurada nunca deixa você **Bem Alimentado**: para isso, coma comida cozinhada cuja dica de tela diga que deixa você bem alimentado (nem toda comida cozinhada faz isso).]] },
 		{ "Ordem simples", [[
-Seta de Gelo (2) ou Bola de Fogo (1) enquanto o inimigo vem. Nos níveis 8 a 11 (Gelo: até 13), depois Mísseis Arcanos (3): mais dano por segundo do que esses dois, mas não deixam o inimigo lento e custam mais mana. Impacto de Fogo (5) quando estiver pronto. Inimigo perto de você? Nova Congelante (V), afaste-se, continue lançando.]] },
+Seta de Gelo (2) ou Bola de Fogo (1) enquanto o inimigo vem. Nos níveis 8 a 11 (Gelo: até 13), depois Mísseis Arcanos (3): mais dano por segundo do que Seta de Gelo ou Bola de Fogo, mas não deixam o inimigo lento e custam mais mana. Impacto de Fogo (5) quando estiver pronto. Inimigo perto de você? Nova Congelante (V), afaste-se, continue lançando.]] },
 		{ "O que vem depois", [[
 - 12: Queda Lenta no Shift-R (custa uma Pluma). 14: Explosão Arcana no Shift-2 (atinge vários inimigos). 16: Golpe Flamejante no Shift-4.
 - 12: Atenuar Magia, em você ou em alguém do seu grupo, por 10 minutos: golpes mágicos (fogo, gelo, sombra e parecidos, não golpes de arma) causam um pouco menos de dano, mas as curas nesse jogador também curam um pouco menos. Útil sozinho contra inimigos que lançam feitiços. 18: Amplificar Magia faz o contrário: mais dano de magia, mais cura. Os dois vão em teclas Alt suas (bloco D).
@@ -636,7 +636,7 @@ A partir do nível 8 (Mísseis Arcanos). Impacto Arcano é um talento, no mínim
 1. Abra com Seta de Gelo (**2**): o inimigo então vem devagar.
 2. Ira Arcana (**Shift-F1**, a partir do 25) sempre que estiver pronta.
 3. Impacto Arcano (**1**, a partir do 20): um ou dois, num chefe até quatro. Cada um faz o próximo custar mais mana.
-4. Salva de Mísseis (a partir do 15) acendeu? Mísseis Arcanos (**3**) na hora: de graça e duas vezes mais rápido.
+4. Mísseis Arcanos (**3**). Salva de Mísseis (a partir do 15) acendeu? Então na hora: de graça e duas vezes mais rápido.
 5. Inimigo perto de você? Nova Congelante (**V**, a partir do 10), afaste-se.
 6. Quase morto: sua varinha (**Ctrl-3**, até o 40) ou Impacto de Fogo (**5**).
 7. Inimigo difícil ou chefe: Presença de Espírito (**Shift-3**, a partir do 30), depois Ira Arcana para um grande golpe instantâneo. A partir do 40, também Poder Arcano (**Q**).

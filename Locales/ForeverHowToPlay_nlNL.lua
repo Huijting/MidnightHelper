@@ -167,7 +167,7 @@ De Mage staat achteraan en cast fire-, frost- en arcane-magie. Hij houdt vijande
 - **V** = Frost Nova (10): bevriest elke vijand binnen 10 yards om je heen, tot 8 seconden lang. Schade kan het breken, ook je eigen Blizzard (sinds 13 nov). Cooldown 25 seconden.
 - Conjure Water (4) en Conjure Food (6) staan niet op het blok. Ze komen op je eigen Alt-toetsen (blok D). Maak water en eten tussen gevechten; wat je zo maakt is weg als je langer dan 15 minuten uitgelogd bent. Vlak nadat je een nieuwe rank bij je trainer leert, maakt hij er maar 2 per cast; dat groeit met ongeveer 2 per level, tot 20. (De ranks op level 60 maken er 10: Conjure Food komt uit een boek, Conjure Water uit een class-quest.) Gemaakt eten maakt je nooit **Well Fed**: eet daarvoor gekookt eten waarvan de tooltip zegt dat het je Well Fed maakt (niet elk gekookt eten doet dat).]] },
 		{ "Simpele volgorde", [[
-Frostbolt (2) of Fireball (1) terwijl de vijand aankomt. Op level 8 t/m 11 (Frost: t/m 13) daarna Arcane Missiles (3): meer schade per seconde dan die twee, maar het vertraagt de vijand niet en het kost meer mana. Fire Blast (5) als hij klaar is. Vijand dicht bij je? Frost Nova (V), stap weg, en cast verder.]] },
+Frostbolt (2) of Fireball (1) terwijl de vijand aankomt. Op level 8 t/m 11 (Frost: t/m 13) daarna Arcane Missiles (3): meer schade per seconde dan Frostbolt of Fireball, maar het vertraagt de vijand niet en het kost meer mana. Fire Blast (5) als hij klaar is. Vijand dicht bij je? Frost Nova (V), stap weg, en cast verder.]] },
 		{ "Wat er later komt", [[
 - 12: Slow Fall op Shift-R (kost een Light Feather). 14: Arcane Explosion op Shift-2 (raakt meerdere vijanden). 16: Flamestrike op Shift-4.
 - 12: Dampen Magic, op jezelf of op iemand in je groep, voor 10 minuten: magische klappen (fire, frost, shadow en dergelijke, geen wapenklappen) doen wat minder schade, maar heals op die speler healen ook wat minder. Handig in je eentje tegen vijanden die casten. 18: Amplify Magic doet het omgekeerde: meer schade van magie, meer healing. Ze komen allebei op je eigen Alt-toetsen (blok D).
@@ -627,7 +627,7 @@ Vanaf level 8 (Arcane Missiles). Arcane Blast is een talent, op z'n vroegst 20; 
 1. Open met Frostbolt (**2**): de vijand komt dan langzaam.
 2. Arcane Wrath (**Shift-F1**, vanaf 25) steeds als hij klaar is.
 3. Arcane Blast (**1**, vanaf 20): één of twee, op een baas tot vier. Elke Arcane Blast maakt de volgende duurder in mana.
-4. Licht Missile Barrage op (vanaf 15)? Meteen Arcane Missiles (**3**): gratis en twee keer zo snel.
+4. Arcane Missiles (**3**). Licht Missile Barrage op (vanaf 15)? Dan meteen: gratis en twee keer zo snel.
 5. Vijand dicht bij je? Frost Nova (**V**, vanaf 10), stap weg.
 6. Bijna dood: je wand (**Ctrl-3**, tot 40) of Fire Blast (**5**).
 7. Taaie vijand of baas: Presence of Mind (**Shift-3**, vanaf 30), dan Arcane Wrath voor een grote instant klap. Vanaf 40 ook Arcane Power (**Q**).

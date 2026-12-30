@@ -182,7 +182,7 @@ The Mage stands back and casts fire, frost and arcane magic. It keeps enemies aw
 - **V** = Frost Nova (10): freezes every enemy within 10 yards around you, for up to 8 seconds. Damage can break it, also your own Blizzard (since 13 Nov). Cooldown 25 seconds.
 - Conjure Water (4) and Conjure Food (6) are not on the block. They go on your own Alt keys (block D). Make water and food between fights; what you conjure is gone when you are logged out for more than 15 minutes. Right after you learn a new rank from your trainer it makes only 2 per cast; that grows by about 2 each level, up to 20. (The level-60 ranks make 10: Conjure Food comes from a book, Conjure Water from a class quest.) Conjured food never makes you **Well Fed**: for that, eat cooked food whose tooltip says well fed (not every cooked food does).]] },
 		{ "Simple order", [[
-Frostbolt (2) or Fireball (1) as the enemy comes in. At level 8 to 11 (Frost: to 13), then Arcane Missiles (3): more damage per second than those two, but it does not slow the enemy and it costs more mana. Fire Blast (5) when it is ready. Enemy close to you? Frost Nova (V), step away, keep casting.]] },
+Frostbolt (2) or Fireball (1) as the enemy comes in. At level 8 to 11 (Frost: to 13), then Arcane Missiles (3): more damage per second than Frostbolt or Fireball, but it does not slow the enemy and it costs more mana. Fire Blast (5) when it is ready. Enemy close to you? Frost Nova (V), step away, keep casting.]] },
 		{ "What comes later", [[
 - 12: Slow Fall on Shift-R (costs a Light Feather). 14: Arcane Explosion on Shift-2 (hits several enemies). 16: Flamestrike on Shift-4.
 - 12: Dampen Magic, on yourself or someone in your group, for 10 minutes: magic hits (fire, frost, shadow and the like, not weapon hits) do a bit less damage, but heals on that player heal a bit less too. Handy alone against enemies that cast. 18: Amplify Magic does the opposite: more damage from magic, more healing. Both go on your own Alt keys (block D).
@@ -653,7 +653,7 @@ From level 8 (Arcane Missiles). Arcane Blast is a talent, 20 at the earliest; un
 1. Open with Frostbolt (**2**): the enemy then comes slowly.
 2. Arcane Wrath (**Shift-F1**, from 25) whenever it is ready.
 3. Arcane Blast (**1**, from 20): one or two, on a boss up to four. Each one makes the next cost more mana.
-4. Missile Barrage (from 15) lights up? Arcane Missiles (**3**) right away: free and twice as fast.
+4. Arcane Missiles (**3**). Missile Barrage (from 15) lights up? Then right away: free and twice as fast.
 5. Enemy close to you? Frost Nova (**V**, from 10), step away.
 6. Almost dead: your wand (**Ctrl-3**, until 40) or Fire Blast (**5**).
 7. Tough enemy or boss: Presence of Mind (**Shift-3**, from 30), then Arcane Wrath for a big instant hit. From 40 also Arcane Power (**Q**).
@@ -1535,6 +1535,25 @@ local function ClientName(en)
 	return en
 end
 
+--- 30 Dec 2026 (controleronde Mage, Rob's standing yes via Sparring 30-12): with Frost (or no direction) the Mage's
+--- "Frostbolt (2) or Fireball (1)" became "Frostbolt (1) or Fireball (1)" at level 1-3: Frostbolt gets key 1 at 4, and
+--- until then Fireball holds it. Two spells on one key: only Fireball stays, the one you have. Every language: the spell
+--- names are the client's, the word between them is not read.
+local function OneSpellPerKey(token, text)
+	if token ~= "MAGE" then
+		return text
+	end
+	local function esc(s)
+		return (s:gsub("%p", "%%%0"))
+	end
+	for _, p in ipairs({ { ClientName("Frostbolt"), ClientName("Fireball") }, { "Frostbolt", "Fireball" } }) do
+		text = text:gsub(esc(p[1]) .. " %(([^()\n]+)%) %S+ (" .. esc(p[2]) .. " %(([^()\n]+)%))", function(a, keep, b)
+			return a == b and keep or nil
+		end)
+	end
+	return text
+end
+
 --- The text with its block keys in the layout this character uses. With the old block only where a key really moved
 --- (the "Swap keys" switch off, a direction such as Frost; Fable check B1, 28 Nov 2026), otherwise unchanged.
 local function LiveKeys(token, text, simpleOrder)
@@ -1618,6 +1637,7 @@ local function LiveKeys(token, text, simpleOrder)
 			local n = new(tok)
 			return n and ("(" .. n .. rest .. ")") or nil
 		end)
+		text = OneSpellPerKey(token, text)
 	end
 	local prep = PREP[loc] or PREP.enUS
 	src = text

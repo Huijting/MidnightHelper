@@ -15,6 +15,12 @@ local _, ns = ...
 	Every other food buff also keeps this silent, with or without the XP text: eating again would replace it.
 
 	A tip, not a to-do: it never opens the window by itself (the buff is gone every 15 minutes).
+
+	30 Dec 2026, later (Rob via Sparring 30-12, after seeing the tip: "maar eigenlijk ... staat dat er best wel klein op.
+	Is het niet handiger om dan een knop te maken met de mogelijkheid om die knop ook uit te schakelen, net zoals we
+	eigenlijk met alle andere dingen doen?"): the same food also on the big missing-buff icon (MissingBuff.lua), as the
+	LAST entry, one click = eat it. One decision (Decide) for the tip and the button. Its own switch, on by default
+	(Sparring's advice, not Rob's words); the tip stays either way.
 	Unreadable is not "absent": one buff we may not read = silent. /mh food prints every reading, the decision and why.
 ]]
 
@@ -156,49 +162,99 @@ local function PickFood(level)
 	return best, kinds, tooHigh
 end
 
---- The tip, or nil plus the reason it stays silent.
-function ns.ForeverFoodXPLine()
+--- THE decision, for the tip and for the button. @return the food (entry with .item) and its name, or nil; then why
+local function Decide()
 	if ns.IsCalm then
 		local calm, why = ns.IsCalm()
 		if not calm then
-			return nil, tostring(why)
+			return nil, nil, tostring(why)
 		end
 	elseif InCombatLockdown and InCombatLockdown() then
-		return nil, "in a fight"
+		return nil, nil, "in a fight"
 	end
 	if UnitIsDeadOrGhost and UnitIsDeadOrGhost("player") then
-		return nil, "you are dead"
+		return nil, nil, "you are dead"
 	end
 	local level = UnitLevel and UnitLevel("player")
 	if type(level) ~= "number" or Secret(level) or level < 1 then
-		return nil, "level unreadable (silent on purpose)"
+		return nil, nil, "level unreadable (silent on purpose)"
 	end
 	if level >= MaxLevel() then
-		return nil, "max level, XP buffs do nothing"
+		return nil, nil, "max level, XP buffs do nothing"
 	end
 	if IsXPUserDisabled then
 		local ok, off = pcall(IsXPUserDisabled)
 		if ok and off then
-			return nil, "you switched XP off"
+			return nil, nil, "you switched XP off"
 		end
 	end
 	local pick, _, tooHigh = PickFood(level)
 	if not pick then
-		return nil, tooHigh > 0 and "the XP food in your bags needs a higher level" or "no XP food in your bags"
+		return nil, nil, tooHigh > 0 and "the XP food in your bags needs a higher level" or "no XP food in your bags"
 	end
 	local state, detail = ReadBuffs()
 	if state == nil then
-		return nil, tostring(detail) .. " (silent on purpose)"
+		return nil, nil, tostring(detail) .. " (silent on purpose)"
 	elseif state == "fed" then
-		return nil, "you already have " .. tostring(detail)
+		return nil, nil, "you already have " .. tostring(detail)
 	elseif state == "busy" then
-		return nil, "you are eating or drinking: " .. tostring(detail)
+		return nil, nil, "you are eating or drinking: " .. tostring(detail)
 	end
 	local name = ItemName(pick.item)
 	if not name then
-		return nil, ("the client does not know the name of item %d yet"):format(pick.item)
+		return nil, nil, ("the client does not know the name of item %d yet"):format(pick.item)
 	end
-	return ns:L("FFOOD_XP_FMT"):format(SpellName(WELL_FED), name), ("no food buff, %s (%d) in your bags"):format(name, pick.item)
+	return pick, name, ("no food buff, %s (%d) in your bags"):format(name, pick.item)
+end
+
+--- The tip in Do this now, or nil plus the reason it stays silent.
+function ns.ForeverFoodXPLine()
+	local pick, name, why = Decide()
+	if not pick then
+		return nil, why
+	end
+	return ns:L("FFOOD_XP_FMT"):format(SpellName(WELL_FED), name), why
+end
+
+--- The switch of the button only (Quiet helpers "Food for extra XP" and right-click on the icon). On unless switched off.
+function ns.IsForeverFoodButtonOn()
+	return not (type(ns.db) == "table" and ns.db.foreverFoodButton == false)
+end
+
+function ns.SetForeverFoodButton(on)
+	if type(ns.db) == "table" then
+		ns.db.foreverFoodButton = on and true or false
+	end
+	if ns.UpdateMissingBuff then
+		ns.UpdateMissingBuff()
+	end
+end
+
+local function ItemIcon(id)
+	local info = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+	if info then
+		local ok, _, _, _, _, icon = pcall(info, id)
+		if ok and icon then
+			return icon
+		end
+	end
+	return "Interface\\Icons\\INV_Misc_QuestionMark"
+end
+
+--- The entry for the missing-buff icon (same shape as ForeverBuffs.lua's), or nil. Second value: why (not).
+function ns.ForeverFoodButtonEntry()
+	if not ns.IsForeverFoodButtonOn() then
+		return nil, "you switched the food button off"
+	end
+	-- As with the weapon stones and the pet: on a mount or a flight you would not stop for it.
+	if (IsMounted and IsMounted()) or (UnitOnTaxi and UnitOnTaxi("player")) then
+		return nil, "you are on a mount or a flight"
+	end
+	local pick, name, why = Decide()
+	if not pick then
+		return nil, why
+	end
+	return { food = true, item = pick.item, name = name, icon = ItemIcon(pick.item), showCombat = false }, why
 end
 
 --- /mh food: every reading, the decision and why; stored for Rob's test.
@@ -225,8 +281,26 @@ function ns.ForeverFoodXPSlash()
 	if line then
 		print("  " .. line)
 	end
+	-- The button: what the icon really shows, not only what it should show.
+	local entry, whyB = ns.ForeverFoodButtonEntry()
+	local iconOn = ns.IsMissingBuffEnabled and ns.IsMissingBuffEnabled()
+	if ns.UpdateMissingBuff then
+		pcall(ns.UpdateMissingBuff)
+	end
+	local place = ns.MissingBuffFoodPlace and ns.MissingBuffFoodPlace()
+	local button
+	if place == "big" then
+		button = "|cff40c040on the big icon|r — " .. tostring(whyB)
+	elseif place then
+		button = "|cff40c040small, next to the big icon|r — first: " .. tostring(place)
+	elseif not iconOn then
+		button = "not shown — the missing-buff icon itself is off"
+	else
+		button = "not shown — " .. (entry and "wanted, but the icon does not show it (please report)" or tostring(whyB))
+	end
+	print("  food button: " .. button)
 	if type(ns.db) == "table" then
-		ns.db.foreverFoodProbe = { at = time and time() or 0, level = level, state = state or "unreadable", detail = detail,
+		ns.db.foreverFoodProbe = { button = place or "none", buttonWhy = whyB, buttonOn = ns.IsForeverFoodButtonOn(), at = time and time() or 0, level = level, state = state or "unreadable", detail = detail,
 			kinds = kinds, tooHigh = tooHigh, item = pick and pick.item, boost = boost and true or "not seen", desc = desc,
 			decision = line and "line" or "silent", why = why }
 		print("  saved in SavedVariables (foreverFoodProbe) — /reload writes it to disk.")
