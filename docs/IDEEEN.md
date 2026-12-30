@@ -26,6 +26,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Your characters: hoeveel procent elk character in zijn level is (Forever; Rob, 29 dec) — ✅ JA · GEBOUWD 30 dec, na 6.2.0 · wacht op Robs test
+- Rob via Sparring 30-12, bij een foto van "Your characters": *"wat voor level ze zijn, maar niet hoeveel procent ze zijn in dat level. Kunnen we dat wel weergeven? Dat is voor morgen."*
+- Achter het level staat nu het percentage, zoals in Midnight: "33 (45%)". Niet op het hoogste level, en niets als MH het nog niet weet. Test: TESTLIJST "30 dec (Your characters: procent in je level)".
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### Druid: Feral Charge op E heette na een /reload "Feral Charge (Cat)", ook voor Bear (Forever; gezien door Sparring, 29 dec) — GEBOUWD 29 dec, alleen naam en plaatje, na 6.2.0 · wacht op Robs test
 - Geen verzoek van Rob. De toets werkte gewoon; Rob: *"ik had het na de reload geprobeerd"*. Aan het casten is niets veranderd. Details: NEXT_SESSION, "29 dec … naam en plaatje van Feral Charge op E".
 

@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 30 dec 2026 — Your characters: procent in het level
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Bij elk character staat achter het level hoeveel procent hij in dat level is, bijvoorbeeld "level 33 (45%)". Een character moet daarvoor één keer inloggen. (Nog niet getest door Rob.)
+- Knoplabels:     FCHARS_TITLE
+- Commando's:     /mh alts
+- Spel:           Forever
+
 ## 29 dec 2026 — Wapen-tooltip: waar leer je dit wapen?
 - Tag + commit:   geen tag
 - Status:         alleen op main

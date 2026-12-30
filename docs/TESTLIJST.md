@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 30 dec (Your characters: procent in je level) — FOREVER, `/reload` is genoeg
+Een ander character krijgt zijn percentage pas als je er één keer mee inlogt. Tot dan staat er alleen het level.
+- [ ] Doe `/reload` en typ `/mh alts`. Bij het character waarop je speelt staat achter het level het percentage, bijvoorbeeld "level 33 (45%) Druid". Het is hetzelfde getal als bij de XP-balk links in dat venster.
+- [ ] Dood een vijand of lever een quest in, onthoud het percentage en log in op een ander character. Typ weer `/mh alts`: bij het eerste character staat het percentage van toen je uitlogde.
+- [ ] Een character waarmee je nog niet hebt ingelogd, heeft geen percentage (dus geen 0%).
+- [ ] Past de regel, ook bij je langste naam?
+
 ## 29 dec (Druid: naam en plaatje van Feral Charge op E) — FOREVER, `/reload` is genoeg, geen haast
 De toets zelf werkt (Rob, 29 dec). Alleen de naam en het plaatje zijn aangepast.
 - [ ] Doe `/reload` in Cat Form en ga dan in Bear Form. Op E staat een gewoon plaatje, geen vraagteken, en E werkt nog in beide vormen.

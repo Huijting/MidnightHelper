@@ -13,6 +13,7 @@ local _, ns = ...
 	with this version: the game tells an addon nothing about characters you are not playing.
 	Every field comes from something MH already reads:
 	  level/class ............ UnitLevel / UnitClass
+	  % in the level ......... UnitXP / UnitXPMax, also at every PLAYER_XP_UPDATE (30 Dec 2026)
 	  gold ................... GetMoney
 	  professions + skill .... ns.ForeverMyProfessions (ForeverTrainer.lua; client names)
 	  direction .............. ns.GetForeverDirection (ForeverDirection.lua)
@@ -72,6 +73,39 @@ end
 --------------------------------------------------------------------------------
 local lastSnap, lastWhy = nil, "not taken yet"
 
+local function AtMaxLevel(level)
+	if IsPlayerAtEffectiveMaxLevel then
+		local ok, v = pcall(IsPlayerAtEffectiveMaxLevel)
+		if ok and Readable(v) then
+			return v and true or false
+		end
+	end
+	local ok, max = pcall(GetMaxPlayerLevel or error)
+	return ok and Readable(max) and type(max) == "number" and max > 0 and level >= max
+end
+
+--- 30 Dec 2026 (Rob via Sparring: "wat voor level ze zijn, maar niet hoeveel procent ze zijn in dat level"): the level
+--- and the XP bar, always saved together so the percentage belongs to that level. rec.xp/xpMax = nil: at the top level,
+--- or not known.
+local function SaveLevel(rec)
+	local level = UnitLevel and UnitLevel("player")
+	if not (Readable(level) and level > 0) then
+		return
+	end
+	local changed = rec.level ~= level
+	rec.level = level
+	if AtMaxLevel(level) then
+		rec.xp, rec.xpMax = nil, nil
+		return
+	end
+	local xp, max = UnitXP and UnitXP("player"), UnitXPMax and UnitXPMax("player")
+	if Readable(xp) and Readable(max) and type(xp) == "number" and type(max) == "number" and max > 0 then
+		rec.xp, rec.xpMax = xp, max
+	elseif changed then
+		rec.xp, rec.xpMax = nil, nil -- the bar is not loaded: the old one belongs to another level
+	end
+end
+
 local function Snap(why)
 	local store, guid = Store(), MyGUID()
 	if not (store and guid) then
@@ -120,10 +154,7 @@ local function Snap(why)
 	if Readable(fac) and (fac == "Horde" or fac == "Alliance") then
 		rec.faction = fac
 	end
-	local level = UnitLevel and UnitLevel("player")
-	if Readable(level) and level > 0 then
-		rec.level = level
-	end
+	SaveLevel(rec)
 	local money = GetMoney and GetMoney()
 	if Readable(money) then
 		rec.money = money
@@ -207,10 +238,19 @@ ev:RegisterEvent("PLAYER_MONEY")
 ev:RegisterEvent("SKILL_LINES_CHANGED")
 ev:RegisterEvent("SPELLS_CHANGED")
 ev:RegisterEvent("PLAYER_EQUIPMENT_CHANGED") -- 25 Nov 2026: the saved gear follows what you put on
+ev:RegisterEvent("PLAYER_XP_UPDATE") -- 30 Dec 2026: the percentage in the level
 ev:RegisterEvent("PLAYER_LOGOUT")
 ev:SetScript("OnEvent", function(_, event)
 	if event == "PLAYER_LOGOUT" then
 		pcall(Snap, "logout") -- no timers at logout: now or never
+	elseif event == "PLAYER_XP_UPDATE" then
+		-- At once and only the level + bar: at logout the game may have emptied them (as it does the money), so the last
+		-- XP you got must already be saved by then. A new character waits for its first full snapshot.
+		local store, guid = Store(), MyGUID()
+		local rec = store and guid and store[guid]
+		if type(rec) == "table" then
+			SaveLevel(rec)
+		end
 	else
 		SnapSoon(event)
 	end
@@ -243,6 +283,22 @@ local FACTION_ICON = {
 
 local function FactionMark(rec)
 	return FACTION_ICON[rec.faction or ""] or (GREY .. "?|r")
+end
+
+--- "level 33 (45%) Druid"; without the percentage at the top level or when it is not known (never "0%" for unknown).
+--- The number goes in where the pack has "%d", so the packs keep their own word order. Rounded like the XP bar in the
+--- same window (ForeverOverview.lua), so the two never disagree.
+local function LevelText(rec)
+	if not rec.level then
+		return ""
+	end
+	local lvl = tostring(rec.level)
+	local xp, max = tonumber(rec.xp), tonumber(rec.xpMax)
+	if xp and max and max > 0 then
+		lvl = ("%s |cffa39cc0(%d%%)|r"):format(lvl, math.floor(xp / max * 100 + 0.5))
+	end
+	local fmt = ns:L("FCHARS_LEVEL_FMT"):gsub("%%d", "%%s", 1)
+	return fmt:format(lvl, rec.className or rec.class or "")
 end
 
 local function SeenText(t)
@@ -474,7 +530,7 @@ Refresh = function()
 		r:SetPoint("TOPLEFT", 0, -(i - 1) * ROW_H)
 		r:SetWidth(W - 54)
 		local who = ClassColor(rec.class) .. (rec.name or "?") .. "|r"
-		local lvl = rec.level and ns:L("FCHARS_LEVEL_FMT"):format(rec.level, rec.className or rec.class or "") or ""
+		local lvl = LevelText(rec)
 		r.char:SetText(FactionMark(rec) .. " " .. who .. "  " .. lvl)
 		if not FACTION_ICON[rec.faction or ""] then
 			unknownSide = true
@@ -526,7 +582,7 @@ function ns.ForeverCharsViews()
 	end
 	for _, e in ipairs(list) do
 		local rec = e.rec
-		local lvl = rec.level and ns:L("FCHARS_LEVEL_FMT"):format(rec.level, rec.className or rec.class or "") or ""
+		local lvl = LevelText(rec)
 		if not FACTION_ICON[rec.faction or ""] then
 			unknownSide = true
 		end
@@ -601,8 +657,8 @@ function ns.ForeverCharsSlash(arg)
 			lastWhy))
 		local rec = guid and store[guid]
 		if rec then
-			print(("  level %s %s, side %s, gold %s, %d profession(s), direction %s, trainer %s"):format(tostring(rec.level),
-				tostring(rec.class), tostring(rec.faction), tostring(rec.money), type(rec.profs) == "table" and #rec.profs or -1,
+			print(("  level %s (XP %s of %s) %s, side %s, gold %s, %d profession(s), direction %s, trainer %s"):format(
+				tostring(rec.level), tostring(rec.xp), tostring(rec.xpMax), tostring(rec.class), tostring(rec.faction), tostring(rec.money), type(rec.profs) == "table" and #rec.profs or -1,
 				tostring(rec.dir), tostring(rec.trainerN)))
 		end
 		return
