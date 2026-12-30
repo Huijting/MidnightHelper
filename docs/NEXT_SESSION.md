@@ -1,5 +1,10 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 dec (Bouwchat 30-12) — Threadnummer in WATCHER_FOREVER.md vervangen (alleen docs)
+- Rob, letterlijk, 30 dec, via Sparring 30-12, op de vraag of de Bouwchat dit mag aanpassen: *"ja dat mag, , een vraag, hebben we exa exht nodig ?"* Alleen dat ene punt (regel 36) is veranderd.
+- GEMETEN 30 dec (webhelper, controle: 2403040 laadt wel): de beta-notes van Kaivax zijn weg, op US (2360696) en EU (631316): 404. Een verhuisde of hernoemde draad kwam niet uit de zoekfunctie. Oudere verwijzingen in `docs/forever/` blijven staan als geschiedenis.
+- Nu de goede draad: "PTR Patch 1.60.2 Development Notes", Kaivax, US 2453136 (EU 651768), 16 dec, gesloten en vastgezet. Komt er een nieuwe patch, dan komt er waarschijnlijk weer een nieuwe draad (AFGELEID).
+
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — Your characters: hoeveel procent in het level (Forever, NA 6.2.0, alleen op main)
 - Rob, letterlijk, 29 dec, via Sparring 30-12, met een foto: *"wat voor level ze zijn, maar niet hoeveel procent ze zijn in dat level. Kunnen we dat wel weergeven? Dat is voor morgen."* Geen go voor een release.
 - GEBOUWD (`Modules/ForeverChars.lua`): "level 33 (45%) Druid", dezelfde vorm als Midnight (AltBoardView.lua). Hoogste level of onbekend = geen percentage. `/reload` is genoeg. Geen nieuwe teksten: het getal gaat in de `%d` van `FCHARS_LEVEL_FMT`.

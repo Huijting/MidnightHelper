@@ -33,7 +33,8 @@ its measuring point and where it lives in the code is in **`docs/forever/WAPENAD
 
 - **Content watch** and **blue post / data watch**: read ALL Blizzard sources with changes since your newest entry — the
   official Forever patch notes (news.blizzard.com, worldofwarcraft.blizzard.com), the "WoW: Forever Hotfixes" articles
-  and hotfix posts (thread 2403040), the dev/beta notes (Kaivax, thread 2360696), class deep dives, and "known issues" /
+  and hotfix posts (thread 2403040), the dev notes (Kaivax, "PTR Patch 1.60.2 Development Notes", thread 2453136; the
+  old beta notes, thread 2360696, are gone: 404 on 30 Dec 2026), class deep dives, and "known issues" /
   blue posts on the Forever forums — for the keywords at the bottom of that file. The content watch asks "does this
   contradict a claim in the register", the data watch "is this a new fact for a row in it".
 - **API watch** (it already notes new `wowf` builds): when there is a NEW Forever client build, compare the DB2 rows the
