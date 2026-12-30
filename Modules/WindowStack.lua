@@ -28,7 +28,8 @@ local PAGES = {
 	-- both games
 	"MidnightHelperBossWindow", "MidnightHelperInstanceMap", "MidnightHelperAltBoardWindow", "MidnightHelperChangelogFrame",
 	-- 30 Dec 2026: MidnightHelperCodexAdvicePanel is out: it only ever opens with Blizzard's Codex window, and that closed
-	-- the MH page you were reading. The curio panel stays: it also opens on its own (/mh curios, the Tools page).
+	-- the MH page you were reading. The curio panel stays, because it also opens on its own (/mh curios, the Tools page);
+	-- next to Valeera's window it is a helper instead (frame._mhPageHelper, see IsHelper).
 	"MidnightHelperCraftShoppingList", "MidnightHelperCurioAdvicePanel",
 	"MidnightHelperDelveItemsPopup", "MidnightHelperDelveCuriosPopup", "MidnightHelperGearLadder",
 	"MidnightHelperKeyPressesWindow", "MidnightHelperKeysHub", "MidnightHelperKeysKeyboard", "MidnightHelperMidnightAchList",
@@ -87,14 +88,56 @@ end
 
 local UpdateButtons
 
+--- A page that is a small helper right now (frame._mhPageHelper(frame) = true): the curio panel while Valeera's own window
+--- is open. It closes nothing, nothing closes it, and it has no Back or Home. Opened on its own it is a normal page.
+local function IsHelper(f)
+	if type(f._mhPageHelper) ~= "function" then
+		return false
+	end
+	local ok, v = pcall(f._mhPageHelper, f)
+	return ok and v == true
+end
+
+local function BecomeHelper(f)
+	if f._mhStackStrip then
+		f._mhStackStrip:Hide()
+	end
+	for i = #history, 1, -1 do
+		if history[i] == f then
+			table.remove(history, i)
+		end
+	end
+	if current == f then
+		current = nil
+		history = {}
+	elseif current and current:IsShown() then
+		-- Its Back may have pointed here; with that gone the newest entry can be the open page itself.
+		while history[#history] == current do
+			table.remove(history)
+		end
+		UpdateButtons(current)
+	end
+end
+
+--- For a window that turned into a helper while it was already open (no OnShow then).
+function ns.MidnightPageRefresh(f)
+	if f and pages[f] and f:IsShown() and IsHelper(f) then
+		BecomeHelper(f)
+	end
+end
+
 local function OnPageShow(self)
 	if busy then
+		return
+	end
+	if IsHelper(self) then
+		BecomeHelper(self)
 		return
 	end
 	if not ns.AreSeveralWindowsKept() then
 		local replaced
 		for f in pairs(pages) do
-			if f ~= self and f.IsShown and f:IsShown() then
+			if f ~= self and f.IsShown and f:IsShown() and not IsHelper(f) then
 				local keep = (IsHome(f) and Docked(self)) or (IsHome(self) and Docked(f))
 				if not keep and CanHide(f) then
 					busy = true
@@ -260,7 +303,7 @@ function ns.WindowStackReport()
 	for f, name in pairs(pages) do
 		n = n + 1
 		if f:IsShown() then
-			shown[#shown + 1] = name
+			shown[#shown + 1] = name .. (IsHelper(f) and " (helper now)" or "")
 		end
 	end
 	local back = {}

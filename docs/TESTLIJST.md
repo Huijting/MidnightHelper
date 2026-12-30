@@ -45,6 +45,10 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 ## 30 dec (Codex-paneel sluit geen vensters meer) — MIDNIGHT, na `/reload`, geen haast
 - [ ] Zet een MH-venster open en open dan de Corrosive Codex. Het adviespaneel komt ernaast, zonder knop "Home". Je MH-venster blijft open.
 
+## 30 dec (curio-paneel naast Valeera) — MIDNIGHT, na `/reload`, geen haast
+- [ ] Zet een MH-venster open en open dan het venster van Valeera waar je haar curios kiest. Het curio-paneel komt ernaast, zonder knop "Home". Je MH-venster blijft open.
+- [ ] Sluit het venster van Valeera. Het curio-paneel gaat ook dicht. Typ dan `/mh curios`: het paneel opent los, met de knop "Home", en het andere MH-venster gaat dicht.
+
 ## 30 dec (6.3.0: quests inleveren en Rogue-opener) — FOREVER, na `/reload`, geen haast
 ✅ Rob, 30 dec via Sparring: *"ja getest en het werkt"* (hij noemde de onderdelen niet apart)
 - [x] Zet de korte versie van Do this now aan en ga met een klare quest naar de stad of zone waar je hem inlevert. Staat er "2 quests to turn in" (of hoeveel het er zijn) met een vraagteken-icoon, en is "All caught up" weg? Hiervoor heb je de addon QuestieDB nodig.

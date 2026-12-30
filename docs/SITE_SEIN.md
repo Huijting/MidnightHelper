@@ -33,11 +33,11 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
-## 30 dec 2026 — Codex-paneel sluit geen andere vensters meer (herstel)
+## 30 dec 2026 — Codex- en curio-paneel sluiten geen andere vensters meer (herstel)
 - Tag + commit:   geen tag
 - Status:         alleen op main
 - Mag op de site: nee
-- Speler ziet:    Open je de Corrosive Codex, dan blijven je andere Midnight Helper-vensters open. (Nog niet getest door Rob.)
+- Speler ziet:    Open je de Corrosive Codex of het curio-venster van Valeera, dan blijven je andere Midnight Helper-vensters open. (Nog niet getest door Rob.)
 - Knoplabels:     geen
 - Commando's:     geen
 - Spel:           Midnight

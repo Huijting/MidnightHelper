@@ -112,6 +112,11 @@ local function EnsurePanel()
 
 	local f = CreateFrame("Frame", "MidnightHelperCurioAdvicePanel", UIParent, "BackdropTemplate")
 	f._mhOwnPlace = true -- beside her window (Anchor), never a remembered place: see DialogPopup.lua
+	-- 30 Dec 2026: beside her window a small helper that closes no MH page; on its own a page (WindowStack.lua).
+	f._mhPageHelper = function()
+		local host = DelvesCompanionConfigurationFrame
+		return host and host.IsShown and host:IsShown() and true or false
+	end
 	local st = SizeStore()
 	f:SetSize(tonumber(st.width) or DEF_W, tonumber(st.height) or DEF_H)
 	f:SetFrameStrata("HIGH")
@@ -520,21 +525,36 @@ local function EnsureEvents()
 		ns.RefreshCurioAdvicePanel()
 	end)
 
+end
+
+local hostHooked = false
+local function HookHost()
 	-- Her window carries the companion id the whole read depends on, so its OnShow is
-	-- the earliest moment the answer can exist.
+	-- the earliest moment the answer can exist. It loads on demand: tried on every show until it is there.
 	local host = DelvesCompanionConfigurationFrame
-	if host and host.HookScript then
-		host:HookScript("OnShow", function()
-			ns.RefreshCurioAdvicePanel()
-		end)
+	if hostHooked or not (host and host.HookScript) then
+		return
 	end
+	hostHooked = true
+	host:HookScript("OnShow", function()
+		ns.RefreshCurioAdvicePanel()
+	end)
+	-- Beside her window it is a helper without Back or Home; it goes with her window, never left beside nothing.
+	host:HookScript("OnHide", function()
+		ns.HideCurioAdvicePanel()
+	end)
 end
 
 function ns.ShowCurioAdvicePanel()
 	local f = EnsurePanel()
 	EnsureEvents()
+	HookHost()
 	Anchor(f)
 	f:Show()
+	-- Already open on its own when her window came: now it is a helper (no OnShow fires then).
+	if ns.MidnightPageRefresh then
+		ns.MidnightPageRefresh(f)
+	end
 	-- ⚠️ Effect text is not shown here, but the NAMES still come from spell data, and
 	-- a cold cache gives nothing. GetCompanionChoices requests as it walks.
 	ns.RefreshCurioAdvicePanel()
