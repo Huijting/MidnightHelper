@@ -426,7 +426,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_PETFIRST_FMT = "Le familier d'abord : appuie sur %s, et tire quand ton familier a l'ennemi.",
 	FHOWTO_EARLY_PETATTACK_NAME = "Familier : attaquer",
 	FHOWTO_EARLY_GARROTE_FMT = "Tu ouvres depuis le Camouflage, derrière l'ennemi ? %s (%s).",
-	FHOWTO_EARLY_GARROTE_SUB_FMT = "Tu ouvres depuis le Camouflage ? %s (%s), dans le dos de l'ennemi. Avec le talent %s, ça marche aussi de face.",
+	FHOWTO_EARLY_GARROTE_SUB_FMT = "Tu ouvres depuis le Camouflage ? %s (%s), dans le dos de l'ennemi. Avec les deux points dans le talent %s, ça marche aussi de face.",
 	FHOWTO_EARLY_GARROTE_FRONT_FMT = "Tu ouvres depuis le Camouflage ? %s (%s). Grâce à ton talent %s, ça marche aussi de face.",
 	FHOWTO_EARLY_OPENER_BACK_FMT = "Hors du Camouflage, cette touche redevient %s.",
 	FHOWTO_EARLY_AMBUSH_FMT = "Tu ouvres depuis le Camouflage, derrière l'ennemi, avec une dague ? %s (%s).",
@@ -3088,7 +3088,7 @@ for k, v in pairs({
 	-- 21 Nov 2026 (mh-writer): Smart Buff macro. Classes = ChrClasses frFR Forever 1.60.1.71037; spells as in
 	-- ForeverHowToPlay_frFR; bénédiction intelligente / bloc de touches / mouseover as in this pack. "MH Smart Buff" = macro name, kept.
 	FSBUFF_SW = "Macro Smart Buff (souris d'abord, sinon cible)",
-	FSBUFF_SW_DESC = "Pour un Mage, un Prêtre ou un Druide : MH crée une macro, « MH Smart Buff », avec ton buff de classe (Intelligence des arcanes, Mot de pouvoir : Robustesse ou Marque du fauve). Elle buffe le joueur ami sous ta souris, sinon ta cible. Mets-la sur la barre que tu veux. Sur un joueur de bas niveau, elle prend le rang le plus élevé qui fonctionne sur lui ; en combat, elle utilise toujours ton rang le plus élevé. MH la tient à jour, hors combat. Les Paladins ont pour cela la bénédiction intelligente. Le mode mouseover du bloc de touches fait la même chose sur ses propres touches.",
+	FSBUFF_SW_DESC = "Pour un Mage, un Prêtre ou un Druide : MH crée une macro, « MH Smart Buff », avec ton buff de classe (Intelligence des arcanes, Mot de pouvoir : Robustesse ou Marque du fauve). Elle buffe le joueur ami sous ta souris, sinon ta cible. Mets-la sur la barre que tu veux. Sur un joueur de bas niveau, elle prend le rang le plus élevé qui fonctionne sur lui ; en combat, elle utilise toujours ton rang le plus élevé. MH la tient à jour, hors combat. Druide dans une forme animale : hors combat, tu quittes la forme et tu donnes le buff. Retire ta souris de ton ami, attends environ deux secondes et appuie encore une fois (dans les 20 secondes) pour reprendre ta forme. En combat, elle ne peut pas buffer depuis une forme animale. Les Paladins ont pour cela la bénédiction intelligente. Le mode mouseover du bloc de touches fait la même chose sur ses propres touches.",
 	FSBUFF_ON_FMT = "Macro « %s » créée avec %s. Elle est dans le deuxième onglet de la fenêtre des macros (celui au nom de ton personnage) : glisse-la sur une barre. Elle buffe le joueur sous ta souris, sinon ta cible.",
 	FSBUFF_OFF = "Smart Buff est désactivé. La macro reste ; tu peux la supprimer toi-même.",
 	FSBUFF_NOCLASS = "Ta classe n'a pas de buff long pour les autres joueurs, donc pas de macro Smart Buff. Les Mages, Prêtres et Druides en ont un ; les Paladins utilisent la bénédiction intelligente.",

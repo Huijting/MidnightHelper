@@ -101,7 +101,7 @@ Uma **forma** é cada um desses corpos. Numa forma, muitas das suas teclas fazem
 - **X** = Enredamento (10).
 - **Shift-E** = o feitiço da sua raça (Fusão Sombria para um Elfo Noturno, Pisada de Guerra para um Tauren, Andar no Ar para um Celonato).
 - **Nível 10, Forma de Urso** (de uma missão, com Malho e Rosnar): **Ctrl-1** transforma você em urso. Como urso: **1** = Malho, **F** = Rosnar. Rugido Desmoralizante (**Shift-2**) você compra com o treinador da sua classe.
-- **Um buff a partir da Forma de Urso, Forma de Felino ou Forma de Viagem**: primeiro ligue "Mouseover no bloco de teclas" (Teclas e macros → Interruptores). Depois, fora de combate, ponha o mouse sobre um amigo e aperte **Shift-X** ou **Shift-Z**: você sai da forma e seu amigo recebe o buff. Tire o mouse do seu amigo, espere uns dois segundos e aperte a tecla de novo (em até 20 segundos): você volta para a sua forma.]] },
+- **Um buff a partir da Forma de Urso, Forma de Felino ou Forma de Viagem**: primeiro ligue "Mouseover no bloco de teclas" (Teclas e macros → Interruptores). Depois, fora de combate, ponha o mouse sobre um amigo e aperte **Shift-X** ou **Shift-Z**: você sai da forma e seu amigo recebe o buff. Tire o mouse do seu amigo, espere uns dois segundos e aperte a tecla de novo (em até 20 segundos): você volta para a sua forma. Isso custa mana de novo: muita para a Forma de Urso e a Forma de Felino, menos para a Forma de Viagem.]] },
 		{ "Ordem simples (conjurador)", [[
 Marca do Indomado (Shift-X) e Espinhos (Shift-Z, a partir do 6) antes de uma luta. Primeiro Fogo Lunar (2), depois Ira (1) até o inimigo morrer. Pouca vida? Rejuvenescer (F4) ou Toque de Cura (C).]] },
 		{ "O que vem depois", [[
@@ -322,7 +322,7 @@ Furtividade (Shift-R) e vá até o inimigo (a maioria dos guias diz: Furtividade
 - Apertar um abridor fora da Furtividade. Garrote, Emboscar, Golpe Baixo, Aturdir e Bater Carteira precisam de Furtividade. Fora da Furtividade, a mesma tecla lança o feitiço normal dela.
 - Apertar Furtividade de novo sem querer. Isso encerra a Furtividade, e você não pode voltar a ela por 10 segundos.
 - Elfo Noturno: Fusão Sombria é o feitiço da sua raça, não a Furtividade da sua classe. Para os seus abridores, use Furtividade (Shift-R).
-- Punhalada pelas Costas, Emboscar ou Garrote pela frente, ou Punhalada pelas Costas e Emboscar sem adaga. Punhalada pelas Costas e Emboscar precisam de uma adaga, e para os três você tem que estar atrás do inimigo (com o talento de Subterfúgio Vigarice, Garrote funciona também pela frente).
+- Punhalada pelas Costas, Emboscar ou Garrote pela frente, ou Punhalada pelas Costas e Emboscar sem adaga. Punhalada pelas Costas e Emboscar precisam de uma adaga, e para os três você tem que estar atrás do inimigo (com os dois pontos no talento de Subterfúgio Vigarice, Garrote funciona também pela frente).
 - Bater num inimigo que você tirou da luta com Esfaquear ou Aturdir. Qualquer dano acorda ele.
 - Aturdir num inimigo Fera ou num inimigo que já está lutando. Aturdir só funciona em Humanoide, antes da luta.
 - Sumir ou Cegar sem pó nas bolsas. Sumir precisa de um Pó de Clarão, Cegar precisa de um Pó Cegante.
@@ -809,7 +809,7 @@ A partir do nível 1 (Golpe Sinistro e Furtividade). Esta árvore luta a partir 
 **Ordem simples:**
 1. Furtividade (**Shift-R**). Um segundo Humanoide por perto? Aturdir (**Shift-Q**, a partir do 10). Aturdir não quebra a Furtividade.
 2. Premeditação (**Shift-C**, a partir do 20): 2 Pontos de Combo no inimigo. Depois seu primeiro golpe.
-3. Primeiro golpe: Garrote (**1**, a partir do 14), por trás até você ter o talento Vigarice. Icy Veins: abra sempre com Garrote; ele não precisa de adaga. Com uma adaga, Emboscar (**2**, a partir do 18) por trás também funciona. Inimigo forte: Golpe Baixo (**V**, a partir do 26), um atordoamento de 4 segundos.
+3. Primeiro golpe: Garrote (**1**, a partir do 14), por trás até você ter os dois pontos no talento Vigarice. Ele não precisa de adaga. Com uma adaga, Emboscar (**2**, a partir do 18) por trás também funciona. Inimigo forte: Golpe Baixo (**V**, a partir do 26), um atordoamento de 4 segundos.
 4. Golpe Fantasmagórico (**Shift-X**, a partir do 25) e Estocar (**Shift-3**, a partir do 24) sempre que estiverem prontos. Depois de Golpe Fantasmagórico, Garrote funciona por 7 segundos sem Furtividade; a tecla 1 do MH não muda para isso, então lance-o da sua própria barra.
 5. Pontos de Combo: Hemorragia (**1**, a partir do 30); daí em diante é seu único golpe para Pontos de Combo. Antes disso: Punhalada pelas Costas (**2**, a partir do 4) quando você está atrás do inimigo, senão Golpe Sinistro (**1**).
 6. Finalizador: Marca da Morte (**Q**, a partir do 40) é seu finalizador principal, de preferência enquanto Ruptura ou Garrote está ativo. Antes do 40, ou enquanto está em recarga: Eviscerar (**4**) quando o inimigo está quase morto; Ruptura (**5**, a partir do 20) num inimigo que vai viver muito; Retalhar (**Shift-4**, a partir do 10) numa luta longa.

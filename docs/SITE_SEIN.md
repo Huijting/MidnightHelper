@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 30 dec 2026 — Druid en Rogue: kleine aanvullingen in de uitleg
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Rogue: MH zegt pas bij beide punten in Dirty Deeds dat Garrote van voren werkt. Druid: teruggaan in je vorm kost mana, en bij MH Smart Buff staat wat hij in een dierenvorm doet. (Nog niet getest door Rob.)
+- Knoplabels:     geen nieuwe; gewijzigde zinnen FHOWTO_EARLY_GARROTE_SUB_FMT en FSBUFF_SW_DESC
+- Commando's:     geen
+- Spel:           Forever
+
 ## 30 dec 2026 — Druid: Rake eerder in "Order now", Feral Charge beter uitgelegd
 - Tag + commit:   geen tag
 - Status:         alleen op main

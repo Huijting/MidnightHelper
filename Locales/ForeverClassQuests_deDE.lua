@@ -410,7 +410,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_PETFIRST_FMT = "Zuerst den Begleiter hinein: Drück %s, und schieß erst, wenn dein Begleiter den Gegner hat.",
 	FHOWTO_EARLY_PETATTACK_NAME = "Begleiter: angreifen",
 	FHOWTO_EARLY_GARROTE_FMT = "Eröffnest du aus der Verstohlenheit, hinter dem Gegner? %s (%s).",
-	FHOWTO_EARLY_GARROTE_SUB_FMT = "Eröffnest du aus der Verstohlenheit? %s (%s), von hinter dem Gegner. Mit dem Talent %s geht es auch von vorn.",
+	FHOWTO_EARLY_GARROTE_SUB_FMT = "Eröffnest du aus der Verstohlenheit? %s (%s), von hinter dem Gegner. Mit beiden Punkten im Talent %s geht es auch von vorn.",
 	FHOWTO_EARLY_GARROTE_FRONT_FMT = "Eröffnest du aus der Verstohlenheit? %s (%s). Dank deines Talents %s geht es auch von vorn.",
 	FHOWTO_EARLY_OPENER_BACK_FMT = "Ohne Verstohlenheit ist diese Taste wieder %s.",
 	FHOWTO_EARLY_AMBUSH_FMT = "Eröffnest du aus der Verstohlenheit, hinter dem Gegner, mit einem Dolch? %s (%s).",
@@ -3096,7 +3096,7 @@ for k, v in pairs({
 	-- 21 Nov 2026 (mh-writer): Smart Buff macro. Klassen = ChrClasses deDE Forever 1.60.1.71037; spells as in
 	-- ForeverHowToPlay_deDE; schlauer Segen / Tastenblock / Mouseover as in this pack. "MH Smart Buff" = macro name, kept.
 	FSBUFF_SW = "Smart Buff-Makro (erst Maus, sonst Ziel)",
-	FSBUFF_SW_DESC = "Für Magier, Priester oder Druiden: MH erstellt ein Makro, \"MH Smart Buff\", mit deinem Klassen-Buff (Arkane Intelligenz, Machtwort: Seelenstärke oder Mal der Wildnis). Es bufft den freundlichen Spieler unter deiner Maus, sonst dein Ziel. Leg es auf jede Leiste, die du willst. Bei einem Spieler mit niedriger Stufe nimmt es den höchsten Rang, der bei ihm wirkt; im Kampf nimmt es immer deinen höchsten Rang. MH hält es aktuell, außerhalb eines Kampfes. Paladine haben dafür den schlauen Segen. Der Mouseover-Modus des Tastenblocks macht dasselbe auf seinen eigenen Tasten.",
+	FSBUFF_SW_DESC = "Für Magier, Priester oder Druiden: MH erstellt ein Makro, \"MH Smart Buff\", mit deinem Klassen-Buff (Arkane Intelligenz, Machtwort: Seelenstärke oder Mal der Wildnis). Es bufft den freundlichen Spieler unter deiner Maus, sonst dein Ziel. Leg es auf jede Leiste, die du willst. Bei einem Spieler mit niedriger Stufe nimmt es den höchsten Rang, der bei ihm wirkt; im Kampf nimmt es immer deinen höchsten Rang. MH hält es aktuell, außerhalb eines Kampfes. Druide in einer Tiergestalt: Außerhalb eines Kampfes verlässt du die Gestalt und gibst den Buff. Nimm die Maus von deinem Freund weg, warte etwa zwei Sekunden und drück noch einmal (innerhalb von 20 Sekunden), um wieder in deine Gestalt zu wechseln. Im Kampf kann es aus einer Tiergestalt nicht buffen. Paladine haben dafür den schlauen Segen. Der Mouseover-Modus des Tastenblocks macht dasselbe auf seinen eigenen Tasten.",
 	FSBUFF_ON_FMT = "Makro \"%s\" mit %s erstellt. Es ist auf dem zweiten Reiter des Makrofensters (mit dem Namen deines Charakters): Zieh es auf eine Leiste. Es bufft den Spieler unter deiner Maus, sonst dein Ziel.",
 	FSBUFF_OFF = "Smart Buff ist aus. Das Makro bleibt; du kannst es selbst löschen.",
 	FSBUFF_NOCLASS = "Deine Klasse hat keinen langen Buff für andere Spieler, also gibt es kein Smart Buff-Makro. Magier, Priester und Druiden haben einen; Paladine nutzen den schlauen Segen.",

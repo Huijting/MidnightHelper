@@ -6781,7 +6781,7 @@ ns._mhLocales.enUS = {
 	FRSRC_HEAD = "Recipes you do not know yet, and where you get them:",
 	FSRC_GO_FMT = "The way to %s",
 	FSBUFF_SW = "Smart Buff macro (mouse first, then target)",
-	FSBUFF_SW_DESC = "For a Mage, Priest or Druid: MH makes one macro, \"MH Smart Buff\", with your class buff (Arcane Intellect, Power Word: Fortitude or Mark of the Wild). It buffs the friendly player under your mouse, otherwise your target. Put it on any bar. On a low-level player it picks the highest rank that works on them; in a fight it always uses your highest rank. MH keeps it up to date, outside a fight. Paladins have Smart Bless for this. The key block's mouseover mode does the same on its own keys.",
+	FSBUFF_SW_DESC = "For a Mage, Priest or Druid: MH makes one macro, \"MH Smart Buff\", with your class buff (Arcane Intellect, Power Word: Fortitude or Mark of the Wild). It buffs the friendly player under your mouse, otherwise your target. Put it on any bar. On a low-level player it picks the highest rank that works on them; in a fight it always uses your highest rank. MH keeps it up to date, outside a fight. Druid in an animal form: outside a fight you leave the form and give the buff. Take your mouse off your friend, wait about two seconds and press again (within 20 seconds) to go back into your form. In a fight it cannot buff from an animal form. Paladins have Smart Bless for this. The key block's mouseover mode does the same on its own keys.",
 	FSBUFF_ON_FMT = "Made the macro \"%s\" with %s. It is on the second tab of the macro window (the one with your character's name): drag it onto a bar. It buffs the player under your mouse, otherwise your target.",
 	FSBUFF_OFF = "Smart Buff is off. The macro stays; you can delete it yourself.",
 	FSBUFF_NOCLASS = "Your class has no long buff for other players, so there is no Smart Buff macro. Mage, Priest and Druid have one; Paladins use Smart Bless.",
@@ -10101,7 +10101,7 @@ ns._mhLocales.enUS = {
 	FHOWTO_EARLY_PETATTACK_NAME = "Pet: attack",
 	-- 30 Nov 2026 (Rogue check, Rob via Sparring: "jouw advies")
 	FHOWTO_EARLY_GARROTE_FMT = "Opening from Stealth, behind the enemy? %s (%s).",
-	FHOWTO_EARLY_GARROTE_SUB_FMT = "Opening from Stealth? %s (%s), from behind the enemy. With the talent %s it works from the front too.",
+	FHOWTO_EARLY_GARROTE_SUB_FMT = "Opening from Stealth? %s (%s), from behind the enemy. With both points in the talent %s it works from the front too.",
 	FHOWTO_EARLY_GARROTE_FRONT_FMT = "Opening from Stealth? %s (%s). Thanks to your talent %s it works from the front too.",
 	FHOWTO_EARLY_OPENER_BACK_FMT = "Out of Stealth this key is %s again.",
 	FHOWTO_EARLY_AMBUSH_FMT = "Opening from Stealth, behind the enemy, with a dagger? %s (%s).",

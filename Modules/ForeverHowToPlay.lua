@@ -109,7 +109,7 @@ A **form** is one of those shapes. In a form, many of your keys do something els
 - **X** = Nature's Grasp (10).
 - **Shift-E** = your race spell (Shadowmeld for a Night Elf, War Stomp for a Tauren, Walk on Air for a Skyborne).
 - **Level 10, Bear Form** (from a quest, with Maul and Growl): **Ctrl-1** turns you into a bear. As a bear: **1** = Maul, **F** = Growl. Buy Demoralizing Roar (**Shift-2**) at your trainer.
-- **A buff from Bear, Cat or Travel Form**: first switch on "Mouseover on the key block" (Keys & macros → Switches). Then, outside a fight, put your mouse on a friend and press **Shift-X** or **Shift-Z**: you leave the form and your friend gets the buff. Take your mouse off your friend, wait about two seconds and press the key again (within 20 seconds): you are back in your form.]] },
+- **A buff from Bear, Cat or Travel Form**: first switch on "Mouseover on the key block" (Keys & macros → Switches). Then, outside a fight, put your mouse on a friend and press **Shift-X** or **Shift-Z**: you leave the form and your friend gets the buff. Take your mouse off your friend, wait about two seconds and press the key again (within 20 seconds): you are back in your form. That costs mana again: a lot for Bear and Cat Form, less for Travel Form.]] },
 		{ "Simple order (caster)", [[
 Mark of the Wild (Shift-X) and Thorns (Shift-Z, from 6) on before a fight. Moonfire (2) first, then Wrath (1) until the enemy is dead. Low on health? Rejuvenation (F4) or Healing Touch (C).]] },
 		{ "What comes later", [[
@@ -330,7 +330,7 @@ Stealth (Shift-R) and walk up to the enemy (most guides say: Stealth only for st
 - Pressing an opener outside Stealth. Garrote, Ambush, Cheap Shot, Sap and Pick Pocket need Stealth. Outside Stealth, the same key casts its normal spell.
 - Pressing Stealth again by accident. That ends Stealth, and you cannot go back in for 10 seconds.
 - Night Elf: Shadowmeld is your race spell, not your class Stealth. For your openers, use Stealth (Shift-R).
-- Backstab, Ambush or Garrote from the front, or Backstab and Ambush without a dagger. Backstab and Ambush need a dagger, and all three need you behind the enemy (the Subtlety talent Dirty Deeds lets Garrote work from the front).
+- Backstab, Ambush or Garrote from the front, or Backstab and Ambush without a dagger. Backstab and Ambush need a dagger, and all three need you behind the enemy (with both points in the Subtlety talent Dirty Deeds, Garrote works from the front too).
 - Hitting an enemy you took out with Gouge or Sap. Any damage wakes it up.
 - Sap on a beast or on an enemy that is already fighting. Sap only works on humanoids, before the fight.
 - Vanish or Blind with no powder in your bags. Vanish needs a Flash Powder, Blind needs a Blinding Powder.
@@ -827,7 +827,7 @@ From level 1 (Sinister Strike and Stealth). This tree fights from Stealth: a str
 **Simple order:**
 1. Stealth (**Shift-R**). A second Humanoid nearby? Sap (**Shift-Q**, from 10). Sap does not break Stealth.
 2. Premeditation (**Shift-C**, from 20): 2 combo points on the enemy. Then your first hit.
-3. First hit: Garrote (**1**, from 14), from behind until you have the Dirty Deeds talent. Icy Veins: always open with Garrote; it needs no dagger. With a dagger, Ambush (**2**, from 18) from behind works too. Strong enemy: Cheap Shot (**V**, from 26), a 4-second stun.
+3. First hit: Garrote (**1**, from 14), from behind until you have both points in the Dirty Deeds talent. It needs no dagger. With a dagger, Ambush (**2**, from 18) from behind works too. Strong enemy: Cheap Shot (**V**, from 26), a 4-second stun.
 4. Ghostly Strike (**Shift-X**, from 25) and Shank (**Shift-3**, from 24) whenever they are ready. After Ghostly Strike, Garrote works for 7 seconds without Stealth; MH's key 1 does not switch for that, so cast it from your own bar.
 5. Combo points: Hemorrhage (**1**, from 30); then it is your only builder. Before that: Backstab (**2**, from 4) when you stand behind the enemy, otherwise Sinister Strike (**1**).
 6. Finisher: Death Mark (**Q**, from 40) is your main finisher, best while Rupture or Garrote is running. Before 40, or while it is on cooldown: Eviscerate (**4**) when the enemy is almost dead; Rupture (**5**, from 20) on an enemy that will live long; Slice and Dice (**Shift-4**, from 10) in a long fight.
@@ -2905,8 +2905,8 @@ local ORDER_EXTRA = {
 		{ "Challenging Roar", "FHOWTO_EARLY_GROUPTAUNT_FMT", form = "bear", group = true } } },
 	-- 30 Nov 2026 (Rogue check A+B, Rob via Sparring: "Ik volg uiteraard weer jouw advies" + choices 1-13 "jouw advies",
 	-- in ronde B's form): the Stealth openers never showed (their keys show the normal spell; they live in now.alt and
-	-- need the role text to name them). Lines: Garrote (from behind; Sub: until Dirty Deeds, Icy Veins Sub "always use
-	-- Garrote"), Ambush (Assa), Cheap Shot (from Stealth, not "A strong enemy?" alone: outside Stealth V is Kidney Shot),
+	-- need the role text to name them). Lines: Garrote (from behind; Sub: until both points in
+	-- Dirty Deeds), Ambush (Assa), Cheap Shot (from Stealth, not "A strong enemy?" alone: outside Stealth V is Kidney Shot),
 	-- Sap; Kick (interrupt, none before); Vanish (trouble, Warcraft Tavern all builds), Adrenaline Rush (strong),
 	-- Preparation, Cold Blood (Icy Veins Assa: keep it on cooldown, just before an Eviscerate). replaces = a builder
 	-- that takes over from the old ones (Icy Veins Assa/Sub: Mutilate / Hemorrhage are then your only builder).
@@ -2916,7 +2916,7 @@ local ORDER_EXTRA = {
 		{ "Garrote", "FHOWTO_EARLY_GARROTE_FMT", band = 1, order = true, back = "FHOWTO_EARLY_OPENER_BACK_FMT" },
 		{ "Garrote", "FHOWTO_EARLY_GARROTE_FMT", band = 2, order = true, back = "FHOWTO_EARLY_OPENER_BACK_FMT" },
 		{ "Garrote", "FHOWTO_EARLY_GARROTE_SUB_FMT", band = 3, after = { 14082 }, order = true, -- Dirty Deeds (esMX differs: client name)
-			known = { 14082 }, knownKey = "FHOWTO_EARLY_GARROTE_FRONT_FMT", back = "FHOWTO_EARLY_OPENER_BACK_FMT" },
+			known = { 14082 }, points = { 105745, 2 }, knownKey = "FHOWTO_EARLY_GARROTE_FRONT_FMT", back = "FHOWTO_EARLY_OPENER_BACK_FMT" },
 		{ "Ambush", "FHOWTO_EARLY_AMBUSH_FMT", band = 1 },
 		{ "Cheap Shot", "FHOWTO_EARLY_CHEAPSHOT_FMT" },
 		-- 2 Dec 2026 (stack a rest A+B): Kidney Shot, Gouge, Blind as their own lines; no pair with Cheap Shot (a Rogue
@@ -4672,7 +4672,13 @@ local function EarlyBlock(token, opt)
 				-- (data.orderNotes, like ORDER_BEHIND), not folded away among the situation lines; only when that row is there
 				local place = s.order and data and data.seq and #data.seq > 0 and "order" or nil
 				-- s.known (28 Dec 2026): once you have that talent, the line reads s.knownKey (same names in the same order)
-				local text = ns:L(s.known and KnownAny(s.known) and s.knownKey or s[2]):format((unpack or table.unpack)(args))
+				-- s.points = { talent node, points } (30 Dec 2026): only with that many points in it; not readable = the s[2] line
+				local has = s.known and KnownAny(s.known)
+				if has and s.points then
+					local okP, pts = pcall(ns.ForeverTalentPoints, s.points[1])
+					has = okP and type(pts) == "number" and pts >= s.points[2]
+				end
+				local text = ns:L(has and s.knownKey or s[2]):format((unpack or table.unpack)(args))
 				for _, b in ipairs(s.back and now.list or {}) do -- the key's normal spell
 					if b.code == k.code and b.en ~= k.en then
 						text = text .. " " .. ns:L(s.back):format(b.name)

@@ -1,5 +1,14 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 30 dec (Bouwchat 30-12) — Druid en Rogue: de kleine punten uit de controleronde (Forever, NA 6.2.0, alleen op main)
+- Besluit van Sparring 30-12, geen uitspraak van Rob. Alleen wat beide rondes bevestigen. Geen go voor een release. `/reload` is genoeg.
+- Dirty Deeds: MH zegt nu pas bij 2 van de 2 punten dat Garrote van voren werkt (`ns.ForeverTalentPoints`, ForeverTalentNext.lua; `points` in de Garrote-regel, ForeverHowToPlay.lua). Eerst was 1 punt genoeg, want beide punten hebben hetzelfde nummer. Kan MH de punten niet lezen, dan staat er "van achteren, met beide punten ook van voren". Dat 1 punt niet genoeg is, is NIET gemeten: dit is de veilige zin.
+- Mana: bij "Een buff geven vanuit Bear, Cat of Travel Form" staat nu dat teruggaan opnieuw mana kost (GEMETEN: 55% van je basis-mana voor Bear en Cat, 20% voor Travel).
+- MH Smart Buff: de uitleg zegt nu wat hij bij een Druid in een dierenvorm doet.
+- "Icy Veins: always open with Garrote" is weg uit How you play (Subtlety): niet na te kijken (403). "Heeft geen dolk nodig" bleef staan. De opener zelf is niet veranderd.
+- WEGGELATEN: Gift of the Wild "alleen je eigen groep". Dat een vriend buiten je groep niets krijgt, is alleen door ronde B afgeleid.
+- Offline: syntax goed, class_check 0 FOUT en 0 NAKIJKEN, drift 0. In het spel niet gezien. Vertalingen van ons.
+
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — Controleronde Druid en Rogue: twee fouten hersteld (Forever, NA 6.2.0, alleen op main)
 - Opdracht van Sparring 30-12, op Robs bericht: *"Ik ga nu vooral even lekker spelen [...] Dus kijk maar wat je kan doen op de achtergrond"*. Alleen wat na 6.2.0 nieuw was of nog geen ronde had. Twee blinde rondes, allebei op Opus: `docs/forever/DRUID_ROGUE_RONDE_A_2026-12-30.md` en `..._RONDE_B_2026-12-30.md`. Geen go voor een release.
 - HERSTELD 1, volgorde van de kat in "Order now": Rake stond achter Claw. Beide rondes, de gidsen en MH's eigen stappen zeggen: eerst Rake. Nu: Prowl, Ravage, Rake, Shred, Claw, Rip; van 24 tot 31 Prowl, Shred, Rake, Claw, Rip (`ORDER_FIRST`, ForeverHowToPlay.lua).
@@ -8,8 +17,8 @@
 - KLOPT volgens beide rondes: Ravage tegen Shred, de opener, Pounce, de levels, Garrote uit Stealth van achteren, Ambush en Cheap Shot. De uitleg over buffen vanuit een diervorm klopt met de code.
 - OPEN, keuzes voor Rob via Sparring, niets gebouwd:
   - Garrote als vaste knop na Stealth (Rob zei daar 28 dec "ja" op). Assassination met dagger vanaf 18: Ambush voor gewone vijanden, Garrote als hij lang leeft. Combat vanaf 26: Cheap Shot. Subtlety: de gidsen verschillen.
-  - Dirty Deeds: is 1 punt genoeg voor Garrote van voren? De tooltip noemt geen aantal, rankedboost zegt 2. MH zegt het waarschijnlijk al bij 1 punt (AFGELEID). Meten: Rogue met precies 1 punt, voor de vijand staan, Garrote.
-  - Aanvullingen, geen fouten: teruggaan in je vorm kost mana; Gift of the Wild (vanaf 50) buft in een groep alleen je groep; bij Smart Buff ontbreekt dat de Druid uit zijn vorm gaat en met nog een druk terug.
+  - (gebouwd als veilige zin, zie het blok hierboven) Dirty Deeds: is 1 punt genoeg voor Garrote van voren? De tooltip noemt geen aantal, rankedboost zegt 2. MH zegt het waarschijnlijk al bij 1 punt (AFGELEID). Meten: Rogue met precies 1 punt, voor de vijand staan, Garrote.
+  - (gebouwd, behalve Gift of the Wild) Aanvullingen, geen fouten: teruggaan in je vorm kost mana; Gift of the Wild (vanaf 50) buft in een groep alleen je groep; bij Smart Buff ontbreekt dat de Druid uit zijn vorm gaat en met nog een druk terug.
 - NIET GEVONDEN: een Forever-bron voor de levelgrens van buffs (level + 10). Icy Veins en Mobalytics gaven 403; het citaat "Icy Veins: always open with Garrote" is dus niet nagekeken.
 
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — Reservekopie van toetsen en macro's: stap 2 GEBOUWD (Midnight, NA 6.2.0, alleen op main)

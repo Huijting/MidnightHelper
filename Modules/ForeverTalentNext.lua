@@ -911,6 +911,18 @@ local function Ranks(cfg, node)
 	return num(info.ranksPurchased) or num(info.currentRank), num(info.maxRanks), can
 end
 
+--- Points in one talent node of your class tree, or nil when the client does not say (30 Dec 2026, Dirty Deeds: both
+--- points share one spell id, so "do you know the spell" is already true at 1 of 2).
+function ns.ForeverTalentPoints(node)
+	local okC, _, cls = pcall(UnitClass, "player")
+	local tree = okC and cls and TREE[cls]
+	local cfg = tree and Config(tree)
+	if not cfg then
+		return nil
+	end
+	return (Ranks(cfg, node))
+end
+
 local function SpellName(id, fallback)
 	if C_Spell and C_Spell.GetSpellName then
 		local ok, n = pcall(C_Spell.GetSpellName, id)

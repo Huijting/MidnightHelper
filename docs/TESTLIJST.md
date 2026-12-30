@@ -40,6 +40,9 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 - [ ] What to press, als beer met Feral Charge: bij "Enemy 8 to 25 yards away?" staat nu dat de vijand 4 seconden niet kan bewegen en dat de spell waar hij mee bezig is stopt.
 - [ ] How you play, Druid, bij Bear en bij Cat, regel "20": Feral Charge noemt nu ook wat het kost en wat het als kat niet doet. Duidelijk?
 
+- [ ] How you play, Druid, laatste regel van "Levels 1-10": er staat nu bij dat teruggaan in je form opnieuw mana kost.
+- [ ] Alleen met een Subtlety-Rogue vanaf level 14: What to press zegt pas bij 2 punten in Dirty Deeds dat Garrote ook van voren werkt. Heb je er 1? Probeer Garrote dan eens van voren en zeg of het lukt.
+
 ## 30 dec (reservekopie van je toetsen en macro's) — MIDNIGHT, `/reload` is genoeg
 Je hoeft niets kwijt te raken om dit te testen. MH maakt per character een kopie, kort nadat je inlogt.
 - [ ] Doe `/reload`, wacht een halve minuut en typ `/mh backup`. Er komt een venster: "Copy from" met datum, het aantal toetsen en macro's, en "Nothing is missing".

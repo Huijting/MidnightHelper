@@ -94,7 +94,7 @@ Een **form** is zo'n vorm. In een form doen veel van je toetsen iets anders. MH'
 - **X** = Nature's Grasp (10).
 - **Shift-E** = je race-spell (Shadowmeld voor een Night Elf, War Stomp voor een Tauren, Walk on Air voor een Skyborne).
 - **Level 10, Bear Form** (uit een quest, met Maul en Growl): **Ctrl-1** maakt je een Bear. Als Bear: **1** = Maul, **F** = Growl. Demoralizing Roar (**Shift-2**) koop je bij je trainer.
-- **Een buff geven vanuit Bear, Cat of Travel Form**: zet eerst "Mouseover op het toetsenblok" aan (Toetsen & macro's → Schakelaars). Zet dan buiten een gevecht je muis op een vriend en druk op **Shift-X** of **Shift-Z**: je gaat uit je form en je vriend krijgt de buff. Haal je muis van je vriend af, wacht ongeveer twee seconden en druk nog een keer op de toets (binnen 20 seconden): je zit weer in je form.]] },
+- **Een buff geven vanuit Bear, Cat of Travel Form**: zet eerst "Mouseover op het toetsenblok" aan (Toetsen & macro's → Schakelaars). Zet dan buiten een gevecht je muis op een vriend en druk op **Shift-X** of **Shift-Z**: je gaat uit je form en je vriend krijgt de buff. Haal je muis van je vriend af, wacht ongeveer twee seconden en druk nog een keer op de toets (binnen 20 seconden): je zit weer in je form. Dat kost opnieuw mana: veel voor Bear en Cat Form, minder voor Travel Form.]] },
 		{ "Simpele volgorde (caster)", [[
 Mark of the Wild (Shift-X) en Thorns (Shift-Z, vanaf 6) op vóór een gevecht. Eerst Moonfire (2), dan Wrath (1) tot de vijand dood is. Weinig health? Rejuvenation (F4) of Healing Touch (C).]] },
 		{ "Wat er later komt", [[
@@ -315,7 +315,7 @@ Stealth (Shift-R) en loop naar de vijand (de meeste gidsen zeggen: Stealth allee
 - Een opener indrukken buiten Stealth. Garrote, Ambush, Cheap Shot, Sap en Pick Pocket hebben Stealth nodig. Buiten Stealth cast dezelfde toets zijn normale spell.
 - Per ongeluk nog eens op Stealth drukken. Dan stopt Stealth, en kun je 10 seconden lang niet terug.
 - Night Elf: Shadowmeld is je race-spell, niet de Stealth van je class. Gebruik voor je openers Stealth (Shift-R).
-- Backstab, Ambush of Garrote van voren, of Backstab en Ambush zonder dagger. Backstab en Ambush hebben een dagger nodig, en voor alle drie moet je achter de vijand staan (met het Subtlety-talent Dirty Deeds werkt Garrote ook van voren).
+- Backstab, Ambush of Garrote van voren, of Backstab en Ambush zonder dagger. Backstab en Ambush hebben een dagger nodig, en voor alle drie moet je achter de vijand staan (met beide punten in het Subtlety-talent Dirty Deeds werkt Garrote ook van voren).
 - Een vijand slaan die je met Gouge of Sap hebt stilgezet. Elke schade maakt hem wakker.
 - Sap op een beast of op een vijand die al vecht. Sap werkt alleen op humanoids, voor het gevecht.
 - Vanish of Blind zonder powder in je tassen. Vanish heeft een Flash Powder nodig, Blind een Blinding Powder.
@@ -801,7 +801,7 @@ Vanaf level 1 (Sinister Strike en Stealth). Deze boom vecht vanuit Stealth: een 
 **Simpele volgorde:**
 1. Stealth (**Shift-R**). Staat er een tweede Humanoid bij? Sap (**Shift-Q**, vanaf 10). Sap breekt Stealth niet.
 2. Premeditation (**Shift-C**, vanaf 20): 2 combo points op de vijand. Daarna je eerste klap.
-3. Eerste klap: Garrote (**1**, vanaf 14), van achteren tot je het talent Dirty Deeds hebt. Icy Veins: open altijd met Garrote; hij heeft geen dolk nodig. Met een dolk werkt Ambush (**2**, vanaf 18) van achteren ook. Sterke vijand: Cheap Shot (**V**, vanaf 26), een stun van 4 seconden.
+3. Eerste klap: Garrote (**1**, vanaf 14), van achteren tot je beide punten in het talent Dirty Deeds hebt. Hij heeft geen dolk nodig. Met een dolk werkt Ambush (**2**, vanaf 18) van achteren ook. Sterke vijand: Cheap Shot (**V**, vanaf 26), een stun van 4 seconden.
 4. Ghostly Strike (**Shift-X**, vanaf 25) en Shank (**Shift-3**, vanaf 24) steeds als ze klaar zijn. Na Ghostly Strike werkt Garrote 7 seconden lang zonder Stealth; MH's toets 1 wisselt daar niet voor, dus cast hem vanaf je eigen balk.
 5. Combo points: Hemorrhage (**1**, vanaf 30); daarna is dat je enige klap voor combo points. Daarvoor: Backstab (**2**, vanaf 4) als je achter de vijand staat, anders Sinister Strike (**1**).
 6. Finisher: Death Mark (**Q**, vanaf 40) is je belangrijkste finisher, het best terwijl Rupture of Garrote loopt. Vóór 40, of als hij op cooldown is: Eviscerate (**4**) als de vijand bijna dood is; Rupture (**5**, vanaf 20) op een vijand die lang leeft; Slice and Dice (**Shift-4**, vanaf 10) in een lang gevecht.

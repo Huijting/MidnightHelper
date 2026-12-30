@@ -105,7 +105,7 @@ Una **forma** es una de esas figuras. En una forma, muchas de tus teclas hacen o
 - **X** = Gracia de la naturaleza (10).
 - **Shift-E** = el hechizo de tu raza (Fusión de las Sombras para un Elfo de la noche, Pisotón de guerra para un Tauren, Caminar sobre el aire para un Cielonato).
 - **Nivel 10, Forma de oso** (de una misión, con Machaque y Bramido): **Ctrl-1** te convierte en oso. Como oso: **1** = Machaque, **F** = Bramido. Clamor desmoralizador (**Shift-2**) lo compras a tu instructor.
-- **Un buff desde Forma de oso, Forma felina o Forma de viaje**: primero activa "Mouseover en el bloque de teclas" (Teclas y macros → Interruptores). Después, fuera de combate, pon el ratón sobre un amigo y pulsa **Shift-X** o **Shift-Z**: sales de la forma y tu amigo recibe el buff. Quita el ratón de tu amigo, espera unos dos segundos y pulsa la tecla otra vez (en menos de 20 segundos): vuelves a tu forma.]] },
+- **Un buff desde Forma de oso, Forma felina o Forma de viaje**: primero activa "Mouseover en el bloque de teclas" (Teclas y macros → Interruptores). Después, fuera de combate, pon el ratón sobre un amigo y pulsa **Shift-X** o **Shift-Z**: sales de la forma y tu amigo recibe el buff. Quita el ratón de tu amigo, espera unos dos segundos y pulsa la tecla otra vez (en menos de 20 segundos): vuelves a tu forma. Eso cuesta maná otra vez: mucho para Forma de oso y Forma felina, menos para Forma de viaje.]] },
 		{ "Orden sencillo (lanzador)", [[
 Marca de lo salvaje (Shift-X) y Espinas (Shift-Z, desde el 6) puestas antes de un combate. Primero Fuegolunar (2), luego Cólera (1) hasta que el enemigo muera. ¿Poca salud? Rejuvenecimiento (F4) o Toque curativo (C).]] },
 		{ "Lo que llega después", [[
@@ -326,7 +326,7 @@ Sigilo (Shift-R) y acércate al enemigo (la mayoría de las guías dicen: Sigilo
 - Pulsar una apertura fuera de Sigilo. Garrote, Emboscada, Golpe bajo, Zapar y Robar necesitan Sigilo. Fuera de Sigilo, la misma tecla lanza su hechizo normal.
 - Pulsar Sigilo otra vez sin querer. Eso termina el Sigilo, y no puedes volver a entrar durante 10 segundos.
 - Elfo de la noche: Fusión de las Sombras es el hechizo de tu raza, no el Sigilo de tu clase. Para tus aperturas, usa Sigilo (Shift-R).
-- Puñalada, Emboscada o Garrote de frente, o Puñalada y Emboscada sin daga. Puñalada y Emboscada necesitan una daga, y para las tres tienes que estar detrás del enemigo (con el talento de Sutileza Trabajos sucios, Garrote funciona también de frente).
+- Puñalada, Emboscada o Garrote de frente, o Puñalada y Emboscada sin daga. Puñalada y Emboscada necesitan una daga, y para las tres tienes que estar detrás del enemigo (con los dos puntos en el talento de Sutileza Trabajos sucios, Garrote funciona también de frente).
 - Golpear a un enemigo que sacaste del combate con Incapacitación o Zapar. Cualquier daño lo despierta.
 - Zapar contra una bestia o contra un enemigo que ya está luchando. Zapar solo funciona contra humanoides, antes del combate.
 - Esfumar o Ceguera sin polvo en tus bolsas. Esfumar necesita unas Partículas cegadoras, Ceguera necesita un Polvo cegador.
@@ -813,7 +813,7 @@ Desde el nivel 1 (Golpe siniestro y Sigilo). Este árbol lucha desde Sigilo: un 
 **Orden sencillo:**
 1. Sigilo (**Shift-R**). ¿Otro humanoide cerca? Zapar (**Shift-Q**, desde el 10). Zapar no rompe el Sigilo.
 2. Premeditación (**Shift-C**, desde el 20): 2 puntos de combo en el enemigo. Luego tu primer golpe.
-3. Primer golpe: Garrote (**1**, desde el 14), por la espalda hasta que tengas el talento Trabajos sucios. Icy Veins: abre siempre con Garrote; no necesita daga. Con una daga, también sirve Emboscada (**2**, desde el 18) por la espalda. Enemigo fuerte: Golpe bajo (**V**, desde el 26), un aturdimiento de 4 segundos.
+3. Primer golpe: Garrote (**1**, desde el 14), por la espalda hasta que tengas los dos puntos en el talento Trabajos sucios. No necesita daga. Con una daga, también sirve Emboscada (**2**, desde el 18) por la espalda. Enemigo fuerte: Golpe bajo (**V**, desde el 26), un aturdimiento de 4 segundos.
 4. Golpe fantasmal (**Shift-X**, desde el 25) y Apuñalar (**Shift-3**, desde el 24) cada vez que estén listos. Después de Golpe fantasmal, Garrote funciona durante 7 segundos sin Sigilo; la tecla 1 de MH no cambia para eso, así que lánzalo desde tu propia barra.
 5. Puntos de combo: Hemorragia (**1**, desde el 30); desde entonces es tu único golpe para puntos de combo. Antes: Puñalada (**2**, desde el 4) cuando estás detrás del enemigo; si no, Golpe siniestro (**1**).
 6. Remate: Marca de muerte (**Q**, desde el 40) es tu remate principal, mejor mientras Ruptura o Garrote están activos. Antes del 40, o mientras está en reutilización: Eviscerar (**4**) cuando el enemigo está casi muerto; Ruptura (**5**, desde el 20) contra un enemigo que va a vivir mucho; Hacer picadillo (**Shift-4**, desde el 10) en un combate largo.

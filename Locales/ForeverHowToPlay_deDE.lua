@@ -102,7 +102,7 @@ Eine **Gestalt** ist eine dieser Formen. In einer Gestalt machen viele deiner Ta
 - **X** = Griff der Natur (10).
 - **Shift-E** = der Zauber deines Volkes (Nachtelf: Schattenmimik, Tauren: Kriegsdonner, Himmelsgeborener: Luftwandeln).
 - **Stufe 10, Bärengestalt** (aus einer Quest, mit Zermalmen und Knurren): **Ctrl-1** verwandelt dich in einen Bären. Als Bär: **1** = Zermalmen, **F** = Knurren. Demoralisierendes Gebrüll (**Shift-2**) kaufst du bei deinem Lehrer.
-- **Ein Buff aus Bärengestalt, Katzengestalt oder Reisegestalt**: Schalte zuerst „Mouseover auf dem Tastenblock“ ein (Tasten & Makros → Schalter). Halte dann außerhalb eines Kampfes die Maus auf einen Freund und drück **Shift-X** oder **Shift-Z**: Du verlässt die Gestalt und dein Freund bekommt den Buff. Nimm die Maus von deinem Freund weg, warte etwa zwei Sekunden und drück die Taste noch einmal (innerhalb von 20 Sekunden): Du bist wieder in deiner Gestalt.]] },
+- **Ein Buff aus Bärengestalt, Katzengestalt oder Reisegestalt**: Schalte zuerst „Mouseover auf dem Tastenblock“ ein (Tasten & Makros → Schalter). Halte dann außerhalb eines Kampfes die Maus auf einen Freund und drück **Shift-X** oder **Shift-Z**: Du verlässt die Gestalt und dein Freund bekommt den Buff. Nimm die Maus von deinem Freund weg, warte etwa zwei Sekunden und drück die Taste noch einmal (innerhalb von 20 Sekunden): Du bist wieder in deiner Gestalt. Das kostet noch einmal Mana: viel für Bärengestalt und Katzengestalt, weniger für Reisegestalt.]] },
 		{ "Einfache Reihenfolge (Zauberwirker)", [[
 Mal der Wildnis (Shift-X) und Dornen (Shift-Z, ab 6) vor einem Kampf anlegen. Mondfeuer (2) zuerst, dann Zorn (1), bis der Gegner tot ist. Wenig Gesundheit? Verjüngung (F4) oder Heilende Berührung (C).]] },
 		{ "Was später kommt", [[
@@ -323,7 +323,7 @@ Verstohlenheit (Shift-R) und geh zum Gegner (die meisten Guides sagen: Verstohle
 - Einen Eröffner außerhalb der Verstohlenheit drücken. Erdrosseln, Hinterhalt, Fieser Trick, Kopfnuss und Taschendiebstahl brauchen Verstohlenheit. Außerhalb der Verstohlenheit wirkt dieselbe Taste ihren normalen Zauber.
 - Verstohlenheit aus Versehen noch einmal drücken. Das beendet die Verstohlenheit, und du kannst 10 Sekunden lang nicht wieder hinein.
 - Nachtelf: Schattenmimik ist der Zauber deines Volkes, nicht die Verstohlenheit deiner Klasse. Für deine Eröffner nutz Verstohlenheit (Shift-R).
-- Meucheln, Hinterhalt oder Erdrosseln von vorn, oder Meucheln und Hinterhalt ohne Dolch. Meucheln und Hinterhalt brauchen einen Dolch, und für alle drei musst du hinter dem Gegner stehen (mit dem Täuschung-Talent Gemeinheiten wirkt Erdrosseln auch von vorn).
+- Meucheln, Hinterhalt oder Erdrosseln von vorn, oder Meucheln und Hinterhalt ohne Dolch. Meucheln und Hinterhalt brauchen einen Dolch, und für alle drei musst du hinter dem Gegner stehen (mit beiden Punkten im Täuschung-Talent Gemeinheiten wirkt Erdrosseln auch von vorn).
 - Einen Gegner treffen, den du mit Solarplexus oder Kopfnuss ausgeschaltet hast. Jeder Schaden weckt ihn auf.
 - Kopfnuss auf ein Wildtier oder auf einen Gegner, der schon kämpft. Kopfnuss wirkt nur auf Gegner vom Typ Humanoid, vor dem Kampf.
 - Verschwinden oder Blenden ohne Pulver in den Taschen. Verschwinden braucht ein Blitzstrahlpulver, Blenden ein Blendungspulver.
@@ -810,7 +810,7 @@ Ab Stufe 1 (Finsterer Stoß und Verstohlenheit). Dieser Baum kämpft aus der Ver
 **Einfache Reihenfolge:**
 1. Verstohlenheit (**Shift-R**). Ein zweiter Humanoid in der Nähe? Kopfnuss (**Shift-Q**, ab 10). Kopfnuss bricht die Verstohlenheit nicht.
 2. Konzentration (**Shift-C**, ab 20): 2 Combopunkte auf dem Gegner. Dann dein erster Treffer.
-3. Erster Treffer: Erdrosseln (**1**, ab 14), von hinten, bis du das Talent Gemeinheiten hast. Icy Veins: Eröffne immer mit Erdrosseln; es braucht keinen Dolch. Mit Dolch geht auch Hinterhalt (**2**, ab 18) von hinten. Starker Gegner: Fieser Trick (**V**, ab 26), eine Betäubung von 4 Sekunden.
+3. Erster Treffer: Erdrosseln (**1**, ab 14), von hinten, bis du beide Punkte im Talent Gemeinheiten hast. Es braucht keinen Dolch. Mit Dolch geht auch Hinterhalt (**2**, ab 18) von hinten. Starker Gegner: Fieser Trick (**V**, ab 26), eine Betäubung von 4 Sekunden.
 4. Geisterhafter Stoß (**Shift-X**, ab 25) und Scharfe Klinge (**Shift-3**, ab 24), sobald sie bereit sind. Nach Geisterhafter Stoß wirkt Erdrosseln 7 Sekunden lang ohne Verstohlenheit; MHs Taste 1 wechselt dafür nicht, also wirk es von deiner eigenen Leiste.
 5. Combopunkte: Blutsturz (**1**, ab 30); danach ist das dein einziger Treffer für Combopunkte. Davor: Meucheln (**2**, ab 4), wenn du hinter dem Gegner stehst, sonst Finsterer Stoß (**1**).
 6. Finisher: Todesmal (**Q**, ab 40) ist dein wichtigster Finisher, am besten, während Blutung oder Erdrosseln läuft. Vor 40 oder während seiner Abklingzeit: Ausweiden (**4**), wenn der Gegner fast tot ist; Blutung (**5**, ab 20) auf einen Gegner, der lange lebt; Zerhäckseln (**Shift-4**, ab 10) in einem langen Kampf.

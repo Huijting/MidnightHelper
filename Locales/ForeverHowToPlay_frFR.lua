@@ -103,7 +103,7 @@ Une **forme** est l'une de ces apparences. Dans une forme, beaucoup de tes touch
 - **X** = Emprise de la nature (10).
 - **Shift-E** = ton sort racial (Camouflage dans l'ombre pour un Elfe de la nuit, Choc martial pour un Tauren, Marche sur l’air pour un Éolide).
 - **Niveau 10, Forme d’ours** (via une quête, avec Mutiler et Grondement) : **Ctrl-1** te transforme en ours. En ours : **1** = Mutiler, **F** = Grondement. Rugissement démoralisant (**Shift-2**), tu l'achètes chez ton maître de classe.
-- **Un buff depuis la Forme d’ours, la Forme de félin ou la Forme de voyage** : active d'abord « Mouseover sur le bloc de touches » (Touches & macros → Interrupteurs). Ensuite, hors combat, mets ta souris sur un ami et appuie sur **Shift-X** ou **Shift-Z** : tu quittes la forme et ton ami reçoit le buff. Retire ta souris de ton ami, attends environ deux secondes et appuie encore une fois sur la touche (dans les 20 secondes) : tu es de nouveau dans ta forme.]] },
+- **Un buff depuis la Forme d’ours, la Forme de félin ou la Forme de voyage** : active d'abord « Mouseover sur le bloc de touches » (Touches & macros → Interrupteurs). Ensuite, hors combat, mets ta souris sur un ami et appuie sur **Shift-X** ou **Shift-Z** : tu quittes la forme et ton ami reçoit le buff. Retire ta souris de ton ami, attends environ deux secondes et appuie encore une fois sur la touche (dans les 20 secondes) : tu es de nouveau dans ta forme. Ça coûte encore du mana : beaucoup pour la Forme d’ours et la Forme de félin, moins pour la Forme de voyage.]] },
 		{ "Ordre simple (forme normale)", [[
 Marque du fauve (Shift-X) et Epines (Shift-Z, dès 6) avant un combat. D'abord Eclat lunaire (2), puis Colère (1) jusqu'à ce que l'ennemi soit mort. Peu de vie ? Récupération (F4) ou Toucher guérisseur (C).]] },
 		{ "Ce qui vient plus tard", [[
@@ -324,7 +324,7 @@ Camouflage (Shift-R) et approche-toi de l'ennemi (la plupart des guides disent :
 - Appuyer sur une ouverture hors Camouflage. Garrot, Embuscade, Coup bas, Assommer et Vol à la tire ont besoin du Camouflage. Hors Camouflage, la même touche lance son sort normal.
 - Appuyer encore sur Camouflage par accident. Ça met fin au Camouflage, et tu ne peux pas y retourner pendant 10 secondes.
 - Elfe de la nuit : Camouflage dans l'ombre est ton sort racial, pas le Camouflage de ta classe. Pour tes ouvertures, utilise Camouflage (Shift-R).
-- Attaque sournoise, Embuscade ou Garrot de face, ou Attaque sournoise et Embuscade sans dague. Attaque sournoise et Embuscade ont besoin d'une dague, et pour les trois tu dois être derrière l'ennemi (le talent de Finesse Coups fourrés permet à Garrot de marcher de face).
+- Attaque sournoise, Embuscade ou Garrot de face, ou Attaque sournoise et Embuscade sans dague. Attaque sournoise et Embuscade ont besoin d'une dague, et pour les trois tu dois être derrière l'ennemi (avec les deux points dans le talent de Finesse Coups fourrés, Garrot marche aussi de face).
 - Frapper un ennemi que tu as mis hors jeu avec Suriner ou Assommer. Le moindre dégât le réveille.
 - Assommer sur un ennemi de type Bête ou sur un ennemi déjà en combat. Assommer ne marche que sur le type Humanoïde, avant le combat.
 - Disparition ou Cécité sans poudre dans tes sacs. Disparition a besoin d'une Poudre éclipsante, Cécité d'une Poudre aveuglante.
@@ -810,7 +810,7 @@ Dès le niveau 1 (Attaque pernicieuse et Camouflage). Cet arbre se bat depuis le
 **Ordre simple :**
 1. Camouflage (**Shift-R**). Un deuxième Humanoïde à côté ? Assommer (**Shift-Q**, dès 10). Assommer ne brise pas le Camouflage.
 2. Préméditation (**Shift-C**, dès 20) : 2 points de combo sur l'ennemi. Puis ton premier coup.
-3. Premier coup : Garrot (**1**, dès 14), par derrière tant que tu n'as pas le talent Coups fourrés. Icy Veins : ouvre toujours avec Garrot ; il n'a pas besoin de dague. Avec une dague, Embuscade (**2**, dès 18) par derrière marche aussi. Ennemi fort : Coup bas (**V**, dès 26), un étourdissement de 4 secondes.
+3. Premier coup : Garrot (**1**, dès 14), par derrière tant que tu n'as pas les deux points dans le talent Coups fourrés. Il n'a pas besoin de dague. Avec une dague, Embuscade (**2**, dès 18) par derrière marche aussi. Ennemi fort : Coup bas (**V**, dès 26), un étourdissement de 4 secondes.
 4. Frappe fantomatique (**Shift-X**, dès 25) et Surin (**Shift-3**, dès 24) dès qu'ils sont prêts. Après Frappe fantomatique, Garrot marche pendant 7 secondes sans Camouflage ; la touche 1 de MH ne change pas pour ça, alors lance-le depuis ta propre barre.
 5. Points de combo : Hémorragie (**1**, dès 30) ; ensuite c'est ton seul coup pour les points de combo. Avant ça : Attaque sournoise (**2**, dès 4) quand tu es derrière l'ennemi, sinon Attaque pernicieuse (**1**).
 6. Coup de grâce : Marque de mort (**Q**, dès 40) est ton coup de grâce principal, de préférence pendant que Rupture ou Garrot agit. Avant 40, ou pendant son cooldown : Eviscération (**4**) quand l'ennemi est presque mort ; Rupture (**5**, dès 20) sur un ennemi qui va vivre longtemps ; Débiter (**Shift-4**, dès 10) dans un long combat.

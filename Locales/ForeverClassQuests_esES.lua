@@ -447,7 +447,7 @@ for k, v in pairs({
 	FHOWTO_EARLY_PETFIRST_FMT = "Primero entra la mascota: pulsa %s, y dispara cuando tu mascota tenga al enemigo.",
 	FHOWTO_EARLY_PETATTACK_NAME = "Mascota: atacar",
 	FHOWTO_EARLY_GARROTE_FMT = "¿Abres desde Sigilo, detrás del enemigo? %s (%s).",
-	FHOWTO_EARLY_GARROTE_SUB_FMT = "¿Abres desde Sigilo? %s (%s), por la espalda del enemigo. Con el talento %s también funciona de frente.",
+	FHOWTO_EARLY_GARROTE_SUB_FMT = "¿Abres desde Sigilo? %s (%s), por la espalda del enemigo. Con los dos puntos en el talento %s también funciona de frente.",
 	FHOWTO_EARLY_GARROTE_FRONT_FMT = "¿Abres desde Sigilo? %s (%s). Gracias a tu talento %s también funciona de frente.",
 	FHOWTO_EARLY_OPENER_BACK_FMT = "Fuera de Sigilo, esta tecla vuelve a ser %s.",
 	FHOWTO_EARLY_AMBUSH_FMT = "¿Abres desde Sigilo, detrás del enemigo, con una daga? %s (%s).",
@@ -1053,7 +1053,7 @@ for k, v in pairs({
 	-- 21 Nov 2026 (mh-writer): Smart Buff macro. Clases = ChrClasses esES Forever 1.60.1.71037; spells as in
 	-- ForeverHowToPlay_esES; bendición inteligente / bloque de teclas / mouseover as in this pack. "MH Smart Buff" = macro name, kept.
 	FSBUFF_SW = "Macro Smart Buff (primero el ratón, si no el objetivo)",
-	FSBUFF_SW_DESC = "Para un Mago, Sacerdote o Druida: MH crea una macro, «MH Smart Buff», con tu buff de clase (Intelecto Arcano, Palabra de poder: entereza o Marca de lo salvaje). Da el buff al jugador amistoso bajo tu ratón o, si no, a tu objetivo. Ponla en la barra que quieras. Con un jugador de nivel bajo elige el rango más alto que funciona en él; en combate usa siempre tu rango más alto. MH la mantiene al día, fuera de combate. Los Paladines tienen para esto la bendición inteligente. El modo mouseover del bloque de teclas hace lo mismo en sus propias teclas.",
+	FSBUFF_SW_DESC = "Para un Mago, Sacerdote o Druida: MH crea una macro, «MH Smart Buff», con tu buff de clase (Intelecto Arcano, Palabra de poder: entereza o Marca de lo salvaje). Da el buff al jugador amistoso bajo tu ratón o, si no, a tu objetivo. Ponla en la barra que quieras. Con un jugador de nivel bajo elige el rango más alto que funciona en él; en combate usa siempre tu rango más alto. MH la mantiene al día, fuera de combate. Druida en una forma animal: fuera de combate sales de la forma y das el buff. Quita el ratón de tu amigo, espera unos dos segundos y pulsa otra vez (en menos de 20 segundos) para volver a tu forma. En combate no puede dar el buff desde una forma animal. Los Paladines tienen para esto la bendición inteligente. El modo mouseover del bloque de teclas hace lo mismo en sus propias teclas.",
 	FSBUFF_ON_FMT = "Macro «%s» creada con %s. Está en la segunda pestaña de la ventana de macros (la que lleva el nombre de tu personaje): arrástrala a una barra. Da el buff al jugador bajo tu ratón o, si no, a tu objetivo.",
 	FSBUFF_OFF = "Smart Buff está desactivado. La macro se queda; puedes borrarla tú.",
 	FSBUFF_NOCLASS = "Tu clase no tiene un buff largo para otros jugadores, así que no hay macro Smart Buff. Los Magos, Sacerdotes y Druidas tienen uno; los Paladines usan la bendición inteligente.",
