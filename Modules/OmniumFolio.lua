@@ -303,12 +303,7 @@ local function SetFolioStartWaypoint(target, wpName)
 		pcall(slashWay, ("#%d %.2f %.2f %s"):format(FOLIO_START.map, FOLIO_START.x, FOLIO_START.y, name))
 		return
 	end
-	if C_Map and C_Map.SetUserWaypoint and UiMapPoint and UiMapPoint.CreateFromCoordinates then
-		local p = UiMapPoint.CreateFromCoordinates(FOLIO_START.map, FOLIO_START.x / 100, FOLIO_START.y / 100)
-		if pcall(C_Map.SetUserWaypoint, p) and C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
-			pcall(C_SuperTrack.SetSuperTrackedUserWaypoint, true)
-		end
-	end
+	ns.PlaceBlizzardPin(FOLIO_START.map, FOLIO_START.x / 100, FOLIO_START.y / 100)
 end
 
 --------------------------------------------------------------------------------

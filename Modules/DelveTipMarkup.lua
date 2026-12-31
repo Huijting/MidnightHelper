@@ -416,12 +416,7 @@ function ns:SetMapWaypoint(mapID, x, y, label)
 		pcall(slashWay, ("#%d %.2f %.2f %s"):format(mapID, x, y, label or "Waypoint"))
 		return
 	end
-	if C_Map and C_Map.SetUserWaypoint and UiMapPoint and UiMapPoint.CreateFromCoordinates then
-		local p = UiMapPoint.CreateFromCoordinates(mapID, x / 100, y / 100)
-		if pcall(C_Map.SetUserWaypoint, p) and C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
-			pcall(C_SuperTrack.SetSuperTrackedUserWaypoint, true)
-		end
-	end
+	ns.PlaceBlizzardPin(mapID, x / 100, y / 100)
 end
 
 local function EscapeLuaPattern(s)

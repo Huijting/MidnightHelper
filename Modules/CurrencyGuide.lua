@@ -167,15 +167,8 @@ local function SetQMWaypoint(qm)
 		pcall(slashWay, ("#%d %.2f %.2f %s"):format(qm.map, qm.x, qm.y, qm.who or "Quartermaster"))
 		return
 	end
-	if C_Map and C_Map.SetUserWaypoint and UiMapPoint and UiMapPoint.CreateFromCoordinates then
-		local p = UiMapPoint.CreateFromCoordinates(qm.map, qm.x / 100, qm.y / 100)
-		local ok = pcall(C_Map.SetUserWaypoint, p)
-		if ok and C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
-			pcall(C_SuperTrack.SetSuperTrackedUserWaypoint, true)
-		end
-		if ok then
-			print(("|cffffcc00%s|r %s (%.1f, %.1f)"):format(ns:L("PRINT_PREFIX"), qm.who or "", qm.x, qm.y))
-		end
+	if ns.PlaceBlizzardPin(qm.map, qm.x / 100, qm.y / 100) then
+		print(("|cffffcc00%s|r %s (%.1f, %.1f)"):format(ns:L("PRINT_PREFIX"), qm.who or "", qm.x, qm.y))
 	end
 end
 

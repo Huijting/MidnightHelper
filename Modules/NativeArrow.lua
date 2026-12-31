@@ -247,6 +247,7 @@ local function ReadUserWaypoint()
 	end
 	return map, x, y
 end
+ns.ReadUserWaypoint = ReadUserWaypoint -- Core.lua reads the pin back with it (ns.PlaceBlizzardPin)
 
 --- 🔴 ONLY CLEAR A PIN THAT IS STILL OURS — 7 Nov 2026 (OpenMap review; Rob: "Ja, repareer").
 --- A route's end used to call ClearUserWaypoint whenever we had once set a pin, without looking at what was there
@@ -1276,7 +1277,13 @@ local function Tick()
 	-- Re-pin when the lead advanced (new target) or when the native waypoint got
 	-- cleared (on arrival, OR by a zone handler) while a stop is still ahead of us.
 	if targetChanged or (waypointGone and not atLead) then
-		if ns.SetBlizzardUserWaypoint and ns.SetBlizzardUserWaypoint(activeLead.mapID, activeLead.x, activeLead.y) then
+		local ok, verdict
+		if ns.SetBlizzardUserWaypoint then
+			ok, verdict = ns.SetBlizzardUserWaypoint(activeLead.mapID, activeLead.x, activeLead.y)
+		end
+		-- Refused (31 Dec 2026): the pin on the map is not this one, so do not claim it. It may be the player's own, and
+		-- the end of the route would wipe it. We try again next second; our own arrow keeps pointing meanwhile.
+		if ok and verdict ~= "refused" then
 			mhOwnedKey = key
 			RememberOurWaypoint()
 		end
@@ -1516,6 +1523,39 @@ function ns.PrintArrowStatus()
 		yn(drive), yn(drive and not (IsWaypointUIPresent() and YieldToWaypointUI()))))
 	print(("  wijken voor WaypointUI: %s |cff9d9d9d(/mh arrow yield)|r"):format(yn(YieldToWaypointUI())))
 	print(("  Blizzard-waypoint gezet: %s"):format(yn(HasNativeWaypoint())))
+	--- 📍 Did the client take our last pin, and does it follow it? (31 Dec 2026, Core.lua ns.PlaceBlizzardPin.) "?" means
+	--- the client gave nothing readable, which is not a refusal.
+	do
+		local now = GetTime and GetTime() or 0
+		local st = ns._mhPinState
+		if st then
+			print(("  laatste speld van MH: map %s (%.1f, %.1f), %.0f s geleden · geplaatst: %s%s · gevolgd: %s%s"):format(
+				tostring(st.map), (st.x or 0) * 100, (st.y or 0) * 100, now - (st.at or now), yn(st.set),
+				st.why and (" (" .. tostring(st.why) .. ")") or "", yn(st.tracked),
+				st.trackRefused and " |cffff8080(geweigerd)|r" or ""))
+		else
+			print("  laatste speld van MH: nog geen gezet sinds de reload")
+		end
+		local q = ns._mhQuestTrackState
+		if q then
+			print(("  laatste quest die MH liet volgen: %s, %.0f s geleden · gevolgd: %s%s"):format(tostring(q.quest),
+				now - (q.at or now), yn(q.tracked), q.trackRefused and " |cffff8080(geweigerd)|r" or ""))
+		end
+		local inInst, itype
+		if IsInInstance then
+			inInst, itype = IsInInstance()
+		end
+		print(("  in een instance: %s (%s)"):format(yn(inInst and true or false), tostring(itype or "?")))
+		local rows = ns.db and ns.db.pinRefusals
+		if type(rows) == "table" and next(rows) then
+			for refusedKey, row in pairs(rows) do
+				print(("  geweigerd door het spel: %s, %dx, laatst %s"):format(tostring(refusedKey),
+					tonumber(row.n) or 0, tostring(row.last or "?")))
+			end
+		else
+			print("  geweigerd door het spel: nog nooit gezien")
+		end
+	end
 	print(("  einde vorige route, de speld: %s"):format(ns._mhArrowLastClear or "-"))
 	print(("  arrow frame exists: %s   shown: %s"):format(
 		yn(arrowFrame ~= nil), yn(arrowFrame ~= nil and arrowFrame:IsShown() or false)))

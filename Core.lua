@@ -1026,6 +1026,169 @@ local function MHResolveWaypointMap(mapID, x01, y01)
 end
 
 --------------------------------------------------------------------------------
+-- One door for Blizzard's pin and its tracking (Rob, 31 Dec 2026: "anders moeten we het oplossen als dat kan").
+-- Seven places set a pin or a tracked quest inside a pcall and never looked whether the client did it.
+-- GEMETEN in Blizzard's API docs (live, forever and forever_ptr 1.60.2.71567): C_Map.SetUserWaypoint returns
+-- `wasSet`; the C_SuperTrack setters return nothing, so those are read back. NOT measured in game: whether either is
+-- ever refused inside an instance. That is what ns.db.pinRefusals and /mh arrow are for.
+-- "Refused" needs proof: anything unreadable (secret, old API) counts as unknown (nil), never as a refusal.
+--------------------------------------------------------------------------------
+local pinSerial, questSerial = 0, 0
+local PIN_REFUSALS_MAX = 40
+
+local function ReadPlain(fn, ...)
+	if type(fn) ~= "function" then
+		return nil
+	end
+	local ok, v = pcall(fn, ...)
+	if not ok or (issecretvalue and issecretvalue(v)) then
+		return nil
+	end
+	return v
+end
+
+--- Remember a refusal in the SavedVariables, one line per kind + map + kind of instance, so it can be read afterwards.
+local function NoteRefusal(kind, id)
+	local db = ns.db
+	if type(db) ~= "table" then
+		return
+	end
+	if type(db.pinRefusals) ~= "table" then
+		db.pinRefusals = {}
+	end
+	local list = db.pinRefusals
+	local where = "?"
+	if IsInInstance then
+		local ok, _, itype = pcall(IsInInstance)
+		where = (ok and type(itype) == "string") and itype or "?"
+	end
+	local key = ("%s:%s:%s"):format(kind, tostring(id), where)
+	local row = list[key]
+	if not row then
+		local n = 0
+		for _ in pairs(list) do
+			n = n + 1
+		end
+		if n >= PIN_REFUSALS_MAX then
+			return
+		end
+		row = { n = 0, build = GetBuildInfo and (select(4, GetBuildInfo())) or nil }
+		list[key] = row
+	end
+	row.n = (row.n or 0) + 1
+	row.last = date and date("%Y-%m-%d %H:%M") or nil
+end
+
+--- Is the game's pin the one we asked for? true / false, or nil when it cannot be read.
+local function PinIsAt(mapID, x01, y01)
+	if ReadPlain(C_Map.HasUserWaypoint) == false then
+		return false
+	end
+	if not ns.ReadUserWaypoint then
+		return nil
+	end
+	local map, x, y = ns.ReadUserWaypoint()
+	if not map then
+		return nil
+	end
+	return map == mapID and math.abs(x - x01) < 0.001 and math.abs(y - y01) < 0.001
+end
+
+--- Set Blizzard's pin and track it. Coordinates 0-1.
+--- @return boolean|nil true = set, false = the client refused it, nil = could not try or cannot tell
+function ns.PlaceBlizzardPin(mapID, x01, y01)
+	if not (C_Map and C_Map.SetUserWaypoint and UiMapPoint and UiMapPoint.CreateFromCoordinates) then
+		return nil
+	end
+	-- Resolve sub-area maps that can't hold a waypoint up to their parent zone.
+	mapID, x01, y01 = MHResolveWaypointMap(mapID, x01, y01)
+	local okPoint, point = pcall(UiMapPoint.CreateFromCoordinates, mapID, x01, y01)
+	if not okPoint or not point then
+		return nil
+	end
+	pinSerial = pinSerial + 1
+	local serial = pinSerial
+	local state = { at = GetTime and GetTime() or 0, map = mapID, x = x01, y = y01 }
+	local prev = ns._mhPinState
+	ns._mhPinState = state
+	-- NativeArrow tries a refused pin again every second; that is one refusal, not sixty a minute.
+	local sameRefusal = prev and prev.set == false and prev.map == mapID and prev.x == x01 and prev.y == y01
+
+	local okSet, wasSet = pcall(C_Map.SetUserWaypoint, point)
+	if issecretvalue and issecretvalue(wasSet) then
+		wasSet = nil
+	end
+	local there = PinIsAt(mapID, x01, y01)
+	if there == true or (okSet and wasSet == true) then
+		state.set = true
+	elseif not okSet or wasSet == false then
+		state.set = false
+		state.why = okSet and "wasSet = false" or tostring(wasSet)
+		if not sameRefusal then
+			NoteRefusal("pin", mapID)
+		end
+		-- Do not track now: the pin that is still there is an older one, maybe the player's own.
+		return false
+	end
+
+	if C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
+		local okTrack = pcall(C_SuperTrack.SetSuperTrackedUserWaypoint, true)
+		state.tracked = ReadPlain(C_SuperTrack.IsSuperTrackingUserWaypoint)
+		if (state.tracked == false or not okTrack) and C_Timer and C_Timer.After then
+			-- It may answer a moment later. Only a refusal if it still says no, on the same pin, with no newer one.
+			C_Timer.After(0.5, function()
+				if serial ~= pinSerial then
+					return
+				end
+				state.tracked = ReadPlain(C_SuperTrack.IsSuperTrackingUserWaypoint)
+				if state.tracked == false and PinIsAt(mapID, x01, y01) == true then
+					state.trackRefused = true
+					NoteRefusal("track", mapID)
+				end
+			end)
+		end
+	end
+	return state.set
+end
+
+--- Turn on Blizzard's own arrow for a quest, and look whether it took.
+function ns.SuperTrackQuest(questID)
+	if not (questID and C_SuperTrack and C_SuperTrack.SetSuperTrackedQuestID) then
+		return
+	end
+	questSerial = questSerial + 1
+	local serial = questSerial
+	local state = { at = GetTime and GetTime() or 0, quest = questID }
+	ns._mhQuestTrackState = state
+	local ok = pcall(C_SuperTrack.SetSuperTrackedQuestID, questID)
+	local function took()
+		if not C_SuperTrack.GetSuperTrackedQuestID then
+			return nil
+		end
+		local okRead, now = pcall(C_SuperTrack.GetSuperTrackedQuestID)
+		if not okRead or (issecretvalue and issecretvalue(now)) then
+			return nil
+		end
+		return now == questID
+	end
+	state.tracked = took()
+	if (state.tracked == false or not ok) and C_Timer and C_Timer.After then
+		local pinThen = pinSerial
+		C_Timer.After(0.5, function()
+			-- A pin set in between takes the tracking over on purpose; that is not a refusal.
+			if serial ~= questSerial or pinThen ~= pinSerial then
+				return
+			end
+			state.tracked = took()
+			if state.tracked == false then
+				state.trackRefused = true
+				NoteRefusal("quest", questID)
+			end
+		end)
+	end
+end
+
+--------------------------------------------------------------------------------
 -- Forever Leveling Guide and the pin (Rob, 17 Nov 2026, after his troll mage test: "Doe inderdaad maar C met als
 -- standaard A" = a switch, and by default MH steps aside). Both addons set the same Blizzard user waypoint, so each
 -- took the other's pin: the guide said "your pin stays… route paused", MH said "you removed the TomTom arrow".
@@ -1083,19 +1246,14 @@ function ns.SetBlizzardUserWaypoint(mapID, xPct, yPct)
 	if not UiMapPoint or not UiMapPoint.CreateFromCoordinates then
 		return false
 	end
-	-- Resolve sub-area maps that can't hold a waypoint up to their parent zone.
-	targetMap, x, y = MHResolveWaypointMap(targetMap, x, y)
 	local ok, mapPoint = pcall(UiMapPoint.CreateFromCoordinates, targetMap, x, y)
 	if not ok or not mapPoint then
 		return false
 	end
-	if C_Map and C_Map.SetUserWaypoint then
-		pcall(C_Map.SetUserWaypoint, mapPoint)
-	end
-	if C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
-		pcall(C_SuperTrack.SetSuperTrackedUserWaypoint, true)
-	end
-	return true
+	-- Still true when the client refuses the pin: our own arrow does not need it, and callers drop the whole route on
+	-- false. The verdict itself is the second value, and it is in ns._mhPinState for /mh arrow.
+	local placed = ns.PlaceBlizzardPin(targetMap, x, y)
+	return true, (placed == false) and "refused" or nil
 end
 
 --------------------------------------------------------------------------------

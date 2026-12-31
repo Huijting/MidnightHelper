@@ -1764,20 +1764,7 @@ local function SetSMCWaypoint(point)
 		return
 	end
 
-	local mapPoint = nil
-	if UiMapPoint and UiMapPoint.CreateFromCoordinates then
-		local ok, created = pcall(UiMapPoint.CreateFromCoordinates, mapID, x, y)
-		if ok and created then
-			mapPoint = created
-		end
-	end
-
-	if mapPoint and C_Map and C_Map.SetUserWaypoint then
-		pcall(C_Map.SetUserWaypoint, mapPoint)
-		if C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
-			pcall(C_SuperTrack.SetSuperTrackedUserWaypoint, true)
-		end
-	end
+	ns.PlaceBlizzardPin(mapID, x, y)
 
 	-- Drive MidnightHelper's own on-screen arrow too (SMC sets its waypoint directly,
 	-- so it wasn't engaging NativeArrow). Give it a lead + generic ownership, resetting

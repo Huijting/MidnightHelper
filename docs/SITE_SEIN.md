@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 31 dec 2026 — nakijken of het zetten van een routepijl lukt (onder de motorkap)
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Niets nieuws op het scherm. `/mh arrow` zegt nu ook of het spel de speld aannam. (Nog niet getest door Rob.)
+- Knoplabels:     geen
+- Commando's:     `/mh arrow`
+- Spel:           allebei
+
 ## 30 dec 2026 — Codex- en curio-paneel sluiten geen andere vensters meer (herstel)
 - Tag + commit:   geen tag
 - Status:         alleen op main

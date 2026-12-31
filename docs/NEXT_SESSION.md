@@ -1,5 +1,16 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 31 dec (Bouwchat 31-12) — nakijken of het zetten van een routepijl lukt GEBOUWD (allebei de spellen, alleen op main, na 6.3.0)
+- Rob, 31 dec via Master-PC MH: *"Moeten we die 7 plekken controleren die er nog niet het zetten van een routepijl lukt? Ik weet niet wat we erover afgesproken hebben, maar anders moeten we het oplossen als dat kan. En de mage aanpassing, daar ga ik voor jouw advies wat we daarmee moeten doen."*
+- **GEMETEN in Blizzards API-documentatie** (Gethe/wow-ui-source, takken live, forever en forever_ptr 1.60.2.71567): `C_Map.SetUserWaypoint` geeft `wasSet` terug, op alle drie. De setters van `C_SuperTrack` geven niets terug; die lezen we terug. `HasRestrictions = true` staat op forever_ptr alleen op `SetSuperTrackedContent`, `SetSuperTrackedMapPin` en `SetSuperTrackedVignette`. MH gebruikt die drie niet. API_WATCH van 20 dec (#3) schreef dat onze setters beperkt zijn; dat staat niet in deze documentatie. Blizzards bericht zegt het algemener, dus **of het in een instance geweigerd wordt is NIET gemeten**.
+- Alle 7 plekken gaan nu door `ns.PlaceBlizzardPin` en `ns.SuperTrackQuest` (Core.lua). Uitslag in `ns._mhPinState` / `ns._mhQuestTrackState`; echte weigeringen in de SavedVariables, `pinRefusals` (soort:kaart:instance, hooguit 40). Niet te lezen = onbekend, nooit "geweigerd".
+- `SetBlizzardUserWaypoint` blijft `true` geven bij een geweigerde speld (tweede waarde "refused"): onze eigen pijl heeft de speld niet nodig, en de aanroepers stoppen anders de hele route.
+- Erbij hersteld: bij een geweigerde speld volgt MH niet meer de oude speld die er nog ligt, en NativeArrow noemt die niet meer van ons. Anders kon het einde van een route een speld van de speler wissen (AFGELEID uit de code).
+- GEMETEN offline met de echte code en een nagemaakte client: 27 controles, 0 fout. NIET gezien in het spel. `/reload` is genoeg.
+- **OPEN**: Robs meting (TESTLIJST 31 dec). Pas bij echte weigeringen een melding bij de knop bouwen.
+- **Mage** (post 21 dec, live 22 dec, alleen meer schade): niets herschreven. GEMETEN: MH noemt geen schadegetal van deze spells. AFGELEID: "Arcane Missiles meer schade per seconde dan Frostbolt of Fireball" (level 8-13) klopt nog, want Arcane Missiles en Fireball gingen allebei 13% omhoog en Frostbolt niet. Wel opnieuw meten na de wijzigingen van januari: tot welk level dat advies geldt.
+- **Eigen CurseForge-pagina voor Forever**: plan klaar in `docs/forever/CF_EIGEN_PAGINA_PLAN_2026-12-31.md`. Niets aangemaakt. Wacht op Rob: naam, en eerst CurseForge vragen of meteen aanmaken.
+
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — enchantvenster vast aan het karakterscherm HERSTELD (Forever, alleen op main, na 6.3.0)
 - Rob, 30 dec via Sparring, met foto: *"eerst nog een vraag, waarom is mijn enchant window los van mijn character scherm, zowel bij de orinele venster als de characterscale addon"* (gedicteerd; hij bedoelt CharacterScape). De vorm is advies van Sparring, niet Robs woorden.
 - **Oorzaak, GEMETEN** (code, Robs SV en nagespeeld met de echte code): het venster zette zich naast CharacterFrame, en daarna zette de algemene plek-herinnering (`RestorePosition` in DialogPopup.lua, op elke OnShow) het terug op een vaste plek van het scherm. Dat gebeurt na één keer slepen.
@@ -16,7 +27,7 @@
 - **Staat op CurseForge en Wago, GEMETEN 30 dec** (CF-API 22:36; Wago-pagina `addons.wago.io/addons/midnighthelper/versions`): Midnight id 10750242 (12.0.7-12.1.7), Forever id 10750275 (1.60.1), allebei releaseType 1 en status 4. Actie-run 52843158008 groen, GitHub-release heeft beide zips. CurseForge toonde ze pas ongeveer 6 tot 8 minuten na de upload.
 - Rob, 30 dec via Sparring, letterlijk: *"Maak de release sowieso maar klaar. Ik vertrouw erop dat dit allemaal goed gaat. Dat eat-knop hebben we al eerder geprobeerd, want we hebben het al eerder gehad. Dat werkt er samen ook goed met de scrolls voor de mages, dus dat gaat goed. De nieuwe mage-text moet natuurlijk nog die controle krijgen, en voor drie volg je advies. Ik neem  B."* Dat was klaarmaken.
 - Klaar: versie 6.3.0 in beide tocs, `CHANGELOG_630_1` t/m `_11`, `RELEASE_NOTES.md` = `docs/CURSEFORGE_6.3.0.md`, `CHANGELOG.md`, `CURSEFORGE_DESCRIPTION.md` (Rob plakt die na de release).
-- Vóór de tag gedaan: `/reload` in Forever (Rob: *"gedaan"*), gather-seed 196 plekken op 12 kaarten (21 regels erbij). OPEN: Rob plakt `CURSEFORGE_DESCRIPTION.md` op de CurseForge-pagina.
+- Vóór de tag gedaan: `/reload` in Forever (Rob: *"gedaan"*), gather-seed 196 plekken op 12 kaarten (21 regels erbij). `CURSEFORGE_DESCRIPTION.md` op de CurseForge-pagina plakken: gedaan (Rob, 31 dec via Sparring: *"5 is gedaan"*).
 - **class_check gaf één keer 4 valse FOUT** (Warrior-scherm met Druid-toetsen). GEMETEN: `dump()` schreef altijd naar hetzelfde bestand (`class_check_dump.txt`); start een tweede controle terwijl de eerste nog schrijft, dan krijg je precies zulke gemengde schermen (nagebootst). Alleen: 12 van de 12 keer 0/0. Wie de tweede controle startte is niet gemeten. HERSTELD na de tag: elke run heeft een eigen bestand (met `--keep` nog de vaste naam). `panel_dump.py` schrijft nog wel naar een vaste naam: niet twee keer tegelijk draaien.
 - Nieuwe bestanden sinds 6.2.0, dus een herstart in beide spellen. De proc-meting zit erin maar staat uit en staat niet in de notities.
 - **Controleronde Mage + Rogue (Opus, 30 dec): 0 fout, 2 twijfels.** Spellnamen in alle clienttalen nagemeten in DB2 71619.
@@ -540,7 +551,7 @@
 - **PTR-wachter is goed**: zijn regels van 26 en 27 dec staan op `main` (4d1949d, 03ff066; GEMETEN). De nieuwe zijtak
   `claude/festive-newton-eo3yxr` heeft niets dat niet op `main` staat. Klus 1b van 25 dec is daarmee klaar.
 - Wachters en nachtcontrole: niets nieuws dat MH raakt. Builds gelijk, snapshot actueel. Open blijven de twee punten van 20 dec (TOC 16002 en
-  SuperTrack), voor als 1.60.2 live gaat, en de twee van 19 dec (Camping-tekst, gratis Apprentice Riding).
+  SuperTrack; SuperTrack zie nu 31 dec bovenaan), voor als 1.60.2 live gaat, en de twee van 19 dec (Camping-tekst, gratis Apprentice Riding).
 - **Nieuw antwoord in de Forever-vragenlijst (F4, cijfer 5)**: wil talentadvies bij elk level. Dat zit er al in, maar deze speler vond het niet. Zie `SURVEY_RESULTS.md`.
 - **Kandidaat, niets gebouwd**: HandyNotes: WoW Forever v8 heeft twee rares die MH mist (GEMETEN: npc 10820 Duke Ragereaver, Eastern
   Plaguelands; 1849 Dreadwhisper, Western Plaguelands) en bij veel rares wat ze laten vallen. Niet naast Wowhead gelegd.

@@ -513,9 +513,7 @@ end
 --- to point at the LIVE objective ("Arrive at the meeting" in Harandar) — the game knows
 --- where that is, we do not, and its objective moves zone to zone as the quest advances.
 local function SuperTrackQuest(questID)
-	if questID and C_SuperTrack and C_SuperTrack.SetSuperTrackedQuestID then
-		pcall(C_SuperTrack.SetSuperTrackedQuestID, questID)
-	end
+	ns.SuperTrackQuest(questID)
 end
 
 --- Route to a lead-in.

@@ -35,6 +35,12 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 31 dec (lukt het zetten van de routepijl?) — MIDNIGHT en FOREVER, na `/reload`, geen haast
+Dit is een meting. Je ziet niets nieuws op je scherm; het gaat om wat `/mh arrow` in de chat zet. Staat TomTom aan, zet die dan voor deze test uit (daarna `/reload`), anders zet MH geen eigen speld.
+- [ ] Buiten: klik in MH op een knop die je de weg wijst. Onze pijl komt, zoals altijd. Typ `/mh arrow` en maak een screenshot. Bij "laatste speld van MH" hoort te staan: geplaatst ja, gevolgd ja.
+- [ ] In een dungeon of delve: klik binnen op een knop die je de weg wijst. Wacht twee tellen, typ `/mh arrow` en maak een screenshot. Binnen zie je geen pijl van MH, dat is expres. Het gaat om de regels "laatste speld van MH", "in een instance" en "geweigerd door het spel".
+- [ ] Zet zelf een speld op je kaart en klik daarna op een MH-route. Loop naar het doel. De route stopt gewoon, zoals eerst.
+
 ## 30 dec (enchantvenster vast aan je karakterscherm) — FOREVER, na `/reload`, geen haast
 - [ ] Open je karakterscherm. Het venster "Gear check: enchants" staat er direct rechts naast, niet meer los op je scherm.
 - [ ] Doe hetzelfde met CharacterScape aan, en ook een keer met CharacterScape uit.

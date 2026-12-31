@@ -26,6 +26,16 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Controleren of het zetten van een routepijl lukt, op alle 7 plekken (Midnight + Forever; Rob, 31 dec) — ✅ JA · controle en meting GEBOUWD 31 dec, na 6.3.0 · wacht op Robs meting
+- Rob, 31 dec via Master-PC MH: *"Moeten we die 7 plekken controleren die er nog niet het zetten van een routepijl lukt? Ik weet niet wat we erover afgesproken hebben, maar anders moeten we het oplossen als dat kan."*
+- Alle 7 plekken gaan nu door één functie die nakijkt of het spel de speld aannam. `/mh arrow` laat het zien. Een melding bij de knop komt er pas als de meting laat zien dat het spel echt weigert. Test: TESTLIJST "31 dec (lukt het zetten van de routepijl?)".
+- Spel: M + F · Voor wie: N+V (AFGELEID).
+
+### Forever: pagina "Level 60, en nu?" (Forever; Rob, 31 dec) — ✅ JA · in onderzoek
+- Rob, 31 dec via Sparring (1 = eigen CurseForge-pagina, 3 = deze pagina): *"1 en 3 ja 2 en 4 moet ik nog testen 5 is gedaan 6 wacht nog even"*
+- Korte pagina voor een beginner die net 60 is (vorm is voorstel van Sparring). Bronnen: `docs/forever/LEVEL60_A_2026-12-31.md` en `LEVEL60_B_2026-12-31.md`.
+- Spel: F · Voor wie: N (AFGELEID).
+
 ### Enchantvenster los van het karakterscherm (fout; Forever; Rob, 30 dec) — GEBOUWD 30 dec, na 6.3.0 · wacht op Robs test
 - Rob, 30 dec via Sparring, met foto: *"eerst nog een vraag, waarom is mijn enchant window los van mijn character scherm, zowel bij de orinele venster als de characterscale addon"*
 - Het venster hangt nu altijd aan het karakterscherm. Slepen mag; MH onthoudt de afstand. Je karakterscherm openen sluit geen andere MH-vensters meer. De vorm is advies van Sparring. Test: TESTLIJST "30 dec (enchantvenster vast aan je karakterscherm)".
@@ -1838,7 +1848,8 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   `run testlist_ingame` bouwt + installeert (retail én Forever), `run testlist_ingame read [--write]` leest terug.
 - Spel: M + F (Rob-only). Site: nee.
 
-### Forever een eigen CurseForge-project (optie B) (vraag van Rob, 20 nov) — ⏸️ LATER / NEE VOOR NU
+### Forever een eigen CurseForge-project (optie B) (vraag van Rob, 20 nov) — ✅ JA op 31 dec, alleen voorbereiden · plan klaar, naam en go open
+- Rob, 31 dec via Sparring: *"1 en 3 ja …"* (1 = eigen CurseForge-pagina voor Forever). Plan: `docs/forever/CF_EIGEN_PAGINA_PLAN_2026-12-31.md`. Niets aangemaakt of verstuurd; daar is geen go voor.
 - Bron: Rob 20 nov via sparring, letterlijk: *"Even een vraag... word het niet tijd on de addon te splitsen in addons ??
   Hij lijkt me zo erg groot te worden... en midnight helper zal voor veel mensen nog als een midnight addon zien... of
   heb jij een beter / slimmer idee ?"* → opties A (zo laten) / B (tweede CF-project, één repo) / C (opknippen); B
