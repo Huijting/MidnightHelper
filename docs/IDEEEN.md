@@ -26,9 +26,10 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Goud per uur, met start en stop (Midnight + Forever; Rob, 31 dec) — ✅ JA · GEBOUWD 31 dec, na 6.3.0 · wacht op Robs test
+### Goud per uur, met start en stop (Midnight + Forever; Rob, 31 dec) — ✅ JA · GEBOUWD 31 dec, na 6.3.0 · eerste test goed, rest nog open
 - Rob, 31 dec via Sparring: *"en geef dat goud per uur maar door (ook voor midnight ?)"* Sparring: ja, ook Midnight. Het idee komt van de addon Forever Helper; geen code of data daarvan gebruikt.
 - Klein venster, `/mh gold`. Uit tot de speler hem zelf start. De vorm koos de bouwchat, niet Rob: loot, questgeld en verkoop bij een handelaar tellen; post (ook veilinggeld), ruilen en banken niet; kosten staan apart. Waarde van spullen in je tas zit er niet in. Test: TESTLIJST "31 dec (goud per uur)".
+- Erbij op 31 dec: de klok staat stil als het spel je op AFK zet. Advies van Sparring na Robs opmerking *"ik ben tussen door even van de pc geweest"*, geen wens van Rob.
 - Spel: M + F · Voor wie: N+V (AFGELEID).
 
 ### Controleren of het zetten van een routepijl lukt, op alle 7 plekken (Midnight + Forever; Rob, 31 dec) — ✅ JA · controle en meting GEBOUWD 31 dec, na 6.3.0 · wacht op Robs meting

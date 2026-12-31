@@ -8,6 +8,9 @@
 - `/mh gold why`: bedragen per soort, de laatste 12 wijzigingen met de reden, welke vensters MH open denkt, en welke van de vier spelfuncties hij volgt.
 - GEMETEN: de namen van de gebeurtenissen in `blizzard_events_snapshot.json` (live, ptr, forever), en in Blizzards documentatie (tak live, niet Forever) het type `AccountBanker` (68) en `C_Bank.DepositMoney`/`WithdrawMoney`. Offline met de echte module en een nagemaakte client: 32 controles, 0 fout. NIET gezien in het spel. Vertalingen van ons.
 - **NIET GEMETEN**: of het geld van post of ruil echt binnen 2 seconden na sluiten komt, en of `BuybackItem` en `ContainerRefundItemPurchase` in beide spellen bestaan (`why` zegt yes of no).
+- **Eerste test** (31 dec, screenshot, via Sparring): 13s 47c per uur, 3s 2c verdiend in 0:13:27. Nagerekend door Sparring: klopt. Rob erbij: *"ik ben tussen door even van de pc geweest"*. De rest van de TESTLIJST is nog open.
+- **AFK-pauze GEBOUWD** (31 dec; advies van Sparring, Rob vroeg er niet om). Zegt het spel dat je AFK bent, dan staat de klok stil en telt geld niet mee (het komt bij "niet meegeteld"). Terug = hij loopt vanzelf door. Zelf gestopt blijft gestopt. Bij Tijd staat dan "Pauze: je bent weg". De minuten vóór AFK tellen mee; dat staat in de tooltip. `/reload` is genoeg.
+- GEMETEN in Blizzards API-documentatie (takken live, forever, forever_ptr): `UnitIsAFK` en `PLAYER_FLAGS_CHANGED` bestaan in beide spellen. `UnitIsAFK` is alleen geheim als het spel de chat afschermt (`SecretInChatMessagingLockdown`), niet in elk gevecht. Niet te lezen = de klok loopt door, en `/mh gold why` zegt dat. Offline nu 45 controles, 0 fout. De pauze is NIET gezien in het spel. Vertalingen van ons.
 
 ## ▶▶▶ 31 dec (Bouwchat 31-12) — pagina "Level 60, en nu?" GEBOUWD (Forever, alleen op main, na 6.3.0)
 - Rob, 31 dec via Sparring: *"1 en 3 ja 2 en 4 moet ik nog testen 5 is gedaan 6 wacht nog even"* (3 = deze pagina). Vorm en volgorde zijn ons advies, niet Robs woorden.

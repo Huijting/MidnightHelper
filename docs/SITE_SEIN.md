@@ -37,7 +37,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 - Tag + commit:   geen tag
 - Status:         alleen op main
 - Mag op de site: nee
-- Speler ziet:    Een klein venster met een stopwatch voor je goud: tijd, verdiend, uitgegeven en goud per uur (na 5 minuten). Loot, questgeld en verkoop bij een handelaar tellen; post, ruilen en banken niet. Uit tot je hem zelf opent en start. (Nog niet getest door Rob.)
+- Speler ziet:    Een klein venster met een stopwatch voor je goud: tijd, verdiend, uitgegeven en goud per uur (na 5 minuten). Loot, questgeld en verkoop bij een handelaar tellen; post, ruilen en banken niet. Uit tot je hem zelf opent en start. Ben je AFK, dan staat de klok stil. (Deels getest door Rob; de AFK-pauze nog niet.)
 - Knoplabels:     GOLDRATE_TITLE, GOLDRATE_START, GOLDRATE_STOP
 - Commando's:     /mh gold
 - Spel:           allebei

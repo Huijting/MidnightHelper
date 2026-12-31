@@ -18,6 +18,9 @@ local _, ns = ...
 	  - An item in your bags has no value here; it counts when a vendor pays for it.
 	  - The clock = time logged in on THIS character while measuring (like ForeverXPRate.lua). A /reload or a logout keeps
 	    the measurement. A number per hour appears from MIN_SPAN seconds on.
+	  - Away (AFK, as the game itself says): the clock stands still and money does not count, the same as after Stop; it
+	    goes on by itself. The minutes before the game says so still count. UnitIsAFK is secret while the game locks chat
+	    messaging (Blizzard's API documentation, live and forever): not readable = the clock runs on.
 	/mh gold why prints the sums per kind, the last changes with the reason, and why there is or is no number.
 ]]
 
@@ -29,6 +32,7 @@ local frame
 local rec -- this character: { running, open, played, loot, vendor, spent, movedIn, movedOut, money, log }
 local sessionStart -- GetTime() when the clock last started here; nil = the clock stands still
 local lastMoney -- the amount seen last; nil = not known yet
+local away = false -- measuring, but the game says you are AFK: the clock stands still
 local Draw
 
 --------------------------------------------------------------------------------
@@ -81,6 +85,34 @@ local function Bank()
 		rec.played = Played()
 		sessionStart = GetTime()
 	end
+end
+
+--- Does the game say you are AFK? true, false, or nil = it does not tell now.
+local function ReadAway()
+	if not UnitIsAFK then
+		return nil
+	end
+	local v = UnitIsAFK("player")
+	if issecretvalue ~= nil and issecretvalue(v) then
+		return nil
+	end
+	return v and true or false
+end
+
+--- Pause or go on. Only a measurement that runs can pause; one the player stopped stays stopped.
+local function CheckAway()
+	local now = rec ~= nil and rec.running == true and ReadAway() == true
+	if now == away then
+		return
+	end
+	away = now
+	if now then
+		Bank()
+		sessionStart = nil
+	elseif rec and rec.running then
+		sessionStart = GetTime()
+	end
+	Draw()
 end
 
 local function Earned()
@@ -178,7 +210,7 @@ end
 
 local function Count(delta)
 	-- A vendor window that is really open wins over a mailbox that closed a second ago.
-	local through = not open.vendor and MovedThrough(delta) or nil
+	local through = away and "you were away" or not open.vendor and MovedThrough(delta) or nil
 	if through then
 		if delta > 0 then
 			rec.movedIn = rec.movedIn + delta
@@ -223,6 +255,7 @@ local function OnMoney()
 	lastMoney = now
 	rec.money = now
 	if before and rec.running and now ~= before then
+		CheckAway()
 		Count(now - before)
 		if Draw then
 			Draw()
@@ -254,10 +287,12 @@ local function SetRunning(on)
 		if not lastMoney then
 			Baseline()
 		end
+		CheckAway()
 	elseif not on and rec.running then
 		Bank()
 		rec.running = false
 		sessionStart = nil
+		away = false
 	end
 	Draw()
 end
@@ -293,6 +328,7 @@ local function Explain(owner)
 	GameTooltip:AddLine(ns:L("GOLDRATE_TIP_ITEMS"), 0.85, 0.85, 0.85, true)
 	GameTooltip:AddLine(ns:L("GOLDRATE_TIP_SPENT"), 0.85, 0.85, 0.85, true)
 	GameTooltip:AddLine(ns:L("GOLDRATE_TIP_CLOCK"), 0.85, 0.85, 0.85, true)
+	GameTooltip:AddLine(ns:L("GOLDRATE_TIP_AWAY"), 0.85, 0.85, 0.85, true)
 	if rec and (rec.movedIn > 0 or rec.movedOut > 0) then
 		GameTooltip:AddLine(" ")
 		GameTooltip:AddLine(ns:L("GOLDRATE_TIP_MOVED_FMT"):format(Money(rec.movedIn), Money(rec.movedOut)), 1, 1, 1, true)
@@ -377,6 +413,7 @@ local function Build()
 		if self.wait >= 0.5 then
 			self.wait = 0
 			if rec and rec.running then
+				CheckAway()
 				Draw()
 			end
 		end
@@ -408,10 +445,10 @@ function Draw()
 	end
 	local values = { perHour, Money(Earned()), Money(rec.spent), Clock(played) }
 	for i, row in ipairs(f.rows) do
-		row.label:SetText(ns:L(row.key))
+		row.label:SetText(ns:L(i == 4 and away and "GOLDRATE_AWAY" or row.key))
 		row.value:SetText(values[i])
 		local ink = c and c.text or { 1, 1, 1 }
-		row.value:SetTextColor(ink[1], ink[2], ink[3], i == 4 and not rec.running and 0.5 or 1)
+		row.value:SetTextColor(ink[1], ink[2], ink[3], i == 4 and (away or not rec.running) and 0.5 or 1)
 	end
 	f.main:SetText(ns:L(rec.running and "GOLDRATE_STOP" or played > 0 and "GOLDRATE_CONTINUE" or "GOLDRATE_START"))
 	f.new:SetText(ns:L("GOLDRATE_NEW"))
@@ -457,8 +494,10 @@ local function Report()
 		print(PREFIX .. "gold per hour: no record for this character yet.")
 		return
 	end
+	CheckAway()
 	local rate, left = Rate()
-	print(PREFIX .. ("gold per hour: %s, clock %s; %s"):format(rec.running and "measuring" or "stopped", Clock(Played()),
+	print(PREFIX .. ("gold per hour: %s, clock %s; %s"):format(
+		away and "paused, you are away" or rec.running and "measuring" or "stopped", Clock(Played()),
 		rate and (Money(rate) .. " per hour") or ("no number yet: %d s more to measure (it needs %d)"):format(
 			math.ceil(left), MIN_SPAN)))
 	print(("  earned: loot and quests %s, vendor %s; spent %s; not counted: in %s, out %s"):format(Money(rec.loot),
@@ -469,6 +508,8 @@ local function Report()
 	end
 	print(("  windows open now: %s; amount last seen: %s"):format(#names > 0 and table.concat(names, ", ") or "none",
 		lastMoney and Money(lastMoney) or "not known yet"))
+	local afk = ReadAway()
+	print("  away (AFK) says the game: " .. (afk == nil and "not readable now, so the clock runs on" or afk and "yes" or "no"))
 	names = {}
 	for _, name in ipairs({ "BuybackItem", "ContainerRefundItemPurchase", "DepositMoney", "WithdrawMoney" }) do
 		names[#names + 1] = name .. (hooks[name] and " yes" or " |cffff5555no|r")
@@ -497,7 +538,7 @@ end
 local entered = false
 local ev = CreateFrame("Frame")
 for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "PLAYER_LOGOUT", "PLAYER_MONEY", "PLAYER_INTERACTION_MANAGER_FRAME_SHOW",
-	"PLAYER_INTERACTION_MANAGER_FRAME_HIDE" }) do
+	"PLAYER_INTERACTION_MANAGER_FRAME_HIDE", "PLAYER_FLAGS_CHANGED" }) do
 	ev:RegisterEvent(e)
 end
 for _, list in ipairs({ OPENS, CLOSES }) do
@@ -508,11 +549,14 @@ end
 ev:SetScript("OnEvent", function(_, event, arg1)
 	if event == "PLAYER_MONEY" then
 		OnMoney()
+	elseif event == "PLAYER_FLAGS_CHANGED" then
+		CheckAway()
 	elseif event == "PLAYER_LOGOUT" then
 		Bank()
 	elseif event == "PLAYER_ENTERING_WORLD" then
 		wipe(open) -- no window survives a loading screen
 		if entered or not Record() then
+			CheckAway()
 			return
 		end
 		entered = true
@@ -523,6 +567,7 @@ ev:SetScript("OnEvent", function(_, event, arg1)
 		Baseline()
 		if rec.running then
 			sessionStart = GetTime()
+			CheckAway()
 		end
 		if rec.open then
 			ns.ShowGoldRate()

@@ -37,7 +37,8 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 
 ## 31 dec (goud per uur) — MIDNIGHT en FOREVER, spel eerst HERSTARTEN (nieuw bestand), geen haast
 - [ ] Typ `/mh gold`. Er opent een klein venster "Goud per uur" met Per uur, Verdiend, Uitgegeven en Tijd. Vóór dit commando zag je het nergens.
-- [ ] Klik op Start en dood een paar mobs. Verdiend gaat omhoog. Bij Per uur staat eerst "over 5 min"; na vijf minuten staat er een bedrag.
+- [x] Klik op Start en dood een paar mobs. Verdiend gaat omhoog. Bij Per uur staat eerst "over 5 min"; na vijf minuten staat er een bedrag. (Gezien op Robs screenshot, 31 dec via Sparring.)
+- [ ] Nieuw, eerst `/reload`: laat de meting lopen en typ `/afk`. Tijd wordt "Pauze: je bent weg" en de klok staat stil. Loop een stukje: hij loopt weer door, zonder dat je klikt. Blijft hij op pauze, typ dan nog een keer `/afk`.
 - [ ] Verkoop iets bij een handelaar: dat komt bij Verdiend. Repareer: dat komt bij Uitgegeven, en Verdiend blijft gelijk.
 - [ ] Haal geld uit je post (Midnight: ook uit de warband bank). Verdiend blijft gelijk. Houd de muis op het venster: onderaan staat hoeveel er niet is meegeteld.
 - [ ] Doe `/reload` terwijl hij loopt. Het venster staat er weer, met dezelfde getallen, en de tijd loopt door.
