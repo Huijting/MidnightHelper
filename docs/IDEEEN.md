@@ -1853,7 +1853,8 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
   `run testlist_ingame` bouwt + installeert (retail én Forever), `run testlist_ingame read [--write]` leest terug.
 - Spel: M + F (Rob-only). Site: nee.
 
-### Forever een eigen CurseForge-project (optie B) (vraag van Rob, 20 nov) — ✅ JA op 31 dec, alleen voorbereiden · plan klaar, naam en go open
+### Forever een eigen CurseForge-project (optie B) (vraag van Rob, 20 nov) — ⏸ GEPARKEERD op 31 dec · plan klaar
+- Rob, later op 31 dec via Sparring (vervangt zijn ja hieronder): *"Oké, we laten het idee voor een aparte Forever Download in CurseForge even op een lage pitch staan. Te veel dingen. Nee, dus dat doen we eventjes niet."*
 - Rob, 31 dec via Sparring: *"1 en 3 ja …"* (1 = eigen CurseForge-pagina voor Forever). Plan: `docs/forever/CF_EIGEN_PAGINA_PLAN_2026-12-31.md`. Niets aangemaakt of verstuurd; daar is geen go voor.
 - Bron: Rob 20 nov via sparring, letterlijk: *"Even een vraag... word het niet tijd on de addon te splitsen in addons ??
   Hij lijkt me zo erg groot te worden... en midnight helper zal voor veel mensen nog als een midnight addon zien... of

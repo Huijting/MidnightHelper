@@ -1,6 +1,8 @@
 # Forever een eigen CurseForge-pagina: het plan (31 dec 2026)
 
-**Status: alleen voorbereid.** Er is niets aangemaakt, niets geüpload, en `release.yml` en de toc's zijn niet veranderd.
+**Status: GEPARKEERD (31 dec 2026).** Rob, via Sparring, letterlijk: *"Oké, we laten het idee voor een aparte Forever
+Download in CurseForge even op een lage pitch staan. Te veel dingen. Nee, dus dat doen we eventjes niet."*
+Dit vervangt zijn ja van eerder die dag, hieronder. Er is niets aangemaakt, niets geüpload, en `release.yml` en de toc's zijn niet veranderd.
 Robs ja (31 dec, via Sparring, letterlijk): *"1 en 3 ja 2 en 4 moet ik nog testen 5 is gedaan 6 wacht nog even"*,
 waarbij 1 = "Eigen CurseForge-pagina voor Forever: wil je die?". Dit vervangt zijn besluit van 20 nov
 (*"We houden het nog zoals nu"*). De **naam** is nog niet gekozen; hieronder staat overal `[NAAM]`.

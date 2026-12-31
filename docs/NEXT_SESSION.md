@@ -29,7 +29,7 @@
 - GEMETEN offline met de echte code en een nagemaakte client: 27 controles, 0 fout. In het spel: buiten in Forever gezien door Rob (31 dec, screenshot). Midnight, dungeon en delve nog niet. `/reload` is genoeg.
 - **OPEN**: Robs meting binnen (TESTLIJST 31 dec). Pas bij echte weigeringen een melding bij de knop bouwen.
 - **Mage** (post 21 dec, live 22 dec, alleen meer schade): niets herschreven. GEMETEN: MH noemt geen schadegetal van deze spells. AFGELEID: "Arcane Missiles meer schade per seconde dan Frostbolt of Fireball" (level 8-13) klopt nog, want Arcane Missiles en Fireball gingen allebei 13% omhoog en Frostbolt niet. Wel opnieuw meten na de wijzigingen van januari: tot welk level dat advies geldt.
-- **Eigen CurseForge-pagina voor Forever**: plan klaar in `docs/forever/CF_EIGEN_PAGINA_PLAN_2026-12-31.md`. Niets aangemaakt. Wacht op Rob: naam, en eerst CurseForge vragen of meteen aanmaken.
+- **Eigen CurseForge-pagina voor Forever**: plan klaar in `docs/forever/CF_EIGEN_PAGINA_PLAN_2026-12-31.md`. Niets aangemaakt. **GEPARKEERD** door Rob, 31 dec via Sparring: *"Oké, we laten het idee voor een aparte Forever Download in CurseForge even op een lage pitch staan. Te veel dingen. Nee, dus dat doen we eventjes niet."* Niet opnieuw voorleggen tot Rob erover begint.
 
 ## ▶▶▶ 30 dec (Bouwchat 30-12) — enchantvenster vast aan het karakterscherm HERSTELD (Forever, alleen op main, na 6.3.0)
 - Rob, 30 dec via Sparring, met foto: *"eerst nog een vraag, waarom is mijn enchant window los van mijn character scherm, zowel bij de orinele venster als de characterscale addon"* (gedicteerd; hij bedoelt CharacterScape). De vorm is advies van Sparring, niet Robs woorden.
