@@ -45,6 +45,7 @@ local ELEMENTS = {
 		labelAbove = true },
 	{ name = "MidnightHelperCombatLogLamp", label = "MOVE_EL_LAMP" },
 	{ name = "MidnightHelperFpsPanel", label = "MOVE_EL_FPS" },
+	{ name = "MidnightHelperGoldRate", label = "GOLDRATE_TITLE" }, -- 31 Dec 2026 (GoldRate.lua)
 }
 
 local active = false

@@ -3826,6 +3826,17 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 
+	-- /mh gold [why] — gold per hour: open or close the window; why = what counted and why (GoldRate.lua, both games).
+	local goldArg = msg:lower() == "gold" and "" or msg:lower():match("^gold%s+(.+)$")
+	if goldArg then
+		if ns.GoldRateSlash then
+			ns.GoldRateSlash(goldArg)
+		else
+			print("|cffffcc00Midnight Helper:|r gold per hour is a new file: restart the game once.")
+		end
+		return
+	end
+
 	-- /mh padkeys [go] — where the thumb-pad keys point, and put them on bar 8.
 	if msg == "padkeys" then
 		if ns.MH_PadKeysReport then

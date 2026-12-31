@@ -157,6 +157,12 @@ local TOOLS = {
 		icon = "Interface\\Icons\\INV_Misc_PocketWatch_01", slash = "/mh fps",
 		open = function() if ns.MH_ShowFpsPanel then ns.MH_ShowFpsPanel() end end,
 	},
+	-- 31 Dec 2026 (Rob: "geef dat goud per uur maar door (ook voor midnight ?)"): both games (GoldRate.lua).
+	{
+		nameKey = "GOLDRATE_TITLE", descKey = "GOLDRATE_DESC",
+		icon = "Interface\\Icons\\INV_Misc_Coin_01", slash = "/mh gold",
+		open = function() if ns.ToggleGoldRate then ns.ToggleGoldRate() end end,
+	},
 	-- ✅ 10 Sep 2026 (Spec 33 §2c): this hall named every helper but not the Macros tab, so the
 	-- one place that lists what the addon offers skipped a whole page of it.
 	{
@@ -180,6 +186,7 @@ local FOREVER_NEEDS = {
 	CRAFTSHOP_TITLE = "ShowCraftShoppingList", MOUNTRUN_TITLE = "MH_ShowMountRun", KEYBLOCK_TITLE = "ShowKeyBlock",
 	STATS_TITLE = "ShowStatCoach", PAWN_TITLE = "ShowPawnExport", KEYBIND_EXPORT_TITLE = "ShowKeybindExport",
 	CURIO_TITLE = "ShowCurioExplain", FPS_TITLE = "MH_ShowFpsPanel",
+	GOLDRATE_TITLE = "ToggleGoldRate",
 }
 
 local function ToolShown(tool)

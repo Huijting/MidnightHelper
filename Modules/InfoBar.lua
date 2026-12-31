@@ -198,11 +198,8 @@ local function Coin(r, g, b)
 end
 local GOLD, SILVER, COPPER = Coin(242, 196, 60), Coin(201, 206, 214), Coin(200, 116, 58)
 
-local function ReadGold()
-	local money = GetMoney and Num(GetMoney())
-	if not money then
-		return nil, "the game gives no amount"
-	end
+--- An amount with small coins, also for the gold per hour window (GoldRate.lua).
+local function MoneyText(money)
 	local g, s, c = math.floor(money / 10000), math.floor(money / 100) % 100, money % 100
 	if g >= 1000 then
 		-- From a thousand gold on, silver and copper only take room.
@@ -213,6 +210,15 @@ local function ReadGold()
 		return ("%d%s %d%s"):format(s, SILVER, c, COPPER)
 	end
 	return ("%d%s"):format(c, COPPER)
+end
+ns.MHMoneyText = MoneyText
+
+local function ReadGold()
+	local money = GetMoney and Num(GetMoney())
+	if not money then
+		return nil, "the game gives no amount"
+	end
+	return MoneyText(money)
 end
 
 local function ReadCoords()
@@ -291,7 +297,12 @@ local PARTS = {
 	{ id = "gear", icon = 1, read = ReadGear, name = "INFOBAR_P_GEAR" }, -- its click: just below, it differs per game
 	{ id = "bags", icon = 2, read = ReadBags, name = "INFOBAR_P_BAGS", click = "INFOBAR_CLICK_BAGS",
 		target = "MainMenuBarBackpackButton", keys = { "OPENALLBAGS", "TOGGLEBACKPACK" }, isOpen = BagsOpen },
-	{ id = "gold", icon = 3, read = ReadGold, name = "INFOBAR_P_GOLD" },
+	-- 31 Dec 2026 (Rob: gold per hour): the gold opens that window (GoldRate.lua).
+	{ id = "gold", icon = 3, read = ReadGold, name = "INFOBAR_P_GOLD", click = "INFOBAR_CLICK_GOLD", run = function()
+		if ns.ToggleGoldRate then
+			ns.ToggleGoldRate()
+		end
+	end },
 	{ id = "coords", icon = 4, read = ReadCoords, name = "INFOBAR_P_COORDS", moving = true },
 	{ id = "fps", icon = 5, read = ReadFps, name = "INFOBAR_P_FPS", moving = true },
 	{ id = "ping", icon = 6, read = ReadPing, name = "INFOBAR_P_PING", moving = true },
@@ -333,6 +344,7 @@ local function Palette()
 	end
 	return COLORS.look
 end
+ns.InfoBarPalette = Palette
 
 --- The place is kept in screen units, so a change of size leaves the bar where it is.
 local function Place()
@@ -767,7 +779,9 @@ ns.RefreshInfoBar = Refresh
 --------------------------------------------------------------------------------
 --- What a click on this part does right now, and what the last one did.
 local function ClickText(p, w)
-	if p.run then
+	if p.id == "gold" then
+		return "opens or closes gold per hour" .. (lastClick[p.id] and "; clicked" or "; not clicked yet")
+	elseif p.run then
 		return "sets the arrow to the nearest repairer" .. (lastClick[p.id] and ("; clicked, " .. (ns.ForeverRepairWhy
 			and ns.ForeverRepairWhy() or "no answer")) or "; not clicked yet")
 	elseif not p.target then

@@ -35,17 +35,30 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 31 dec (goud per uur) — MIDNIGHT en FOREVER, spel eerst HERSTARTEN (nieuw bestand), geen haast
+- [ ] Typ `/mh gold`. Er opent een klein venster "Goud per uur" met Per uur, Verdiend, Uitgegeven en Tijd. Vóór dit commando zag je het nergens.
+- [ ] Klik op Start en dood een paar mobs. Verdiend gaat omhoog. Bij Per uur staat eerst "over 5 min"; na vijf minuten staat er een bedrag.
+- [ ] Verkoop iets bij een handelaar: dat komt bij Verdiend. Repareer: dat komt bij Uitgegeven, en Verdiend blijft gelijk.
+- [ ] Haal geld uit je post (Midnight: ook uit de warband bank). Verdiend blijft gelijk. Houd de muis op het venster: onderaan staat hoeveel er niet is meegeteld.
+- [ ] Doe `/reload` terwijl hij loopt. Het venster staat er weer, met dezelfde getallen, en de tijd loopt door.
+- [ ] Klik op Stop. Je ziet Verder en Nieuw. Nieuw zet alles op nul.
+- [ ] Infobalk aan? Klik daarop op je goud: het venster gaat open of dicht. Het staat ook bij Tools.
+- [ ] Klopt een bedrag niet? Typ `/mh gold why` en maak een screenshot. Daar staat per bedrag waarom het wel of niet telt.
+
 ## 31 dec (pagina "Level 60, en nu?") — FOREVER, spel eerst HERSTARTEN (nieuw bestand), geen haast
 Je hoeft geen level 60 te zijn.
-- [ ] Open het overzicht (`/mh overview`), tabblad Characters. Er staat een vijfde knop: "Level 60, now what?". Klik erop: acht stappen, elk met een nummer, een uitleg en een knop. Loopt er tekst over een knop of buiten het venster? Maak dan een screenshot.
-- [ ] Lees de stappen. Is het duidelijk voor iemand die net 60 is? Bovenaan staat dat de pagina voor later is, met jouw level.
+- [x] Open het overzicht (`/mh overview`), tabblad Characters. Er staat een vijfde knop: "Level 60, now what?". Klik erop: stap 1 tot en met 4 passen, en bovenaan staat dat de pagina voor later is. (Gezien op Robs screenshots, 31 dec via Sparring; Troll Mage level 13.)
+- [x] Stap 5 tot en met 8: alle tekst past. Rob, 31 dec via Sparring: *"Ja, alles past er netjes op: 5 tot en met 8. De tip durusnow, die komt ook keurig erbij."*
+- [ ] Lees de stappen. Is het duidelijk voor iemand die net 60 is?
 - [ ] Klik bij stap 2 op de knop. Je komt bij Extras. Klik op Back: je bent terug op de pagina.
-- [ ] Klik bij stap 5 op de knop. De pijl wijst naar Pix Xizzix in Booty Bay, en dat staat ook in de chat.
-- [ ] Typ `/mh level60 test`. In "Do this now" staat nu een tip over level 60. Zie je dat venster niet, open het dan met `/mh donow`. De knop in dat venster opent de pagina, en daarna is de tip weg.
+- [x] Klik bij stap 5 op de knop. In de chat staat "arrow set to Pix Xizzix (Stranglethorn Vale)". (Gezien op Robs screenshot, 31 dec via Sparring.)
+- [ ] Na die klik wijst de pijl de weg naar Booty Bay. Vanuit Durotar is dat eerst de zeppelin naar Stranglethorn Vale. (Op een ander screenshot wees de pijl daarheen; dat het bij deze klik hoort is afgeleid.)
+- [x] De tip over level 60 staat in Do this now (Rob, 31 dec, zelfde zin).
+- [ ] Typ `/mh level60 test` en klik in Do this now op de knop bij de tip. De pagina opent, en daarna is de tip weg.
 
 ## 31 dec (lukt het zetten van de routepijl?) — MIDNIGHT en FOREVER, na `/reload`, geen haast
 Dit is een meting. Je ziet niets nieuws op je scherm; het gaat om wat `/mh arrow` in de chat zet. Staat TomTom aan, zet die dan voor deze test uit (daarna `/reload`), anders zet MH geen eigen speld.
-- [ ] Buiten: klik in MH op een knop die je de weg wijst. Onze pijl komt, zoals altijd. Typ `/mh arrow` en maak een screenshot. Bij "laatste speld van MH" hoort te staan: geplaatst ja, gevolgd ja.
+- [x] Buiten: klik in MH op een knop die je de weg wijst. Onze pijl komt, zoals altijd. Typ `/mh arrow` en maak een screenshot. Bij "laatste speld van MH" hoort te staan: geplaatst ja, gevolgd ja. (Gezien in Forever op Robs screenshot, 31 dec via Sparring: map 1411, geplaatst ja, gevolgd ja, nog nooit geweigerd. Midnight niet getest.)
 - [ ] In een dungeon of delve: klik binnen op een knop die je de weg wijst. Wacht twee tellen, typ `/mh arrow` en maak een screenshot. Binnen zie je geen pijl van MH, dat is expres. Het gaat om de regels "laatste speld van MH", "in een instance" en "geweigerd door het spel".
 - [ ] Zet zelf een speld op je kaart en klik daarna op een MH-route. Loop naar het doel. De route stopt gewoon, zoals eerst.
 

@@ -1,5 +1,14 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 31 dec (Bouwchat 31-12) — goud per uur GEBOUWD (allebei de spellen, alleen op main, na 6.3.0)
+- Rob, 31 dec via Sparring: *"en geef dat goud per uur maar door (ook voor midnight ?)"*. De vorm is van de bouwchat, niet Robs woorden. Geen go voor release of tag.
+- Nieuw bestand `Modules/GoldRate.lua` in beide tocs, dus het spel **herstarten**. Open met `/mh gold`, de kaart bij Tools, of een klik op het goud in de infobalk. Uit tot Start. Per character bewaard (`ns.db.goldRateChars`); de klok telt alleen ingelogde tijd. Getal per uur vanaf 5 minuten.
+- **Wat telt**: de client zegt alleen dát je geld verandert, niet waarom. MH kijkt daarom welk venster open is (of minder dan 2 seconden dicht). Post, ruil, bank, warband bank en guild bank = niet meegeteld. Veilinghuis: betalen is uitgeven, geld terug telt niet. Handelaar: verkoop telt, buyback gaat er weer af, een teruggebracht item gaat van de kosten af. Al het andere geld dat binnenkomt = verdiend.
+- Kosten staan apart en verlagen het getal per uur niet. Spullen in je tas hebben geen waarde.
+- `/mh gold why`: bedragen per soort, de laatste 12 wijzigingen met de reden, welke vensters MH open denkt, en welke van de vier spelfuncties hij volgt.
+- GEMETEN: de namen van de gebeurtenissen in `blizzard_events_snapshot.json` (live, ptr, forever), en in Blizzards documentatie (tak live, niet Forever) het type `AccountBanker` (68) en `C_Bank.DepositMoney`/`WithdrawMoney`. Offline met de echte module en een nagemaakte client: 32 controles, 0 fout. NIET gezien in het spel. Vertalingen van ons.
+- **NIET GEMETEN**: of het geld van post of ruil echt binnen 2 seconden na sluiten komt, en of `BuybackItem` en `ContainerRefundItemPurchase` in beide spellen bestaan (`why` zegt yes of no).
+
 ## ▶▶▶ 31 dec (Bouwchat 31-12) — pagina "Level 60, en nu?" GEBOUWD (Forever, alleen op main, na 6.3.0)
 - Rob, 31 dec via Sparring: *"1 en 3 ja 2 en 4 moet ik nog testen 5 is gedaan 6 wacht nog even"* (3 = deze pagina). Vorm en volgorde zijn ons advies, niet Robs woorden.
 - Nieuw bestand `Modules/ForeverLevel60.lua`, dus het spel **herstarten**. Vijfde pagina onder Characters (`l60`): acht stappen met waarom en een knop naar wat MH al had. Een chip alleen waar het te meten is (trainer, tas uit Hyjal, Onyxia-reeks, Reals, Journeyman Riding).
@@ -8,7 +17,7 @@
 - Onderzoek: `docs/forever/LEVEL60_A_2026-12-31.md` en `LEVEL60_B_2026-12-31.md`. Daarna een controleronde (Opus): 10 punten, verwerkt. De twee belangrijkste: In Demand geeft gold en geen Reals en vraagt vaste bazen, en een paar Hyjal-quests zijn elite.
 - **"Guides say" in de tekst** = alleen gidsen, niet van Blizzard: Reals één keer per dag per baas, en de gratis eerste snelle mount na Journeyman Riding.
 - **Teksten rechtgezet**: `FWIW_STATS_B` (Stamina 15 health per punt sinds 1 dec, de eerste 20 punten 1 per stuk), `FWIW_COINS_B` (Reals-gear meestal 50 tot 125), `FWIW_RANKS_B` (sommige hoogste rangen uit een boek), `FREP_HOW_MERCHANT` (You're Hired! 3000 en Special Deliveries 4000).
-- GEMETEN offline met de echte module en een nagemaakte client: 25 controles, 0 fout. NIET gezien in het spel. Vertalingen van ons; Italiaans valt terug op Engels.
+- GEMETEN offline met de echte module en een nagemaakte client: 25 controles, 0 fout. Deels gezien door Rob (31 dec, screenshots, Troll Mage level 13): de pagina, stap 1 tot 4 en de chatregel van `/mh level60 test`. Daarna ook stap 5 tot 8 en de tip in Do this now, Rob via Sparring: *"Ja, alles past er netjes op: 5 tot en met 8. De tip durusnow, die komt ook keurig erbij."* Niet apart genoemd, dus open: Back bij stap 2, en of de knop bij de tip de pagina opent en de tip dan weg is (TESTLIJST). Vertalingen van ons; Italiaans valt terug op Engels.
 - **OPEN**: (1) `FWIW_RANKS_B` zegt dat een knop de oude rang houdt bij spells die mana kosten; bronnen spreken elkaar tegen, in het spel nakijken. (2) `FREP_HOW_HYJAL`: twee bronnen zeggen 250 reputatie per baas in Hyjal Summit, ook boven Friendly; niet verwerkt. (3) The Watchers (factie 2819) staat niet op de reputatiepagina. (4) Vertalingen: questnamen You're Hired! en Special Deliveries zijn overal Engels, want er is geen quest-id gevonden; pt "Em alta demanda" komt uit één van vier quests; niet nagekeken door een moedertaalspreker. `check_drift.py` leest `ForeverClassQuests_*` niet (die staan alleen in de Camelot-toc), dus na een Engelse correctie daar zelf nalopen.
 
 ## ▶▶▶ 31 dec (Bouwchat 31-12) — nakijken of het zetten van een routepijl lukt GEBOUWD (allebei de spellen, alleen op main, na 6.3.0)
@@ -17,8 +26,8 @@
 - Alle 7 plekken gaan nu door `ns.PlaceBlizzardPin` en `ns.SuperTrackQuest` (Core.lua). Uitslag in `ns._mhPinState` / `ns._mhQuestTrackState`; echte weigeringen in de SavedVariables, `pinRefusals` (soort:kaart:instance, hooguit 40). Niet te lezen = onbekend, nooit "geweigerd".
 - `SetBlizzardUserWaypoint` blijft `true` geven bij een geweigerde speld (tweede waarde "refused"): onze eigen pijl heeft de speld niet nodig, en de aanroepers stoppen anders de hele route.
 - Erbij hersteld: bij een geweigerde speld volgt MH niet meer de oude speld die er nog ligt, en NativeArrow noemt die niet meer van ons. Anders kon het einde van een route een speld van de speler wissen (AFGELEID uit de code).
-- GEMETEN offline met de echte code en een nagemaakte client: 27 controles, 0 fout. NIET gezien in het spel. `/reload` is genoeg.
-- **OPEN**: Robs meting (TESTLIJST 31 dec). Pas bij echte weigeringen een melding bij de knop bouwen.
+- GEMETEN offline met de echte code en een nagemaakte client: 27 controles, 0 fout. In het spel: buiten in Forever gezien door Rob (31 dec, screenshot). Midnight, dungeon en delve nog niet. `/reload` is genoeg.
+- **OPEN**: Robs meting binnen (TESTLIJST 31 dec). Pas bij echte weigeringen een melding bij de knop bouwen.
 - **Mage** (post 21 dec, live 22 dec, alleen meer schade): niets herschreven. GEMETEN: MH noemt geen schadegetal van deze spells. AFGELEID: "Arcane Missiles meer schade per seconde dan Frostbolt of Fireball" (level 8-13) klopt nog, want Arcane Missiles en Fireball gingen allebei 13% omhoog en Frostbolt niet. Wel opnieuw meten na de wijzigingen van januari: tot welk level dat advies geldt.
 - **Eigen CurseForge-pagina voor Forever**: plan klaar in `docs/forever/CF_EIGEN_PAGINA_PLAN_2026-12-31.md`. Niets aangemaakt. Wacht op Rob: naam, en eerst CurseForge vragen of meteen aanmaken.
 

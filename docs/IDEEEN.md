@@ -26,12 +26,17 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Goud per uur, met start en stop (Midnight + Forever; Rob, 31 dec) — ✅ JA · GEBOUWD 31 dec, na 6.3.0 · wacht op Robs test
+- Rob, 31 dec via Sparring: *"en geef dat goud per uur maar door (ook voor midnight ?)"* Sparring: ja, ook Midnight. Het idee komt van de addon Forever Helper; geen code of data daarvan gebruikt.
+- Klein venster, `/mh gold`. Uit tot de speler hem zelf start. De vorm koos de bouwchat, niet Rob: loot, questgeld en verkoop bij een handelaar tellen; post (ook veilinggeld), ruilen en banken niet; kosten staan apart. Waarde van spullen in je tas zit er niet in. Test: TESTLIJST "31 dec (goud per uur)".
+- Spel: M + F · Voor wie: N+V (AFGELEID).
+
 ### Controleren of het zetten van een routepijl lukt, op alle 7 plekken (Midnight + Forever; Rob, 31 dec) — ✅ JA · controle en meting GEBOUWD 31 dec, na 6.3.0 · wacht op Robs meting
 - Rob, 31 dec via Master-PC MH: *"Moeten we die 7 plekken controleren die er nog niet het zetten van een routepijl lukt? Ik weet niet wat we erover afgesproken hebben, maar anders moeten we het oplossen als dat kan."*
 - Alle 7 plekken gaan nu door één functie die nakijkt of het spel de speld aannam. `/mh arrow` laat het zien. Een melding bij de knop komt er pas als de meting laat zien dat het spel echt weigert. Test: TESTLIJST "31 dec (lukt het zetten van de routepijl?)".
 - Spel: M + F · Voor wie: N+V (AFGELEID).
 
-### Forever: pagina "Level 60, en nu?" (Forever; Rob, 31 dec) — ✅ JA · GEBOUWD 31 dec, na 6.3.0 · wacht op Robs test
+### Forever: pagina "Level 60, en nu?" (Forever; Rob, 31 dec) — ✅ JA · GEBOUWD 31 dec, na 6.3.0 · opmaak en tip goed (Rob, 31 dec), twee knoppen nog open
 - Rob, 31 dec via Sparring (1 = eigen CurseForge-pagina, 3 = deze pagina): *"1 en 3 ja 2 en 4 moet ik nog testen 5 is gedaan 6 wacht nog even"*
 - Korte pagina voor een beginner die net 60 is (vorm is voorstel van Sparring): acht stappen onder Characters, en op 60 één keer een tip in Do this now. Test: TESTLIJST "31 dec (pagina "Level 60, en nu?")". Bronnen: `docs/forever/LEVEL60_A_2026-12-31.md` en `LEVEL60_B_2026-12-31.md`.
 - Spel: F · Voor wie: N (AFGELEID).

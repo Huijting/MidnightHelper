@@ -99,6 +99,7 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"backup test", -- 30 Dec 2026: the "your keys or macros are gone" window with one made-up macro (SettingsBackup.lua)
 		"barspec", -- 21 Dec 2026: measurement of empty bars after a load on the second talent set (ForeverBarsProbe.lua)
 	"enchants names", -- 23 Dec 2026: names and item ids the shopping list searches with (RaidShoppingList.lua)
+	"gold why", -- 31 Dec 2026: what counted for gold per hour, and why (GoldRate.lua)
 	"infobar why", -- 23 Dec 2026: per part of the info bar what it shows, or why nothing (InfoBar.lua)
 	"twinmap", -- 23 Dec 2026: diagnosis of what goes to Twinmap's second screen (ForeverTwinmap.lua)
 	"howtolinks", -- 5 Dec 2026: diagnosis of the spell links on How you play (ForeverHowToPlay.lua LinkSpells)
@@ -381,6 +382,8 @@ ns.MH_COMMANDS = {
 		{ cmd = "/mh bar", descKey = "CMDLIST_BAR", words = "quickbar quick toolbar buttons" },
 		-- 23 Dec 2026: the info bar (InfoBar.lua).
 		{ cmd = "/mh infobar", descKey = "CMDLIST_INFOBAR", words = "info bar infobar databar level xp gold bags durability coordinates fps ping" },
+		-- 31 Dec 2026: gold per hour, both games (GoldRate.lua).
+		{ cmd = "/mh gold", descKey = "GOLDRATE_DESC", words = "gold per hour goldperhour gph money farm farming income earn stopwatch timer" },
 		{ cmd = "/mh fps", descKey = "CMDLIST_FPS", words = "framerate frames lag performance graphics slow" },
 	} },
 	--- Lookup tools rather than features: they answer a question about your own

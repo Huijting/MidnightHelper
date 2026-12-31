@@ -2342,7 +2342,7 @@ end
 --- Tools: which card a tool is on, by its nameKey.
 local TOOL_CARDS = {
 	{ "SETWIN_C_BUTTONS", "toolbox", "FOV_TOOL_MOVE", "FOV_TOOL_BAR", "NPCOL_BTN", "NPCOL_TIP_NAME", "FPS_TITLE" },
-	{ "FOV_G_WORLD", "world", "FSTUCK_TITLE", "FTIME_TOOL_NAME", "NAV_TOOL_BOARD" },
+	{ "FOV_G_WORLD", "world", "FSTUCK_TITLE", "FTIME_TOOL_NAME", "GOLDRATE_TITLE", "NAV_TOOL_BOARD" },
 	{ "SETWIN_GENERAL", "settings", "FOV_TOOL_NEW", "FOV_TOOL_CHANGELOG", "FOV_Q_ALLSETTINGS" },
 }
 
