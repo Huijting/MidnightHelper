@@ -37,7 +37,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 - Tag + commit:   geen tag
 - Status:         alleen op main
 - Mag op de site: nee
-- Speler ziet:    Achter het level op de infobalk staat hoeveel XP de quests geven die je alleen nog hoeft in te leveren, en je rested XP. Wijs het level aan voor de lijst per quest. (Nog niet getest door Rob.)
+- Speler ziet:    Achter het level op de infobalk staat hoeveel XP de quests geven die je alleen nog hoeft in te leveren, en je rested XP. Wijs het level aan voor de lijst per quest. (Quest-XP getest door Rob in Forever; rested en Midnight nog niet.)
 - Knoplabels:     INFOBAR_P_QUESTS, INFOBAR_P_RESTED
 - Commando's:     /mh infobar
 - Spel:           allebei

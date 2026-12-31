@@ -36,9 +36,10 @@ gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met 
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
 ## 31 dec (infobalk: quest-XP en rested) — MIDNIGHT en FOREVER, `/reload` is genoeg, op een character onder het hoogste level
-- [ ] Heb je een quest die klaar is om in te leveren? Dan staat op de infobalk achter je percentage bijvoorbeeld "+18%", en het lijntje eronder heeft een lichter stuk.
+- Gezien 31 dec in Forever (Robs screenshots via Sparring): de "+34% = Level 15" en "+24%" kloppen, de lijst per quest ook, en Prove Your Worth gaf precies wat het spel beloofde (875). Nog open: een quest VER onder je level, rested in beeld, de twee schakelaars, en Midnight.
+- [x] (Forever, 31 dec; Midnight nog niet) Heb je een quest die klaar is om in te leveren? Dan staat op de infobalk achter je percentage bijvoorbeeld "+18%", en het lijntje eronder heeft een lichter stuk.
 - [ ] Heb je rested XP? Dan staat die er in het blauw achter, met een blauw streepje op het lijntje. Is dat goed te zien?
-- [ ] Wijs het level aan: je ziet je klare quests met hun XP, en hoeveel XP je daarna nog nodig hebt.
+- [x] (Forever, 31 dec; Midnight nog niet) Wijs het level aan: je ziet je klare quests met hun XP, en hoeveel XP je daarna nog nodig hebt.
 - [ ] **De belangrijkste:** lever een paar quests in, ook een oude die ver onder je level is. Typ daarna `/mh infobar why` en maak een screenshot van de onderste regels. Daar staat wat het spel beloofde en wat je echt kreeg.
 - [ ] Te druk? Zet "XP van klare quests" of "Rested XP" uit bij de instellingen van de infobalk. De rest blijft staan.
 
@@ -2277,7 +2278,7 @@ quests in je log die binnen 2 levels van jou zitten, en alleen als er minstens 3
 
 Dagplan van Sparring, klus 5. Onderzoek A + B: de Forever-client geeft zelf de XP van een quest
 (`docs/forever/QUEST_XP_2026-12-11.md`). Buiten het spel getest met een nep-client. NIET in het spel gezien.
-- [ ] **Eerst de meting:** typ in Forever (met een paar quests in je log):
+- [x] (Niet meer nodig: 31 dec gezien via de infobalk, Forever geeft echte getallen.) **Eerst de meting:** typ in Forever (met een paar quests in je log):
   `/run for i=1,C_QuestLog.GetNumQuestLogEntries() do local q=C_QuestLog.GetInfo(i) if q and not q.isHeader then local t,b=GetQuestLogRewardXP(q.questID) print(q.questID,q.title,t,b,HaveQuestRewardData(q.questID)) end end`
   Per quest: nummer, naam, twee getallen en true/false. Zijn de getallen groter dan 0 en gelijk aan de XP die je
   questlog zelf toont? Dan klopt het.

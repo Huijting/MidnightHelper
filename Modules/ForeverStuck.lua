@@ -87,7 +87,7 @@ end
 --- loads the Mainline QuestInfo.lua, whose quest log shows the FIRST return (r.636/925; the Vanilla file that sets xp =
 --- 0 loads only for vanilla/tbc). Safety nets from Blizzard's own code: 0 or less = unknown (HaveQuestRewardData false
 --- means "not loaded yet": ask once, the next QUEST_DATA_LOAD_RESULT refills), never "+0 XP", nothing at max level.
---- That it gives a real number in client 71346 is NOT seen in game yet (TESTLIJST has Rob's /run line).
+--- Real numbers seen in game on 31 Dec 2026 (Rob's screenshots; docs/forever/QUEST_XP_2026-12-11.md).
 --- 31 Dec 2026: the reader itself lives in InfoBar.lua now (ns.QuestRewardXP, both games); the info bar uses it too.
 local function QuestXP(q)
 	if not ns.QuestRewardXP then

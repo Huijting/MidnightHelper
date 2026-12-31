@@ -26,7 +26,7 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Infobalk: XP van klare quests en rested XP (Midnight + Forever; Rob, 31 dec) — GEBOUWD 31 dec, na 6.3.0 · wacht op Robs test
+### Infobalk: XP van klare quests en rested XP (Midnight + Forever; Rob, 31 dec) — GEBOUWD 31 dec, na 6.3.0 · quest-XP gezien in Forever 31 dec; rested, schakelaars, een heel oude quest en Midnight nog open
 - Rob zegt (via Sparring 31-12, letterlijk): *"Kunnen we hierbij in dit stukje ook vested XP en XP wat we al qua questen klaar hebben bij optellen? Dan moet je ook rekening mee houden dat soms questen die wat ouder zijn, in waarde blijkbaar verminderen. Kan dat?"*
 - Quests worden opgeteld, rested staat er apart naast (die geldt alleen voor monsters). Elk een eigen schakelaar.
 - Nog te meten: geeft het spel voor een oude quest al het verlaagde getal? MH vergelijkt dat zelf bij het inleveren. Test: TESTLIJST "31 dec (infobalk: quest-XP en rested)".
