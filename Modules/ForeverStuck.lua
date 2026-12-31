@@ -88,28 +88,13 @@ end
 --- 0 loads only for vanilla/tbc). Safety nets from Blizzard's own code: 0 or less = unknown (HaveQuestRewardData false
 --- means "not loaded yet": ask once, the next QUEST_DATA_LOAD_RESULT refills), never "+0 XP", nothing at max level.
 --- That it gives a real number in client 71346 is NOT seen in game yet (TESTLIJST has Rob's /run line).
-local asked = {}
+--- 31 Dec 2026: the reader itself lives in InfoBar.lua now (ns.QuestRewardXP, both games); the info bar uses it too.
 local function QuestXP(q)
-	if type(GetQuestLogRewardXP) ~= "function" then
+	if not ns.QuestRewardXP then
 		return nil
 	end
-	local level, maxXP = UnitLevel and UnitLevel("player"), UnitXPMax and UnitXPMax("player")
-	-- Forever's top level is 60 (the raids are level 60, ForeverRaidGuideData.lua). Not GetMaxLevelForPlayerExpansion:
-	-- what it returns in Forever is not measured.
-	local cap = 60
-	if not (Readable(level) and Readable(maxXP)) or (type(level) == "number" and type(cap) == "number" and level >= cap) then
-		return nil
-	end
-	local ok, xp = pcall(GetQuestLogRewardXP, q)
-	if ok and type(xp) == "number" and not (issecretvalue and issecretvalue(xp)) and xp > 0 then
-		local pct = (type(maxXP) == "number" and maxXP > 0) and math.floor(xp / maxXP * 100 + 0.5) or nil
-		return xp, pct
-	end
-	if not asked[q] and C_QuestLog and C_QuestLog.RequestLoadQuestByID then
-		asked[q] = true
-		pcall(C_QuestLog.RequestLoadQuestByID, q)
-	end
-	return nil
+	local xp, pct = ns.QuestRewardXP(q)
+	return xp, pct
 end
 
 local function XPText(xp, pct)

@@ -597,7 +597,9 @@ local function Build()
 		if ns.SetInfoBar then ns.SetInfoBar(v) end
 	end, false)
 	for _, part in ipairs({
-		{ "mh_infoBarLevel", "level", "INFOBAR_P_LEVEL", true }, { "mh_infoBarGear", "gear", "INFOBAR_P_GEAR", true },
+		{ "mh_infoBarLevel", "level", "INFOBAR_P_LEVEL", true },
+		{ "mh_infoBarQuests", "quests", "INFOBAR_P_QUESTS", true }, { "mh_infoBarRested", "rested", "INFOBAR_P_RESTED", true },
+		{ "mh_infoBarGear", "gear", "INFOBAR_P_GEAR", true },
 		{ "mh_infoBarBags", "bags", "INFOBAR_P_BAGS", true }, { "mh_infoBarGold", "gold", "INFOBAR_P_GOLD", true },
 		{ "mh_infoBarCoords", "coords", "INFOBAR_P_COORDS", false }, { "mh_infoBarFps", "fps", "INFOBAR_P_FPS", false },
 		{ "mh_infoBarPing", "ping", "INFOBAR_P_PING", false },
@@ -999,6 +1001,7 @@ local function Build()
 		mh_rezLustKeyRaid = "mh_rezLust",
 		mh_vaultChat = "mh_vaultEnabled", mh_vaultMinimap = "mh_vaultEnabled",
 		mh_vaultPing = "mh_vaultEnabled", mh_vaultPopup = "mh_vaultEnabled",
+		mh_infoBarQuests = "mh_infoBar", mh_infoBarRested = "mh_infoBar",
 		mh_infoBarLevel = "mh_infoBar", mh_infoBarGear = "mh_infoBar", mh_infoBarBags = "mh_infoBar",
 		mh_infoBarGold = "mh_infoBar", mh_infoBarCoords = "mh_infoBar", mh_infoBarFps = "mh_infoBar",
 		mh_infoBarPing = "mh_infoBar", mh_infoBarFight = "mh_infoBar", mh_infoBarSize = "mh_infoBar",

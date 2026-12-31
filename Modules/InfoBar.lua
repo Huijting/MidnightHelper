@@ -20,6 +20,13 @@ local _, ns = ...
 	  - 24 Dec 2026 (Rob: "misschien moeten we als we lvl 90 zijn dat stukje van de infobar afhalen"): in Midnight the level
 	    leaves the bar at the highest level. Gear opens the same window there. It stays when it is the only part chosen,
 	    or the bar would be empty. Forever keeps it: there it is the only click to the character window.
+	  - 31 Dec 2026 (Rob: "Kunnen we hierbij in dit stukje ook vested XP en XP wat we al qua questen klaar hebben bij
+	    optellen?"): behind the level also the XP of quests that are ready to hand in ("65% +18%", a lighter piece of the
+	    line) and the rested XP (a blue number and a blue mark on the line). Each has its own switch. Rested is never
+	    added to the quests: it only makes kills worth more. Nothing of this at the highest level.
+	    The XP is what the GAME says per quest, read again every time, never a table of ours. Whether that number is
+	    already lower for a quest below your level is NOT measured; so MH keeps what the game said and compares it with
+	    what you really got at the hand-in (the last ten, /mh infobar why).
 	A part that cannot be read right now is simply not on the bar; /mh infobar why says for every part what it shows, or
 	why it shows nothing. Coordinates in Midnight: NOT measured in the live game (23 Dec 2026); a dungeon gives none.
 	The pictures (Media/InfoBar/icons.tga) are our own drawings, white, coloured here.
@@ -46,6 +53,8 @@ local PlaceClicks -- the secure buttons over the parts that open a window of the
 -- What the player chose: ns.db.infoBar = { on, size, fight, pos, show = { <part> = bool } }
 --------------------------------------------------------------------------------
 local DEFAULT_SHOWN = { level = true, gear = true, bags = true, gold = true, coords = false, fps = false, ping = false }
+-- Extras behind the level, no parts of their own (they do not count for "is there any other part").
+local EXTRA_SHOWN = { quests = true, rested = true }
 
 local function Settings()
 	if type(ns.db) ~= "table" then
@@ -69,7 +78,7 @@ end
 function ns.IsInfoBarPartOn(id)
 	local v = Settings().show[id]
 	if v == nil then
-		return DEFAULT_SHOWN[id] == true
+		return DEFAULT_SHOWN[id] == true or EXTRA_SHOWN[id] == true
 	end
 	return v == true
 end
@@ -122,7 +131,127 @@ local function AtMaxLevel(level)
 	return max ~= nil and level >= max
 end
 
+--------------------------------------------------------------------------------
+-- The XP of quests (31 Dec 2026). ns.QuestRewardXP is also what "I'm stuck on a quest" uses (ForeverStuck.lua).
+--------------------------------------------------------------------------------
+local FOREVER_TOP = 60 -- the raids are level 60 (ForeverRaidGuideData.lua); what the client calls the top is not measured
+
+local function NoMoreXP(level)
+	return (ns.IS_FOREVER and level >= FOREVER_TOP) or AtMaxLevel(level)
+end
+
+local asked = {} -- quests whose data was asked for, once each
+--- The XP this quest gives, from the client itself: xp, percent of your level. Or nil, nil and why: "top" (highest
+--- level), "zero" (the game has the data and says 0), "none" (no number yet; asked for, QUEST_DATA_LOAD_RESULT follows).
+--- `totalXp, baseXp = GetQuestLogRewardXP(questID)`: Blizzard's own quest log shows the FIRST return (QuestInfo.lua), in
+--- both games (research 11 Dec 2026, docs/forever/QUEST_XP_2026-12-11.md).
+function ns.QuestRewardXP(q)
+	if type(GetQuestLogRewardXP) ~= "function" then
+		return nil, nil, "none"
+	end
+	local level, max = Num(UnitLevel("player")), Num(UnitXPMax("player"))
+	if not level or NoMoreXP(level) then
+		return nil, nil, "top"
+	end
+	local ok, xp = pcall(GetQuestLogRewardXP, q)
+	xp = ok and Num(xp) or nil
+	if xp and xp > 0 then
+		return xp, max and max > 0 and math.floor(xp / max * 100 + 0.5) or nil
+	end
+	local okH, have = pcall(HaveQuestRewardData or function() end, q)
+	if xp == 0 and okH and not Secret(have) and have == true then
+		return nil, nil, "zero"
+	end
+	if not asked[q] and C_QuestLog and C_QuestLog.RequestLoadQuestByID then
+		asked[q] = true
+		pcall(C_QuestLog.RequestLoadQuestByID, q)
+	end
+	return nil, nil, "none"
+end
+
+local function AskQuest(fn, q)
+	if type(fn) ~= "function" then
+		return nil
+	end
+	local ok, v = pcall(fn, q)
+	if not ok or Secret(v) then
+		return nil
+	end
+	return v == true
+end
+
+local said = {} -- [questID] = { xp, ql, me, title }: what the game said last, to compare at the hand-in
+
+--- Every quest in your log that is ready to hand in: { q, title, level, xp, pct, no = why there is no XP }, the sum, how
+--- many gave no number, and how many quests were looked at.
+local function ReadyQuests()
+	local out, sum, missing, looked = {}, 0, 0, 0
+	local log = C_QuestLog
+	if not (log and log.GetNumQuestLogEntries and log.GetInfo) then
+		return out, 0, 0, 0
+	end
+	local okN, count = pcall(log.GetNumQuestLogEntries)
+	for i = 1, okN and Num(count) or 0 do
+		local ok, info = pcall(log.GetInfo, i)
+		local q = ok and type(info) == "table" and not info.isHeader and not info.isHidden and not info.isTask
+			and Num(info.questID)
+		if q and q > 0 then
+			looked = looked + 1
+			local ready, complete = AskQuest(log.ReadyForTurnIn, q), AskQuest(log.IsComplete, q)
+			if (ready or complete) and not AskQuest(log.IsFailed, q) then
+				local title = not Secret(info.title) and type(info.title) == "string" and info.title or ("#" .. q)
+				local e = { q = q, title = title, level = Num(info.level), ready = ready, complete = complete }
+				e.xp, e.pct, e.no = ns.QuestRewardXP(q)
+				if e.xp then
+					sum = sum + e.xp
+					said[q] = { xp = e.xp, ql = e.level, me = Num(UnitLevel("player")), title = title }
+				elseif e.no ~= "zero" then
+					missing = missing + 1
+				end
+				out[#out + 1] = e
+			end
+		end
+	end
+	table.sort(out, function(a, b)
+		if (a.xp or 0) ~= (b.xp or 0) then
+			return (a.xp or 0) > (b.xp or 0)
+		end
+		return a.q < b.q
+	end)
+	return out, sum, missing, looked
+end
+
+--- You handed one in: keep what the game had said next to what you got.
+local KEEP_CHECKS = 10
+local function HandedIn(q, got)
+	q, got = Num(q), Num(got)
+	local s = q and said[q]
+	if not s then
+		return
+	end
+	said[q] = nil
+	if not got or type(ns.db) ~= "table" then
+		return
+	end
+	local list = type(ns.db.questXPCheck) == "table" and ns.db.questXPCheck or {}
+	ns.db.questXPCheck = list
+	table.insert(list, 1, { q = q, title = s.title, ql = s.ql, me = s.me, said = s.xp, got = got })
+	for i = #list, KEEP_CHECKS + 1, -1 do
+		list[i] = nil
+	end
+end
+
 local xpPart -- 0..1 for the line under the bar; nil = no line
+local questPart, restPart -- the lighter piece behind it, and the place of the blue mark (both 0..1, or nil)
+local xpNow -- everything the level's tooltip tells: see ReadLevel
+
+local function Big(n)
+	return BreakUpLargeNumbers and BreakUpLargeNumbers(n) or tostring(n)
+end
+
+local function Percent(part, whole)
+	return math.floor(part / whole * 100)
+end
 
 --- Is any other part than the level switched on?
 local function OtherPartOn()
@@ -135,12 +264,12 @@ local function OtherPartOn()
 end
 
 local function ReadLevel()
-	xpPart = nil
+	xpPart, questPart, restPart, xpNow = nil, nil, nil, nil
 	local level = Num(UnitLevel("player"))
 	if not level or level < 1 then
 		return nil, "the game gives no level yet"
 	end
-	local atMax = AtMaxLevel(level)
+	local atMax = NoMoreXP(level)
 	if atMax and not ns.IS_FOREVER and OtherPartOn() then
 		return nil, "you are at the highest level, so it leaves the bar (it stays when it is the only part you chose)"
 	end
@@ -152,6 +281,33 @@ local function ReadLevel()
 	if cur and max and max > 0 then
 		xpPart = math.max(0, math.min(1, cur / max))
 		text = text .. ("  {soft}%d%%|r"):format(math.floor(xpPart * 100))
+		local now = { level = level, cur = cur, max = max, sum = 0, missing = 0 }
+		xpNow = now
+		if ns.IsInfoBarPartOn("quests") then
+			local ok, list, sum, missing = pcall(ReadyQuests)
+			if ok then
+				now.quests, now.sum, now.missing = list, sum, missing
+			else
+				now.questError = tostring(list)
+			end
+			if now.sum > 0 then
+				questPart = math.min(1 - xpPart, now.sum / max)
+				local pct = Percent(now.sum, max)
+				-- Enough for the next level: say so with that level's number, so 100% needs no sum in your head.
+				now.levelUp = cur + now.sum >= max
+				text = text .. (" {quest}+%s%%%s|r"):format(pct > 0 and pct or "<1",
+					now.levelUp and (" = " .. ns:L("INFOBAR_LEVEL_FMT"):format(level + 1)) or "")
+			end
+		end
+		if ns.IsInfoBarPartOn("rested") then
+			local rested = GetXPExhaustion and Num(GetXPExhaustion())
+			if rested and rested > 0 then
+				now.rested = rested
+				restPart = math.min(1, (cur + rested) / max)
+				local pct = Percent(rested, max)
+				text = text .. "  {rested}" .. ns:L("INFOBAR_RESTED_FMT"):format(pct > 0 and pct or 1) .. "|r"
+			end
+		end
 	end
 	return text
 end
@@ -334,6 +490,18 @@ local COLORS = {
 	classic = { fill = { 0.06, 0.06, 0.08, 0.92 }, line = { 0.55, 0.47, 0.28 }, icon = { 1, 0.82, 0.2 },
 		text = { 1, 1, 1 }, soft = "|cffffd133", xp = { 0.604, 0.361, 1 } },
 }
+-- Rested is blue on the game's own XP bar too.
+local RESTED = { 0.36, 0.70, 1 }
+
+--- The quests' piece: the bar's own XP colour, mixed with white.
+local function QuestColor(c)
+	return c.xp[1] + (1 - c.xp[1]) * 0.55, c.xp[2] + (1 - c.xp[2]) * 0.55, c.xp[3] + (1 - c.xp[3]) * 0.55
+end
+
+local function Code(r, g, b)
+	return ("|cff%02x%02x%02x"):format(math.floor(r * 255 + 0.5), math.floor(g * 255 + 0.5), math.floor(b * 255 + 0.5))
+end
+
 local STATE = { good = { 0.561, 0.878, 0.541 }, warn = { 1, 0.651, 0.239 }, bad = { 1, 0.416, 0.353 } }
 
 local function Palette()
@@ -416,6 +584,53 @@ local function HideTip()
 	end
 end
 
+local TIP_QUESTS = 8 -- so many by name; the rest as a number
+
+--- The level's tooltip: XP now, every quest that is ready with its XP, what is left after that, rested.
+local function XPTip()
+	local x = xpNow
+	if not x then
+		return
+	end
+	local qr, qg, qb = QuestColor(Palette())
+	GameTooltip:AddLine(" ")
+	GameTooltip:AddLine(ns:L("INFOBAR_XPTIP_NOW_FMT"):format(Big(x.cur), Big(x.max), Percent(x.cur, x.max)), 1, 1, 1, true)
+	if x.quests then
+		GameTooltip:AddLine(" ")
+		if #x.quests == 0 then
+			GameTooltip:AddLine(ns:L("INFOBAR_XPTIP_NOQUESTS"), 0.85, 0.85, 0.85, true)
+		else
+			GameTooltip:AddLine(ns:L("INFOBAR_XPTIP_QUESTS"), qr, qg, qb, true)
+			for i, e in ipairs(x.quests) do
+				if i > TIP_QUESTS then
+					GameTooltip:AddLine(ns:L("INFOBAR_XPTIP_MORE_FMT"):format(#x.quests - TIP_QUESTS), 0.6, 0.6, 0.6)
+					break
+				end
+				local right = e.xp and ("+" .. Big(e.xp)) or e.no == "zero" and "0" or ns:L("INFOBAR_XPTIP_NONUMBER")
+				GameTooltip:AddDoubleLine(e.title, right, 1, 1, 1, e.xp and 1 or 0.6, e.xp and 1 or 0.6, e.xp and 1 or 0.6)
+			end
+			if x.sum > 0 then
+				GameTooltip:AddLine(ns:L("INFOBAR_XPTIP_SUM_FMT"):format(Big(x.sum), Percent(x.sum, x.max)), qr, qg, qb, true)
+			end
+			if x.missing > 0 then
+				GameTooltip:AddLine(ns:L("INFOBAR_XPTIP_MISSING_FMT"):format(x.missing), 1, 0.65, 0.24, true)
+			end
+		end
+	end
+	if x.levelUp then
+		GameTooltip:AddLine(ns:L("INFOBAR_XPTIP_LEVELUP_FMT"):format(x.level + 1), 0.5, 1, 0.5, true)
+	else
+		GameTooltip:AddLine(ns:L(x.sum > 0 and "INFOBAR_XPTIP_LEFT_FMT" or "INFOBAR_XPTIP_NEED_FMT"):format(
+			Big(x.max - x.cur - x.sum), x.level + 1), 1, 1, 1, true)
+	end
+	if x.rested then
+		GameTooltip:AddLine(" ")
+		GameTooltip:AddLine(ns:L("INFOBAR_XPTIP_RESTED_FMT"):format(Big(x.rested), Percent(x.rested, x.max)),
+			RESTED[1], RESTED[2], RESTED[3], true)
+	end
+	GameTooltip:AddLine(" ")
+end
+
 --- The tooltip of one part (p = nil: of the bar itself), and a soft light behind a part you can click.
 local function ShowTip(p)
 	bar._tipPart = p or false
@@ -424,6 +639,9 @@ local function ShowTip(p)
 	local canClick = false
 	if p then
 		GameTooltip:AddLine(ns:L(p.desc), 0.85, 0.85, 0.85, true)
+		if p.id == "level" then
+			XPTip()
+		end
 		local w = bar.parts[p.id]
 		local key = KeyText(p)
 		key = key and ("  |cffffffff[" .. key .. "]|r") or ""
@@ -622,6 +840,15 @@ local function Build()
 	f.xp:SetTexture(SOLID)
 	f.xp:SetHeight(2)
 	f.xp:SetPoint("BOTTOMLEFT", PAD, 2)
+	f.quest = f:CreateTexture(nil, "ARTWORK", nil, 2)
+	f.quest:SetTexture(SOLID)
+	f.quest:SetHeight(2)
+	f.quest:Hide()
+	f.rest = f:CreateTexture(nil, "ARTWORK", nil, 3)
+	f.rest:SetTexture(SOLID)
+	f.rest:SetVertexColor(RESTED[1], RESTED[2], RESTED[3])
+	f.rest:SetSize(2, 5)
+	f.rest:Hide()
 	f.parts = {}
 	for _, p in ipairs(PARTS) do
 		local w = {}
@@ -643,7 +870,7 @@ local function Fill(onlyMoving)
 	local c = Palette()
 	local x, n = PAD, 0
 	if not onlyMoving then
-		xpPart = nil
+		xpPart, questPart, restPart, xpNow = nil, nil, nil, nil
 	end
 	for _, p in ipairs(PARTS) do
 		local w = bar.parts[p.id]
@@ -658,7 +885,8 @@ local function Fill(onlyMoving)
 				w.text:SetTextColor(ink[1], ink[2], ink[3])
 				ink = state and state ~= "good" and STATE[state] or c.icon
 				w.icon:SetVertexColor(ink[1], ink[2], ink[3])
-				w.text:SetText((text:gsub("{soft}", c.soft)))
+				w.text:SetText((text:gsub("{soft}", c.soft):gsub("{quest}", Code(QuestColor(c)))
+					:gsub("{rested}", Code(RESTED[1], RESTED[2], RESTED[3]))))
 			else
 				w.value, w.why, w.widest = nil, ok and state or ("error: " .. tostring(text)), nil
 			end
@@ -690,6 +918,18 @@ local function Fill(onlyMoving)
 	bar.xp:SetShown(line and xpPart > 0)
 	if line and xpPart > 0 then
 		bar.xp:SetWidth(math.max(1, (total - 2 * PAD) * xpPart))
+	end
+	local long = total - 2 * PAD
+	bar.quest:SetShown(line and questPart ~= nil and questPart > 0)
+	if line and questPart and questPart > 0 then
+		bar.quest:ClearAllPoints()
+		bar.quest:SetPoint("BOTTOMLEFT", PAD + long * xpPart, 2)
+		bar.quest:SetWidth(math.max(1, long * questPart))
+	end
+	bar.rest:SetShown(line and restPart ~= nil)
+	if line and restPart then
+		bar.rest:ClearAllPoints()
+		bar.rest:SetPoint("BOTTOMLEFT", PAD + math.max(0, long * restPart - 2), 1)
 	end
 	return n
 end
@@ -755,6 +995,7 @@ function Refresh()
 		f.box:Paint(c.fill, c.line)
 	end
 	f.xp:SetVertexColor(c.xp[1], c.xp[2], c.xp[3])
+	f.quest:SetVertexColor(QuestColor(c))
 	local n = Fill(false)
 	if inFight then
 		StopDrag(f)
@@ -801,6 +1042,42 @@ local function ClickText(p, w)
 			c.open and "after the last click it was open" or "after the last click it was closed", key)
 end
 
+--- Per quest that is ready: what the game says and whether it counts. Also when the switch or the bar is off.
+local function ReportXP()
+	local level, cur, max = Num(UnitLevel("player")), Num(UnitXP("player")), Num(UnitXPMax("player"))
+	if not (level and cur and max and max > 0) then
+		print("  quest XP: the game gives no XP numbers now")
+		return
+	elseif NoMoreXP(level) then
+		print("  quest XP: you are at the highest level, so nothing is shown")
+		return
+	elseif IsXPUserDisabled and IsXPUserDisabled() then
+		print("  quest XP: your XP is switched off in the game, so nothing is shown")
+		return
+	end
+	local ok, list, sum, missing, looked = pcall(ReadyQuests)
+	if not ok then
+		print("  quest XP: error: " .. tostring(list))
+		return
+	end
+	print(("  quest XP (%s): level %d, %d of %d; %d quest(s) looked at, %d ready, together +%d (%d%%), %d without a number"):format(
+		ns.IsInfoBarPartOn("quests") and "on" or "off", level, cur, max, looked, #list, sum, Percent(sum, max), missing))
+	for _, e in ipairs(list) do
+		print(("     %d %s: quest level %s, %s (ready %s, complete %s)"):format(e.q, e.title, tostring(e.level or "?"),
+			e.xp and ("+%d, counted"):format(e.xp) or e.no == "zero" and "the game says 0" or "NO number, not counted",
+			tostring(e.ready), tostring(e.complete)))
+	end
+	local rested = GetXPExhaustion and Num(GetXPExhaustion())
+	print(("  rested XP (%s): %s"):format(ns.IsInfoBarPartOn("rested") and "on" or "off",
+		rested and ("%d (%d%%)"):format(rested, Percent(rested, max)) or "none"))
+	local checks = type(ns.db) == "table" and type(ns.db.questXPCheck) == "table" and ns.db.questXPCheck or {}
+	print(("  handed in, what the game said before and what you got (%d kept):"):format(#checks))
+	for _, k in ipairs(checks) do
+		print(("     %s: quest level %s, you %s: said %d, got %d%s"):format(tostring(k.title), tostring(k.ql or "?"),
+			tostring(k.me or "?"), k.said, k.got, k.said == k.got and " (the same)" or " |cffff9933(different)|r"))
+	end
+end
+
 local function Report()
 	Refresh()
 	local s = Settings()
@@ -815,6 +1092,7 @@ local function Report()
 			end
 		end
 	end
+	ReportXP()
 	local pos = type(s.pos) == "table" and s.pos
 	print(("  in a fight: %s; size %d%%; place: %s"):format(ns.InfoBarFightMode(), math.floor(ns.InfoBarSize() * 100 + 0.5),
 		pos and ("%s %.0f, %.0f"):format(tostring(pos.point), pos.x or 0, pos.y or 0) or "the default, top middle"))
@@ -850,8 +1128,21 @@ end
 for _, e in ipairs({ "UPDATE_INVENTORY_DURABILITY", "PLAYER_EQUIPMENT_CHANGED" }) do
 	ev:RegisterEvent(e)
 end
+-- For the quests and rested XP. In a pcall: a game that does not know one of these names gives an error on it.
+local XP_EVENTS = { QUEST_LOG_UPDATE = "quests", QUEST_DATA_LOAD_RESULT = "quests", QUEST_TURNED_IN = "quests",
+	UPDATE_EXHAUSTION = "rested", PLAYER_UPDATE_RESTING = "rested" }
+for e in pairs(XP_EVENTS) do
+	pcall(ev.RegisterEvent, ev, e)
+end
 local queued = false
-ev:SetScript("OnEvent", function(_, event)
+ev:SetScript("OnEvent", function(_, event, a1, a2)
+	if event == "QUEST_TURNED_IN" then
+		HandedIn(a1, a2)
+	end
+	-- These come often; without their part on the bar there is nothing to draw.
+	if XP_EVENTS[event] and not (ns.IsInfoBarPartOn("level") and ns.IsInfoBarPartOn(XP_EVENTS[event])) then
+		return
+	end
 	if event == "PLAYER_REGEN_DISABLED" then
 		inFight = true
 	elseif event == "PLAYER_REGEN_ENABLED" then

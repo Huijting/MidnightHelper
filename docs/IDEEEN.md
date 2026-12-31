@@ -26,6 +26,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Infobalk: XP van klare quests en rested XP (Midnight + Forever; Rob, 31 dec) — GEBOUWD 31 dec, na 6.3.0 · wacht op Robs test
+- Rob zegt (via Sparring 31-12, letterlijk): *"Kunnen we hierbij in dit stukje ook vested XP en XP wat we al qua questen klaar hebben bij optellen? Dan moet je ook rekening mee houden dat soms questen die wat ouder zijn, in waarde blijkbaar verminderen. Kan dat?"*
+- Quests worden opgeteld, rested staat er apart naast (die geldt alleen voor monsters). Elk een eigen schakelaar.
+- Nog te meten: geeft het spel voor een oude quest al het verlaagde getal? MH vergelijkt dat zelf bij het inleveren. Test: TESTLIJST "31 dec (infobalk: quest-XP en rested)".
+- Spel: M+F · Voor wie: N+V (AFGELEID).
+
 ### Pijl vlak bij een trainer: klaar als je hem als target hebt, en geen verzonnen richting (Forever; 31 dec) — GEBOUWD 31 dec, na 6.3.0 · wacht op Robs test
 - Rob stuurde Sparring een screenshot met "fyi" (naast Cain Firesong, pijl zegt 12 m opzij). De oplossing is advies van Sparring, geen wens die Rob zo uitsprak.
 - Ook voor weapon masters, vendors, writs en Winter Veil. 117 trainers staan nu op een preciezere plek (Zygor). Test: TESTLIJST "31 dec (pijl vlak bij een trainer)".

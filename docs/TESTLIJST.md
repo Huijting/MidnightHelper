@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 31 dec (infobalk: quest-XP en rested) — MIDNIGHT en FOREVER, `/reload` is genoeg, op een character onder het hoogste level
+- [ ] Heb je een quest die klaar is om in te leveren? Dan staat op de infobalk achter je percentage bijvoorbeeld "+18%", en het lijntje eronder heeft een lichter stuk.
+- [ ] Heb je rested XP? Dan staat die er in het blauw achter, met een blauw streepje op het lijntje. Is dat goed te zien?
+- [ ] Wijs het level aan: je ziet je klare quests met hun XP, en hoeveel XP je daarna nog nodig hebt.
+- [ ] **De belangrijkste:** lever een paar quests in, ook een oude die ver onder je level is. Typ daarna `/mh infobar why` en maak een screenshot van de onderste regels. Daar staat wat het spel beloofde en wat je echt kreeg.
+- [ ] Te druk? Zet "XP van klare quests" of "Rested XP" uit bij de instellingen van de infobalk. De rest blijft staan.
+
 ## 31 dec (pijl vlak bij een trainer) — alleen FOREVER, `/reload` is genoeg, geen haast
 - [ ] Typ `/mh trainer go` en loop naar de trainer. Klik hem van dichtbij één keer aan, zonder te praten: de pijl verdwijnt meteen. Het kruis boven zijn hoofd blijft (als je namen van NPC's boven hun hoofd aan hebt staan). Vroeger bleef de pijl tot je met hem praatte.
 - [ ] Klik onderweg een andere NPC aan: de pijl blijft gewoon staan.

@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 31 dec 2026 — infobalk: XP van klare quests en rested XP
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Achter het level op de infobalk staat hoeveel XP de quests geven die je alleen nog hoeft in te leveren, en je rested XP. Wijs het level aan voor de lijst per quest. (Nog niet getest door Rob.)
+- Knoplabels:     INFOBAR_P_QUESTS, INFOBAR_P_RESTED
+- Commando's:     /mh infobar
+- Spel:           allebei
+
 ## 31 dec 2026 — goud per uur
 - Tag + commit:   geen tag
 - Status:         alleen op main

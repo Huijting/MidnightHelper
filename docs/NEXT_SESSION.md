@@ -1,5 +1,15 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 31 dec (Bouwchat 31-12) — infobalk: XP van klare quests + rested XP GEBOUWD (beide spellen, alleen op main, na 6.3.0)
+- Wens van Rob (via Sparring 31-12, letterlijk): *"Kunnen we hierbij in dit stukje ook vested XP en XP wat we al qua questen klaar hebben bij optellen? Dan moet je ook rekening mee houden dat soms questen die wat ouder zijn, in waarde blijkbaar verminderen. Kan dat?"* ("vested" = rested, AFGELEID). Uitwerking: voorstel van Sparring, vorm van de bouwchat.
+- **Op de balk**: "Level 14 65% +18%" met een lichter stuk op het lijntje; genoeg voor een level: "+35% = Level 15". Rested: blauw getal en blauw streepje, NIET opgeteld. Twee eigen schakelaars onder Infobalk (`mh_infoBarQuests`, `mh_infoBarRested`), standaard aan; alleen wie de infobalk aan heeft ziet het. Op het hoogste level niets.
+- **Tooltip bij het level**: XP nu, elke klare quest met zijn XP (8 bij naam), samen, wat er dan nog nodig is, rested. Een quest zonder getal staat er als "nog geen getal" en telt niet mee.
+- **Klaar** = `ReadyForTurnIn` of `IsComplete`, niet mislukt, niet verborgen, geen task. XP = `ns.QuestRewardXP` in InfoBar.lua (eerste return van `GetQuestLogRewardXP`); ForeverStuck gebruikt nu dezelfde.
+- 🔴 **NIET GEMETEN: is dat getal al verlaagd voor een quest onder je level?** Blizzards eigen questlog toont het zonder correctie (GEMETEN in hun bron), de documentatie zegt er niets over. MH meet het nu zelf: bij het inleveren zet hij naast elkaar wat het spel zei en wat je kreeg (`ns.db.questXPCheck`, laatste 10, onderaan `/mh infobar why`). Staat daar "different" bij een oude quest, dan is het getal te mooi en moet er iets bij: Sparring melden.
+- `/mh infobar why`: per klare quest de XP, het questlevel en of hij meetelt.
+- GEMETEN offline met de echte module en een nagemaakte client: 59 controles (beide spellen), 0 fout. NIET gezien in het spel, ook niet of het streepje en de lichtere kleur goed te zien zijn. `/reload` is genoeg.
+- Vertalingen de/fr/es/pt/it/ru zijn van ons; het woord voor rested is gemeten in de client (TUTORIAL_TITLE26).
+
 ## ▶▶▶ 31 dec (Bouwchat 31-12) — pijl vlak bij een trainer GEBOUWD (Forever, alleen op main, na 6.3.0)
 - Aanleiding: Rob stuurde Sparring een screenshot met "fyi": hij staat naast Cain Firesong (Brill), de pijl zegt 12 m en wijst opzij. De opdracht is advies van Sparring, de vorm is van de bouwchat; geen uitspraak van Rob.
 - **Route klaar bij target** (`EndIfGoalTargeted` in NativeArrow.lua): heb je de NPC van de route als target en sta je binnen `nearYards` van onze plek (20 yd, Winter Veil 25), dan stopt de pijl. Geldt voor class trainers, beroepstrainers, weapon masters, vendors, writs en Winter Veil. Het kruis boven een trainer blijft tot je praat. Een verborgen (secret) target doet niets.

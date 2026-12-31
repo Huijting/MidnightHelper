@@ -368,6 +368,7 @@ local KEEP_ON_RECOMMENDED = {
 	mh_classicLook = true,
 	mh_minimapIcon = true,
 	mh_quickBar = true,
+	mh_infoBarQuests = true, mh_infoBarRested = true,
 	mh_infoBar = true, mh_infoBarLevel = true, mh_infoBarGear = true, mh_infoBarBags = true, mh_infoBarGold = true,
 	mh_infoBarCoords = true, mh_infoBarFps = true, mh_infoBarPing = true, mh_infoBarFight = true, mh_infoBarSize = true,
 	mh_fontScale = true,
