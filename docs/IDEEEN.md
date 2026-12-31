@@ -26,6 +26,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Pijl vlak bij een trainer: klaar als je hem als target hebt, en geen verzonnen richting (Forever; 31 dec) — GEBOUWD 31 dec, na 6.3.0 · wacht op Robs test
+- Rob stuurde Sparring een screenshot met "fyi" (naast Cain Firesong, pijl zegt 12 m opzij). De oplossing is advies van Sparring, geen wens die Rob zo uitsprak.
+- Ook voor weapon masters, vendors, writs en Winter Veil. 117 trainers staan nu op een preciezere plek (Zygor). Test: TESTLIJST "31 dec (pijl vlak bij een trainer)".
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### Goud per uur, met start en stop (Midnight + Forever; Rob, 31 dec) — ✅ JA · GEBOUWD 31 dec, na 6.3.0 · eerste test goed, rest nog open
 - Rob, 31 dec via Sparring: *"en geef dat goud per uur maar door (ook voor midnight ?)"* Sparring: ja, ook Midnight. Het idee komt van de addon Forever Helper; geen code of data daarvan gebruikt.
 - Klein venster, `/mh gold`. Uit tot de speler hem zelf start. De vorm koos de bouwchat, niet Rob: loot, questgeld en verkoop bij een handelaar tellen; post (ook veilinggeld), ruilen en banken niet; kosten staan apart. Waarde van spullen in je tas zit er niet in. Test: TESTLIJST "31 dec (goud per uur)".

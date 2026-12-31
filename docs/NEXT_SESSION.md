@@ -1,5 +1,15 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 31 dec (Bouwchat 31-12) — pijl vlak bij een trainer GEBOUWD (Forever, alleen op main, na 6.3.0)
+- Aanleiding: Rob stuurde Sparring een screenshot met "fyi": hij staat naast Cain Firesong (Brill), de pijl zegt 12 m en wijst opzij. De opdracht is advies van Sparring, de vorm is van de bouwchat; geen uitspraak van Rob.
+- **Route klaar bij target** (`EndIfGoalTargeted` in NativeArrow.lua): heb je de NPC van de route als target en sta je binnen `nearYards` van onze plek (20 yd, Winter Veil 25), dan stopt de pijl. Geldt voor class trainers, beroepstrainers, weapon masters, vendors, writs en Winter Veil. Het kruis boven een trainer blijft tot je praat. Een verborgen (secret) target doet niets.
+- **Geen verzonnen richting** (`LooseYards`): is onze plek afgerond (x én y op stappen van 0,2 of 0,1), dan verdwijnen de pijl en de afstand zodra je dichterbij bent dan die afronding (stap in yards + 5). In Tirisfal is dat ongeveer 16 yd, in een stad minder. Er staat dan alleen de naam en "kijk om je heen". Niet plat op 20 yd, want Rob vond het op 8 nov vervelend dat de pijl op 15 m al weg was. Bij een precieze plek wijst hij door tot 5 yd.
+- **Plekken**: van de 549 trainers in de twee lijsten kende MH er ongeveer 110 al op een andere plek, meestal preciezer. 117 rijen hebben nu die preciezere plek (107 class, 10 beroep); elk staat letterlijk in de geïnstalleerde Zygor Forever-gidsen (GEMETEN). De oude Wowhead-waarde staat in het commentaar van de rij. Cain is nu 61.97, 52.47.
+- **NIET overgenomen**, want niet letterlijk in Zygor gevonden: 461, 3354, 3363, 4567, 5116, 5144, 5149, 5489, 5491, 5516, 244512, 246152, 251993, 252373, 252382.
+- **Mogelijk later** (geen opdracht): in totaal hebben 346 trainers een Zygor-plek; de rest van die plekken is niet vergeleken of overgenomen.
+- `/mh arrow` zegt nu of de plek afgerond is, of je target de goede NPC is, en welke route het laatst klaar was door je target.
+- GEMETEN offline met de echte module en een nagemaakte client: 21 controles, 0 fout. NIET gezien in het spel. `/reload` is genoeg.
+
 ## ▶▶▶ 31 dec (Bouwchat 31-12) — goud per uur GEBOUWD (allebei de spellen, alleen op main, na 6.3.0)
 - Rob, 31 dec via Sparring: *"en geef dat goud per uur maar door (ook voor midnight ?)"*. De vorm is van de bouwchat, niet Robs woorden. Geen go voor release of tag.
 - Nieuw bestand `Modules/GoldRate.lua` in beide tocs, dus het spel **herstarten**. Open met `/mh gold`, de kaart bij Tools, of een klik op het goud in de infobalk. Uit tot Start. Per character bewaard (`ns.db.goldRateChars`); de klok telt alleen ingelogde tijd. Getal per uur vanaf 5 minuten.

@@ -418,6 +418,37 @@ local function ArrowSize()
 	return s
 end
 
+-- How far off a place can be because its source rounded it (31 Dec 2026, Rob at Cain Firesong: standing next to him the
+-- arrow said 12 m and pointed sideways). Wowhead gives steps of 0.2 or 0.1 map-%; that is yards on a big map. Both
+-- numbers on such a step = rounded: one step, plus the 5 yd you stand away from an NPC. 0 = a precise place.
+-- MEASURED for one trainer (61.80, 52.40 against 61.97, 52.47); that every such number is rounded is derived.
+local looseKey, looseYards
+local function LooseYards(t)
+	local key = TargetKey(t)
+	if key == looseKey then
+		return looseYards
+	end
+	looseKey, looseYards = key, 0
+	local function On(step)
+		for _, v in ipairs({ t.x or 0, t.y or 0 }) do
+			local n = v / step
+			if math.abs(n - math.floor(n + 0.5)) > 0.001 then
+				return false
+			end
+		end
+		return true
+	end
+	local step = On(0.2) and 0.2 or On(0.1) and 0.1
+	if step then
+		local ax, ay = MapToWorld(t.mapID, t.x / 100, t.y / 100)
+		local bx, by = MapToWorld(t.mapID, (t.x - step) / 100, (t.y - step) / 100)
+		if ax and bx then
+			looseYards = math.sqrt((ax - bx) ^ 2 + (ay - by) ^ 2) + 5
+		end
+	end
+	return looseYards
+end
+
 local function UpdateArrow()
 	local f = arrowFrame
 	local t = activeLead
@@ -709,12 +740,27 @@ local function UpdateArrow()
 	if not hint and t.nearKey and t.nearYards and dist <= t.nearYards then
 		hint = t.nearKey
 	end
-	local shownInt = math.floor(shown + 0.5)
+	-- Closer than the place itself is precise: a direction and a distance would be made up. Only "look around" is true.
+	-- Further out the arrow keeps pointing, and a precise place points until you arrive (Rob, 8 Nov 2026).
+	local blind = hint ~= nil and hint == t.nearKey and dist <= LooseYards(t)
+	if blind then
+		f.tex:Hide()
+		if f.texOutline then
+			f.texOutline:Hide()
+		end
+		if f.texGlow then
+			f.texGlow:Hide()
+		end
+	end
+	local shownInt = blind and -1 or math.floor(shown + 0.5)
 	if t.name ~= lastLabelName or shownInt ~= lastLabelVal or unit ~= lastLabelUnit
 		or hint ~= lastLabelHint then
 		lastLabelName, lastLabelVal, lastLabelUnit = t.name, shownInt, unit
 		lastLabelHint = hint
-		local text = ("%s  %d %s"):format((ns.CapFirst and ns.CapFirst(t.name or "")) or t.name or "", shownInt, unit)
+		local text = (ns.CapFirst and ns.CapFirst(t.name or "")) or t.name or ""
+		if not blind then
+			text = ("%s  %d %s"):format(text, shownInt, unit)
+		end
 		if hint then
 			--- ⚠️ THIS LOOKUP IS INVISIBLE TO THE LINTER. Check [1] only resolves locale
 			--- keys written as literals, and says so itself — "dynamic refs skipped,
@@ -1061,6 +1107,48 @@ end
 -- The last lead WE pinned the native waypoint to (nil = we don't own one).
 local mhOwnedKey
 
+--- Is the NPC this route goes to your target? true / false, or nil = the game does not tell, or the route names no NPC.
+local function GoalTargeted(a)
+	if not (a.goalNpc or a.goalName) then
+		return nil
+	end
+	local guid = UnitGUID and UnitGUID("target")
+	if issecretvalue and issecretvalue(guid) then
+		return nil
+	end
+	if type(guid) ~= "string" then
+		return false
+	end
+	-- Fields 2-5 loose, as in ForeverTrainer.lua: the obfuscated server/spawn id need not be digits.
+	local npc = tonumber(guid:match("^Creature%-[^%-]+%-[^%-]+%-[^%-]+%-[^%-]+%-(%d+)"))
+	if a.goalNpc then
+		return npc == a.goalNpc
+	end
+	local name = npc and UnitName and UnitName("target")
+	if issecretvalue and issecretvalue(name) then
+		return nil
+	end
+	return name ~= nil and name == a.goalName
+end
+
+--- An NPC route (class or profession trainer, weapon master, vendor, writs, Winter Veil) is done once you have that NPC
+--- as your target near its place: you found them (31 Dec 2026). Ends it the way talking to them does.
+local function EndIfGoalTargeted()
+	local a = activeLead
+	if not (a and a.mapID and a.nearKey and a.nearYards and ns._mhRouteOwner == "waypoint" and GoalTargeted(a))
+		or (ns.Travel and ns.Travel.OnLeg and ns.Travel.OnLeg()) then
+		return false
+	end
+	local pwx, pwy = PlayerWorld()
+	local twx, twy = MapToWorld(a.mapID, (a.x or 0) / 100, (a.y or 0) / 100)
+	if not (pwx and twx) or (pwx - twx) ^ 2 + (pwy - twy) ^ 2 > a.nearYards ^ 2 then
+		return false
+	end
+	ns._mhArrowGoalEnd = tostring(a.name) -- for /mh arrow
+	ns._mhRouteOwner = nil
+	return true
+end
+
 local function Tick()
 	-- Route ended (owner cleared): tear everything down. This is the ONLY thing
 	-- that stops the arrow — a transient ns.lastTarget = nil does not.
@@ -1133,6 +1221,7 @@ local function Tick()
 		local a = activeLead or {}
 		a.mapID, a.x, a.y, a.name, a.noTravelAdvice = lt.mapID, lt.x, lt.y, lt.name, lt.noTravelAdvice
 		a.arriveYards, a.nearKey, a.nearYards = lt.arriveYards, lt.nearKey, lt.nearYards
+		a.goalNpc, a.goalName = lt.trainerNpc or lt.vendorNpc or lt.weaponNpc, lt.trainerName
 		activeLead = a
 	end
 
@@ -1158,6 +1247,10 @@ local function Tick()
 	--- exactly this happened to the rare arrival hints. This is the third time, so the
 	--- sentence moves to chat, which no other addon can take away.
 	AnnounceUnreachable(activeLead)
+
+	if EndIfGoalTargeted() then
+		return Tick() -- the owner is gone: the teardown at the top
+	end
 
 	if not ShouldDriveNative(activeLead) then
 		HideArrow() -- TomTom's crazy arrow is doing the job; stand down.
@@ -1294,6 +1387,16 @@ if C_Timer and C_Timer.NewTicker then
 	C_Timer.NewTicker(1.0, Tick)
 end
 
+do
+	local targets = CreateFrame("Frame")
+	targets:RegisterEvent("PLAYER_TARGET_CHANGED")
+	targets:SetScript("OnEvent", function()
+		if EndIfGoalTargeted() then
+			Tick()
+		end
+	end)
+end
+
 --------------------------------------------------------------------------------
 -- `/mh arrow` — why is the arrow not guiding me?
 --------------------------------------------------------------------------------
@@ -1350,6 +1453,12 @@ function ns.PrintArrowStatus()
 		print(("  doel: %s  (map %s  %.1f, %.1f)"):format(
 			tostring(activeLead.name or "?"), tostring(activeLead.mapID),
 			tonumber(activeLead.x) or 0, tonumber(activeLead.y) or 0))
+		if activeLead.nearKey then
+			local loose = LooseYards(activeLead)
+			print(("  NPC-route: %s · target is deze NPC: %s"):format(
+				loose > 0 and ("plek afgerond, binnen %.0f yd geen richting"):format(math.min(loose, activeLead.nearYards or 0))
+					or "plek precies, pijl wijst tot je er bent", yn(GoalTargeted(activeLead))))
+		end
 		--- 🔎 WHO SET IT — 5 Sep 2026. An arrow appeared on the Coiled Isle aimed at a
 		--- coordinate that exists only inside a Codex sentence, and Rob had not clicked the
 		--- Codex. Seven places assign `ns.lastTarget` and their results look identical from
@@ -1557,6 +1666,7 @@ function ns.PrintArrowStatus()
 		end
 	end
 	print(("  einde vorige route, de speld: %s"):format(ns._mhArrowLastClear or "-"))
+	print(("  laatste route die klaar was omdat je de NPC als target had: %s"):format(ns._mhArrowGoalEnd or "-"))
 	print(("  arrow frame exists: %s   shown: %s"):format(
 		yn(arrowFrame ~= nil), yn(arrowFrame ~= nil and arrowFrame:IsShown() or false)))
 

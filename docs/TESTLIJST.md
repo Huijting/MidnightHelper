@@ -35,6 +35,12 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 31 dec (pijl vlak bij een trainer) — alleen FOREVER, `/reload` is genoeg, geen haast
+- [ ] Typ `/mh trainer go` en loop naar de trainer. Klik hem van dichtbij één keer aan, zonder te praten: de pijl verdwijnt meteen. Het kruis boven zijn hoofd blijft (als je namen van NPC's boven hun hoofd aan hebt staan). Vroeger bleef de pijl tot je met hem praatte.
+- [ ] Klik onderweg een andere NPC aan: de pijl blijft gewoon staan.
+- [ ] Weten we een plek niet precies, dan verdwijnt vlakbij de pijl met de afstand. Je leest dan alleen de naam en dat je om je heen moet kijken. Loop je weg, dan komt de pijl terug.
+- [ ] Wijst hij toch vreemd? Typ `/mh arrow` terwijl je naast de NPC staat en maak een screenshot.
+
 ## 31 dec (goud per uur) — MIDNIGHT en FOREVER, spel eerst HERSTARTEN (nieuw bestand), geen haast
 - [ ] Typ `/mh gold`. Er opent een klein venster "Goud per uur" met Per uur, Verdiend, Uitgegeven en Tijd. Vóór dit commando zag je het nergens.
 - [x] Klik op Start en dood een paar mobs. Verdiend gaat omhoog. Bij Per uur staat eerst "over 5 min"; na vijf minuten staat er een bedrag. (Gezien op Robs screenshot, 31 dec via Sparring.)
