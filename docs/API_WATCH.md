@@ -17989,3 +17989,193 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     uit [2026-12-16]; de voetangel bij `#914` uit [2026-12-15]; en de `#911`-regel uit [2026-12-13]. Geen nieuwe
     code-punten vandaag. 📌 Exa is nog steeds niet bijgevuld, maar is voor deze bronnen niet meer nodig: alles hierboven
     ging rechtstreeks met `curl`, `git ls-remote` en `gh api`.
+
+- [2026-12-31] 🛰️ **API-wachter: NUL nieuwe [MOET GEFIKST] uit een bron — maar één openstaand punt is vandaag VERERGERD.**
+  Venster 24 t/m 31 dec. Alles hieronder is eerstehands opgehaald met `curl`, `git ls-remote`, de Blizzard version-service
+  en `gh api`; Exa is nog steeds niet bijgevuld en was voor deze bronnen niet nodig.
+  - 📚 **[RAAKT ONS NIET] — warcraft.wiki.gg: NUL API-pagina's bewerkt in het venster.** GEMETEN met
+    `list=search&srsearch=intitle:API&srsort=last_edit_desc&srnamespace=0`: de nieuwst bewerkte API-pagina is
+    **`Patch 1.60.2/API changes`** op **2026-12-19T22:48:22Z** (12 dagen oud), daarna `World of Warcraft API` (18 dec),
+    `Patch 12.2.0/API changes` (16 dec), `Widget API` (14 dec), `Events` (16 dec) en `Macro commands` (12 dec). Met
+    `srsearch=intitle:"API changes"` dezelfde volgorde en dezelfde kop. ✅ Positieve controle in dezelfde run: de query
+    geeft **30** pagina's mét tijdstempel en zet 1.60.2 (19 dec) boven 12.2.0 (16 dec) — de sortering werkt dus
+    aantoonbaar, en een lege uitkomst in het venster is hier geen stille fout.
+  - 🗣️ **[RAAKT ONS NIET] — UI-and-Macro: twee NIEUWE draden sinds mijn vorige run, allebei geen API-wijziging.**
+    GEMETEN uit `ui-macro/35.json` (**56450 bytes**, 30 draden):
+    • **`2463829`** *"Warbound items automatically deposited into Warbank when opening bank"* (aangemaakt **30 dec 04:47**,
+    5 posts, laatste **31 dec 04:22**, 11 min vóór mijn haal). Voluit gelezen: het is **geen clientwijziging** maar een
+    ándere addon. Post 3 (`Redic`, 30 dec 16:51): *"The issue for me was the scrap addon. It looks like it updated to a
+    scrap v2 and started causing this problem"*, en de opener bevestigt in post 5: *"Thanks, Déific. SCRAP it was!"*.
+    Getoetst aan onze code: `grep -rnE "C_Bank|DepositItem|AutoDeposit|C_PlayerInteractionManager"` met het bereik
+    `--include=*.lua --include=*.toc --include=*.xml --exclude-dir={.git,docs,tools,dist}` vanaf de repo-root geeft
+    **0, 0, 0 en 0** treffers. MH stort dus niets in de Warband-bank en kan dit gedrag niet veroorzaken. ✅ Positieve
+    controle op exact diezelfde grep-vorm: `Warband` geeft **40** treffers in **10** bestanden (o.a.
+    `Modules/RaidShoppingList.lua:74` en `:292`, waar we de Warband-bank alléén LEZEN met `C_Item.GetItemCount`) — mijn
+    patroonvorm vindt dus wél wat er staat.
+    • **`2464033`** *"Add-On Warband Boss Kill"* (aangemaakt **30 dec 15:36**, 1 post): een aankondiging van een eigen
+    addon (bosskills uit DBM-historie, mount-droprates). Geen API-inhoud, geen functienaam. Eén regel, klaar.
+    📌 De drie draden daaronder (`2462944` Neato Disenchant 29 dec, `2436176` NPCtime 28 dec, `2462470` BimChat 28 dec)
+    **stonden gisteren al in dit logboek**. In `2436176` zijn de posts van **24 dec 22:36** en **26 dec 13:27** binnen het
+    venster, maar ze bevatten geen nieuw API-feit: het zijn spelersreacties, en de enige harde regel erin — dat de
+    NPCtime-auteur opgeeft — stond hier al op [2026-12-27]. `last_posted_at` is **28 dec 15:54**, exact als gisteren.
+    `2460387` (*"Raid Frames WoW Forever"*, 3 posts 24–25 dec) is ongewijzigd t.o.v. gisteren. ✅ Positieve controle dat
+    ik de héle categorie zie: de 30 draden lopen van `bumped_at` **31 dec 04:22** tot **15 dec 00:19**, inclusief
+    draden uit 2019 en 2020 die opnieuw omhoog kwamen.
+  - 💬 **[RAAKT ONS NIET] — blue posts en artikelen: niets nieuws, en het nieuwste is 9 dagen oud.** GEMETEN: de
+    blue-postgroep (**31849 bytes**, 20 posts) geeft als nieuwste **2026-12-22T20:05:29.322Z** (Linxy, *"Midnight:
+    Eclipse PTR Development Notes"*) — **voor de tweede dag op rij exact hetzelfde tijdstempel**, en `offset=20` geeft
+    dezelfde 20 posts vanaf datzelfde bericht, dus de paginering vult niets aan en er is niets tussen gevallen. De
+    artikelindex `news.blizzard.com/en-us/world-of-warcraft` (**3348821 bytes**, HTTP 200 na redirect, 24 `lastUpdated`-velden)
+    heeft als nieuwste *"Hotfixes: December 21, 2026"* (**2026-12-22T01:09:19Z**) en *"WoW: Forever Hotfixes - December 18,
+    2026"* (**2026-12-19T01:16:02Z**); **0** treffers op `December 2[4-9], 2026` of `December 3[01], 2026`. De
+    Forever-hotfixdraad `2403040` staat op `last_posted_at` **2026-12-19T01:17:20.721Z** met **27** posts, en de
+    dev-notes-draad `2453136` (*"PTR Patch 1.60.2 Development Notes"*, Kaivax) op **16 dec 21:18** — beide ongewijzigd.
+    ⚠️ Dit is géén cache-val: het is het kerstreces, en de buildtabel hieronder bevestigt de stilstand onafhankelijk uit
+    drie bronnen. Cache-buster `?nocache=20261231` stond achter elke URL.
+  - 🧱 **[RAAKT ONS NIET] — geen enkele nieuwe clientbuild, DRIE keer onafhankelijk bevestigd; dus niets te vergelijken
+    in DB2.** GEMETEN, alle drie vandaag: (1) de Blizzard version-service geeft `wow` **12.1.7.71586**, `wowt`
+    **12.1.7.71238**, `wowxptr` **12.2.0.71601**, `wowv2` en `wownev1` **12.2.0.71643**, `wowf` **1.60.1.71619**,
+    `wow_classic_beta` **1.60.2.71567** — **identiek aan de regel van gisteren**; (2) de buildtabel van `wago.tools`
+    (**567892 bytes**, 15 producten) geeft per tak dezelfde nieuwste versies, met `wowf` op **1.60.1.71619**
+    (**22 dec 22:01**) en `wow_classic_beta` op **1.60.2.71567** (**19 dec 00:47**); (3) `Gethe/wow-ui-source` heeft als
+    nieuwste commit per tak `forever` **2026-12-22** (*"1.60.1 (71619)"*), `forever_ptr` **2026-12-19** (*"1.60.2
+    (71567)"*), `live` **2026-12-18** (*"12.1.7 (71586)"*) en `ptr` **2026-12-01** (*"12.1.7 (71238)"*) — exact dezelfde
+    buildnummers als de version-service. ⚠️ `wownev12` gaf vandaag **geen `us`-rij** (alleen `cn`, **1.60.1.71619**); dat
+    is hetzelfde buildnummer, dus geen nieuwe informatie, maar de rij zelf ontbrak en dat noteer ik liever dan het weg te
+    laten. 📌 Gevolg voor de Forever-opdracht uit `docs/WATCHER_FOREVER.md` (*"when there is a NEW Forever client build,
+    compare the DB2 rows"*): er ís geen nieuwe Forever-build, dus de DB2-vergelijking van `SkillRaceClassInfo`,
+    `SpellLevels`, `SpellEquippedItems`, `ChrClasses`, `SpellShapeshiftForm` en `ItemDamageTwoHand/OneHand` heeft vandaag
+    **geen tweede punt om tegen te meten** — dat is een gemeten "niet van toepassing", geen overgeslagen stap.
+  - 🐞 **[AL AFGEDEKT] — WoWUIBugs: precies één issue in het venster, en dat staat hier al.** GEMETEN met
+    `gh api -X GET search/issues -f q='repo:Stanzilla/WoWUIBugs is:issue updated:>=2026-12-24'` → `total_count` **1**, en
+    met `created:>=2026-12-24` óók **1**: beide keren `#917` *"[Forever] CHAT_MSG_OPENING for mining or herbing not
+    firing"* (bijgewerkt **2026-12-26T04:33:24Z**). Dat issue staat sinds [2026-12-27] in dit logboek en
+    `CHAT_MSG_OPENING` blijft **0** treffers in onze code (zie de tellingen onderaan). ✅ Positieve controle in dezelfde
+    run: `updated:>=2026-12-01` geeft **14** — de query kán dus meer teruggeven dan één.
+  - 🧰 **[RAAKT ONS NIET] — SimC-addon: geen nieuwe release sinds `12.1.7-01`.** GEMETEN, eerstehands en op twee manieren,
+    omdat `gh api` en `api.github.com` deze repo weigeren (buiten het GitHub-bereik van deze sessie): `git ls-remote --tags`
+    geeft **260** tags, waarvan de hoogste 12.x-tag **`12.1.7-01`** is (de reeks loopt `12.1.5-alpha-01`, `12.1.5-01` t/m
+    `12.1.5-05`, `12.1.7-01`), en een `--depth 30`-kloon van de default branch geeft als nieuwste commit
+    **2026-12-07** *"Update version for 12.1.7 to avoid out-of-date warning"* — **24 dagen oud, niets in het venster**.
+    De twee commits daarvoor (**20 nov** *"Handle the API changes Blizz made to stop layer jumping forever addons"*,
+    **5 nov** *"Handle Forever surname"*) staan hier al. `ItemString` en `ns.BuildSimcProfile` in
+    `Modules/SimcExport.lua` hoeven dus niets te volgen; de kopregel van dat bestand (release `12.1.0-04`, race-takken uit
+    `12.1.0-alpha-06`) blijft kloppen. ✅ Positieve controle op dezelfde taglijst: `v9.2.5` geeft **1** treffer, dus
+    `grep` op die lijst vindt wél wat er staat; de **0** op `^patch-12` betekent alleen dat de 12.x-tags geen
+    `patch-`-voorvoegsel dragen, niet dat ze er niet zijn.
+  - 🔎 **Leescontrole op de vier NIEUWE modules van 30 dec — geen bronvondst, wél mijn eigen oordeel, en Robs `/reload`
+    is het laatste woord.** `git diff --name-status 8a787db HEAD` geeft vier nieuwe bestanden, alle vier alleen in
+    `MidnightHelper_Camelot.toc`: `Modules/ForeverHardcoreTexts.lua` (169), `Modules/ForeverHardcore.lua` (170),
+    `Modules/ForeverFoodXP.lua` (186) en `Modules/ForeverProcProbe.lua` (240).
+    • **`ForeverProcProbe.lua` raakt de twee zwaarste namespaces en is netjes afgedekt:** `C_UnitAuras` achter
+    `if not (C_UnitAuras and C_UnitAuras.GetPlayerAuraBySpellID) then` (regel 111) met `pcall` (114) en
+    `if issecretvalue and issecretvalue(a)` (118); `C_Secrets` achter
+    `if not (C_Secrets and C_Secrets.ShouldSpellAuraBeSecret) then` (308) met `pcall` (313); de spell-id zelf nog eens
+    getest op 378 en de naam op 417 (`type(n) == "string" and not (issecretvalue and issecretvalue(n))`). Ook de
+    `CreateFrame("AuraContainer", …, "CustomAuraContainerTemplate")` op 191 staat in een `pcall`.
+    • **De vijf nieuwe `hooksecurefunc`-aanroepen in `Modules/SettingsBackup.lua` (650–667) zijn taint-veilig gebouwd:**
+    alles zit in `if hooksecurefunc then`, elke naam wordt eerst getest (`type(_G[name]) == "function"` voor
+    `SetBinding`, `SetBindingClick`, `SetBindingSpell`, `SetBindingItem`, `SetBindingMacro`; `type(SaveBindings)`,
+    `type(LoadBindings)`, `type(DeleteMacro)`), en `hooksecurefunc` is juist de niet-besmettende manier om aan een
+    secure global te hangen. Geen van de drie is een protected functie.
+    • ⚠️ **Eén kale aanroep gezien, en dit is míjn leesoordeel en geen bronvondst:** `Modules/ForeverHardcore.lua:307`
+    doet `local _, _, body = GetMacroInfo(idx)` zónder `if GetMacroInfo then`-guard, terwijl de rest van de addon dat
+    wél doet (`Modules/SettingsBackup.lua:51` test `GetNumMacros and GetMacroInfo and …`). `EditMacro` ernaast staat wél
+    in een `pcall` (regel 317). `GetMacroInfo` bestaat in beide clients en **geen enkele bron van deze week zegt dat
+    eraan gesleuteld is**, dus dit is géén [MOET GEFIKST] — het is een afwijking van de eigen huisstijl die Rob kan
+    laten staan of in één regel kan gelijktrekken. Ik weet niet of dit pad ooit draait vóór de macro-API geladen is;
+    dat vul ik niet in met een gok.
+    • `Modules/WindowStack.lua` (+55 regels, de curio-/Codex-fix) is puur niet-secure framelogica (`IsHelper`,
+    `BecomeHelper`, `ns.MidnightPageRefresh`) en raakt geen enkele protected of secret-value-API.
+  - 🔢 **Positieve controle op mijn greps, met het bereik er LETTERLIJK bij:**
+    `grep -rn --include=*.lua --include=*.toc --include=*.xml --exclude-dir={.git,docs,tools,dist} <patroon> .` vanaf de
+    repo-root, geteld per **REGEL** (`wc -l`): `CreateFrame` **1392**, `issecretvalue` **358**, `InCombatLockdown` **343**,
+    `C_QuestLog` **305**, `UnitName` **154**, `C_Traits` **153**, `Minimap` **151**, `C_CurrencyInfo` **143**, `UnitGUID`
+    **117**, `GetInstanceInfo` **109**, `C_UnitAuras` **85**, `hooksecurefunc` **50**, `PlaySound` **39**,
+    `SecureActionButtonTemplate` **28**, `GetMacroInfo` **27**, `C_Spell.PickupSpell` **24**, `C_Secrets` **20**,
+    `UnitFullName` **18**, `RegisterStateDriver` **18**, `SendChatMessage` **17**, `canaccessvalue` **5**,
+    `GetTemporaryEnchantmentInfo` **4**, `BINDINGS_LOADED` **4**, `C_Macro` **2**, `C_Navigation` **2**, `PlayMusic` **0**,
+    `CHAT_MSG_OPENING` **0**, `SetEquipmentSet` **0**, `C_Bank` **0**, `DepositItem` **0**, `AutoDeposit` **0** en
+    `C_PlayerInteractionManager` **0**. Elke **0** hierboven is dus een gemeten nul.
+    📌 **Drift t.o.v. gisteren is groot (**30** commits sinds mijn vorige regel — Robs werk van 30 dec plus de nachtcontrole van vanochtend; 71 bestanden, +5350/-522), en elke eenheid
+    is TOEGEWEZEN aan een bestand in plaats van verklaard met een handgebaar** — gemeten met
+    `git diff 8a787db HEAD -- . ':(exclude)docs'` per patroon, plus- en minregels apart geteld:
+    `CreateFrame` **+12** (1380 → 1392; 13 erbij, 1 weg: `ForeverProcProbe` +5, `ForeverDoNow` +2, `SettingsBackup` +3,
+    `ForeverHardcore` +1, `ForeverProfGuide` +1, `ForeverEnchantCheck` +1−1) · `issecretvalue` **+6** (352 → 358;
+    `ForeverProcProbe` +4, `ForeverFoodXP` +1, `ForeverProfGuide` +1) · `InCombatLockdown` **+7** (336 → 343;
+    `MissingBuff` +2, en +1 elk in `ForeverFoodXP`, `ForeverHardcore`, `ForeverProcProbe`, `ForeverProfGuide`,
+    `SettingsBackup`) · `hooksecurefunc` **+5** (45 → 50; **alle vijf** `SettingsBackup`) · `C_Secrets` **+2** (18 → 20;
+    beide `ForeverProcProbe`) · `C_UnitAuras` **+2** (83 → 85; beide `ForeverProcProbe`) · `UnitGUID` **+2** (115 → 117;
+    `ForeverHardcore` +1, `SettingsBackup` +1) · `BINDINGS_LOADED` **+2** netto (2 → 4; `SettingsBackup` +4−1) ·
+    `UnitName` **−1** (155 → 154; `SettingsBackup` −1) · `GetMacroInfo` **−1** netto (28 → 27; `SettingsBackup` +3−4,
+    `ForeverHardcore` +1) · `C_Macro` **−1** (3 → 2; de verdwenen regel is een **comment** —
+    `git grep C_Macro 8a787db` geeft regel 47 (comment), 51 (guard) en 65 (pcall), en nu staan er nog twee:
+    `SettingsBackup.lua:106` `if C_Macro and C_Macro.GetSelectedMacroIcon then` en `:107` de `pcall` — dus de guard en de
+    aanroep zijn er allebei nog). **De 21 overige tellingen staan op exact hetzelfde getal als gisteren.** ✅ Daarmee is
+    de drift zelf óók een positieve controle: mijn tellingen bewegen aantoonbaar mee met de code, en wel precies met de
+    regels die erbij kwamen.
+  - ⚔️ **Forever: Wapenadvies: niets dat het register raakt** (gelezen: de blue-postgroep t/m **22 dec 20:05:29 UTC**
+    (beide pagina's), de artikelindex t/m **22 dec 01:09**, de hele UI-and-Macro-categorie met `bumped_at` t/m
+    **31 dec 04:22**, de Forever-hotfixdraad `2403040` voluit t/m **19 dec 01:17**, de dev-notes-draad `2453136` t/m
+    **16 dec 21:18**, de wiki-recentchanges en de WoWUIBugs-lijst — getoetst tegen alle **47** trefwoorden onderaan
+    `docs/forever/WAPENADVIES_FEITEN.md`). GEMETEN over **4552452 bytes** opgehaalde brontekst (17 bestanden; de
+    dubbelen zijn er eerst uit: `news.html` is de 404-variant van dezelfde index, `blue2.json` is byte-voor-byte
+    `blue.json`, `news2.html` is een redirect van 38 bytes en `t2453136.json` kwam leeg terug). **30** van de 47
+    trefwoorden geven samen **320** treffers, en **geen enkele inhoudelijke treffer valt binnen het 7-dagenvenster** —
+    per bestand toegewezen, niet aangenomen:
+    • **`t2403040.json`, de Forever-hotfixdraad die op 19 dec stilviel (12 dagen oud), draagt alle inhoudelijke
+    treffers:** `weapon` (57), `Windfury` (22), `Judgement` (19), `spell power` (19), `poison` (16), `shield` (15),
+    `attack power` (12), `Shank` (10), `imbue` (7), `Mutilate` (6), `Bear Form` (5), `Seal of Fury` (4), `two-hand` (4),
+    `dagger` (3), `weapon skill` (3), `Hack and Slash` (2), `Dire Bear` (2), `Stormstrike` (2), `Strider Kick` (2),
+    `Mental Dexterity` (2), `Weaponmaster` (2), `Holy Shield` (2), `Cat Form` (1), `wand` (1), `ammo` (1),
+    `Flametongue` (1) en `spell damage` (1).
+    • 🔁 **CORRECTIE op mijn eigen regel van [2026-12-30].** Die zei dat `polearm`, `wand` en `dagger` in de artikelindex
+    *"bij oudere artikelteksten"* stonden. Dat is onjuist, en vandaag per treffer nagekeken: **álle** wapentreffers in
+    `news_wow.html` zitten in het localisatie-woordenboek van de site zelf, niet in artikeltekst — letterlijk
+    `"wand":"Wand"`, `"polearm":"Polearm"`, `"dagger":"Dagger"`, `"ammo":"Ammo"`, `"twoHanded":"Two-Handed Axe"` en
+    `"staff":"Staff"` in de JS-bundel die de filterlabels van de pagina vult. Het waren dus nooit uitspraken van
+    Blizzard over wapens; ze waren alleen niet-recent. Het effect op de uitkomst is nul — buiten het venster blijft
+    buiten het venster — maar de reden die ik ervoor gaf klopte niet.
+    • ⚠️ **Twee treffergroepen die géén wapenfeit zijn en die ik liever benoem dan meetel:** van de **61** treffers op
+    `staff` zijn er **52** het Discourse-JSON-veld `"staff":` (geteld met `grep -o '"staff":'` per bestand: 20 + 20 + 5
+    + 3 + 3 + 1), **5** zijn échte itemnamen in de hotfixdraad van 19 dec (*"Corrected Whiteout Staff and Crackling
+    Staff…"*, *"Zephrali Greatstaff and Fallen Dragon's Scepter…"*) en **4** zijn het woordenboek hierboven; en de drie
+    `poison`-treffers buiten `t2403040.json` zijn één en hetzelfde macrofragment uit een handtekening in de
+    suggested-topics-blokken (*"[mod:shift,@player] Abolish Poison"*), in alle drie de bestanden identiek.
+    • **17 trefwoorden geven een gemeten NUL:** `off-hand`, `dual wield`, `bullets`, `quiver`, `Rockbiter`,
+    `Frostbrand`, `Seal of Command`, `Wand Specialization`, `Backstab`, `Ambush`, `Raptor Strike`, `Mongoose Bite`,
+    `Careful Aim`, `Life Tap`, `Firestone`, `Spellstone` en `weapon master`.
+    ✅ Positieve controle op exact dezelfde tekst in dezelfde run: `Forever` **463**, `Hotfixes` **169**, `addon` **132**,
+    `macro` **46**, `Disenchant` **24** en `Warband` **13** — mijn zoekopdracht vindt dus aantoonbaar wél wat er staat.
+    De 🟠-rijen (BETWIST / NIET GEMETEN) blijven onveranderd open.
+  - 🔴 **[MOET GEFIKST] #2 van [2026-12-20] — VERERGERD, en dat is het enige nieuws van vandaag: 6.3.0 is óók met 16001
+    de deur uit.** Vandaag opnieuw in de bestanden gemeten: `MidnightHelper_Camelot.toc:1` `## Interface: 16001` en
+    `MidnightHelper.toc:2` `## Interface-Camelot: 16001`, beide bestanden nu op `## Version: 6.3.0` (gisteren 6.2.0), en
+    de commit `bff59c6` van 30 dec heet letterlijk *"6.3.0 is out"*. Of de CurseForge-upload al gedaan is kan ik hier niet
+    meten; de versie in de repo is wél gebumpt. **De wiki geeft onverminderd 16002 voor 1.60.2**, vandaag opnieuw
+    letterlijk gemeten op `Patch 1.60.2/API changes` (wikitext, **14120 bytes**): `==Resources== * TOC: <code>16002</code>`
+    bij `{{#description2:1.60.2 (71567) Dec 17 2026}}`. 📌 **De aanname *"we doen het bij de volgende versiebump"* heeft
+    nu TWEE releases gemist** (6.2.0 én 6.3.0) — dat is precies wat ik op [2026-12-30] als risico noteerde, en het is
+    vandaag uitgekomen. Nog steeds niet fout in het spel: het bijt pas als 1.60.2 live gaat, en die datum staat nergens
+    (`wow_classic_beta` en `forever_ptr` blijven op 1.60.2.**71567** van 19 dec, de live-tak op 1.60.**1**.71619).
+    ⚠️ **Nieuw gemeten detail dat gisteren niet in dit logboek stond: er is een DERDE plek.**
+    `grep -rn --include=*.toc "16001" .` geeft **drie** treffers, niet twee — de derde is
+    `tools/testlist_addon/MidnightHelper_Testlist/MidnightHelper_Testlist_Camelot.toc:1`. Die valt buiten het normale
+    grep-bereik (`--exclude-dir=tools`) en zou bij een bump dus stilletjes achterblijven.
+  - 🔴 **[MOET GEFIKST] #3 van [2026-12-20] — ONVERANDERD OPEN: de zeven SuperTrack-setters gooien hun returnwaarde weg.**
+    Vandaag per plek nagelezen, alle zeven nog letterlijk een kale `pcall(…)`: `Core.lua:1096`, `UI.lua:1778`,
+    `Modules/CurrencyGuide.lua:174`, `Modules/OmniumFolio.lua:309`, `Modules/DelveTipMarkup.lua:422`,
+    `Modules/TierSet.lua:305` (alle zes `SetSuperTrackedUserWaypoint, true`) en `Modules/CampaignLeadIn.lua:517`
+    (`SetSuperTrackedQuestID, questID`). 📌 Let op het regelnummer: `Core.lua` is van **1064 naar 1096** geschoven door
+    Robs commits van 30 dec — zelfde aanroep, nieuwe plek. Alle zeven staan wél achter een
+    `if C_SuperTrack and C_SuperTrack.Set…`-guard, dus geen crash-risico; wat verloren gaat is het antwoord op *"is het
+    superdoel echt gezet?"*. Wat ik niet weet — geeft de setter `false`, `nil`, of doet hij stil niets? — weet ik nog
+    steeds niet, en er is deze week geen bron bijgekomen die dat zegt. Niet invullen met een gok.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** ⚠️ Wat elders hoort en door een mens moet: de TOC-bump naar
+    **16002** op **drie** plekken (zie hierboven); de zeven SuperTrack-`pcall`s; het draadnummer **`2360696`** in
+    `docs/WATCHER_FOREVER.md` dat **404** geeft (ik raak dat bestand niet aan); de build **12.2.0.71643** doorzetten naar
+    `docs/PTR_12.1_WATCH.md` (als Rob dat wil); de twee [MOET GEFIKST] van [2026-12-19] (de Camping-"Clashes"-tekst en de
+    gratis Apprentice Riding bij vier NPC's); de wapenadvies-regel over Mortal Strike uit [2026-12-16]; de voetangel bij
+    `#914` uit [2026-12-15]; en de `#911`-regel uit [2026-12-13]. Nieuw en klein: de kale `GetMacroInfo` op
+    `Modules/ForeverHardcore.lua:307` (mijn leesoordeel, geen bronvondst). 📌 Exa is nog steeds niet bijgevuld en was
+    vandaag niet nodig.
