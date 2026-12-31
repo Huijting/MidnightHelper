@@ -239,6 +239,8 @@ local GROUPS = {
 		{ page = "week", key = "FOV_SUB_WEEK", tip = "FOV_TIP_CARD_WEEK" },
 		-- 18 Nov 2026 (Rob via sparring: "2 Nu"): reputations and currencies (ForeverLegacy.lua ForeverRepViews).
 		{ page = "rep", key = "FOV_SUB_REP", tip = "FOV_TIP_SUB_REP" },
+		-- 31 Dec 2026 (Rob via Sparring 31-12: "1 en 3 ja"): what to do when you just reached 60 (ForeverLevel60.lua).
+		{ page = "l60", key = "FL60_TAB", tip = "FL60_TIP" },
 	},
 	-- The gear (no tab of its own): quiet helpers, the tools that had only the old window, and every command. Since
 	-- 17 Nov 2026 the old window is gone in Forever (Rob: "het oude venster moet dan in principe niet meer terugkomen").
@@ -3074,7 +3076,7 @@ local function Build()
 	f.page = "now"
 	f.lastInGroup = {}
 	f.pages = {}
-	for _, key in ipairs({ "now", "play", "talents", "cq", "camp", "extras", "legacy", "trainer", "find", "keys", "profs", "dungeons", "chars", "week", "rep", "quiet", "tools", "cmds", "wiw", "faq" }) do
+	for _, key in ipairs({ "now", "play", "talents", "cq", "camp", "extras", "legacy", "trainer", "find", "keys", "profs", "dungeons", "chars", "week", "rep", "l60", "quiet", "tools", "cmds", "wiw", "faq" }) do
 		local p = CreateFrame("Frame", nil, f)
 		p:SetAllPoints(f)
 		p:Hide()
@@ -3088,12 +3090,14 @@ local function Build()
 		row:SetSize(W - x0s - 16, 24)
 		row:SetPoint("TOPLEFT", x0s, TOP_Y)
 		row.btns = {}
+		-- Old layout: 160 wide, narrower when the row has five (31 Dec 2026).
+		local bw = math.min(160, math.floor((W - x0s - 16 - (#list - 1) * 6) / #list))
 		for i, p in ipairs(list) do
 			-- Layout D: the row's buttons become small indented tabs in the right column (RelayoutTabs places them).
-			local b = Button(NEW_LAYOUT and f or row, NEW_LAYOUT and (VTAB_W - VSUB_IN) or 160)
+			local b = Button(NEW_LAYOUT and f or row, NEW_LAYOUT and (VTAB_W - VSUB_IN) or bw)
 			b:SetHeight(NEW_LAYOUT and VSUB_H or 22)
 			if not NEW_LAYOUT then
-				b:SetPoint("TOPLEFT", (i - 1) * 166, 0)
+				b:SetPoint("TOPLEFT", (i - 1) * (bw + 6), 0)
 			end
 			b:SetLabel(ns:L(p.key))
 			Tip(b, ns:L(p.key), ns:L(p.tip))
@@ -3453,6 +3457,9 @@ local function Build()
 	BuildCharsPage(f, x0, rightW)
 	BuildWeekPage(f, x0, rightW)
 	BuildRepPage(f, x0, rightW)
+	if ns.BuildForeverLevel60Page then -- a new file: missing until the game was restarted once
+		ns.BuildForeverLevel60Page(f.pages.l60, f, x0, SUB_TOP, RIGHT_PAD)
+	end
 	BuildQuietPage(f, x0, rightW)
 	BuildCardPage(f, "tools", x0, rightW, "FOV_SUB_TOOLS", "FOV_TIP_SUB_TOOLS", { groups = ToolGroups,
 		view = { noteWide = true } })
@@ -6095,6 +6102,12 @@ function ns.HideForeverOverview()
 	end
 end
 
+--- Open `page` from a button on page `from`: the Back button leads to `from` again (ForeverLevel60.lua, 31 Dec 2026).
+function ns.ForeverOverviewOpenFrom(from, page)
+	backTo = { page = from }
+	ns.ShowForeverOverviewPage(page)
+end
+
 --- Refill when the overview shows `page` (ForeverMacros.lua calls this when your bags or spells change).
 function ns.ForeverOverviewRefreshPage(page)
 	if win and win:IsShown() and win.page == page then
@@ -6707,6 +6720,11 @@ function ns.ForeverOverviewFill(refresh)
 		return f
 	elseif f.page == "rep" then
 		FillRepPage(f, refresh)
+		return f
+	elseif f.page == "l60" then
+		if ns.FillForeverLevel60Page and f.pages.l60.card then
+			ns.FillForeverLevel60Page(f.pages.l60, refresh)
+		end
 		return f
 	elseif f.page == "quiet" then
 		FillQuietPage(f, refresh)

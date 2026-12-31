@@ -33,6 +33,16 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 31 dec 2026 — pagina "Level 60, now what?"
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Een pagina in het overzicht, onder Characters, met acht stappen voor wie net level 60 is: wat je eerst doet, waarom, en een knop erheen. Op 60 wijst een tip in Do this now er één keer op. (Nog niet getest door Rob.)
+                  Ook rechtgezet, noemt de site dit, kijk het dan na: Stamina geeft 15 health per punt, maar de eerste 20 punten geven er maar 1; gear voor Undermine Reals kost meestal 50 tot 125 (was 75 tot 125).
+- Knoplabels:     FL60_TAB, FL60_BTN
+- Commando's:     geen voor spelers (`/mh level60` is een controle van ons)
+- Spel:           Forever
+
 ## 31 dec 2026 — nakijken of het zetten van een routepijl lukt (onder de motorkap)
 - Tag + commit:   geen tag
 - Status:         alleen op main

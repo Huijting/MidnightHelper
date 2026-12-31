@@ -35,6 +35,14 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 31 dec (pagina "Level 60, en nu?") — FOREVER, spel eerst HERSTARTEN (nieuw bestand), geen haast
+Je hoeft geen level 60 te zijn.
+- [ ] Open het overzicht (`/mh overview`), tabblad Characters. Er staat een vijfde knop: "Level 60, now what?". Klik erop: acht stappen, elk met een nummer, een uitleg en een knop. Loopt er tekst over een knop of buiten het venster? Maak dan een screenshot.
+- [ ] Lees de stappen. Is het duidelijk voor iemand die net 60 is? Bovenaan staat dat de pagina voor later is, met jouw level.
+- [ ] Klik bij stap 2 op de knop. Je komt bij Extras. Klik op Back: je bent terug op de pagina.
+- [ ] Klik bij stap 5 op de knop. De pijl wijst naar Pix Xizzix in Booty Bay, en dat staat ook in de chat.
+- [ ] Typ `/mh level60 test`. In "Do this now" staat nu een tip over level 60. Zie je dat venster niet, open het dan met `/mh donow`. De knop in dat venster opent de pagina, en daarna is de tip weg.
+
 ## 31 dec (lukt het zetten van de routepijl?) — MIDNIGHT en FOREVER, na `/reload`, geen haast
 Dit is een meting. Je ziet niets nieuws op je scherm; het gaat om wat `/mh arrow` in de chat zet. Staat TomTom aan, zet die dan voor deze test uit (daarna `/reload`), anders zet MH geen eigen speld.
 - [ ] Buiten: klik in MH op een knop die je de weg wijst. Onze pijl komt, zoals altijd. Typ `/mh arrow` en maak een screenshot. Bij "laatste speld van MH" hoort te staan: geplaatst ja, gevolgd ja.

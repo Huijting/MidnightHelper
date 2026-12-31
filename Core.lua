@@ -3475,6 +3475,18 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 
+	-- /mh level60 [reset | test] — WoW Forever: the page "Level 60, now what?": what each step can measure, and why its tip shows
+	-- or not (ForeverLevel60.lua; Rob via Sparring 31-12, 31 Dec 2026). reset brings the tip back for this character.
+	local l60Arg = msg:lower() == "level60" and "" or msg:lower():match("^level60%s+(.+)$")
+	if l60Arg then
+		if ns.ForeverLevel60Slash then
+			ns.ForeverLevel60Slash(l60Arg)
+		else
+			print("|cffffcc00Midnight Helper:|r /mh level60 is for WoW: Forever (a new file: restart the game once).")
+		end
+		return
+	end
+
 	-- /mh proctest [on | off | clear] — WoW Forever: measure what a proc sign would need (ForeverProcProbe.lua; Rob via
 	-- Sparring 30-12, 30 Dec 2026). Diagnosis only, off by default, writes ns.db.procProbe.
 	local procArg = msg:lower() == "proctest" and "" or msg:lower():match("^proctest%s+(.+)$")

@@ -453,6 +453,8 @@ local ACTS = {
 	end, label = "FPROF_TITLE" },
 	dungeons = { fn = function() if ns.ShowForeverDungeons then ns.ShowForeverDungeons() end end, label = "FDUNG_BTN" },
 	zonetip = { fn = function() if ns.ForeverZoneTipGo then ns.ForeverZoneTipGo() end end, label = "FZONE_BTN" },
+	-- 31 Dec 2026 (Rob via Sparring 31-12: "1 en 3 ja"): the page "Level 60, now what?" (ForeverLevel60.lua).
+	level60 = { fn = function() if ns.ShowForeverOverviewPage then ns.ShowForeverOverviewPage("l60") end end, label = "FL60_BTN" },
 	legacy = { page = "legacy", label = "FOV_TAB_LEGACY" },
 	-- 21 Nov 2026 (Wolfsbane): Find on Two-Handed Swords (spell 202) with the arrow to the nearest weapon master.
 	twohand = { fn = function()
@@ -670,6 +672,15 @@ function Collect()
 		if okB and type(wb) == "string" then
 			out.tips[#out.tips + 1] = wb
 			item(wb, "welcome", true)
+		end
+	end
+	-- 31 Dec 2026: at level 60, until this character opened the page once (ForeverLevel60.lua). A tip: no pop-up.
+	if ns.ForeverLevel60Tip then
+		local okL, lt = pcall(ns.ForeverLevel60Tip)
+		if okL and type(lt) == "string" then
+			out.tips[#out.tips + 1] = lt
+			item(lt, "level60", true)
+			out.actions.level60 = true
 		end
 	end
 	-- 12 Nov 2026 (O26, Rob via sparring: "A, eerst klein"): room for a main profession. Only when both readings of
@@ -1527,6 +1538,10 @@ local function Build()
 	f.btnZone = Btn(f, 10, function()
 		ACTS.zonetip.fn()
 	end)
+	-- 31 Dec 2026: the page "Level 60, now what?" (ForeverLevel60.lua).
+	f.btnL60 = Btn(f, 10, function()
+		ACTS.level60.fn()
+	end)
 	-- 17 Nov 2026 (product plan step 2): the same list, bigger, with a button per line.
 	f.btnOverview = Btn(f, 10, function()
 		if ns.ShowForeverOverviewPage then
@@ -2119,13 +2134,14 @@ function Render(info)
 	f.btnClassQuest:SetText(ns:L("FCQ_BTN"))
 	f.btnTurnIn:SetText(ns:L("FQDB_BTN_TURNIN"))
 	f.btnZone:SetText(ns:L("FZONE_BTN"))
+	f.btnL60:SetText(ns:L("FL60_BTN"))
 	f.btnStuck:SetText(ns:L("FSTUCK_BTN"))
 	f.btnOverview:SetText(ns:L("FDONOW_OPEN_OVERVIEW"))
 	f.btnPlay:SetText(ns:L("FOV_TAB_PLAY"))
 	-- Buttons only for what is on the list; they close up from the left. Each as wide as its own text (Rob's 21.png,
 	-- 12 Nov 2026: "Weapon trainers" stuck out of a fixed 90 px button), and a new row when the next one does not fit.
 	local shown = {}
-	for _, pair in ipairs({ { f.btnClassQuest, info.actions.classquest },
+	for _, pair in ipairs({ { f.btnL60, info.actions.level60 }, { f.btnClassQuest, info.actions.classquest },
 		{ f.btnTrainer, info.actions.trainer }, { f.btnRanks, info.actions.ranks },
 		{ f.btnWeapons, info.actions.weapons }, { f.btnProfs, info.actions.profs },
 		{ f.btnDungeons, info.actions.dungeons }, { f.btnTurnIn, info.actions.turnin }, { f.btnZone, info.actions.zonetip },

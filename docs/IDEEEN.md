@@ -31,9 +31,9 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Alle 7 plekken gaan nu door één functie die nakijkt of het spel de speld aannam. `/mh arrow` laat het zien. Een melding bij de knop komt er pas als de meting laat zien dat het spel echt weigert. Test: TESTLIJST "31 dec (lukt het zetten van de routepijl?)".
 - Spel: M + F · Voor wie: N+V (AFGELEID).
 
-### Forever: pagina "Level 60, en nu?" (Forever; Rob, 31 dec) — ✅ JA · in onderzoek
+### Forever: pagina "Level 60, en nu?" (Forever; Rob, 31 dec) — ✅ JA · GEBOUWD 31 dec, na 6.3.0 · wacht op Robs test
 - Rob, 31 dec via Sparring (1 = eigen CurseForge-pagina, 3 = deze pagina): *"1 en 3 ja 2 en 4 moet ik nog testen 5 is gedaan 6 wacht nog even"*
-- Korte pagina voor een beginner die net 60 is (vorm is voorstel van Sparring). Bronnen: `docs/forever/LEVEL60_A_2026-12-31.md` en `LEVEL60_B_2026-12-31.md`.
+- Korte pagina voor een beginner die net 60 is (vorm is voorstel van Sparring): acht stappen onder Characters, en op 60 één keer een tip in Do this now. Test: TESTLIJST "31 dec (pagina "Level 60, en nu?")". Bronnen: `docs/forever/LEVEL60_A_2026-12-31.md` en `LEVEL60_B_2026-12-31.md`.
 - Spel: F · Voor wie: N (AFGELEID).
 
 ### Enchantvenster los van het karakterscherm (fout; Forever; Rob, 30 dec) — GEBOUWD 30 dec, na 6.3.0 · wacht op Robs test

@@ -135,6 +135,8 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"questiedb", "questiedb here", "questiedb why",
 	-- 6 Dec 2026: the "next zone" tip's diagnosis (ForeverZoneTip.lua, Forever only).
 	"zonetip", "zonetip test",
+	-- 31 Dec 2026: the page "Level 60, now what?" (ForeverLevel60.lua, Forever only): its diagnosis.
+	"level60", "level60 reset", "level60 test",
 	-- 23 Nov 2026: upgrades in Do this now (ForeverWear.lua, Forever only; Rob: "Ja, doe maar OR-B.").
 	"wear", "wear why", "wear reset",
 	-- 27 Nov 2026: one window at a time (WindowStack.lua): the report and the switch (also in Settings).
