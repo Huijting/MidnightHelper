@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 1 jan 2027 — class quests: duidelijkere questteksten (deel 3, Rogue en Paladin)
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Bij class quests van Rogue en Paladin staat beter wat je moet doen en waar je op moet letten. Scholomance, The Horn of Xelthos en The Eye of Bhossca staan in losse stappen. Voor de Scourgestones zegt MH dat je eerst de Argent Dawn Commission nodig hebt.
+- Knoplabels:     geen
+- Commando's:     /mh classquest
+- Spel:           Forever
+
 ## 1 jan 2027 — class quests: duidelijkere questteksten (deel 2)
 - Tag + commit:   geen tag
 - Status:         alleen op main

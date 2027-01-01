@@ -821,7 +821,8 @@ local RO_P = {
 	duskChest = { m = 1436, x = 70.41, y = 73.93 },
 	tazan = { m = 1413, x = 62.92, y = 44.07 },
 	gamon = { m = 1454, x = 54.00, y = 68.03 },
-	astor = { m = 1421, x = 47.50, y = 39.80 },
+	-- He walks the whole road Brill - The Sepulcher (Wowhead Forever: 26 points in Tirisfal). The north end, where you come from.
+	astor = { m = 1420, x = 60, y = 63 },
 	bookshelf = { m = 1458, x = 55.42, y = 77.05 },
 	gizmo = { m = 1413, x = 63.12, y = 36.32 },
 	jewel = { m = 1413, x = 64.95, y = 45.44 },
@@ -1272,6 +1273,8 @@ local PA_P = {
 	arthur = { npc = "Arthur the Faithful", id = 5491, m = 1453, x = 49.61, y = 49.91, z = true },
 	grayson = { npc = "Lord Grayson Shadowbreaker", id = 928, m = 1453, x = 48.43, y = 50.22, z = true },
 	ashlam = { npc = "Commander Ashlam Valorfist", id = 10838, m = 1422, x = 42.70, y = 84.03 },
+	-- The Argent Dawn Commission (quest 5401): Wowhead Forever, 1 Jan 2027.
+	pureheart = { npc = "Argent Officer Pureheart", id = 10840, m = 1422, x = 43, y = 83.5, w = true },
 	theldanis = { npc = "High Priest Thel'danis", id = 1854, m = 1422, x = 52.09, y = 83.35 },
 	-- He walks around: Wowhead Forever has him on 9 spots, 23.4-26.8,7-9 (1 Jan 2027). Was 26.98,7.30 (also on his walk); now
 	-- the same point as the priest chains and the trainer list.
@@ -1317,7 +1320,7 @@ local PA_P = {
 	vileFin = { m = 1420, x = 14.68, y = 54.75 },
 	hilda = { m = 1420, x = 21.95, y = 47.24 },
 	ander = { m = 1420, x = 25.41, y = 50.41 },
-	lumberCrypt = { m = 1420, x = 10.42, y = 65.69 },
+	lumberCellar = { m = 1420, x = 10.42, y = 65.69 },
 	gelhardt = { m = 1420, x = 11.53, y = 64.21 },
 	tarnished = { m = 1420, x = 12.87, y = 63.45 },
 	oldFireEye = { m = 1421, x = 49.4, y = 86.8 },
@@ -1398,7 +1401,10 @@ CHAINS.PALADIN = {
 	-- Level 50 (quest level 52): an item to choose. Brandur Ironhammer in Ironforge gives 8415 too.
 	{ key = "mightstone", nameKey = "FCQ_CHAIN_PA_MIGHTSTONE", level = 50, faction = "Alliance", quests = {
 		{ q = 8415, from = PA.grayson, to = PA.ashlam },
-		{ q = 8414, from = PA.ashlam, objs = { O(PA.scourgestones, "FCQ_OBJ_PA_SCOURGESTONES", 1) }, to = PA.theldanis },
+		{ q = 8414, from = PA.ashlam, objs = { O(PA.scourgestones, "FCQ_OBJ_PA_SCOURGESTONES", 1) }, to = PA.theldanis,
+			-- Argent Dawn Commission, Seal of the Dawn, Rune of the Dawn: one of them must be WORN (DB2: an on-equip effect).
+			-- The item count sees worn and bags, not the bank; that you must put it on is in the objective's text.
+			pre = { { items = { 12846, 13209, 19812 }, open = true, place = PA.pureheart, textKey = "FCQ_PRE_PA_COMMISSION" } } },
 		{ q = 8416, from = PA.theldanis, to = PA.ashlam },
 		{ q = 8418, from = PA.ashlam, objs = {
 			O(P.sunken, "FCQ_OBJ_WR_FEATHER_AMBER", 1),
@@ -1451,7 +1457,7 @@ CHAINS.PALADIN = {
 		{ q = 91294, from = PA.breton, objs = {
 			O(PA.jorin, "FCQ_OBJ_PA_TOUR_JORIN", 2), O(PA.hilda, "FCQ_OBJ_PA_TOUR_HILDA", 1),
 			O(PA.ander, "FCQ_OBJ_PA_TOUR_ANDER", 3), O(PA.danitha, "FCQ_OBJ_PA_TOUR_DANITHA", 4) }, to = PA.danitha },
-		{ q = 91316, from = PA.jorin, objs = { O(PA.lumberCrypt, "FCQ_OBJ_PA_STURDY_LUMBER", 1) }, to = PA.jorin },
+		{ q = 91316, from = PA.jorin, objs = { O(PA.lumberCellar, "FCQ_OBJ_PA_STURDY_LUMBER", 1) }, to = PA.jorin },
 		{ q = 91317, from = PA.danitha, objs = {
 			O(PA.gelhardt, "FCQ_OBJ_PA_GELHARDT", 1), O(PA.tarnished, "FCQ_OBJ_PA_DRUDGES", 2),
 			O(PA.tarnished, "FCQ_OBJ_PA_ZEALOTS", 3) }, to = PA.danitha },
@@ -1463,7 +1469,7 @@ CHAINS.PALADIN = {
 		{ q = 94434, from = PA.tanis, objs = { O(nil, "FCQ_OBJ_PA_LINEN", 1) }, to = PA.tanis },
 		{ q = 94435, from = PA.tanis, to = PA.danitha },
 		{ q = 94436, from = PA.danitha, to = PA.billmuth },
-		{ q = 94438, from = PA.billmuth, objs = { O(PA.falgan, "FCQ_OBJ_PA_RESURRECT", 1) }, to = PA.falgan },
+		{ q = 94438, from = PA.billmuth, objs = { O(PA.falgan, "FCQ_OBJ_PA_RESURRECT_UD", 1) }, to = PA.falgan },
 		{ q = 94440, from = PA.falgan, objs = { O(PA.falgan, "FCQ_OBJ_PA_ATTACK_PLANS", 1) }, to = PA.billmuth },
 		{ q = 94441, from = PA.billmuth, to = PA.danitha },
 	} },
@@ -3425,6 +3431,7 @@ end
 ---   { allItems = { ids }, place, textKey } — every one of the items is needed;
 ---   { spell = id or { ids }, place, textKey } — a spell rank the quest asks for (any of the ids known is enough).
 --- unlessDone = { quest ids } (gold and items): nothing is missing once one of these quests is done.
+--- open = true: only while the objectives are still open (a trinket you need to collect, not to hand in).
 --- onlyMap = mapID: only checked while you are on that map (where you can buy it). turn = true: only checked once the
 --- objectives are done (the gold you pay at the hand-in), else before them.
 --- @return a "do" step, or nil when nothing is missing
@@ -3439,7 +3446,7 @@ local function PreStep(e, q, atTurn)
 		if p.onlyMap then
 			here = here or MapNow() or -1
 		end
-		if (p.turn == true) ~= (atTurn == true) or (p.onlyMap and here ~= p.onlyMap) then
+		if (p.turn == true) ~= (atTurn == true) or (p.onlyMap and here ~= p.onlyMap) or (p.open and ObjDone(q)) then
 			-- not this phase / not on the map where it can be fixed
 		elseif p.allItems then
 			for _, id in ipairs(p.allItems) do
@@ -4152,7 +4159,7 @@ do
 		PA_VILEFIN_SEERS = { 9, 10 }, PA_ZEALOTS = { 8, 11 }, PR_GLANDS = { 52, 60 }, PR_ICHOR = { 54, 56 },
 		RO_ASTOR = { 13, 13 }, RO_AZUREBAG = { 50, 51 }, RO_DRONES = { 25, 25 }, RO_FRAGMENTS = { 52, 53 },
 		RO_GALLYWIX = { 23, 23, elite = true, said = true }, RO_LOOKOUTS = { 23, 23 }, RO_PATROLLERS = { 22, 22 },
-		RO_SOUTHSEA = { 18, 18 }, RO_TAZAN = { 13, 13 }, SAMPLER_A = { 15, 17, said = true },
+		RO_SOUTHSEA = { 18, 18 }, RO_TAZAN = { 13, 13 }, RO_TOWERKEY = { 23, 24, till = 22 }, SAMPLER_A = { 15, 17, said = true },
 		SH_BRACERS = { 22, 22 }, SH_BRACERS_A = { 22, 22, said = true }, SH_CLAW = { 50, 52 }, SH_EMBER = { 12, 12 },
 		SH_FALADIEL = { 10, 10 }, SH_FIRETAR_A = { 12, 13 }, SH_FIRETAR_H = { 10, 14 }, SH_HOOVES = { 3, 4 },
 		SH_KURAMAA = { 10, 10 }, SH_PENDANTS = { 3, 4 }, SH_POUCH_A = { 13, 14, said = true }, SH_POUCH_H = { 10, 11 },
@@ -4177,7 +4184,11 @@ do
 	}
 
 	local WHY_NOT = {
-		PA_ESCORT_LUMINA = "level not known: no source says who attacks Lumina on the way",
+		PA_ESCORT_LUMINA = "Rot Hide gnolls, level 16-17; the quest comes later than that, so the line would never show",
+		RO_EYE = "you must do this alone, so 'bring help' would be wrong",
+		RO_FLARE = "you salute Fizzule (level 30 elite), you do not fight him; the step's own text says so",
+		RO_HORN = "you must do this alone, so 'bring help' would be wrong",
+		RO_JOURNAL = "you Sap Klaven Mortwake (level 23 elite), you do not fight him; the step's own text says so",
 		WL_FIGURINE = "no enemy: you take an object",
 	}
 	-- Taming: the beasts are level 5-10 and the quests start at 10.

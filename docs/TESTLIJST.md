@@ -35,6 +35,26 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 1 jan (class quests: EERST DIT) — alleen FOREVER, `/reload` is genoeg, op je Mage van level 15
+Alleen deze vier. Al het andere over class quests hieronder kan later, of als je toevallig zo'n character speelt.
+- [ ] Ga in Do this now met je muis op de class quest staan. Je ziet losse regels met kleuren. Kun je het makkelijk lezen?
+- [ ] Klik op de regel en dan "Show the way". Het kaartje heeft één grote knop bovenaan en twee kleinere eronder. Staat alles recht en past de tekst?
+- [ ] Doe de quest met de Rift Spawns zoals het kaartje zegt: sla er maar één en stap terug over de brug. Laten de andere je met rust?
+- [ ] Klik op "Skip all". De class quest is weg uit Do this now. Zet hem weer aan: typ `/mh`, ga naar Class quests en haal het vinkje boven aan weg. Komt hij terug?
+
+## 1 jan (class quests: questteksten deel 3, Rogue, Paladin en Priest) — alleen FOREVER, `/reload` is genoeg
+Alleen als je een character hebt dat zo ver is. Je hoeft er niets voor te levelen.
+- [ ] 🔴 Paladin 60, Scholomance (laatste stap van de Charger): op het kaartje staan vijf genummerde stappen. Kloppen ze? Waar gebruik je de ziel op: op het spookpaard?
+- [ ] 🔴 Rogue rond 23, The Horn of Xelthos in Shadowfang Keep: vijf genummerde stappen. Staan Gemela (eetzaal) en Gefell (boven aan de trap rechts) daar echt, en de kist in de stallen?
+- [ ] Rogue rond 30, The Eye of Bhossca in het Scarlet Monastery: kloppen de plekken en de volgorde? Maak een screenshot van je tas na elke stap: uniform, sleutel, bericht, tweede sleutel, Eye. Daarna kunnen we er losse stappen van maken.
+- [ ] Rogue Undead rond 10, Astor Hadren: de pijl wijst naar de weg bij Brill (60, 63). Kom je hem tegen als je die weg naar het zuiden volgt?
+- [ ] Rogue Alliance op 20 of 21, de torensleutel: oranje regel met level 23-24. Op 22 is hij weg. Hoeveel Lockpicking vraagt de kist boven?
+- [ ] Rogue Horde op 20, Taskmaster Fizzule: blijft hij rustig als je eerst twee keer schiet en dan pas naar hem toe loopt?
+- [ ] Paladin Alliance 50+, Scourgestones: zonder Argent Dawn Commission stuurt het kaartje je naar Argent Officer Pureheart. Met de trinket in je tas of aan staat er weer wat je moet doen.
+- [ ] Paladin Undead, Sturdy Lumber: liggen de stapels in een kelder onder een huis in Shadowvale?
+- [ ] Paladin Undead rond 25, Old Fire-Eye: breekt zijn bescherming als je met de Moonsilver Blade slaat?
+- [ ] Priest rond 10, de quest waarbij je een gewonde geneest: heb je Lesser Heal Rank 3, telt die dan ook? MH denkt van wel, een gids zegt van niet.
+
 ## 1 jan (class quests: questteksten deel 2) — alleen FOREVER, `/reload` is genoeg
 Alleen als je een character hebt dat zo ver is. De tekst staat op het kaartje, en in Do this now als je er met je muis op gaat staan.
 - [ ] 🔴 Mage Horde (1960), op je eigen Mage: op het kaartje staat nu hoe je het aanpakt (sla er maar één, stap terug over de brug). Laten de andere Rift Spawns je dan echt met rust?

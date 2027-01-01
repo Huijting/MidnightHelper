@@ -230,11 +230,14 @@ for k, v in pairs({
 	-- Rogue
 	FCQ_CHAIN_RO_BLADE = "Hoja de astucia (una daga)",
 	FCQ_CHAIN_RO_TOOLS = "Herramientas de ladrón (para Ganzúa)",
-	FCQ_OBJ_RO_FLARE = "dispara dos veces la Pistola de bengalas y luego escribe /salute hacia el Capataz Fizzule",
+	-- not measured: Duskwood Chest
+	FCQ_OBJ_RO_JOURNAL = "en lo alto de la torre, usa Porrazo en Klaven Mortoalerta (un élite: no hace falta que lo derrotes) y fuerza la cerradura del Duskwood Chest que tiene al lado. El cofre te envenena: tu Sigilo es más débil durante 7 días. El Contraveneno lo cura. O pide al Maestro Mathias Shaw la misión Toque de Zanzil: entonces te ayuda Doc Mixilpixil, en el sótano del mismo edificio",
+	FCQ_OBJ_RO_FLARE = "párate en cuanto veas la torre y dispara dos veces la Pistola de bengalas. Solo después acércate al Capataz Fizzule y escribe /salute. Si te saltas esto, te ataca, y es un élite de nivel 30",
 	FCQ_OBJ_RO_LOOKOUTS = "derrota a 2 Oteadores de Ventura y Cía.",
 	FCQ_OBJ_RO_GALLYWIX = "derrota al Gran supervisor Puzik Gallywix (élite) para conseguir su cabeza",
 	-- not measured: Goblin Lockpicks
 	FCQ_OBJ_RO_VEENIX = "busca a Veenix: toma las Goblin Lockpicks, usa Robar en un Maderero de Ventura y Cía. para conseguir un Pedido de Ventura y Cía. y entrégalo a cambio de la Carga destructora",
+	FCQ_OBJ_RO_HORN = "hazlo solo: deja tu grupo y guarda un espacio libre en las bolsas (con las bolsas llenas puedes perder la llave y quedarte sin el Cuerno).|n1. Entra en Sigilo en el Castillo de Colmillo Oscuro.|n2. Usa la Carga destructora en la puerta del patio.|n3. Usa Robar en Gemel, en el comedor, y en Gefel, en la primera sala a la derecha al final de la escalera, arriba. Cada uno tiene media llave.|n4. Usa una mitad para montar la llave.|n5. Abre el cofre de los establos del patio para conseguir el Cuerno de Xelthos",
 	-- not measured esMX: Forest Ooze (esES name kept)
 	FCQ_OBJ_RO_FRAGMENTS = "consigue 10 Trozo codificado de Mocos del bosque",
 	FCQ_OBJ_RO_AZUREKEY = "en el calabozo Templo Sumergido (necesitas un grupo), consigue la Llave azur de Morphaz. Morphaz solo aparece tarde: derrota primero a Jammal'an el Profeta y luego a los dragones Segasueños y Sastrón",
@@ -272,13 +275,15 @@ for k, v in pairs({
 	FCQ_OBJ_PR_MORPHAZ = "en el calabozo Templo Sumergido (necesitas un grupo), derrota a Morphaz para conseguir la Sangre de Morphaz. Morphaz solo aparece tarde: derrota primero a Jammal'an el Profeta y luego a los dragones Segasueños y Sastrón",
 	-- Paladin
 	FCQ_OBJ_PA_RESURRECT = "usa el Símbolo de la vida de tus bolsas en el cuerpo de aquí",
+	FCQ_OBJ_PA_RESURRECT_UD = "usa el Símbolo de la vida de tus bolsas en el cuerpo de aquí. ¿Lo perdiste? Danitha Morr, en el Fuerte de Bandarion, te da uno nuevo",
 	FCQ_OBJ_PA_DEFIAS_SCRIPT = "derrota a Zahoríes bribones de Defias para conseguir la Misiva Defias",
 	FCQ_OBJ_PA_DARKIRON_SCRIPT = "derrota a Espías Hierro Negro para conseguir la Misiva Hierro Negro",
 	-- not measured: the quest Bailor's Ore Shipment
 	FCQ_OBJ_PA_ORE = "necesitas el Envío de mena refinada de Jordan: haz aquí la misión Bailor's Ore Shipment",
 	FCQ_OBJ_PA_LUMBER = "en el calabozo Las Minas de la Muerte (necesitas un grupo), derrota a Talladores de madera goblin para conseguir Madera de roble de Piedrablanca",
 	FCQ_OBJ_PA_HAMMER = "en el calabozo Castillo de Colmillo Oscuro (necesitas un grupo), toma el Martillo de herrería de Jordan en el establo",
-	FCQ_OBJ_PA_SCOURGESTONES = "derrota a no-muertos para conseguir 20 Piedra de la Plaga del esbirro",
+	-- no translation in Blizzard's data: Seal of the Dawn, Rune of the Dawn
+	FCQ_OBJ_PA_SCOURGESTONES = "lleva puesta la Comisión de El Alba Argenta (un abalorio; el Seal of the Dawn o la Rune of the Dawn también sirven). En tus bolsas no hace nada. Luego derrota a no-muertos para conseguir 20 Piedra de la Plaga del esbirro",
 	-- not measured: Supply Crates
 	FCQ_OBJ_PA_HOLYWATER = "en el calabozo Stratholme (necesitas un grupo), abre Supply Crates para conseguir 5 Agua bendita de Stratholme",
 	FCQ_OBJ_PA_ARCANITE = "trae 6 Barra de arcanita y 150 de oro",
@@ -287,17 +292,17 @@ for k, v in pairs({
 	FCQ_OBJ_PA_BLACKDIAMOND = "trae un Diamante negro prístino (cae pocas veces en calabozos de nivel alto, o cómpralo en la Casa de subastas)",
 	FCQ_OBJ_PA_BLACKDIAMOND_SF = "trae un Diamante negro prístino (cae pocas veces en calabozos de nivel alto)",
 	FCQ_OBJ_PA_SATCHEL = "abre la bolsa que tienes en tus bolsas: dentro están el Cristal de adivinación y la barda",
-	-- not measured: Great Ossuary; not measured esMX: Rattlegore, Death Knight Darkreaver (esES names kept)
-	FCQ_OBJ_PA_SCRYER = "en el calabozo Scholomance (necesitas un grupo), usa el Cristal de adivinación en el sótano del Great Ossuary después de Traquesangre y luego derrota a los espíritus y al Caballero de la Muerte Atracoscuro",
+	-- not measured: Great Ossuary
+	FCQ_OBJ_PA_SCRYER = "en el calabozo Scholomance (necesitas un grupo):|n1. Derrota a Traquesangre en el sótano, el Great Ossuary.|n2. ¿Están todos dentro y listos? Usa allí el Cristal de adivinación.|n3. Derrota a las oleadas de espíritus (tus Sentencias son más fuertes de lo normal aquí) y luego al Caballero de la Muerte Atracoscuro.|n4. Recoge el alma perdida de su caballo y úsala.|n5. Aparece un caballo fantasma: entrega la misión allí",
 	FCQ_OBJ_PA_HEAL_DEATHGUARDS = "sana a 5 Guardias de la muerte heridos con Luz Sagrada (también te hace daño a ti: vigila tu salud)",
 	FCQ_OBJ_PA_TOUR_HILDA = "habla con Hilda, la Ultrajadora (va caminando por la zona)",
 	-- not measured: Lumber Piles
-	FCQ_OBJ_PA_STURDY_LUMBER = "recoge 12 Leña robusta de los Lumber Piles de la cripta",
+	FCQ_OBJ_PA_STURDY_LUMBER = "recoge 12 Leña robusta de los Lumber Piles del viejo sótano que hay debajo de una de las casas de Vallesombra",
 	FCQ_OBJ_PA_DRUDGES = "derrota a 8 Esclavos mancillados",
 	FCQ_OBJ_PA_ATTACK_PLANS = "derrota a Frailes Escarlata y Zelotes Escarlata para conseguir los Planes de ataque de la Cruzada Escarlata",
-	FCQ_OBJ_PA_SILVER_INGOT = "en el calabozo Castillo de Colmillo Oscuro (necesitas un grupo), consigue el Lingote de plata encantado",
+	FCQ_OBJ_PA_SILVER_INGOT = "en el calabozo Castillo de Colmillo Oscuro (necesitas un grupo), derrota al Archimago Arugal al final y haz clic en el Lingote de plata encantado que está en la mesa de su sala",
 	-- 1 Dec 2026: AreaTable.esMX 230 = "La Muralla de Cringris" (esES "Cringrís"), Forever 1.60.1.71139, GEMETEN.
-	FCQ_OBJ_PA_OLD_FIREEYE = "derrota al Viejo Ojofuego con el Filo de lunaplata (un huargen élite de nivel 25 que ronda cerca de La Muralla de Cringris: lleva ayuda)",
+	FCQ_OBJ_PA_OLD_FIREEYE = "equípate el Filo de lunaplata y golpea con él al Viejo Ojofuego (un huargen élite de nivel 25 que ronda cerca de La Muralla de Cringris: lleva ayuda). Casi no recibe daño hasta que tus golpes con esta espada rompen su protección. ¿Perdiste la espada? Ott, en Molino Tarren, vende una nueva",
 	-- 1 Dec 2026: AreaTable.esMX 16602 = "Fuerte de Bandarion" (esES "Castillo Bandarion"), GEMETEN.
 	FCQ_CHAIN_PA_KEEP = "Las misiones del Fuerte de Bandarion (una maza y un escudo)",
 	-- Mage
@@ -500,6 +505,7 @@ for k, v in pairs({
 	FOV_Q_OPENABLES_DESC = "Un botón que aparece cuando tus bolsas tienen una caja, una bolsita o una almeja que puedes abrir. Un clic abre una. Las cajas cerradas con llave se quedan fuera (primero Forzar cerradura de un pícaro o una llave). Oculto en combate. Lo mismo que /mh open on|off.",
 	FCQ_PRE_WL_POTION = "primero compra Pociones enigmáticas a Gorzeeki Ojovago (unas 6 de oro por 3): las necesitas para atravesar Jaedenar. Lleva también 150 de oro para el Polvo estelar xorothiano de después",
 	FCQ_PRE_PA_BISCUITS = "primero consigue 20 Galleta enriquecida con maná del intendente de El Alba Argenta (desde Amistoso): las necesitas para el Alimento para caballos enriquecido con maná. No hagas el viaje sin ellas",
+	FCQ_PRE_PA_COMMISSION = "primero consigue la Comisión de El Alba Argenta, un abalorio, con una misión de la Oficial Argenta Purocorazón en el Campamento del Orvallo (¿la tienes en el banco? Sácala de allí) y póntela. Sin ella no encuentras piedras de la Plaga",
 	-- esMX: Tarro de J'eevee 18663, Glifos xorothianos 18670 (DB2 70959, measured).
 	FCQ_PRE_WL_RITUAL = "primero compra el Tarro de J'eevee, una Magnetita negra y los Glifos xorothianos a Gorzeeki Ojovago (unos 250 de oro en total): el ritual de La Masacre necesita los tres. No hace falta si te acompaña un brujo que ya los tiene y hace el ritual",
 	FCQ_PRE_PR_HEAL2 = "primero aprende el segundo rango de Sanación inferior con tu instructor (desde el nivel 4): la misión pide ese rango",
