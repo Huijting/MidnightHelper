@@ -35,6 +35,14 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 1 jan (class quests: te sterke vijanden en "Nu niet") — alleen FOREVER, `/reload` is genoeg, op je Mage (level 15, quest 1960)
+- [ ] Open het kaartje van je class quest ("Show the way"). Onder de stap staat een oranje regel: de vijanden zijn level 16-17, jij bent 15, kom terug op 18 of neem hulp mee. Klopt dat met wat je zag?
+- [ ] Linksonder staat "Not now". Ga er met je muis op staan: er staat wat hij doet en waar je de quest terugzet.
+- [ ] Klik erop. Het kaartje zegt dat de quest is weggezet en waar je hem terugvindt. Klik OK. De quest staat ook niet meer in Do this now. In je questlog staat hij nog wel.
+- [ ] Typ `/mh`, ga naar Class quests. Daar staat hij met "NOT NOW" en een knop "Put back". Klik die: hij staat weer op het kaartje en in Do this now.
+- [ ] Zie je iets geks? Typ `/mh classquest` en maak een screenshot.
+- [ ] Later, op level 18: de oranje regel is weg.
+
 ## 1 jan (class-questkaartje: plaatje van de beloning) — alleen FOREVER, `/reload` is genoeg, op je Mage
 - [ ] Klik bij je class quest op "Show the way"; het kaartje komt. Links staat nu een gewaad, geen staf. De rand heeft nog je class-kleur.
 - [ ] Ga met je muis op het plaatje staan. Je ziet Lesser Spellfire Robes met de cijfers, wat je nu draagt ernaast, en of MH hem beter vindt.

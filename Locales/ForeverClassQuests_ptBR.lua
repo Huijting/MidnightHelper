@@ -3666,6 +3666,18 @@ for k, v in pairs({
 	FCQ_RW_CHOOSE = "É para isto que você faz estas missões: escolha um",
 	FCQ_RW_ALSO = "Você também recebe",
 	FCQ_RW_UNSURE = "Você recebe um destes, ou todos: o MH ainda não sabe.",
+	-- 1 Jan 2027: enemies too strong for you (ns.ForeverCQHeavyLine) and the card's Not now button (ns.ForeverCQPark)
+	FCQ_HEAVY_FMT = "Os inimigos aqui são de nível %s e você é nível %d. Volte no nível %d ou leve ajuda.",
+	FCQ_HEAVY_ELITE_FMT = "O inimigo aqui é um elite de nível %s e você é nível %d. Leve ajuda ou volte no nível %d.",
+	FCQ_HEAVY_MORE = "Vários podem atacar você ao mesmo tempo.",
+	FCQ_PARK_BTN = "Agora não",
+	FCQ_PARK_BACK_BTN = "Trazer de volta",
+	FCQ_PARK_HEAD = "Deixada de lado",
+	FCQ_PARK_TIP = "Tira esta missão deste cartão e da lista \"Faça isto agora\", só para este personagem. Seu registro de missões não muda.",
+	FCQ_PARK_WHERE_FMT = "Para trazer de volta: MH (/mh) -> %s -> %s.",
+	FCQ_PARK_MISS_FMT = "Enquanto você não a fizer, você não tem %s.",
+	FOV_CHIP_PARKED = "EM PAUSA",
+	FOV_TIP_CQP_PARKED = "Você deixou esta missão de lado com \"Agora não\". O botão a traz de volta ao cartão e à lista \"Faça isto agora\".",
 	FCQ_CARD_STEP_FMT = "Missão %d de %d",
 	FCQ_CARD_OPEN_TAXI = "Fale uma vez com um mestre de voo e o MH saberá para onde você pode voar. Até lá, o MH não conta nenhum voo.",
 	-- Extras: three bag chains + the free first mount (7 Dec 2026), not by a native speaker. GlobalStrings 71309:

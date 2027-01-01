@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 1 jan 2027 — class quests: te sterke vijanden en "Nu niet"
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Zijn de vijanden van je class quest te sterk voor je level, dan zegt MH dat, met het level waarop je terug kunt komen. Met "Not now" zet je een class quest weg; in het overzicht zet je hem terug.
+- Knoplabels:     FCQ_PARK_BTN, FCQ_PARK_BACK_BTN, FOV_CHIP_PARKED
+- Commando's:     /mh classquest
+- Spel:           Forever
+
 ## 1 jan 2027 — class-questkaartje toont de beloning
 - Tag + commit:   geen tag
 - Status:         alleen op main

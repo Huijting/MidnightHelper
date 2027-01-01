@@ -4112,6 +4112,15 @@ local function FillClassQuestPage(f, level)
 			row.chip.tipTitle, row.chip.tipBody = ns:L("FOV_CHIP_DONE"), ns:L("FOV_TIP_CHIP_DONE")
 			row.what:SetText(ns:L("FOV_CQ_ST_DONE"))
 			row.what:SetTextColor(A.dim[1], A.dim[2], A.dim[3])
+		elseif e.parked then
+			-- 1 Jan 2027: put away with "Not now" on the card
+			row.ring:SetColorTexture(A.later[1], A.later[2], A.later[3], 1)
+			row.num:SetTextColor(A.text[1], A.text[2], A.text[3])
+			row.chip.t:SetText(ns:L("FOV_CHIP_PARKED"))
+			row.chip:SetColor(A.later[1], A.later[2], A.later[3])
+			row.chip.tipTitle, row.chip.tipBody = ns:L("FOV_CHIP_PARKED"), ns:L("FOV_TIP_CQP_PARKED")
+			row.what:SetText(StepLine(e) or "")
+			row.what:SetTextColor(A.dim[1], A.dim[2], A.dim[3])
 		elseif e.state == "now" then
 			row.ring:SetColorTexture(r, g, b, 1)
 			row.num:SetTextColor(r, g, b)
@@ -4131,6 +4140,13 @@ local function FillClassQuestPage(f, level)
 			row.what:SetText(step and (step .. " · " .. from) or from)
 			row.what:SetTextColor(A.dim[1], A.dim[2], A.dim[3])
 		end
+		-- 1 Jan 2027: enemies too strong for you now; its own lines, or a long step would push it out of view
+		if row.what.SetMaxLines then
+			row.what:SetMaxLines(e.heavy and 6 or 2)
+		end
+		if e.heavy then
+			row.what:SetText((row.what:GetText() or "") .. "\n|cffffb060" .. e.heavy .. "|r")
+		end
 		row.place:SetText(e.state ~= "done" and Place(e.zone, e.x, e.y) or "")
 		row.hover.tipTitle = e.chain
 		row.hover.tipBody = row.what:GetText()
@@ -4139,7 +4155,10 @@ local function FillClassQuestPage(f, level)
 		row.questHover.tipTitle = e.chain
 		row.questHover.tipBody = row.what:GetText()
 		row.questHover.tipLink = (e.state ~= "done" and e.quest) and ("quest:" .. e.quest) or nil
-		SetGo(row.go, e.state ~= "done" and e.zone and e.go or nil)
+		SetGo(row.go, e.parked and e.back or (e.state ~= "done" and e.zone and e.go) or nil)
+		row.go:SetLabel(ns:L(e.parked and "FCQ_PARK_BACK_BTN" or "FOV_GO"))
+		row.go.tipTitle = ns:L(e.parked and "FCQ_PARK_BACK_BTN" or "FOV_GO")
+		row.go.tipBody = ns:L(e.parked and "FOV_TIP_CQP_PARKED" or "FOV_TIP_GO")
 		-- Height from the text that is drawn: name, step (up to 2 lines), place (the name starts ~6 px down).
 		local function H(fs)
 			local t = fs:GetText()

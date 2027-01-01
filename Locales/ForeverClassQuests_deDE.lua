@@ -3659,6 +3659,18 @@ for k, v in pairs({
 	FCQ_RW_CHOOSE = "Dafür machst du diese Quests: wähle eins aus",
 	FCQ_RW_ALSO = "Du bekommst auch",
 	FCQ_RW_UNSURE = "Du bekommst eins davon oder alle: Das weiß MH noch nicht.",
+	-- 1 Jan 2027: enemies too strong for you (ns.ForeverCQHeavyLine) and the card's Not now button (ns.ForeverCQPark)
+	FCQ_HEAVY_FMT = "Die Gegner hier sind Stufe %s, du bist Stufe %d. Komm mit Stufe %d wieder oder nimm Hilfe mit.",
+	FCQ_HEAVY_ELITE_FMT = "Der Gegner hier ist ein Elite der Stufe %s, du bist Stufe %d. Nimm Hilfe mit oder komm mit Stufe %d wieder.",
+	FCQ_HEAVY_MORE = "Es können mehrere auf einmal angreifen.",
+	FCQ_PARK_BTN = "Jetzt nicht",
+	FCQ_PARK_BACK_BTN = "Zurückholen",
+	FCQ_PARK_HEAD = "Weggelegt",
+	FCQ_PARK_TIP = "Nimmt diese Quest von dieser Karte und aus der Liste „Mach das jetzt“, nur für diesen Charakter. Dein Questlog bleibt, wie es ist.",
+	FCQ_PARK_WHERE_FMT = "Zurückholen: MH (/mh) -> %s -> %s.",
+	FCQ_PARK_MISS_FMT = "Solange du sie nicht machst, hast du %s nicht.",
+	FOV_CHIP_PARKED = "PAUSE",
+	FOV_TIP_CQP_PARKED = "Diese hast du mit „Jetzt nicht“ weggelegt. Der Knopf holt sie zurück auf die Karte und in die Liste „Mach das jetzt“.",
 	FCQ_CARD_STEP_FMT = "Quest %d von %d",
 	FCQ_CARD_OPEN_TAXI = "Sprich einmal mit einem Flugmeister, dann weiß MH, wohin du fliegen kannst. Bis dahin rechnet MH keine Flüge mit.",
 	-- Extras: three bag chains + the free first mount (7 Dec 2026), not by a native speaker. GlobalStrings 71309:

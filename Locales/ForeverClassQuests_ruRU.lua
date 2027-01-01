@@ -3685,6 +3685,18 @@ FDG_BMAW_9_D1 = "Редкий противник: бывает не всегда
 	FCQ_RW_CHOOSE = "Ради чего эти задания: выберите один предмет",
 	FCQ_RW_ALSO = "Вы также получите",
 	FCQ_RW_UNSURE = "Вы получите один из этих предметов или все: MH пока этого не знает.",
+	-- 1 Jan 2027: enemies too strong for you (ns.ForeverCQHeavyLine) and the card's Not now button (ns.ForeverCQPark)
+	FCQ_HEAVY_FMT = "Враги здесь %s-го уровня, а у вас %d-й. Вернитесь на %d-м уровне или возьмите помощь.",
+	FCQ_HEAVY_ELITE_FMT = "Враг здесь элитный, %s-го уровня, а у вас %d-й. Возьмите помощь или вернитесь на %d-м уровне.",
+	FCQ_HEAVY_MORE = "На вас могут напасть сразу несколько.",
+	FCQ_PARK_BTN = "Не сейчас",
+	FCQ_PARK_BACK_BTN = "Вернуть",
+	FCQ_PARK_HEAD = "Отложено",
+	FCQ_PARK_TIP = "Убирает это задание с карточки и из списка «Сделайте сейчас», только для этого персонажа. Ваш журнал заданий не изменится.",
+	FCQ_PARK_WHERE_FMT = "Чтобы вернуть: MH (/mh) -> %s -> %s.",
+	FCQ_PARK_MISS_FMT = "Пока вы его не выполните, у вас не будет: %s.",
+	FOV_CHIP_PARKED = "ПАУЗА",
+	FOV_TIP_CQP_PARKED = "Вы отложили это задание кнопкой «Не сейчас». Кнопка вернёт его на карточку и в список «Сделайте сейчас».",
 	FCQ_CARD_STEP_FMT = "Задание %d из %d",
 	FCQ_CARD_OPEN_TAXI = "Поговорите один раз с распорядителем полетов, и MH узнает, куда вы можете лететь. До тех пор MH не учитывает полеты.",
 	-- Extras: three bag chains + the free first mount (7 Dec 2026), not by a native speaker. GlobalStrings 71309:

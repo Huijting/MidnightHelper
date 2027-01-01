@@ -26,6 +26,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Class quests: waarschuwing bij te sterke vijanden en knop "Nu niet" (Forever; voorstel van Sparring, 1 jan 2027) — nog geen woord van Rob · GEBOUWD 1 jan, na 6.3.0 · wacht op Robs test
+- Aanleiding, Rob via Sparring 01-01: *"haha, ik sla deze quest over, ik ga telkens dood, er spawnen 5 van die dingen en ik ben blijkbaar niet sterk genoeg"*. De twee verbeteringen zelf zijn van Sparring; Rob mag ze nog afwijzen.
+- Eén vaste regel voor alle class quests, die vanzelf weggaat als je sterk genoeg bent. "Nu niet" zet een quest weg per character; terugzetten in het overzicht. Test: TESTLIJST "1 jan (class quests: te sterke vijanden en "Nu niet")".
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### Class-questkaartje: plaatje van de beloning met tooltip (Forever; Rob, 1 jan 2027) — ✅ JA · GEBOUWD 1 jan, na 6.3.0 · wacht op Robs test
 - Rob, via Sparring 01-01: *"Ja, doe dat maar en geef me dan gelijk een tooltip. Dan weet ik of het de moeite waard is om te gaan halen."*
 - In plaats van het class-plaatje. Meer beloningen = kleine plaatjes naast elkaar, allemaal in de tooltip. Nog niet zeker: krijg je bij de Sunken Temple-quests (level 50) één ding of alle drie? Test: TESTLIJST "1 jan (class-questkaartje: plaatje van de beloning)".

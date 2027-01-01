@@ -3676,6 +3676,18 @@ for k, v in pairs({
 	FCQ_RW_CHOOSE = "Ce que ces quêtes te rapportent : choisis-en un",
 	FCQ_RW_ALSO = "Tu reçois aussi",
 	FCQ_RW_UNSURE = "Tu en reçois un seul, ou tous : MH ne le sait pas encore.",
+	-- 1 Jan 2027: enemies too strong for you (ns.ForeverCQHeavyLine) and the card's Not now button (ns.ForeverCQPark)
+	FCQ_HEAVY_FMT = "Les ennemis ici sont de niveau %s, tu es niveau %d. Reviens au niveau %d ou viens avec de l'aide.",
+	FCQ_HEAVY_ELITE_FMT = "L'ennemi ici est un élite de niveau %s, tu es niveau %d. Viens avec de l'aide ou reviens au niveau %d.",
+	FCQ_HEAVY_MORE = "Plusieurs peuvent t'attaquer en même temps.",
+	FCQ_PARK_BTN = "Pas maintenant",
+	FCQ_PARK_BACK_BTN = "Remettre",
+	FCQ_PARK_HEAD = "Mise de côté",
+	FCQ_PARK_TIP = "Retire cette quête de cette carte et de la liste « Fais ça maintenant », seulement pour ce personnage. Ton journal de quêtes ne change pas.",
+	FCQ_PARK_WHERE_FMT = "Pour la remettre : MH (/mh) -> %s -> %s.",
+	FCQ_PARK_MISS_FMT = "Tant que tu ne la fais pas, tu n'as pas %s.",
+	FOV_CHIP_PARKED = "EN PAUSE",
+	FOV_TIP_CQP_PARKED = "Tu as mis cette quête de côté avec « Pas maintenant ». Le bouton la remet sur la carte et dans la liste « Fais ça maintenant ».",
 	FCQ_CARD_STEP_FMT = "Quête %d sur %d",
 	FCQ_CARD_OPEN_TAXI = "Parle une fois à un maître de vol, et MH saura où tu peux voler. D'ici là, MH ne compte aucun vol.",
 	-- Extras: three bag chains + the free first mount (7 Dec 2026), not by a native speaker. GlobalStrings 71309:

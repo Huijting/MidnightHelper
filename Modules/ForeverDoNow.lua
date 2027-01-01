@@ -889,7 +889,7 @@ function Collect()
 		local okW, list = pcall(ns.ForeverClassQuestList)
 		local wolfName = ns:L("FCQ_CHAIN_PA_WOLFSBANE")
 		for _, e in ipairs(okW and type(list) == "table" and list or {}) do
-			if e.chain == wolfName and e.state ~= "done" then
+			if e.chain == wolfName and e.state ~= "done" and not e.parked then -- parked: put away with Not now
 				-- Archibald (npc 11870) teaches it in Undercity (map 1458, ForeverWeapons.lua); the client names the city.
 				local info = C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(1458)
 				-- His client name: "Archibald" except ptBR and ruRU (Wowhead Forever npc 11870 per locale, mh-writer 21 Nov).
@@ -961,6 +961,8 @@ function Collect()
 		elseif cls == "PALADIN" and hasHorse then
 			out.tips[#out.tips + 1] = ns:L("FDONOW_RIDE_PALADIN_FMT"):format(horse, ride)
 			item(out.tips[#out.tips], "riding", true, nil, { 33388 })
+		elseif cls == "PALADIN" and ns.ForeverCQParked and ns.ForeverCQParked("warhorse") then
+			out.parkedMount = "warhorse" -- put away with Not now on its card: no line here (/mh donow check)
 		elseif cls == "PALADIN" then
 			out.now[#out.now + 1] = ns:L("FDONOW_RIDE_PALADIN_ONLY_FMT"):format(horse)
 			item(out.now[#out.now], "classquest", nil, "warhorse")
@@ -971,6 +973,8 @@ function Collect()
 		elseif level < 40 then
 			out.tips[#out.tips + 1] = ns:L("FDONOW_RIDE_SAVE_FMT"):format(ride)
 			item(out.tips[#out.tips], "riding", true)
+		elseif cls == "WARLOCK" and not Knows(5784) and ns.ForeverCQParked and ns.ForeverCQParked("felsteed") then
+			out.parkedMount = "felsteed"
 		elseif cls == "WARLOCK" and not Knows(5784) then
 			out.now[#out.now + 1] = ns:L("FDONOW_RIDE_WARLOCK_ONLY_FMT"):format(fel, ride)
 			item(out.now[#out.now], "classquest", nil, "felsteed")
@@ -2318,6 +2322,9 @@ function ns.ForeverDoNowSlash(arg)
 			end
 		end
 		print("    quests to turn in: " .. turn)
+		if info.parkedMount then
+			print("    your class mount's line is away: you put that quest away with Not now (overview, Class quests, Put back)")
+		end
 		print(("    '+ N more' says %d: %d to-do(s) and %d tip(s); %d upgrade(s) have their own line"):format(rest,
 			#all - todo, #info.tips - (#top - todo), #(info.wear or {})))
 		-- Legacy perk Talented (17 Nov 2026): what MH read, so a wrong talent level can be traced (silence rule).

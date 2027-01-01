@@ -4035,6 +4035,64 @@ do
 end
 ns.ForeverCQHiddenLine = HiddenLine -- for the scratch test
 
+--------------------------------------------------------------------------------
+-- 1 Jan 2027 (Rob, Mage 15 at the Rift Spawns: "ik sla deze quest over, ik ga telkens dood"; the rule is Sparring's choice,
+-- not Rob's words): one line when the enemies of a step are too strong for you. It goes away by itself as you level.
+-- Levels: Wowhead Forever npc tooltips, GEMETEN 1 Jan 2027, lowest and highest of all creatures of the step. The limits are
+-- ours (AFGELEID): 3 or more levels under the lowest one; an elite until you are 3 levels above it; `till` = its own limit.
+-- more = several can attack at once (Rift Spawns: one scroll shows all ghosts nearby; Classic players and the quest text, Rob saw 5).
+-- said = the step's own text already names the level or says to bring help. Steps that summon their enemy, or whose
+-- creature we do not know, are not in here: /mh classquest says "level not known" for those.
+--------------------------------------------------------------------------------
+do
+	local LEVELS = {
+		DEER = { 5, 5 }, GAZELLE = { 3, 3 }, GORISHI = { 51, 56 }, HU_ANTLERS = { 52, 60 }, KODO = { 14, 15 },
+		MA_COFFERS_A = { 16, 17, till = 18, more = true }, MA_COFFERS_H = { 16, 17, till = 18, more = true }, MA_CORAL = { 51, 52 },
+		MA_ORB = { 38, 39 }, MA_SHELL = { 52, 52, elite = true }, MA_SISTERS = { 24, 25 }, MA_SURGES = { 40, 40 },
+		PA_ATTACK_PLANS = { 8, 10 }, PA_DARKIRON_SCRIPT = { 9, 11 }, PA_DEFIAS_SCRIPT = { 9, 10 },
+		PA_DRUDGES = { 8, 11 }, PA_FENRIS_KEY = { 18, 19 }, PA_GELHARDT = { 10, 12 },
+		PA_OLD_FIREEYE = { 25, 25, elite = true, said = true }, PA_VILEFIN_ATTACKERS = { 9, 11 },
+		PA_VILEFIN_SEERS = { 9, 10 }, PA_ZEALOTS = { 8, 11 }, PR_GLANDS = { 52, 60 }, RO_ASTOR = { 13, 13 },
+		RO_AZUREBAG = { 50, 51 }, RO_DRONES = { 25, 25 }, RO_FRAGMENTS = { 52, 53 },
+		RO_GALLYWIX = { 23, 23, elite = true, said = true }, RO_LOOKOUTS = { 23, 23 }, RO_PATROLLERS = { 22, 22 },
+		RO_TAZAN = { 13, 13 }, SH_FALADIEL = { 10, 10 }, SH_FIRETAR_A = { 12, 13 }, SH_FIRETAR_H = { 10, 14 },
+		SH_HOOVES = { 3, 4 }, SH_PENDANTS = { 3, 4 }, SH_POUCH_A = { 13, 14, said = true }, SH_POUCH_H = { 10, 11 },
+		SH_SALVE = { 3, 4 }, SH_SIGNET = { 2, 3 }, SH_TWISTED_WATER = { 35, 38, said = true }, URENDRA = { 10, 10 },
+		WL_AVELINA = { 22, 22 }, WL_BLOODVENOM = { 51, 52 }, WL_CORMA = { 22, 22 }, WL_DALIN = { 20, 20 },
+		WL_ESS_JAEDENAR = { 55, 55 }, WL_ESS_PORTAL = { 54, 55 }, WL_FAMILIARHEAD = { 3, 4 },
+		WL_FEATHERCHARM = { 3, 4 }, WL_INFERNAL_ORB = { 38, 39 }, WL_KROSHIUS = { 55, 55, elite = true },
+		WL_RATTLESKULL = { 2, 3 }, WL_SURENA = { 9, 9 }, WL_ULATHEK = { 57, 57 }, WR_ADEPT = { 52, 53 },
+		WR_BEATBARTLEBY = { 10, 10 }, WR_CHARM_BURNING = { 38, 39 }, WR_CHARM_CRESTING = { 38, 39 },
+		WR_CHARM_THUNDERING = { 38, 39 }, WR_CULTIST = { 51, 52 }, WR_ELURA_MEDALLION = { 11, 11 },
+		WR_HELBOAR = { 52, 53 }, WR_SCALES = { 9, 11 }, WR_THUG = { 52, 53 }, WR_TUSKS = { 33, 37 },
+		WR_VEJREK = { 11, 11 }, WR_VORLUS = { 10, 10 }, WR_ZAAL = { 10, 10 },
+	}
+
+	--- @return line or nil, why (for /mh classquest)
+	function ns.ForeverCQHeavyLine(s)
+		if not s or s.kind ~= "do" or not s.textKey then
+			return nil, "this step is not a fight"
+		end
+		local e = LEVELS[(s.textKey:gsub("^FCQ_OBJ_", ""))]
+		if not e then
+			return nil, "level not known (or this step has no enemy)"
+		end
+		local range = e[1] == e[2] and tostring(e[1]) or (e[1] .. "-" .. e[2])
+		local about = ("enemies level %s%s"):format(range, e.elite and " elite" or "")
+		if e.said then
+			return nil, about .. ": the step's own text already says so"
+		end
+		local level = UnitLevel and UnitLevel("player") or 1
+		local till = e.till or (e.elite and e[2] + 3) or (e[1] - 2)
+		if level >= till then
+			return nil, ("%s: you are %d, the line is for below %d"):format(about, level, till)
+		end
+		local text = ns:L(e.elite and "FCQ_HEAVY_ELITE_FMT" or "FCQ_HEAVY_FMT"):format(range, level, till)
+		return e.more and (text .. " " .. ns:L("FCQ_HEAVY_MORE")) or text,
+			("%s: you are %d, shown until %d"):format(about, level, till)
+	end
+end
+
 local function StepText(c, s)
 	-- 6 Dec 2026: a chain for every class does not say "class quest"
 	return ns:L(c.general and "FCQ_GEN_LINE_FMT" or "FCQ_LINE_FMT"):format(ChainName(c), c.level, StepWhat(s))
@@ -4046,10 +4104,44 @@ end
 -- shows until this many levels above its start (its reward is outgrown by then; AFGELEID, Rob may change the number).
 local ITEM_CHAIN_SPAN = 10
 
+--- This character's own table in ns.db[field] (create = make it), or nil. Key = the player GUID (ForeverCharKey.lua).
+function ns.ForeverCQCharTable(field, label, create)
+	if type(ns.db) ~= "table" then
+		return nil
+	end
+	local name = UnitName and UnitName("player") or "?"
+	local realm = GetRealmName and GetRealmName() or "?"
+	local key = ns.ForeverCharKey and ns.ForeverCharKey(label, tostring(name) .. "-" .. tostring(realm), nil,
+		{ copy = false }) or (tostring(name) .. "-" .. tostring(realm))
+	local all = type(ns.db[field]) == "table" and ns.db[field] or nil
+	if not all and create then
+		all = {}
+		ns.db[field] = all
+	end
+	if not all then
+		return nil
+	end
+	if type(all[key]) ~= "table" and create then
+		all[key] = {}
+	end
+	return type(all[key]) == "table" and all[key] or nil
+end
+
+--- 1 Jan 2027: did the player put this chain away with "Not now" on the card (this character only)?
+function ns.ForeverCQParked(key)
+	local t = key and ns.ForeverCQCharTable("fcqParkedChar", "fcqParked", false)
+	return t ~= nil and t[key] ~= nil
+end
+
 --- Why a chain is (not) shown in "Do this now"; nil = it can be shown.
 local function NowSkip(c, level)
 	if not Ready(c, level) then
 		return "not open yet"
+	end
+	-- 1 Jan 2027: before the "never hide" rule on purpose: the player's own choice also counts with the quest in the log
+	if ns.ForeverCQParked(c.key) then
+		return "YOU put it away with Not now (put it back: overview, "
+			.. (c.optIn and "Extras, Help me with this)" or "Class quests, Put back)")
 	end
 	-- Never hide one you are in the middle of (a quest of it in your log; Fable check: Cyclonian is a level 40 elite).
 	local inLog = false
@@ -4083,27 +4175,15 @@ local function ExtraDB(create)
 		ns.db.fcqExtras = nil
 		ns.db.fcqExtrasOldDropped = true
 	end
-	local name = UnitName and UnitName("player") or "?"
-	local realm = GetRealmName and GetRealmName() or "?"
-	local key = ns.ForeverCharKey and ns.ForeverCharKey("fcqExtras", tostring(name) .. "-" .. tostring(realm), nil,
-		{ copy = false }) or (tostring(name) .. "-" .. tostring(realm))
-	local all = type(ns.db.fcqExtrasChar) == "table" and ns.db.fcqExtrasChar or nil
-	if not all and create then
-		all = {}
-		ns.db.fcqExtrasChar = all
-	end
-	if not all then
-		return nil
-	end
-	if type(all[key]) ~= "table" and create then
-		all[key] = {}
-	end
-	return type(all[key]) == "table" and all[key] or nil
+	return ns.ForeverCQCharTable("fcqExtrasChar", "fcqExtras", create)
 end
 
 local function ExtraOn(c)
 	if not c.optIn then
 		return true, "not an extra"
+	end
+	if ns.ForeverCQParked(c.key) then
+		return false, "you put it away with Not now on its card"
 	end
 	local db = ExtraDB(false)
 	if type(db) == "table" and db[c.key] then
@@ -4141,7 +4221,7 @@ end
 function ns.ForeverClassQuestNow()
 	local c, s = NowPick()
 	if c then
-		local hidden = HiddenLine(s)
+		local hidden = HiddenLine(s) or ns.ForeverCQHeavyLine(s)
 		return StepText(c, s) .. (hidden and (" " .. hidden) or ""), s, c.low == true
 	end
 	return nil
@@ -4168,7 +4248,7 @@ function ns.ForeverClassQuestNowParts()
 	end
 	out.item, out.need = s.item, s.need
 	out.salve = SalveLine(s)
-	out.hidden = HiddenLine(s) -- 27 Dec 2026: no ! above the giver?
+	out.hidden = HiddenLine(s) or ns.ForeverCQHeavyLine(s) -- 27 Dec 2026: no ! above the giver? 1 Jan 2027: too strong?
 	if p and p.areas then
 		out.zone = out.zone .. " · " .. ns:L("FCQ_AREAS_FMT"):format(p.areas)
 	end
@@ -4568,6 +4648,10 @@ local function CardData()
 		if salve then
 			who = who .. "\n|cffffb060" .. salve .. "|r"
 		end
+		local heavy = ns.ForeverCQHeavyLine(s)
+		if heavy then
+			who = who .. "\n|cffffb060" .. heavy .. "|r"
+		end
 	end
 	-- 8 Dec 2026 (Rob, Shaman Call of Water: "dat ze weten dat ze gewoon terug moeten om een nieuw flesje te halen"):
 	-- a one-use item (a sapta, the Symbol of Life, the Divination Scryer) used up or the fight lost -> where to get a new one.
@@ -4630,7 +4714,7 @@ local function CardData()
 	local at = p and (p.static or p)
 	local rw, rwWhy = ns.ForeverCQReward(c) -- 1 Jan 2027: the picture on the card and its tooltip
 	return {
-		rw = rw, rwWhy = rwWhy,
+		key = c.key, rw = rw, rwWhy = rwWhy,
 		-- Which step this is, whatever the words say (a name or an item that loads late is not a new step).
 		id = table.concat({ c.key, tostring(s.q), s.kind, tostring(s.textKey), p and tostring(p.m) or "-",
 			at and tostring(at.x) or "-", at and tostring(at.y) or "-" }, "|"),
@@ -5061,6 +5145,10 @@ function ns.ForeverClassQuestSlash(arg)
 			local rw, rwWhy = ns.ForeverCQReward(c) -- 1 Jan 2027: the card's picture, or why it stays the class picture
 			local icons, iconWhy = ns.ForeverCQRewardIcons(rw)
 			print(("    picture on the card: %s (%s)"):format(icons and "the reward" or "your class", rwWhy or iconWhy))
+			if s.kind == "do" then
+				local heavy, heavyWhy = ns.ForeverCQHeavyLine(s)
+				print(("    too-strong line: %s (%s)"):format(heavy and "SHOWN" or "not shown", heavyWhy))
+			end
 		end
 		if s and s.place and s.place.src then
 			print(("    place of %s from: %s"):format(NpcName(s.place), s.place.src))
@@ -5152,6 +5240,14 @@ function ns.ForeverClassQuestList()
 			p = s.place
 			e.kind = s.kind
 			e.hidden = HiddenLine(s)
+			e.heavy = ns.ForeverCQHeavyLine(s)
+			-- 1 Jan 2027: put away with "Not now": the page's button puts it back
+			if ns.ForeverCQParked(c.key) then
+				e.parked = true
+				e.back = function()
+					return ns.ForeverCQPark(c.key, false)
+				end
+			end
 			-- 19 Nov 2026 (tooltips, Rob: "Op beide vragen ja"): the quest of this step and the item a "use" step names, so
 			-- the page can show the game's own tooltips for them.
 			e.quest = s.q
@@ -5449,14 +5545,14 @@ local function CQWBuild()
 	close:SetPoint("TOPRIGHT", 2, 2)
 	close:SetScale(0.8)
 	close:HookScript("OnClick", function()
-		cqwClosedFor = f.stepId -- back with the next step
+		cqwClosedFor = f.stepId or cqwClosedFor -- back with the next step
 	end)
 	f.go = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
 	f.go:SetSize(130, 22)
 	f.go:SetPoint("BOTTOMRIGHT", -10, 10)
 	f.go:SetText(ns:L("FCQ_BTN"))
 	f.go:SetScript("OnClick", function()
-		ns.ForeverClassQuestGo()
+		if not ns.ForeverCQParkNoteClose() then ns.ForeverClassQuestGo() end
 	end)
 	function f:Fit()
 		local y = 12
@@ -5479,7 +5575,7 @@ local function CQWBuild()
 		y = y + (self.note:GetStringHeight() or 13) + 8
 		local label = self.go:GetFontString()
 		self.go:SetWidth(math.max(130, (label and label:GetStringWidth() or 0) + 24))
-		self:SetHeight(y + 22 + 10)
+		self:SetHeight(y + 22 + 10 + (self.FitPark and self:FitPark() or 0))
 	end
 	Style.SkinOnShow(f)
 	-- After the skin: its first pass draws a gold border, its late pass (0.1 s) sets the fonts again.
@@ -5504,6 +5600,55 @@ local function CQWBuild()
 		ns.ForeverCQLostToggle(self.key)
 	end)
 	f.lostBtn:Hide()
+	-- 1 Jan 2027: "Not now" (ns.ForeverCQPark), bottom left; above "Get a new one" when that is there too.
+	f.parkBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+	f.parkBtn:SetSize(90, 22)
+	f.parkBtn:SetPoint("BOTTOMLEFT", 10, 10)
+	f.parkBtn:SetScript("OnClick", function()
+		if GameTooltip then
+			GameTooltip:Hide()
+		end
+		local n = ns._fcqParkNote
+		ns.ForeverCQPark(n and n.key or f.chainKey, n == nil)
+	end)
+	f.parkBtn:SetScript("OnEnter", function(self)
+		if ns._fcqParkNote or not GameTooltip then
+			return
+		end
+		local where, miss = ns.ForeverCQParkWords(f.chainKey)
+		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+		GameTooltip:SetText(ns:L("FCQ_PARK_BTN"), 1, 0.82, 0)
+		GameTooltip:AddLine(ns:L("FCQ_PARK_TIP"), 1, 1, 1, true)
+		if miss then
+			GameTooltip:AddLine(miss, 1, 0.69, 0.38, true)
+		end
+		GameTooltip:AddLine(where, 0.8, 0.8, 0.8, true)
+		GameTooltip:Show()
+	end)
+	f.parkBtn:SetScript("OnLeave", function()
+		if GameTooltip then
+			GameTooltip:Hide()
+		end
+	end)
+	--- Width and place of that button; returns the extra height the card needs.
+	function f:FitPark()
+		local label = self.parkBtn:GetFontString()
+		local right = self.go:IsShown() and (self.go:GetWidth() or 130) or 0
+		self.parkBtn:SetWidth(math.min(CQW_W - 26 - right, math.max(90, (label and label:GetStringWidth() or 0) + 24)))
+		local up = self.lostBtn:IsShown() and 26 or 0
+		self.parkBtn:ClearAllPoints()
+		self.parkBtn:SetPoint("BOTTOMLEFT", 10, 10 + up)
+		return up
+	end
+	-- The "put away" note closed with the cross or Escape: the next quest's card waits for its next step. Not when only the
+	-- whole interface was hidden (then the card itself still counts as shown).
+	f:HookScript("OnHide", function(self)
+		if ns._fcqParkNote and not self:IsShown() then
+			ns._fcqParkNote = nil
+			local ok, d = pcall(CardData)
+			cqwClosedFor = ok and d and d.id or nil
+		end
+	end)
 	-- 1 Jan 2027 (Rob): the reward's picture; more than one = small ones side by side, up to 4.
 	f.icons = { f.icon }
 	for i = 2, 4 do
@@ -5596,7 +5741,11 @@ end
 
 CQWUpdate = function()
 	if not ns.IsForeverCQWindowOn() then
+		ns._fcqParkNote = nil
 		return CQWHide("switched off (Quiet helpers)")
+	end
+	if ns._fcqParkNote then
+		return ns.ForeverCQParkNoteDraw()
 	end
 	-- 6 Dec 2026 (Samtat on Discord, Rob: "doe maar A"): a level-up in a fight or an instance does not bring the card UP;
 	-- it comes once you are out of both (Calm.lua). A card that is up already stays.
@@ -5668,6 +5817,9 @@ CQWUpdate = function()
 	f.way:SetText(d.way or "")
 	f.note:SetText(d.note)
 	f.go:SetShown(d.place ~= nil)
+	f.go:SetText(ns:L("FCQ_BTN"))
+	f.chainKey = d.key
+	f.parkBtn:SetText(ns:L("FCQ_PARK_BTN"))
 	if d.lostBtn then
 		f.lostBtn.key = d.lostBtn.key
 		f.lostBtn:SetText(ns:L(d.lostBtn.on and "FCQ_LOST_BACK_BTN" or "FCQ_LOST_BTN"))
@@ -5781,6 +5933,11 @@ function ns.ForeverExtraStart(key)
 			if db then
 				db[key] = true
 			end
+			local parked = ns.ForeverCQCharTable("fcqParkedChar", "fcqParked", false)
+			if parked then
+				parked[key] = nil
+			end
+			ns._fcqParkNote = nil
 			cqwClosedFor = nil
 			extraWake = "you pressed Help me with this"
 			cardPrefer = key
@@ -5810,5 +5967,109 @@ do
 		pcall(CQWUpdate)
 		cardWake = nil
 		return ok
+	end
+end
+
+--------------------------------------------------------------------------------
+-- 1 Jan 2027: "Not now" on the card (Sparring's advice after Rob skipped The Mage robe quest; no words of Rob on the button).
+-- The chain leaves the card, the arrow and Do this now, for this character, also with its quest in the log. The card then
+-- says where to put it back (Rob: "niemand kijkt in de chat"), with Put back right there as the undo.
+--------------------------------------------------------------------------------
+do
+	local function Find(key)
+		for _, c in ipairs(MyChains()) do
+			if c.key == key then
+				return c
+			end
+		end
+		return nil
+	end
+
+	--- @return where to put it back, and what you miss until then (nil when the chain teaches no spell, or you know it)
+	function ns.ForeverCQParkWords(key)
+		local c = Find(key)
+		local where = ns:L("FCQ_PARK_WHERE_FMT"):format(ns:L(c and c.optIn and "FOV_TAB_EXTRAS" or "FOV_TAB_CQ"),
+			ns:L(c and c.optIn and "FCQ_EXTRA_HELP" or "FCQ_PARK_BACK_BTN"))
+		local miss = c and c.spell and not Known(c.spell) and ns:L("FCQ_PARK_MISS_FMT"):format(SpellName(c.spell)) or nil
+		return where, miss
+	end
+
+	--- away = true: put it away; false: put it back. @return ok
+	function ns.ForeverCQPark(key, away)
+		local c = Find(key)
+		local db = c and ns.ForeverCQCharTable("fcqParkedChar", "fcqParked", true)
+		if not db then
+			return false
+		end
+		if away then
+			db[key] = time and time() or true
+			if cardPrefer == key then
+				cardPrefer = nil
+			end
+			-- the arrow was on this chain: take it away, or it would jump to another class quest by itself
+			if follow and (follow.chain == c or follow.id:find(key .. ":", 1, true) == 1) then
+				follow = nil
+				FollowWhy("stopped: you put " .. key .. " away with Not now")
+				local lt = ns.lastTarget
+				if lt and lt.via == "/mh classquest" then
+					ns.lastTarget = nil
+					if ns._mhRouteOwner == "waypoint" then
+						ns._mhRouteOwner = nil
+					end
+				end
+			end
+			local where, miss = ns.ForeverCQParkWords(key)
+			ns._fcqParkNote = { key = key, title = ChainName(c), where = where, miss = miss }
+		else
+			db[key] = nil
+			ns._fcqParkNote = nil
+			cqwClosedFor = nil
+			cardWake = "you put a quest back"
+			if c.optIn then
+				extraWake = "you put an extra back"
+			end
+		end
+		pcall(CQWUpdate)
+		cardWake = nil
+		if ns.ForeverDoNowUpdate then
+			pcall(ns.ForeverDoNowUpdate)
+		end
+		if ns.ForeverOverviewRefreshIfShown then
+			ns.ForeverOverviewRefreshIfShown()
+		end
+		return true
+	end
+
+	--- The card as the note "put away": what, where to get it back, what you miss; OK and Put back.
+	function ns.ForeverCQParkNoteDraw()
+		local n = ns._fcqParkNote
+		local f = CQWBuild()
+		f.stepId, f.item, f.need, f.extraKey = nil, nil, nil, nil
+		f.whoHover:EnableMouse(false)
+		f.head:SetText(ns.UTF8Upper(ns:L("FCQ_PARK_HEAD")))
+		f.title:SetText(n.title)
+		f.who:SetText(n.where)
+		f.where:SetText("")
+		f.way:SetText("")
+		f.note:SetText(n.miss or "")
+		f.go:SetText(type(_G.OKAY) == "string" and _G.OKAY or "OK")
+		f.go:Show()
+		f.parkBtn:SetText(ns:L("FCQ_PARK_BACK_BTN"))
+		f.lostBtn.key = nil
+		f.lostBtn:Hide()
+		f:Fit()
+		f:Show()
+		cqwWhy = "shown: the note that you put " .. tostring(n.key) .. " away"
+	end
+
+	--- OK on that note: on to the next class quest's card, or no card. @return true when there was a note
+	function ns.ForeverCQParkNoteClose()
+		if not ns._fcqParkNote then
+			return false
+		end
+		ns._fcqParkNote = nil
+		cqwClosedFor = nil
+		pcall(CQWUpdate)
+		return true
 	end
 end

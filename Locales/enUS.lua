@@ -9637,6 +9637,18 @@ ns._mhLocales.enUS = {
 	FCQ_RW_CHOOSE = "What these quests are for: choose one",
 	FCQ_RW_ALSO = "You also get",
 	FCQ_RW_UNSURE = "You get one of these, or all of them: MH does not know that yet.",
+	-- 1 Jan 2027: enemies too strong for you (ns.ForeverCQHeavyLine) and the card's Not now button (ns.ForeverCQPark)
+	FCQ_HEAVY_FMT = "Enemies here are level %s, you are level %d. Come back at level %d, or bring help.",
+	FCQ_HEAVY_ELITE_FMT = "The enemy here is a level %s elite, you are level %d. Bring help, or come back at level %d.",
+	FCQ_HEAVY_MORE = "Several can attack you at once.",
+	FCQ_PARK_BTN = "Not now",
+	FCQ_PARK_BACK_BTN = "Put back",
+	FCQ_PARK_HEAD = "Put away",
+	FCQ_PARK_TIP = "Takes this quest off this card and out of Do this now, only for this character. Your quest log stays as it is.",
+	FCQ_PARK_WHERE_FMT = "To put it back: MH (/mh) -> %s -> %s.",
+	FCQ_PARK_MISS_FMT = "Until you do it, you do not have %s.",
+	FOV_CHIP_PARKED = "NOT NOW",
+	FOV_TIP_CQP_PARKED = "You put this one away with Not now. The button puts it back on the card and in Do this now.",
 	FCQ_CARD_STEP_FMT = "Quest %d of %d",
 	FCQ_CARD_OPEN_TAXI = "Talk to a flight master once, so MH knows where you can fly. Until then MH counts no flights.",
 	-- More extras (7 Dec 2026, Rob: "Alles bouwen"). Facts: Tools\verhuizing\extras_tassen_B + extras_data_*_2026-12-07.md.
