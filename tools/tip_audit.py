@@ -109,6 +109,7 @@ CONTROL_IDS = {
     "1302982": "Virulent Spit",
     "1305959": "Venomous Surge",
     "1284483": "Blighted Blood",
+    "1249017": "Fearsome Cry",  # only in a mod:Warning({...}) line; its timer is commented out
 }
 
 
@@ -171,7 +172,13 @@ def dbm_sources():
 #
 # ⚠️ Verified by hand against three ids on 3 Sep 2026 (1305959, 1284483, 1284590) —
 # the two that v2 got wrong and one it got right. Do not "simplify" this back.
-WARN_LINE = "mod:new"
+#
+# 🔴 1 Jan 2027: DBM CHANGED ITS OWN SPELLING. An update that evening turned its warnings
+# into `mod:Warning({type = "interrupt", spellId = 1249017, ...})` (DBM-Core
+# modules/objects/Warning.lua, bossModPrototype:Warning). "mod:new" alone no longer saw
+# them, and lint [19] called 26 untouched tips "newly written". Timers still say
+# mod:New..., so the old control ids stayed green; 1249017 in CONTROL_IDS guards this form.
+WARN_LINES = ("mod:new", "mod:warning(")
 KNOWS_ONLY = ("addaurasoundoption", "registeraltspellname", "addbooloption",
               "adddropdownoption", "addseticonoption", "addinfoframeoption")
 
@@ -340,7 +347,7 @@ def scan_dbm():
                             rec["noted"].add(label)
                         continue
                     low = line.lower()
-                    acts = (WARN_LINE in low) or any(k in low for k in ACTS_TOO)
+                    acts = any(k in low for k in WARN_LINES + ACTS_TOO)
                     knows = any(k in low for k in KNOWS_ONLY)
                     am = parse_aura(line)
                     if am:
@@ -498,7 +505,8 @@ def main():
                                 errors="replace").read()
                 except OSError:
                     continue
-                if "mod:New" in _strip_comments(t):
+                code = _strip_comments(t).lower()
+                if any(k in code for k in WARN_LINES):
                     withw += 1
         if total:
             flag = "  <-- mostly stubs" if withw * 2 < total else ""

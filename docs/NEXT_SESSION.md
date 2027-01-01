@@ -1,5 +1,9 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 1 jan 2027 (Bouwchat 01-01) — lint [19] kent de nieuwe schrijfwijze van DBM (alleen gereedschap)
+- DBM werd op 1 jan om 21:04 bijgewerkt en schrijft waarschuwingen nu als `mod:Warning({... spellId = N ...})` (GEMETEN in DBM-Core, `modules/objects/Warning.lua`). Onze controle kende alleen `mod:New...` en noemde 26 raidtips "nieuw en fout", terwijl er geen tip veranderd was.
+- HERSTELD in `tools/tip_audit.py`: beide vormen tellen, en 1249017 is een extra proefnummer voor de nieuwe vorm. Geen tip en geen addon-code veranderd.
+
 ## ▶▶▶ 31 dec, einde van de dag (Bouwchat 31-12) — START HIER
 - Rob is gestopt voor vandaag en is er morgen weer (via Sparring 31-12). Er loopt geen klus. Alles van 31 dec staat op main, na 6.3.0; geen release, geen tag en geen go daarvoor.
 - **Gebouwd op 31 dec** (elk een eigen sectie hieronder): infobalk met quest-XP en rested, pijl vlak bij een trainer, goud per uur met AFK-pauze, pagina "Level 60, en nu?", nakijken of de routepijl gezet wordt.
