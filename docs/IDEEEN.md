@@ -26,11 +26,6 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Vluchtklokje verscheen pas na /reload (Forever en Midnight; fout gemeld door Rob, 1 jan 2027) — GEREPAREERD 1 jan, na 6.3.0 · wacht op Robs test
-- Rob zegt (via Sparring 01-01, letterlijk): *"Waarom krijg ik die niet op het moment dat ik ga vliegen?"*
-- Het klokje blijft nu staan bij het opstijgen. Escape sluit het niet meer; rechtsklik zet het uit. Test: TESTLIJST "1 jan (vluchtklokje bij het opstijgen)".
-- Spel: F en M · Voor wie: N+V (AFGELEID).
-
 ### Class quests: levels van de vijanden uitzoeken, pijlen nalopen (Forever; Rob, 1 jan 2027) — ✅ JA · deel 1, 2 en 3 GEBOUWD 1 jan, na 6.3.0 · wacht op Robs test
 - Rob zegt (via Sparring 01-01, letterlijk): *"Laten we daarna ook de rest maar uitzoeken, want dit is wel belangrijk."*
 - Deel 1, keuzes van Sparring: 42 stappen met een level erbij, drie pijlen verplaatst, goud, potions en biscuits vooraf controleren, de Charger-tip.
@@ -3602,6 +3597,9 @@ Stand 15 nov avond: 1 gebouwd (1f521e5), 2 gemeten, 3 rapport + A/B gebouwd (zie
 
 GEMETEN vandaag in de code. Niet gemeten: of het in een release zit en of het in het spel werkt.
 
+- **Vluchtklokje verscheen pas na /reload** (Forever en Midnight; fout gemeld door Rob, 1 jan 2027) — f9ceca6. Rob, via Sparring 01-01: *"Waarom krijg ik die niet op het moment dat ik ga vliegen?"*
+  Het klokje blijft nu staan bij het opstijgen; Escape sluit het niet meer, rechtsklik zet het uit. Rob getest 1 jan in Forever: *"vlieg klokje werkt :)"*.
+  Nog niet in een release. Nog niet in het spel gezien (TESTLIJST): Midnight, en daar "Switch this off".
 - **MH Smart Buff zet je terug in je vorm** (Forever, Druid; Rob, 23 en 28 dec) — 112cd31. Rob, 28 dec: *"mijn buff die ik gebruikte met mijn druid brengt me niet meer terug in de vorm die il was ?!? ik doe dat met een macro op mijn muisknop"*.
   De volgende druk zonder vriend onder je muis zet je terug, buiten combat, tot 20 seconden na de buff. Dat wint van een vriend als doelwit (advies van Sparring 28-12). Rob getest 29 dec, via Sparring 29-12: *"de smart buff werkt nu"*.
   Nog niet in een release. Nog niet gemeld (TESTLIJST): de speler als doelwit, en niemand onder de muis.

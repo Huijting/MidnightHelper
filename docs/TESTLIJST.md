@@ -36,7 +36,8 @@ gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met 
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
 ## 1 jan (vluchtklokje bij het opstijgen) — FOREVER, `/reload` is genoeg
-- [ ] Doe eerst één keer `/reload`. Ga dan naar een flight master en vlieg ergens heen. Daarna niet meer reloaden. Het kleine donkere paneel met de tijd en "To <plek>" komt als je op het vliegpunt klikt. Blijft het staan als je opstijgt, tot je landt?
+- [x] Doe eerst één keer `/reload`. Ga dan naar een flight master en vlieg ergens heen. Daarna niet meer reloaden. Het kleine donkere paneel met de tijd en "To <plek>" komt als je op het vliegpunt klikt. Blijft het staan als je opstijgt, tot je landt?
+  ✅ Rob 1 jan (Forever, via Sparring 01-01), letterlijk: *"vlieg klokje werkt :)"*.
 - [ ] Druk tijdens de vlucht op Escape. Het klokje blijft staan (vroeger ging het dicht). Weg ermee? Rechtsklik erop en kies "Switch this off".
 - [ ] Is het klokje toch weg in de lucht: typ `/mh flighttimer` en maak een screenshot. De regel "panel:" zegt of iets anders het verborg.
 - [ ] Kan later, in MIDNIGHT: vlieg ergens heen, blijft het klokje staan? En werkt rechtsklik, "Switch this off"? Dat deed het daar waarschijnlijk niet.

@@ -1,6 +1,6 @@
 # Midnight Helper — waar we staan
 
-## ▶▶▶ 1 jan 2027 (Bouwchat 01-01) — vluchtklokje verdween bij het opstijgen: GEREPAREERD (Forever en Midnight, alleen op main, na 6.3.0)
+## ▶▶▶ 1 jan 2027 (Bouwchat 01-01) — vluchtklokje verdween bij het opstijgen: GEREPAREERD en in Forever door Rob getest (alleen op main, na 6.3.0)
 - Rob, via Sparring 01-01, letterlijk: *"Ik heb toch nog een vraagje. Deze screenshot, die kreeg ik pas toen ik reloadde. Waarom krijg ik die niet op het moment dat ik ga vliegen? Polestar staat op dit moment niet aan, dus daar kan het niet aan liggen."*
 - **Oorzaak, AFGELEID**: het paneel stond in de Escape-lijst (`UISpecialFrames`, via `RegisterMidnightDialogPopup`). Blizzards `CloseAllWindows_WithExceptions` sluit die hele lijst "when the player loses control" (gelezen in hun broncode, branch forever). Eenmaal weg kwam het paneel niet terug, want het ververst alleen zolang het te zien is. NIET gevonden: de code die die functie bij het opstijgen aanroept. NIET verklaard: waarom Rob het paneel op 6 dec wel zag.
 - **Nu**: `frame._mhNoEscape = true` (nieuw in DialogPopup.lua) houdt een paneel uit de Escape-lijst; schuiven en Shift+scroll blijven. Alleen het vluchtklokje gebruikt het. Gevolg: Escape sluit het klokje niet meer; rechtsklik zet het uit.
@@ -8,7 +8,8 @@
 - **`/mh flighttimer`** heeft een regel "panel:": te zien of niet, en hoe vaak iets anders het verborg en wanneer.
 - **Midnight**: zelfde bestand, dus zelfde reparatie. Rechtsklik "Switch this off" had daar geen schakelaar (het menu kende alleen de naam uit Quiet helpers, en die pagina is er in Midnight niet); nu wijst het naar `mh_flightTimer`.
 - **Andere panelen**: het routepaneel (ForeverTravel.lua) staat ook in de lijst, maar komt binnen 2 seconden vanzelf terug; niet veranderd. Daardoor helpt Escape daar maar even; alleen het kruisje houdt het weg. Andere MH-vensters in de lijst gaan bij het opstijgen waarschijnlijk ook dicht, net als die van Blizzard zelf; niet veranderd.
-- GEMETEN offline: eigen proef met de drie echte bestanden en een nagemaakte client. Met de oude code ging het paneel weg bij het opstijgen, met de nieuwe 21 van 21 goed. NIETS gezien in het spel. `/reload` is genoeg. Geen nieuwe teksten.
+- GEMETEN offline: eigen proef met de drie echte bestanden en een nagemaakte client. Met de oude code ging het paneel weg bij het opstijgen, met de nieuwe 21 van 21 goed. `/reload` is genoeg. Geen nieuwe teksten.
+- ✅ **Getest in het spel, Forever**: Rob, 1 jan, via Sparring 01-01: *"vlieg klokje werkt :)"*. NIET in het spel gezien: Midnight, en daar "Switch this off". Het routepaneel dat na Escape terugkomt: niets aan doen (Sparring 01-01).
 
 ## ▶▶▶ 1 jan 2027 (Bouwchat 01-01) — class quests: questteksten deel 3 (Rogue, Paladin) GEBOUWD, de laatste (Forever, alleen op main, na 6.3.0)
 - Hoort bij dezelfde wens van Rob als deel 1 en 2. Bron: `C:\Users\RobHu\Tools\verhuizing\opus-cq-rogue.md` en `opus-cq-paladin-priest.md`, alleen wat daar BEVESTIGD heet. De keuzes zijn van Sparring 01-01, geen woorden van Rob. **Priest: niets veranderd.**
