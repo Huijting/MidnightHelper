@@ -510,7 +510,8 @@ function ns.ForeverDoNowAct(kind, key)
 	end
 	-- 30 Dec 2026: "cast Summon Felsteed once" needs no trainer, so no button; "learn Summon Felsteed / Warhorse" goes to
 	-- that quest, not to an older class quest that is still open.
-	if kind == "riding" and key == "cast" then
+	-- 1 Jan 2027: "free" = riding comes free from Grayson / Danitha; the riding button goes to your race's paid trainer.
+	if kind == "riding" and (key == "cast" or key == "free") then
 		return nil
 	end
 	if kind == "classquest" and key then
@@ -1003,6 +1004,7 @@ function Collect()
 		elseif cls == "PALADIN" and hasCharger then
 			local charger = SpellN((race == "Scourge") and 1296534 or 23214, "Summon Charger")
 			out.tips[#out.tips + 1] = RideText(rideLines, "FDONOW_RIDE_PALADIN_CHARGER_FMT", charger)
+			item(out.tips[#out.tips], "riding", true, "free", { 33391 }) -- 1 Jan 2027: was missing, so the list never showed it
 		elseif cls == "PALADIN" and hasHorse then
 			out.tips[#out.tips + 1] = RideText(rideLines, "FDONOW_RIDE_PALADIN_FMT", horse, ride)
 			item(out.tips[#out.tips], "riding", true, nil, { 33388 })

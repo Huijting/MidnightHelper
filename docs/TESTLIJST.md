@@ -35,6 +35,20 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 1 jan (class quests: levels, drie pijlen, wat je vooraf nodig hebt) — alleen FOREVER, `/reload` is genoeg
+Alleen als je een character hebt dat zo ver is. Je hoeft er niets voor te levelen. De pijl zet je met "Show the way" op het kaartje.
+- [ ] 🔴 Nog in het spel te zien, Shaman rond 30-40, de vier Twisted Totems: de pijl voor Fire wijst nu naar het kamp in het noordoosten van de Badlands (65.6, 24.4). Staan daar Dustbelcher Warriors en Mystics van 35-37? Laten ze de Twisted Fire Totem vallen? Ga niet ver naar het zuiden: daar staan elites.
+- [ ] Mage Alliance rond 26, 8 Pristine Spider Silk: de pijl wijst naar Raven Hill Cemetery in Duskwood (20.0, 43.1). Staan daar Carrion Recluses, en laten ze de silk vallen?
+- [ ] Mage rond 42, Pristine Owlbeast Quill: de pijl wijst naar de Hinterlands (50.1, 57.3). Staan daar vooral Primitive Owlbeasts, en valt de quill daar?
+- [ ] Warrior op level 30, quest The Affray: op het kaartje staat een oranje regel (vijanden 26-33). Op 31 is hij weg. Komen de Challengers één voor één, of meer tegelijk?
+- [ ] Warlock op 20-22, de sjaal bij Fallen Sky Lake: oranje regel met level 25-30.
+- [ ] Level 50, Devilsaur: oranje regel met "elite".
+- [ ] Shaman, het ritueel in Thousand Needles: klik een elemental uit een golf aan. Welk level, welke naam, elite of niet?
+- [ ] Paladin Undead, Lumina begeleiden: welk level hebben de aanvallers?
+- [ ] Paladin 60, Charger-quest met het paardenvoer: zonder 20 Enriched Manna Biscuits zegt het kaartje dat je die eerst haalt, daarna dat je 50 goud nodig hebt. Waar kocht je de biscuits?
+- [ ] Warlock 60, Dreadsteed, in de Burning Steppes zonder Shadowy Potions: het kaartje stuurt je eerst naar Gorzeeki, ook bij de twee quests na de eerste in Jaedenar.
+- [ ] Paladin met Charger maar zonder rijden: in Do this now staat daar nu een tip over, met uitleg als je er met je muis op gaat staan.
+
 ## 1 jan (regels over rijden in losse regels) — alleen FOREVER, `/reload` is genoeg
 Ga in Do this now met je muis op de regel over rijden staan. Tips staan achter "+ nog N". Eén character is genoeg.
 - [ ] Level 30 tot 39, nog geen rijden: bovenaan in goud dat je op 40 kunt leren rijden. Daaronder in oranje wat het kost. Een Paladin of Warlock ziet hier zijn class quest, geen prijs vooraan.

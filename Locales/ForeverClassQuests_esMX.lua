@@ -313,7 +313,7 @@ for k, v in pairs({
 	FCQ_OBJ_MA_COFFERS_H = "en el puente delante de la tienda del alquimista usa el Canto de manifestación, golpea a un Engendro de falla hasta que se quede aturdido, usa en él el Cofre de arcas de contención y haz clic en el Arca de contención llena del suelo",
 	FCQ_OBJ_MA_MANAGEMS = "derrota a magos de Dalaran alrededor de Molino Ámbar para conseguir 6 Gema de maná de Dalaran",
 	-- not measured esMX: Carrion Recluse (esES name kept)
-	FCQ_OBJ_MA_SILK = "derrota a arañas en el Cementerio del Cerro del Cuervo para conseguir 8 Seda prístina de araña",
+	FCQ_OBJ_MA_SILK = "derrota a arañas (Ermitaña carroñera) en el Cementerio del Cerro del Cuervo para conseguir 8 Seda prístina de araña",
 	FCQ_WAIT_MA_BOOK = "primero lleva cualquier libro de la biblioteca al bibliotecario (los libros están en mesas y estanterías por el mundo). Después de tu primer libro, el bibliotecario te ofrece Acceso de investigación",
 	FCQ_OBJ_MA_STICKS = "derrota a Trols Secacorteza para conseguir 10 Palo totémico Secacorteza",
 	-- 18 Nov 2026: esMX client says Sanación inferior for spell 2052 (DB2 70959, measured; esES Curación inferior).
@@ -497,10 +497,11 @@ for k, v in pairs({
 	-- esMX client says Forzar cerradura for Pick Lock 1804 (DB2 70959, measured; esES Ganzúa).
 	FOV_Q_OPENABLES_DESC = "Un botón que aparece cuando tus bolsas tienen una caja, una bolsita o una almeja que puedes abrir. Un clic abre una. Las cajas cerradas con llave se quedan fuera (primero Forzar cerradura de un pícaro o una llave). Oculto en combate. Lo mismo que /mh open on|off.",
 	FCQ_PRE_WL_POTION = "primero compra Pociones enigmáticas a Gorzeeki Ojovago (unas 6 de oro por 3): las necesitas para atravesar Jaedenar. Lleva también 150 de oro para el Polvo estelar xorothiano de después",
+	FCQ_PRE_PA_BISCUITS = "primero consigue 20 Galleta enriquecida con maná del intendente de El Alba Argenta (desde Amistoso): las necesitas para el Alimento para caballos enriquecido con maná. No hagas el viaje sin ellas",
 	-- esMX: Tarro de J'eevee 18663, Glifos xorothianos 18670 (DB2 70959, measured).
 	FCQ_PRE_WL_RITUAL = "primero compra el Tarro de J'eevee, una Magnetita negra y los Glifos xorothianos a Gorzeeki Ojovago (unos 250 de oro en total): el ritual de La Masacre necesita los tres. No hace falta si te acompaña un brujo que ya los tiene y hace el ritual",
 	FCQ_PRE_PR_HEAL2 = "primero aprende el segundo rango de Sanación inferior con tu instructor (desde el nivel 4): la misión pide ese rango",
-	FCQ_OBJ_MA_BRAMBLE = "acaba con los elementales y luego usa un Palo totémico Secacorteza de tus bolsas en la piedra del centro del Círculo de Vínculo Exterior. Espera unos diez segundos y haz clic en la Zarza electrificada",
+	FCQ_OBJ_MA_BRAMBLE = "acaba con los elementales y luego usa un Palo totémico Secacorteza de tus bolsas en la Piedra de Vínculo Exterior (la piedra del centro del círculo). Espera unos diez segundos y haz clic en la Zarza electrificada",
 	FCQ_OBJ_MA_PLUCKY = "selecciona a Johnson el \"Desplumado\" (un pollito), escribe /beckon y luego habla con él y pídele la frase",
 	-- not measured: the wing name "Library"
 	FCQ_OBJ_MA_RITUALS = "en el calabozo Monasterio Escarlata, Biblioteca (necesitas un grupo), toma el libro Rituales de Poder de la estantería de la izquierda en el último pasillo largo",

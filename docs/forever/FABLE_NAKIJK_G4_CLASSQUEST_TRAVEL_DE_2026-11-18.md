@@ -145,7 +145,7 @@ voorzetsel voor een persoon). Reparatie:
 Daarna zijn alle `at`-plekken personen. Dan leest "you pay it at %s" in het Engels, Spaans en Portugees beter als
 "to %s" / "a %s" (zie de taalbestanden; klein).
 
-### R12 — RISICO (klein): Rohan op twee plekken
+### R12 — RISICO (klein): Rohan op twee plekken — ✅ GELIJK GEMAAKT 1 jan 2027 (24.72, 8.14)
 
 `PR_P.rohan` = [stond in HandyNotes] (regel 1106) en `PA_P.rohan` = 26.98, 7.30 (regel 1221), zelfde npc 11406. Wowhead Forever
 geeft negen punten tussen 23.4,7.0 en 26.8,7.6 (hij loopt, of is verplaatst). Het verschil is ruim 2 kaartpunten in

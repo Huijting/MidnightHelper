@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 1 jan 2027 — class quests: meer levels, betere pijlen, controle vooraf
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Bij meer class quests zegt MH of de vijanden te sterk zijn. Drie pijlen wijzen naar een andere plek. Bij de Charger en de Dreadsteed zegt MH vooraf wat je mee moet nemen (goud, biscuits, potions).
+- Knoplabels:     geen
+- Commando's:     /mh classquest
+- Spel:           Forever
+
 ## 1 jan 2027 — regels over rijden in losse regels
 - Tag + commit:   geen tag
 - Status:         alleen op main

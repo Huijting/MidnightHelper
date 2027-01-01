@@ -411,10 +411,14 @@ local function WlDreadsteed(faction, races, starter)
 				pre = { { items = { 18802 }, place = W.gorzeeki, textKey = "FCQ_PRE_WL_POTION", onlyMap = 1428 },
 					{ gold = 1500000, unlessItem = 18687, at = W.urdan } } },
 			{ q = 7624, needs = { 7623 }, from = W.banehollow, objs = { O(W.ulathek, "FCQ_OBJ_WL_ULATHEK", 1) }, to = W.banehollow,
-				pre = { { gold = 1500000, unlessItem = 18687, at = W.urdan } } },
+				-- 1 Jan 2027 (R3): you leave Jaedenar for the gold, so the potions are asked again here and at 7625.
+				pre = { { items = { 18802 }, place = W.gorzeeki, textKey = "FCQ_PRE_WL_POTION", onlyMap = 1428 },
+					{ gold = 1500000, unlessItem = 18687, at = W.urdan } } },
 			-- 7625: Xorothian Stardust 18687, DB2 BuyPrice 150 gold (that Ur'dan asks exactly that = AFGELEID).
+			-- With the Stardust in your bags you are done in Jaedenar: no potions needed (18687 counts as enough).
 			{ q = 7625, needs = { 7624 }, from = W.banehollow, objs = { O(W.urdan, "FCQ_OBJ_WL_STARDUST", 1) }, to = W.gorzeeki,
-				pre = { { gold = 1500000, unlessItem = 18687, at = W.urdan } } },
+				pre = { { items = { 18802, 18687 }, place = W.gorzeeki, textKey = "FCQ_PRE_WL_POTION", onlyMap = 1428 },
+					{ gold = 1500000, unlessItem = 18687, at = W.urdan } } },
 			{ q = 7629, needs = { 7625 }, from = W.gorzeeki, objs = { O(nil, "FCQ_OBJ_WL_IMPJAR", 1) }, to = W.gorzeeki },
 			-- Objective 1 = defeat the Xorothian Dreadsteed (14502): AFGELEID (the tooltip shows no objective).
 			-- 7631: the ritual needs J'eevee's Jar 18663, Black Lodestone 18629 and Xorothian Glyphs 18670 from Gorzeeki
@@ -1269,7 +1273,9 @@ local PA_P = {
 	grayson = { npc = "Lord Grayson Shadowbreaker", id = 928, m = 1453, x = 48.43, y = 50.22, z = true },
 	ashlam = { npc = "Commander Ashlam Valorfist", id = 10838, m = 1422, x = 42.70, y = 84.03 },
 	theldanis = { npc = "High Priest Thel'danis", id = 1854, m = 1422, x = 52.09, y = 83.35 },
-	rohan = { npc = "High Priest Rohan", id = 11406, m = 1455, x = 26.98, y = 7.30 },
+	-- He walks around: Wowhead Forever has him on 9 spots, 23.4-26.8,7-9 (1 Jan 2027). Was 26.98,7.30 (also on his walk); now
+	-- the same point as the priest chains and the trainer list.
+	rohan = { npc = "High Priest Rohan", id = 11406, m = 1455, x = 24.72, y = 8.14, z = true },
 	grimand = { npc = "Grimand Elmore", id = 1416, m = 1453, x = 59.71, y = 33.77 },
 	merideth = { npc = "Merideth Carlson", id = 2357, m = 1424, x = 52.18, y = 55.50 },
 	-- Inside a dungeon: the arrow points at the Dire Maul West door / the stairs to Scholomance (AFGELEID).
@@ -1317,6 +1323,16 @@ local PA_P = {
 	oldFireEye = { m = 1421, x = 49.4, y = 86.8 },
 }
 local PA = PA_P
+
+-- The horse feed quest (7645 at Merideth, 97186 at Nathanos) is asked inside 7643 / 97182. GEMETEN Wowhead Forever, 1 Jan
+-- 2027, both: 20 Enriched Manna Biscuits 13724 and Money:50. Asked before the trip, until the feed 18775 is in your bags
+-- or that quest is done.
+local function HorseFeedPre(feedQuest, giver)
+	return {
+		{ items = { 13724, 18775 }, count = 20, unlessDone = { feedQuest }, textKey = "FCQ_PRE_PA_BISCUITS" },
+		{ gold = 500000, unlessItem = 18775, unlessDone = { feedQuest }, at = giver },
+	}
+end
 
 CHAINS.PALADIN = {
 	-- Redemption (12). DWGN: there is no Gnome paladin (CharBaseInfo), so the extra race does nothing.
@@ -1408,7 +1424,8 @@ CHAINS.PALADIN = {
 			-- turn = true: only once the four objectives are done, so the Stratholme steps still show first.
 			pre = { { gold = 1500000, at = PA.grimand, turn = true } } },
 		{ q = 7648, from = PA.grimand, to = PA.grayson },
-		{ q = 7643, from = PA.grayson, objs = { O(PA.merideth, "FCQ_OBJ_PA_HORSEFEED", 1) }, to = PA.equineSpirit },
+		{ q = 7643, from = PA.grayson, objs = { O(PA.merideth, "FCQ_OBJ_PA_HORSEFEED", 1) }, to = PA.equineSpirit,
+			pre = HorseFeedPre(7645, PA.merideth) },
 		{ q = 7644, from = PA.equineSpirit, to = PA.grayson },
 		{ q = 7646, from = PA.grayson, objs = { O(nil, "FCQ_OBJ_PA_AZEROTHIAN", 1), O(nil, "FCQ_OBJ_PA_BLACKDIAMOND", 2) },
 			to = PA.grayson },
@@ -1509,7 +1526,7 @@ CHAINS.PALADIN = {
 			pre = { { gold = 1500000, at = PA.ott, turn = true } } },
 		{ q = 97180, needs = { 97179 }, from = PA.ott, to = PA.danitha },
 		{ q = 97182, needs = { 97176, 97180 }, from = PA.danitha, objs = { O(PA.nathanos, "FCQ_OBJ_PA_HORSEFEED", 1) },
-			to = PA.equineSpirit },
+			to = PA.equineSpirit, pre = HorseFeedPre(97186, PA.nathanos) },
 		{ q = 97183, needs = { 97182 }, from = PA.equineSpirit, to = PA.danitha },
 		{ q = 97184, needs = { 97183 }, from = PA.danitha,
 			objs = { O(nil, "FCQ_OBJ_PA_AZEROTHIAN", 1), O(nil, "FCQ_OBJ_PA_BLACKDIAMOND", 2) }, to = PA.danitha },
@@ -1576,7 +1593,9 @@ local MA_P = {
 	alchemist = { m = 1458, x = 52.99, y = 74.92 },
 	manaGems = { m = 1421, x = 62.26, y = 64.24 },
 	treatise = { m = 1433, x = 73.78, y = 47.64 },
-	spiderSilk = { m = 1431, x = 31.38, y = 26.95 },
+	-- Carrion Recluse 949 (25-26), 1 Jan 2027: 15 of its 77 Wowhead Forever spawns within 2 of this point, none within 4 of
+	-- the old one (31.38,26.95). That it drops the silk: one addon's drop data (candidate) -> TESTLIJST.
+	spiderSilk = { m = 1431, x = 20.0, y = 43.1 },
 	xavian = { m = 1440, x = 76.33, y = 41.43 },
 	sisters = { m = 1440, x = 58.61, y = 59.49 },
 	plucky = { m = 1441, x = 79.60, y = 75.60 },
@@ -1586,7 +1605,10 @@ local MA_P = {
 	demon = { m = 1445, x = 46.04, y = 57.10 },
 	uldaman = { m = 1418, x = 65.05, y = 43.45 },
 	surges = { m = 1445, x = 45.85, y = 56.76 },
-	owlbeasts = { m = 1425, x = 55.2, y = 51.4 },
+	-- Primitive Owlbeast 2928 (44-45), 1 Jan 2027: the first place from the old point (55.2,51.4, only Savage Owlbeasts 2929)
+	-- where they are in the majority: Wowhead Forever has 11 of 2928 and 2 of 2929 within 2. Drop seen for 2928, not for 2929
+	-- (one addon's drop data, candidate).
+	owlbeasts = { m = 1425, x = 50.1, y = 57.3 },
 	zukkash = { m = 1444, x = 75.4, y = 61.4 },
 	zulfarrak = { m = 1446, x = 38.7, y = 19.5 },
 	dust = { m = 1447, x = 56.94, y = 29.30 },
@@ -1794,7 +1816,10 @@ local WQ_P = {
 	rfk = { m = 1413, x = 42.2, y = 89.8 }, -- Razorfen Kraul entrance: HN Entrances.lua (1 source)
 	totemWater = { m = 1445, x = 57.4, y = 20.5 }, -- Mirefin Murloc 4359: WH-F 12 spawns 56.2-57.8,19.4-22.8 (centre AFGELEID)
 	totemEarth = { m = 1435, x = 55.5, y = 28.5 }, -- Lost One Hunter 759 / Fisherman 757: WH-F 54.4-57.6,23.4-30.6 (centre AFGELEID)
-	totemFire = { m = 1418, x = 26.2, y = 58.5 }, -- Dustbelcher Ogre 2701: WH-F first 12 of 56 spawns 25.4-27.2,56.1-62.0 (the list is sorted, so this is the WEST camp only; AFGELEID)
+	-- 1 Jan 2027: the north-east camp, Dustbelcher Warrior 2906 (35-37) and Mystic 2907 (36-37): WH-F 25 of their 29 spawns
+	-- there within 2. Was the west camp (26.2,58.5, Ogre 2701, 38-39): not proven wrong, but these are lower and have known
+	-- drops (candidate) -> TESTLIJST. The elite troggs (2892, 6733) start 6.6 south of it.
+	totemFire = { m = 1418, x = 65.6, y = 24.4 },
 	totemAir = { m = 1443, x = 29.8, y = 54.5 }, -- Maraudine Mauler 4656: WH-F 29.0-30.5,52.0-60.8; guide "Valley of Spears ~31.7,57.4" (2)
 	-- Ravaging Tempest 216474: WH-F 5 spawns 36.7-37.5,37.9-41.4 (centre AFGELEID; a 6th, 54.0,41.2, is the old Season of
 	-- Discovery ledge). The steam pools = Scalding/Boiling Elemental 10756/10757, WH-F 32.4-40.6,32.4-39.8; lfcarry
@@ -3395,15 +3420,22 @@ end
 --- e.pre: what you need before the destination makes sense. Each entry, checked while the quest is in your log:
 ---   { gold = copper, unlessItem = id, at = place } — not enough money (and not yet bought the item it pays for);
 ---   { items = { ids }, place, textKey, unlessMap = mapID } — none of the items in your bags (unless you are on that map:
----     the potions get used up in Jaedenar, so in Felwood an empty bag is no reason to go back);
+---     the potions get used up in Jaedenar, so in Felwood an empty bag is no reason to go back). count = the FIRST item
+---     needs that many, one of the others is enough (as in ObjFinished);
 ---   { allItems = { ids }, place, textKey } — every one of the items is needed;
 ---   { spell = id or { ids }, place, textKey } — a spell rank the quest asks for (any of the ids known is enough).
+--- unlessDone = { quest ids } (gold and items): nothing is missing once one of these quests is done.
 --- onlyMap = mapID: only checked while you are on that map (where you can buy it). turn = true: only checked once the
 --- objectives are done (the gold you pay at the hand-in), else before them.
 --- @return a "do" step, or nil when nothing is missing
 local function PreStep(e, q, atTurn)
 	local here
 	for _, p in ipairs(e.pre or {}) do
+		-- The items or the gold went with one of these quests (Orahil's shard quests, second check 18 Nov 2026; the horse feed).
+		local paid = false
+		for _, dq in ipairs(p.unlessDone or {}) do
+			paid = paid or Done(dq)
+		end
 		if p.onlyMap then
 			here = here or MapNow() or -1
 		end
@@ -3417,23 +3449,16 @@ local function PreStep(e, q, atTurn)
 			end
 		elseif p.gold then
 			local have = GetMoney and GetMoney() or 0
-			if have < p.gold and not (p.unlessItem and HaveItem(p.unlessItem)) then
+			if have < p.gold and not paid and not (p.unlessItem and HaveItem(p.unlessItem)) then
 				-- Ur'dan has no npc name in our data: then the zone ("Felwood").
 				local where = (p.at and p.at.npc and NpcName(p.at)) or (p.at and ZoneName(p.at.m)) or "?"
 				return { kind = "do", place = nil, q = q, text = ns:L("FCQ_PRE_GOLD_FMT"):format(MoneyText(p.gold),
 					where, MoneyText(have)) }
 			end
 		elseif p.items then
-			local any = false
-			for _, id in ipairs(p.items) do
-				if HaveItem(id) then
-					any = true
-				end
-			end
-			-- unlessDone = { quest ids }: the items went with one of these quests (handed in), so nothing is missing
-			-- (Orahil's shard quests, second check 18 Nov 2026).
-			for _, dq in ipairs(p.unlessDone or {}) do
-				if Done(dq) then
+			local any = paid
+			for i, id in ipairs(p.items) do
+				if ItemCount(id) >= (i == 1 and p.count or 1) then
 					any = true
 				end
 			end
@@ -4103,44 +4128,72 @@ ns.ForeverCQHiddenLine = HiddenLine -- for the scratch test
 -- Levels: Wowhead Forever npc tooltips, GEMETEN 1 Jan 2027, lowest and highest of all creatures of the step. The limits are
 -- ours (AFGELEID): 3 or more levels under the lowest one; an elite until you are 3 levels above it; `till` = its own limit.
 -- more = several can attack at once (Rift Spawns: one scroll shows all ghosts nearby; Classic players and the quest text, Rob saw 5).
--- said = the step's own text already names the level or says to bring help. Steps that summon their enemy, or whose
--- creature we do not know, are not in here: /mh classquest says "level not known" for those.
+-- said = the step's own text already names the level or says to bring help. note = what we still do not know.
+-- Summoned enemies are in here too since 1 Jan 2027 (job 6; two research rounds, the second by another helper). A step
+-- that is left out on purpose has its reason in WHY_NOT; /mh classquest prints it, or "level not known".
 --------------------------------------------------------------------------------
 do
 	local LEVELS = {
-		DEER = { 5, 5 }, GAZELLE = { 3, 3 }, GORISHI = { 51, 56 }, HU_ANTLERS = { 52, 60 }, KODO = { 14, 15 },
-		MA_COFFERS_A = { 16, 17, till = 18, more = true }, MA_COFFERS_H = { 16, 17, till = 18, more = true }, MA_CORAL = { 51, 52 },
-		MA_ORB = { 38, 39 }, MA_SHELL = { 52, 52, elite = true }, MA_SISTERS = { 24, 25 }, MA_SURGES = { 40, 40 },
-		PA_ATTACK_PLANS = { 8, 10 }, PA_DARKIRON_SCRIPT = { 9, 11 }, PA_DEFIAS_SCRIPT = { 9, 10 },
+		DEER = { 5, 5 }, DEVILSAUR = { 54, 55, elite = true }, GAZELLE = { 3, 3 }, GORISHI = { 51, 56 },
+		HU_ANTLERS = { 52, 60 }, HU_SCALES = { 52, 53 }, HY_MAIL = { 55, 58 }, KODO = { 14, 15 }, LUNACLAW_H = { 12, 12 },
+		MA_CLONES = { 50, 52 }, MA_COFFERS_A = { 16, 17, till = 18, more = true },
+		MA_COFFERS_H = { 16, 17, till = 18, more = true }, MA_CORAL = { 51, 52 },
+		MA_DEMON = { 40, 40, elite = true, said = true }, MA_DUST = { 51, 53 }, MA_MANAGEMS = { 14, 20 }, MA_ORB = { 38, 39 },
+		MA_QUILL = { 44, 45 }, MA_RESIN = { 44, 46 }, MA_SHELL = { 52, 52, elite = true }, MA_SILK = { 25, 26 },
+		MA_SISTERS = { 24, 25 }, MA_STICKS = { 32, 35 }, MA_SURGES = { 40, 40 }, PA_ATTACK_PLANS = { 8, 10 },
+		PA_DARKIRON_SCRIPT = { 9, 11 }, PA_DEFEND_DAPHNE = { 17, 18, more = true, said = true }, PA_DEFIAS_SCRIPT = { 9, 10 },
 		PA_DRUDGES = { 8, 11 }, PA_FENRIS_KEY = { 18, 19 }, PA_GELHARDT = { 10, 12 },
-		PA_OLD_FIREEYE = { 25, 25, elite = true, said = true }, PA_VILEFIN_ATTACKERS = { 9, 11 },
-		PA_VILEFIN_SEERS = { 9, 10 }, PA_ZEALOTS = { 8, 11 }, PR_GLANDS = { 52, 60 }, RO_ASTOR = { 13, 13 },
-		RO_AZUREBAG = { 50, 51 }, RO_DRONES = { 25, 25 }, RO_FRAGMENTS = { 52, 53 },
+		PA_KORGEM = { 20, 22, elite = true, said = true }, PA_OLD_FIREEYE = { 25, 25, elite = true, said = true },
+		PA_SCOURGESTONES = { 54, 56 }, PA_TERRORDALE = { 59, 60, said = true }, PA_VILEFIN_ATTACKERS = { 9, 11 },
+		PA_VILEFIN_SEERS = { 9, 10 }, PA_ZEALOTS = { 8, 11 }, PR_GLANDS = { 52, 60 }, PR_ICHOR = { 54, 56 },
+		RO_ASTOR = { 13, 13 }, RO_AZUREBAG = { 50, 51 }, RO_DRONES = { 25, 25 }, RO_FRAGMENTS = { 52, 53 },
 		RO_GALLYWIX = { 23, 23, elite = true, said = true }, RO_LOOKOUTS = { 23, 23 }, RO_PATROLLERS = { 22, 22 },
-		RO_TAZAN = { 13, 13 }, SH_FALADIEL = { 10, 10 }, SH_FIRETAR_A = { 12, 13 }, SH_FIRETAR_H = { 10, 14 },
-		SH_HOOVES = { 3, 4 }, SH_PENDANTS = { 3, 4 }, SH_POUCH_A = { 13, 14, said = true }, SH_POUCH_H = { 10, 11 },
-		SH_SALVE = { 3, 4 }, SH_SIGNET = { 2, 3 }, SH_TWISTED_WATER = { 35, 38, said = true }, URENDRA = { 10, 10 },
-		WL_AVELINA = { 22, 22 }, WL_BLOODVENOM = { 51, 52 }, WL_CORMA = { 22, 22 }, WL_DALIN = { 20, 20 },
-		WL_ESS_JAEDENAR = { 55, 55 }, WL_ESS_PORTAL = { 54, 55 }, WL_FAMILIARHEAD = { 3, 4 },
-		WL_FEATHERCHARM = { 3, 4 }, WL_INFERNAL_ORB = { 38, 39 }, WL_KROSHIUS = { 55, 55, elite = true },
-		WL_RATTLESKULL = { 2, 3 }, WL_SURENA = { 9, 9 }, WL_ULATHEK = { 57, 57 }, WR_ADEPT = { 52, 53 },
-		WR_BEATBARTLEBY = { 10, 10 }, WR_CHARM_BURNING = { 38, 39 }, WR_CHARM_CRESTING = { 38, 39 },
-		WR_CHARM_THUNDERING = { 38, 39 }, WR_CULTIST = { 51, 52 }, WR_ELURA_MEDALLION = { 11, 11 },
-		WR_HELBOAR = { 52, 53 }, WR_SCALES = { 9, 11 }, WR_THUG = { 52, 53 }, WR_TUSKS = { 33, 37 },
+		RO_SOUTHSEA = { 18, 18 }, RO_TAZAN = { 13, 13 }, SH_BRACERS = { 22, 22 }, SH_CLAW = { 50, 52 }, SH_EMBER = { 12, 12 },
+		SH_FALADIEL = { 10, 10 }, SH_FIRETAR_A = { 12, 13 }, SH_FIRETAR_H = { 10, 14 }, SH_HOOVES = { 3, 4 },
+		SH_KURAMAA = { 10, 10 }, SH_PENDANTS = { 3, 4 }, SH_POUCH_A = { 13, 14, said = true }, SH_POUCH_H = { 10, 11 },
+		SH_SALVE = { 3, 4 }, SH_SIGNET = { 2, 3 }, SH_SPIDEREYE = { 50, 52 },
+		SH_TEMPEST_RITUAL = { 38, 40, elite = true, more = true, said = true, note = "the two elites; the waves before them: not known" }, SH_TWISTED_AIR = { 37, 40, said = true },
+		SH_TWISTED_EARTH = { 34, 39, said = true }, SH_TWISTED_FIRE = { 35, 42, said = true },
+		SH_TWISTED_WATER = { 35, 38, said = true }, URENDRA = { 10, 10 }, WL_AVELINA = { 22, 22 }, WL_BEASTBLOOD = { 56, 59 },
+		WL_BIND_FEL = { 30, 30 }, WL_BIND_INC = { 20, 20 }, WL_BIND_SUCC = { 20, 20 }, WL_BIND_VOID = { 10, 10 },
+		WL_BLOODVENOM = { 51, 52 }, WL_CORMA = { 22, 22 }, WL_DALIN = { 20, 20 }, WL_ESS_AZSHARA = { 51, 53 },
+		WL_ESS_JAEDENAR = { 55, 55 }, WL_ESS_PORTAL = { 54, 55 }, WL_FAMILIARHEAD = { 3, 4 }, WL_FEATHERCHARM = { 3, 4 },
+		WL_INFERNAL_ORB = { 38, 39 }, WL_ISAAC = { 22, 22 }, WL_KROSHIUS = { 55, 55, elite = true },
+		WL_ORB_DEMON = { 40, 40, elite = true, said = true }, WL_RATTLESKULL = { 2, 3 }, WL_RODS = { 27, 29 },
+		WL_ROTTING_WOOD = { 52, 56 }, WL_SCARF = { 25, 30 }, WL_SURENA = { 9, 9 }, WL_ULATHEK = { 57, 57 },
+		WR_ADEPT = { 52, 53 }, WR_AFFRAY = { 26, 33, till = 31 }, WR_BEATBARTLEBY = { 10, 10 }, WR_CHARM_BURNING = { 38, 39 },
+		WR_CHARM_CRESTING = { 38, 39 }, WR_CHARM_THUNDERING = { 38, 39 }, WR_CULTIST = { 51, 52 },
+		WR_CYCLONIAN = { 40, 40, elite = true, said = true }, WR_DEADTOOTH_KEY = { 11, 11 }, WR_ELURA_MEDALLION = { 11, 11 },
+		WR_HELBOAR = { 52, 53 }, WR_SCALES = { 9, 11 }, WR_THUG = { 52, 53 }, WR_TUSKS = { 33, 37 }, WR_ULAG = { 11, 11 },
 		WR_VEJREK = { 11, 11 }, WR_VORLUS = { 10, 10 }, WR_ZAAL = { 10, 10 },
 	}
+
+	local WHY_NOT = {
+		PA_ESCORT_LUMINA = "level not known: no source says who attacks Lumina on the way",
+		LUNACLAW = "level not known for the Alliance (the Horde one is 12); the quest starts at 10, so the line would never show",
+		WL_FIGURINE = "no enemy: you take an object",
+	}
+	-- Taming: the beasts are level 5-10 and the quests start at 10.
+	for _, k in ipairs({
+		"HU_WEBWOOD", "HU_NIGHTSABER", "HU_SCREECHER", "HU_CRAGBOAR", "HU_SNOWLEOPARD", "HU_ICECLAW",
+		"HU_ROCKHIDE", "HU_GRAYWOLF", "HU_FORESTBEAR", "HU_DIREBOAR", "HU_SURFCRAWLER", "HU_SCORPID",
+		"HU_PLAINSTRIDER", "HU_STALKER", "HU_SWOOP", "HU_WINDSONG", "HU_GALESTRIDER", "HU_VULDREN",
+	}) do
+		WHY_NOT[k] = "you tame this beast, you do not defeat it; it is not above your level, so the line would never show"
+	end
 
 	--- @return line or nil, why (for /mh classquest)
 	function ns.ForeverCQHeavyLine(s)
 		if not s or s.kind ~= "do" or not s.textKey then
 			return nil, "this step is not a fight"
 		end
-		local e = LEVELS[(s.textKey:gsub("^FCQ_OBJ_", ""))]
+		local key = s.textKey:gsub("^FCQ_OBJ_", "")
+		local e = LEVELS[key]
 		if not e then
-			return nil, "level not known (or this step has no enemy)"
+			return nil, WHY_NOT[key] or "level not known (or this step has no enemy)"
 		end
 		local range = e[1] == e[2] and tostring(e[1]) or (e[1] .. "-" .. e[2])
-		local about = ("enemies level %s%s"):format(range, e.elite and " elite" or "")
+		local about = ("enemies level %s%s"):format(range, e.elite and " elite" or "") .. (e.note and (" (" .. e.note .. ")") or "")
 		if e.said then
 			return nil, about .. ": the step's own text already says so"
 		end

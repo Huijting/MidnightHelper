@@ -300,7 +300,7 @@ for k, v in pairs({
 	FCQ_OBJ_MA_LINEN = "también necesitas 10 Paño de lino (cae de humanoides, o cómpralo en la Casa de subastas)",
 	FCQ_OBJ_MA_LINEN_SF = "también necesitas 10 Paño de lino (cae de humanoides)",
 	FCQ_OBJ_MA_TREATISE = "sube al último piso de la Torre de Ilgalar y toma de la estantería el Tratado de Ur sobre la magia de las Sombras",
-	FCQ_OBJ_MA_SILK = "derrota a arañas en el Cementerio del Cerro del Cuervo para conseguir 8 Seda de araña prístina",
+	FCQ_OBJ_MA_SILK = "derrota a arañas (Ermitaño carroñero) en el Cementerio del Cerro del Cuervo para conseguir 8 Seda de araña prístina",
 	FCQ_OBJ_MA_XAVIAN = "nada hasta debajo de la cascada más alta de Xavian y usa el Frasco de Deino de tus bolsas",
 	-- not measured: Laughing Sister (the monster)
 	FCQ_OBJ_MA_SISTERS = "derrota a Laughing Sisters (dríadas) para conseguir 12 Cabello de la Hermana sonriente",
@@ -314,10 +314,11 @@ for k, v in pairs({
 	FCQ_MA_BOOK_UNKNOWN = "primero necesitas un libro de biblioteca (están en mesas y estanterías por el mundo), pero MH no conoce ninguno cerca de ti. No viajes al bibliotecario sin uno",
 	FCQ_PRE_GOLD_FMT = "primero reúne %s: se lo pagas a %s y ahora tienes %s. No hagas el viaje sin ello",
 	FCQ_PRE_WL_POTION = "primero compra Pociones enigmáticas a Gorzeeki Ojosalvajes (unas 6 de oro por 3): las necesitas para atravesar Jaedenar. Lleva también 150 de oro para el Polvo estelar xorotiano de después",
+	FCQ_PRE_PA_BISCUITS = "primero consigue 20 Galleta de maná enriquecido del intendente del Alba Argenta (desde Amistoso): las necesitas para el Alimento paca caballos con maná enriquecido. No hagas el viaje sin ellas",
 	-- Jarra de J'eevee 18663, Magnetita negra 18629, Glifos xorotianos 18670 (DB2 70959, measured; esMX differs, see esMX file).
 	FCQ_PRE_WL_RITUAL = "primero compra la Jarra de J'eevee, una Magnetita negra y los Glifos xorotianos a Gorzeeki Ojosalvajes (unos 250 de oro en total): el ritual de La Masacre necesita los tres. No hace falta si te acompaña un brujo que ya los tiene y hace el ritual",
 	FCQ_PRE_PR_HEAL2 = "primero aprende el segundo rango de Curación inferior con tu instructor (desde el nivel 4): la misión pide ese rango",
-	FCQ_OBJ_MA_BRAMBLE = "acaba con los elementales y luego usa un Palo de tótem Secacorteza de tus bolsas en la piedra del centro del Círculo de Vínculo Exterior. Espera unos diez segundos y haz clic en la Zarza electrificada",
+	FCQ_OBJ_MA_BRAMBLE = "acaba con los elementales y luego usa un Palo de tótem Secacorteza de tus bolsas en la Piedra de Vínculo Exterior (la piedra del centro del círculo). Espera unos diez segundos y haz clic en la Zarza electrificada",
 	FCQ_OBJ_MA_JADE = "también necesitas 1 Jade (una gema: los mineros la encuentran, o cómprala en la Casa de subastas)",
 	FCQ_OBJ_MA_JADE_SF = "también necesitas 1 Jade (una gema: los mineros la encuentran)",
 	FCQ_OBJ_MA_PLUCKY = "selecciona a \"Desplumado\" Johnson (un pollito), escribe /beckon y luego habla con él y pídele la frase",
@@ -329,7 +330,7 @@ for k, v in pairs({
 	FCQ_OBJ_MA_POWERSOURCE = "en la mazmorra Uldaman (necesitas un grupo; esta puerta trasera es la más cercana), derrota al Centinela Obsidiano para conseguir la Fuente de poder obsidiano",
 	FCQ_OBJ_MA_SURGES = "derrota a 12 Oleadas de maná junto a la casa de Tabetha antes de que se acabe el tiempo",
 	-- not measured: Savage Owlbeast
-	FCQ_OBJ_MA_QUILL = "derrota a lechubestias para conseguir 1 Pluma de lechubestia prístina",
+	FCQ_OBJ_MA_QUILL = "derrota a lechubestias (Lechubestia primitiva) para conseguir 1 Pluma de lechubestia prístina",
 	FCQ_OBJ_MA_RESIN = "derrota a insectos Zukk'ash en Las Galerías Retorcidas para conseguir 5 Resina de Zukk'ash",
 	-- not measured: Shallow Grave
 	FCQ_OBJ_MA_PAPYRUS = "en la mazmorra Zul'Farrak (necesitas un grupo), consigue 8 Papiro farraki de las Shallow Graves y de los zombis que salen de ellas",

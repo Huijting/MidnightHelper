@@ -285,7 +285,7 @@ for k, v in pairs({
 	FCQ_OBJ_MA_LINEN_SF = "il te faut aussi 10 Etoffe de lin (les humanoïdes en lâchent)",
 	FCQ_OBJ_MA_TREATISE = "monte au dernier étage de la Tour d'Ilgalar et prends le Traité d'Ur sur la Magie des Ombres sur l'étagère",
 	-- not measured: Carrion Recluse
-	FCQ_OBJ_MA_SILK = "vaincs des araignées au Cimetière de Colline-aux-Corbeaux pour 8 Soie d'araignée en parfait état",
+	FCQ_OBJ_MA_SILK = "vaincs des araignées (Solitaire putride) au Cimetière de Colline-aux-Corbeaux pour 8 Soie d'araignée en parfait état",
 	FCQ_OBJ_MA_XAVIAN = "nage sous la plus haute cascade de Xavian et utilise la Flasque de Deino de tes sacs",
 	FCQ_OBJ_MA_SISTERS = "vaincs des Soeurs rieuses (des dryades) pour 12 Cheveu de Soeur rieuse",
 	FCQ_WAIT_MA_BOOK = "apporte d'abord n'importe quel livre de bibliothèque au bibliothécaire (les livres sont sur des tables et des étagères, partout dans le monde). Après ton premier livre, le bibliothécaire te propose Accès aux recherches",
@@ -297,10 +297,11 @@ for k, v in pairs({
 	FCQ_MA_BOOK_UNKNOWN = "il te faut d'abord un livre de bibliothèque (ils sont posés sur des tables et des étagères dans le monde), mais MH n'en connaît aucun près de toi. Ne va pas voir le bibliothécaire sans livre",
 	FCQ_PRE_GOLD_FMT = "réunis d'abord %s : tu le paies auprès de %s et tu as %s maintenant. Ne fais pas le voyage sans",
 	FCQ_PRE_WL_POTION = "achète d'abord des Potions des ténèbres à Gorzeeki (environ 6 pièces d'or les 3) : il t'en faut pour traverser Jaedenar. Prends aussi 150 pièces d'or pour la Poussière d'étoile xorothienne plus tard",
+	FCQ_PRE_PA_BISCUITS = "prends d'abord 20 Biscuit enrichi en manne auprès de l'intendant de l'Aube d'argent (à partir d'Amical) : il te les faut pour le Fourrage enrichi en manne. Ne fais pas le voyage sans",
 	-- Bocal de J'eevee 18663, Magnétite noire 18629, Glyphes de Xoroth 18670 (DB2 70959, measured).
 	FCQ_PRE_WL_RITUAL = "achète d'abord le Bocal de J'eevee, une Magnétite noire et des Glyphes de Xoroth à Gorzeeki (environ 250 pièces d'or en tout) : le rituel de Hache-tripes demande les trois. Inutile si un démoniste qui les possède déjà t'accompagne et fait le rituel",
 	FCQ_PRE_PR_HEAL2 = "apprends d'abord le deuxième rang de Soins inférieurs auprès de ton maître (dès le niveau 4) : la quête demande ce rang",
-	FCQ_OBJ_MA_BRAMBLE = "élimine les élémentaires, puis utilise un Bâton totem de Witherbark de tes sacs sur la pierre du milieu du Cercle de lien extérieur. Attends une dizaine de secondes et clique sur le Roncier de foudre",
+	FCQ_OBJ_MA_BRAMBLE = "élimine les élémentaires, puis utilise un Bâton totem de Witherbark de tes sacs sur la Pierre du Cercle extérieur (la pierre du milieu du cercle). Attends une dizaine de secondes et clique sur le Roncier de foudre",
 	FCQ_OBJ_MA_JADE = "il te faut aussi 1 Jade (une gemme : les mineurs en trouvent, ou achète-la à l'Hôtel des ventes)",
 	FCQ_OBJ_MA_JADE_SF = "il te faut aussi 1 Jade (une gemme : les mineurs en trouvent)",
 	FCQ_OBJ_MA_PLUCKY = "cible Johnson \"le Brave\" (un petit poulet), tape /beckon, puis parle-lui et demande la phrase",
@@ -310,7 +311,7 @@ for k, v in pairs({
 	FCQ_OBJ_MA_DEMON = "vaincs le Démon de l'Orbe dans le jardin de Tabetha : un élite de niveau 40, et la quête a un minuteur (viens avec de l'aide ou des potions)",
 	FCQ_OBJ_MA_POWERSOURCE = "dans le donjon Uldaman (il te faut un groupe ; cette porte de derrière est la plus proche), vaincs la Sentinelle d'obsidienne pour la Source d'énergie en obsidienne",
 	FCQ_OBJ_MA_SURGES = "vaincs 12 Eruptions de mana à côté de la maison de Tabetha avant la fin du temps",
-	FCQ_OBJ_MA_QUILL = "vaincs des chouettards pour 1 Plume de chouettard en parfait état",
+	FCQ_OBJ_MA_QUILL = "vaincs des chouettards (Chouettard primitif) pour 1 Plume de chouettard en parfait état",
 	FCQ_OBJ_MA_RESIN = "vaincs des insectes Zukk'ash dans le Gouffre grouillant pour 5 Résine de Zukk’ash",
 	-- not measured: Shallow Graves
 	FCQ_OBJ_MA_PAPYRUS = "dans le donjon Zul'Farrak (il te faut un groupe), obtiens 8 Papyrus farraki dans les Shallow Graves et sur les zombies qui en sortent",

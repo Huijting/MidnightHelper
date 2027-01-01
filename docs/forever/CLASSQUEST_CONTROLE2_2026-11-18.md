@@ -45,7 +45,7 @@ Warcraft Tavern. Regelnummers = `Modules/ForeverClassQuests.lua` tenzij anders v
   3 (heen, na Ulathek, voor Ur'dan).
 - Tekstvoorstel: "koop er minstens 3 (6 goud per 3), elk werkt 20 minuten".
 
-**R3 — Potions alleen gecheckt bij 7623, niet bij 7624/7625** (r. 377-383)
+**R3 — Potions alleen gecheckt bij 7623, niet bij 7624/7625** (r. 377-383) — ✅ GEBOUWD 1 jan 2027 (zie NEXT_SESSION)
 - Warcraft Tavern: voor Ur'dan moet je een actieve potion hebben. Bij Ulathek moet je de buff weghalen en daarna een
   nieuwe drinken (ook Zygor).
 - Verlaat de speler Felwood zonder potions (bijvoorbeeld om goud te halen, F2), dan krijgt hij op de terugweg geen
@@ -87,14 +87,14 @@ Warcraft Tavern. Regelnummers = `Modules/ForeverClassQuests.lua` tenzij anders v
   gemeten.
 - `FCQ_OBJ_MA_BRAMBLE` (r. 6164) zegt "use a Witherbark Totem Stick … middle stone of the Circle of Outer Binding". De
   item-tooltip 7273 zegt (GEMETEN): "Gather 10 totem sticks, and use them at the Stone of Outer Binding". Klein
-  verschil.
+  verschil. ✅ GEBOUWD 1 jan 2027.
 - Ta'zo is een muurschildering of tablet die je natrekt (Sixty Forever). "Click it where it lies" kan iemand die een
   boek zoekt in de war brengen. Klein.
 - Dalaran Digest (Ambermill) en Bewitchments (Moonbrook) zijn boeken van item level 25 (GEMETEN), in gebieden van
   ongeveer level 15-20. De kop zegt "safe for a level-6 mage". Ze worden alleen gekozen als ze het dichtstbij zijn.
   Laag risico.
 
-**R9 — 7645 in 7643: 50 g + 20 Enriched Manna Biscuits alleen als tekst** (r. 1338, enUS r. 6097)
+**R9 — 7645 in 7643: 50 g + 20 Enriched Manna Biscuits alleen als tekst** (r. 1338, enUS r. 6097) — ✅ GEBOUWD 1 jan 2027 (zie NEXT_SESSION)
 - GEMETEN (quest 7645): "Enriched Manna Biscuit x 20; Money:50". De tekst klopt.
 - Er is geen harde pre-check. Laag risico.
 
