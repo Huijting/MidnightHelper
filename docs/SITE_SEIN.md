@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 1 jan 2027 — class quests helemaal overslaan
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Geen zin in class quests? Met één klik zet je ze allemaal uit voor dit character. MH zegt welke spells je dan mist, en je zet ze zo weer aan.
+- Knoplabels:     FCQ_SKIP_BTN, FCQ_SKIP_SW, FCQ_SKIP_ON_BTN, FOV_CHIP_OFF
+- Commando's:     /mh classquest
+- Spel:           Forever
+
 ## 1 jan 2027 — class quests: te sterke vijanden en "Nu niet"
 - Tag + commit:   geen tag
 - Status:         alleen op main

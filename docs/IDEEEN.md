@@ -26,8 +26,13 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Class quests: waarschuwing bij te sterke vijanden en knop "Nu niet" (Forever; voorstel van Sparring, 1 jan 2027) — nog geen woord van Rob · GEBOUWD 1 jan, na 6.3.0 · wacht op Robs test
-- Aanleiding, Rob via Sparring 01-01: *"haha, ik sla deze quest over, ik ga telkens dood, er spawnen 5 van die dingen en ik ben blijkbaar niet sterk genoeg"*. De twee verbeteringen zelf zijn van Sparring; Rob mag ze nog afwijzen.
+### Class quests helemaal overslaan, per character (Forever; Rob, 1 jan 2027) — ✅ JA · GEBOUWD 1 jan, na 6.3.0 · wacht op Robs test
+- Rob, via Sparring 01-01: *"Misschien moeten we sowieso wel voor de class quests de optie geven om ze over te slaan. Misschien willen mensen dat soms helemaal niet doen."*
+- "Skip all" op het kaartje en een vinkje op de pagina Class quests. MH zegt welke spells je dan mist. De vorm is van Sparring; Rob mag die nog anders willen. Test: TESTLIJST "1 jan (class quests helemaal overslaan)".
+- Spel: F · Voor wie: N+V (AFGELEID).
+
+### Class quests: waarschuwing bij te sterke vijanden en knop "Nu niet" (Forever; voorstel van Sparring, 1 jan 2027) — Rob staat achter overslaan · GEBOUWD 1 jan, na 6.3.0 · wacht op Robs test
+- Aanleiding, Rob via Sparring 01-01: *"haha, ik sla deze quest over, ik ga telkens dood, er spawnen 5 van die dingen en ik ben blijkbaar niet sterk genoeg"*. De twee verbeteringen zelf zijn van Sparring. Over overslaan zei Rob daarna: *"Misschien moeten we sowieso wel voor de class quests de optie geven om ze over te slaan. Misschien willen mensen dat soms helemaal niet doen."*
 - Eén vaste regel voor alle class quests, die vanzelf weggaat als je sterk genoeg bent. "Nu niet" zet een quest weg per character; terugzetten in het overzicht. Test: TESTLIJST "1 jan (class quests: te sterke vijanden en "Nu niet")".
 - Spel: F · Voor wie: N+V (AFGELEID).
 

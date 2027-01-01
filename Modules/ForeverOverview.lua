@@ -286,10 +286,28 @@ local function BuildClassQuestPage(f, x0, rightW)
 	card.count:SetPoint("TOPRIGHT", -16, -12)
 	card.count:SetJustifyH("RIGHT")
 	card.intro = Text(card, "text", 13, A.dim)
-	card.intro:SetPoint("TOPLEFT", 14, -30)
+	card.intro:SetPoint("TOPLEFT", 14, -54)
 	card.intro:SetPoint("RIGHT", -14, 0)
 	card.intro:SetText(ns:L("FOV_CQP_INTRO"))
-	local sf, child = S.Scroll(card, 54, 8, CQP_ROW_H)
+	-- 1 Jan 2027: every class quest off for this character (also "Skip all" on the card); the list stays readable.
+	local skip = CreateFrame("CheckButton", nil, card, "UICheckButtonTemplate")
+	skip:SetSize(22, 22)
+	skip:SetPoint("TOPLEFT", 11, -28)
+	local skipText = Text(card, "textB", 13)
+	skipText:SetPoint("LEFT", skip, "RIGHT", 2, 0)
+	skipText:SetText(ns:L("FCQ_SKIP_SW"))
+	skip.words = skipText
+	skip:SetScript("OnClick", function(self)
+		ns.ForeverCQSetAllOff(self:GetChecked() and true or false, "page")
+	end)
+	skip:SetScript("OnEnter", function(self)
+		ns.ForeverCQSkipTip(self)
+	end)
+	skip:SetScript("OnLeave", function()
+		GameTooltip:Hide()
+	end)
+	card.skip = skip
+	local sf, child = S.Scroll(card, 78, 8, CQP_ROW_H)
 	child:SetWidth(rightW - 30)
 	card.sf, card.child, card.rows = sf, child, {}
 	f.cqPage = card
@@ -3892,7 +3910,8 @@ local function FillNow(f, items, up)
 		S.Font(f.now.title, A.fonts.head, 21, A.fallback.head)
 		f.now.title:SetText(ns:L("FOV_ALL_DONE"))
 		local nxt = up and up[1]
-		f.now.what:SetText(nxt and ns:L("FOV_NEXT_SPELL_FMT"):format(nxt.name, nxt.l) or ns:L("FOV_ALL_DONE_SUB"))
+		f.now.what:SetText(nxt and ns:L("FOV_NEXT_SPELL_FMT"):format(nxt.name, nxt.l)
+			or (ns.ForeverCQAllOff and ns.ForeverCQAllOff()) and ns:L("FCQ_SKIP_SAY") or ns:L("FOV_ALL_DONE_SUB"))
 		f.now.place:SetText("")
 		SetGo(f.now.go, nil)
 		SetGo(f.now.detail, nil)
@@ -4072,7 +4091,18 @@ local function FillClassQuestPage(f, level)
 		end
 	end
 	card.count:SetText(#list > 0 and ns:L("FOV_CQP_COUNT_FMT"):format(done, #list) or "")
-	card.intro:SetText(#list > 0 and ns:L("FOV_CQP_INTRO") or ns:L("FOV_CQP_NONE"))
+	local off = ns.ForeverCQAllOff and ns.ForeverCQAllOff() or false
+	local intro = ns:L(#list > 0 and "FOV_CQP_INTRO" or "FOV_CQP_NONE")
+	if off and #list > 0 then
+		local miss = ns.ForeverCQOnlyByQuest()
+		intro = ns:L("FCQ_SKIP_PAGE") .. (miss and ("\n|cffffb060" .. miss .. "|r") or "")
+	end
+	card.intro:SetText(intro)
+	card.skip:SetShown(#list > 0)
+	card.skip.words:SetShown(#list > 0)
+	card.skip:SetChecked(off)
+	card.skip:SetHitRectInsets(0, -((card.skip.words:GetStringWidth() or 0) + 4), 0, 0) -- a click on the words counts too
+	card.sf.SetTop(54 + math.ceil(card.intro:GetStringHeight() or 16) + 8)
 	local r, g, b = Accent()
 	local y = 0
 	for i, e in ipairs(list) do
@@ -4111,6 +4141,15 @@ local function FillClassQuestPage(f, level)
 			row.chip:SetColor(A.done[1], A.done[2], A.done[3])
 			row.chip.tipTitle, row.chip.tipBody = ns:L("FOV_CHIP_DONE"), ns:L("FOV_TIP_CHIP_DONE")
 			row.what:SetText(ns:L("FOV_CQ_ST_DONE"))
+			row.what:SetTextColor(A.dim[1], A.dim[2], A.dim[3])
+		elseif e.off and e.state == "now" then
+			-- 1 Jan 2027: all class quests off: what the quest is, no "now"
+			row.ring:SetColorTexture(A.later[1], A.later[2], A.later[3], 1)
+			row.num:SetTextColor(A.text[1], A.text[2], A.text[3])
+			row.chip.t:SetText(ns:L("FOV_CHIP_OFF"))
+			row.chip:SetColor(A.later[1], A.later[2], A.later[3])
+			row.chip.tipTitle, row.chip.tipBody = ns:L("FOV_CHIP_OFF"), ns:L("FCQ_SKIP_PAGE")
+			row.what:SetText(StepLine(e) or "")
 			row.what:SetTextColor(A.dim[1], A.dim[2], A.dim[3])
 		elseif e.parked then
 			-- 1 Jan 2027: put away with "Not now" on the card
@@ -4155,7 +4194,7 @@ local function FillClassQuestPage(f, level)
 		row.questHover.tipTitle = e.chain
 		row.questHover.tipBody = row.what:GetText()
 		row.questHover.tipLink = (e.state ~= "done" and e.quest) and ("quest:" .. e.quest) or nil
-		SetGo(row.go, e.parked and e.back or (e.state ~= "done" and e.zone and e.go) or nil)
+		SetGo(row.go, not e.off and (e.parked and e.back or (e.state ~= "done" and e.zone and e.go)) or nil)
 		row.go:SetLabel(ns:L(e.parked and "FCQ_PARK_BACK_BTN" or "FOV_GO"))
 		row.go.tipTitle = ns:L(e.parked and "FCQ_PARK_BACK_BTN" or "FOV_GO")
 		row.go.tipBody = ns:L(e.parked and "FOV_TIP_CQP_PARKED" or "FOV_TIP_GO")

@@ -3604,7 +3604,8 @@ local function QuestNow(lvl, want)
 		-- 30 Nov 2026 (Shaman check N8): a chain without a spell (the Air Totem) through want[{ item id }] by its key:
 		-- want["chain:air"] = 5178, named after that item
 		local item = e.key and want["chain:" .. e.key]
-		if ((en and want[en] and not known) or item) and e.level and e.level <= lvl and e.state ~= "done" then
+		if ((en and want[en] and not known) or item) and e.level and e.level <= lvl and e.state ~= "done"
+			and not e.parked and not e.off then -- 1 Jan 2027: put away with Not now / Skip all
 			local name = (e.spell and C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(e.spell)) or en
 				or (type(item) == "number" and TotemItemName(item)) or e.chain
 			local line = ns:L("FHOWTO_EARLY_CQ_FMT"):format(name)
@@ -3633,7 +3634,7 @@ local function LiveNext(token, lvl, now)
 		for _, e in ipairs(okQ and type(list) == "table" and list or {}) do
 			-- Mage F9 (30 Nov 2026): a chain marked `low` (a small side quest, the Mage's Study) does not take one of the
 			-- three places before a real spell (Fire Blast at 6)
-			if e.spell and e.level and e.level > lvl and e.state ~= "done" and not e.low then
+			if e.spell and e.level and e.level > lvl and e.state ~= "done" and not e.low and not e.off then
 				quest[#quest + 1] = e
 			end
 		end

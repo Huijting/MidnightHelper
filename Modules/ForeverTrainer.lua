@@ -405,6 +405,8 @@ local function MoneyPlan(r)
 		end
 		if has then
 			out.rideWhy = "you have your class's own horse"
+		elseif ns.ForeverCQAllOff and ns.ForeverCQAllOff() then
+			out.rideWhy = "you switched class quests off: no line about the free horse"
 		else
 			out.ride, out.rideWhy = "free", "your class gets its own horse for free at 40"
 			local _, race = UnitRace("player")

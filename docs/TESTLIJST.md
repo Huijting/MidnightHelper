@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 1 jan (class quests helemaal overslaan) — alleen FOREVER, `/reload` is genoeg, op een character met een open class quest
+- [ ] Open het kaartje van je class quest ("Show the way"). Naast "Not now" staat "Skip all". Passen de knoppen netjes?
+- [ ] Ga met je muis op "Skip all" staan: er staat wat het doet, welke spells je dan mist, en waar je het weer aanzet.
+- [ ] Klik erop. Het kaartje zegt "Off for this character". Klik OK. Er staat geen class quest meer in Do this now en de pijl is weg.
+- [ ] Typ `/mh`, ga naar Class quests. Boven aan staat een vinkje bij "Skip all class quests". De quests staan er nog, grijs, met "OFF". Is de tekst goed te lezen en loopt er niets door elkaar?
+- [ ] Haal het vinkje weg. Het kaartje en de regel in Do this now komen terug.
+- [ ] Log in op een ander character: daar staat alles gewoon aan.
+- [ ] Zie je iets geks? Typ `/mh classquest` en maak een screenshot.
+
 ## 1 jan (class quests: te sterke vijanden en "Nu niet") — alleen FOREVER, `/reload` is genoeg, op je Mage (level 15, quest 1960)
 - [ ] Open het kaartje van je class quest ("Show the way"). Onder de stap staat een oranje regel: de vijanden zijn level 16-17, jij bent 15, kom terug op 18 of neem hulp mee. Klopt dat met wat je zag?
 - [ ] Linksonder staat "Not now". Ga er met je muis op staan: er staat wat hij doet en waar je de quest terugzet.

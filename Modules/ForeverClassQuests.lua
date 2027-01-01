@@ -4133,10 +4133,20 @@ function ns.ForeverCQParked(key)
 	return t ~= nil and t[key] ~= nil
 end
 
+--- 1 Jan 2027 (Rob: "Misschien moeten we sowieso wel voor de class quests de optie geven om ze over te slaan"): all class
+--- quests off for THIS character (ns.ForeverCQSetAllOff). Extras (c.general) are no class quests and stay.
+function ns.ForeverCQAllOff()
+	local t = ns.ForeverCQCharTable("fcqAllOffChar", "fcqAllOff", false)
+	return t ~= nil and t.off ~= nil
+end
+
 --- Why a chain is (not) shown in "Do this now"; nil = it can be shown.
 local function NowSkip(c, level)
 	if not Ready(c, level) then
 		return "not open yet"
+	end
+	if not c.general and ns.ForeverCQAllOff() then
+		return "YOU switched all class quests off for this character (on again: overview, Class quests)"
 	end
 	-- 1 Jan 2027: before the "never hide" rule on purpose: the player's own choice also counts with the quest in the log
 	if ns.ForeverCQParked(c.key) then
@@ -5055,7 +5065,7 @@ function ns.ForeverClassQuestGo(key)
 	end
 	if not s then
 		follow = nil
-		print(PREFIX .. ns:L("FCQ_NOTHING"))
+		print(PREFIX .. (ns.ForeverCQAllOff() and ns.ForeverCQSkipSay() or ns:L("FCQ_NOTHING")))
 		return false
 	end
 	local ok = GoPlace(s.place, StepText(c, s))
@@ -5129,6 +5139,7 @@ function ns.ForeverClassQuestSlash(arg)
 	local chains = MyChains()
 	print(PREFIX .. ("class quests: %d chain(s) for your class and faction; level %s"):format(#chains,
 		tostring(UnitLevel and UnitLevel("player"))))
+	print("  " .. ns.ForeverCQAllOffLine())
 	local level = UnitLevel and UnitLevel("player") or 1
 	-- 7 Dec 2026: an extra left out for this race on purpose says so (silence rule)
 	local notShown = MOUNT_NOT_SHOWN[RaceToken() or ""]
@@ -5286,6 +5297,11 @@ function ns.ForeverClassQuestList()
 			e.npc = p.npc and NpcName(p) or nil
 			e.zone, e.x, e.y = ZoneName(p.m), p.x, p.y
 		end
+		-- 1 Jan 2027: all class quests off: still readable, but no arrow, no warning and no "now" (the page's switch)
+		if e.state ~= "done" and ns.ForeverCQAllOff() then
+			e.off = true
+			e.go, e.hidden, e.heavy = nil, nil, nil
+		end
 		out[#out + 1] = e
 	end
 	return out
@@ -5373,6 +5389,9 @@ function ns.ForeverClassQuestOverview()
 	end
 	if #listed == 0 then
 		return nil
+	end
+	if ns.ForeverCQAllOff() then
+		return ns.ForeverCQSkipSay()
 	end
 	for _, c in ipairs(listed) do
 		local s = Step(c)
@@ -5609,6 +5628,10 @@ local function CQWBuild()
 			GameTooltip:Hide()
 		end
 		local n = ns._fcqParkNote
+		if n and n.all then
+			ns.ForeverCQSetAllOff(false, "card")
+			return
+		end
 		ns.ForeverCQPark(n and n.key or f.chainKey, n == nil)
 	end)
 	f.parkBtn:SetScript("OnEnter", function(self)
@@ -5630,12 +5653,37 @@ local function CQWBuild()
 			GameTooltip:Hide()
 		end
 	end)
-	--- Width and place of that button; returns the extra height the card needs.
+	-- 1 Jan 2027: "Skip all" next to it: every class quest off for this character (ns.ForeverCQSetAllOff). Not on an extra.
+	f.skipBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+	f.skipBtn:SetSize(90, 22)
+	f.skipBtn:SetPoint("LEFT", f.parkBtn, "RIGHT", 6, 0)
+	f.skipBtn:SetScript("OnClick", function()
+		if GameTooltip then
+			GameTooltip:Hide()
+		end
+		ns.ForeverCQSetAllOff(true, "card")
+	end)
+	f.skipBtn:SetScript("OnEnter", function(self)
+		ns.ForeverCQSkipTip(self)
+	end)
+	f.skipBtn:SetScript("OnLeave", function()
+		if GameTooltip then
+			GameTooltip:Hide()
+		end
+	end)
+	--- Width and place of those buttons; returns the extra height the card needs. With "Skip all" the two get a row of
+	--- their own: the three next to each other do not fit in 340 px.
 	function f:FitPark()
 		local label = self.parkBtn:GetFontString()
-		local right = self.go:IsShown() and (self.go:GetWidth() or 130) or 0
-		self.parkBtn:SetWidth(math.min(CQW_W - 26 - right, math.max(90, (label and label:GetStringWidth() or 0) + 24)))
-		local up = self.lostBtn:IsShown() and 26 or 0
+		local two = self.skipBtn:IsShown()
+		local right = (not two and self.go:IsShown()) and (self.go:GetWidth() or 130) or 0
+		local w = math.min(CQW_W - 26 - right, math.max(90, (label and label:GetStringWidth() or 0) + 24))
+		self.parkBtn:SetWidth(w)
+		if two then
+			local sl = self.skipBtn:GetFontString()
+			self.skipBtn:SetWidth(math.min(CQW_W - 26 - w, math.max(90, (sl and sl:GetStringWidth() or 0) + 24)))
+		end
+		local up = (two or self.lostBtn:IsShown()) and 26 or 0
 		self.parkBtn:ClearAllPoints()
 		self.parkBtn:SetPoint("BOTTOMLEFT", 10, 10 + up)
 		return up
@@ -5754,6 +5802,9 @@ CQWUpdate = function()
 	end
 	local ok, d = pcall(CardData)
 	if not ok or not d then
+		if ok and ns.ForeverCQAllOff() then
+			return CQWHide("YOU switched all class quests off for this character (on again: overview, Class quests)")
+		end
 		return CQWHide(ok and "no class quest step right now" or ("error: " .. tostring(d)))
 	end
 	if cqwClosedFor == d.id then
@@ -5820,6 +5871,8 @@ CQWUpdate = function()
 	f.go:SetText(ns:L("FCQ_BTN"))
 	f.chainKey = d.key
 	f.parkBtn:SetText(ns:L("FCQ_PARK_BTN"))
+	f.skipBtn:SetText(ns:L("FCQ_SKIP_BTN"))
+	f.skipBtn:SetShown(not d.extra)
 	if d.lostBtn then
 		f.lostBtn.key = d.lostBtn.key
 		f.lostBtn:SetText(ns:L(d.lostBtn.on and "FCQ_LOST_BACK_BTN" or "FCQ_LOST_BTN"))
@@ -5971,7 +6024,8 @@ do
 end
 
 --------------------------------------------------------------------------------
--- 1 Jan 2027: "Not now" on the card (Sparring's advice after Rob skipped The Mage robe quest; no words of Rob on the button).
+-- 1 Jan 2027: "Not now" on the card (Sparring's advice after Rob skipped The Mage robe quest). Rob, 1 Jan: "Misschien
+-- willen mensen dat soms helemaal niet doen." Hence also "Skip all" (ns.ForeverCQSetAllOff, further down).
 -- The chain leaves the card, the arrow and Do this now, for this character, also with its quest in the log. The card then
 -- says where to put it back (Rob: "niemand kijkt in de chat"), with Put back right there as the undo.
 --------------------------------------------------------------------------------
@@ -5994,6 +6048,36 @@ do
 		return where, miss
 	end
 
+	--- Is the arrow following this chain?
+	local function Follows(c)
+		return follow ~= nil and (follow.chain == c or follow.id:find(c.key .. ":", 1, true) == 1)
+	end
+
+	--- Take our arrow away (only when /mh classquest set it).
+	local function LetGo(why)
+		follow = nil
+		FollowWhy(why)
+		local lt = ns.lastTarget
+		if lt and lt.via == "/mh classquest" then
+			ns.lastTarget = nil
+			if ns._mhRouteOwner == "waypoint" then
+				ns._mhRouteOwner = nil
+			end
+		end
+	end
+
+	--- The card, Do this now and the overview again after a choice here.
+	local function Tell()
+		pcall(CQWUpdate)
+		cardWake = nil
+		if ns.ForeverDoNowUpdate then
+			pcall(ns.ForeverDoNowUpdate)
+		end
+		if ns.ForeverOverviewRefreshIfShown then
+			ns.ForeverOverviewRefreshIfShown()
+		end
+	end
+
 	--- away = true: put it away; false: put it back. @return ok
 	function ns.ForeverCQPark(key, away)
 		local c = Find(key)
@@ -6007,16 +6091,8 @@ do
 				cardPrefer = nil
 			end
 			-- the arrow was on this chain: take it away, or it would jump to another class quest by itself
-			if follow and (follow.chain == c or follow.id:find(key .. ":", 1, true) == 1) then
-				follow = nil
-				FollowWhy("stopped: you put " .. key .. " away with Not now")
-				local lt = ns.lastTarget
-				if lt and lt.via == "/mh classquest" then
-					ns.lastTarget = nil
-					if ns._mhRouteOwner == "waypoint" then
-						ns._mhRouteOwner = nil
-					end
-				end
+			if Follows(c) then
+				LetGo("stopped: you put " .. key .. " away with Not now")
 			end
 			local where, miss = ns.ForeverCQParkWords(key)
 			ns._fcqParkNote = { key = key, title = ChainName(c), where = where, miss = miss }
@@ -6029,15 +6105,103 @@ do
 				extraWake = "you put an extra back"
 			end
 		end
-		pcall(CQWUpdate)
-		cardWake = nil
-		if ns.ForeverDoNowUpdate then
-			pcall(ns.ForeverDoNowUpdate)
-		end
-		if ns.ForeverOverviewRefreshIfShown then
-			ns.ForeverOverviewRefreshIfShown()
-		end
+		Tell()
 		return true
+	end
+
+	--- The spells of your class quests that you do not know yet: "Bear Form (10), Cat Form (20)", or nil. From the chains
+	--- themselves (c.spell), not a hand-kept list. A quest line that is done is left out: it has nothing more to give.
+	function ns.ForeverCQOnlyByQuest()
+		local level = UnitLevel and UnitLevel("player") or 1
+		local rows, seen = {}, {}
+		for i, c in ipairs(MyChains()) do
+			if c.spell and not seen[c.spell] and Listed(c, level) and not Known(c.spell) and Step(c) then
+				seen[c.spell] = true
+				rows[#rows + 1] = { l = c.level, i = i, t = ("%s (%d)"):format(SpellName(c.spell), c.level) }
+			end
+		end
+		table.sort(rows, function(a, b)
+			if a.l ~= b.l then
+				return a.l < b.l
+			end
+			return a.i < b.i
+		end)
+		for i, r in ipairs(rows) do
+			rows[i] = r.t
+		end
+		return #rows > 0 and ns:L("FCQ_SKIP_MISS_FMT"):format(table.concat(rows, ", ")) or nil
+	end
+
+	local function SkipWhere()
+		return ns:L("FCQ_SKIP_WHERE_FMT"):format(ns:L("FOV_TAB_CQ"), ns:L("FCQ_SKIP_SW"))
+	end
+
+	--- "You switched them off" and where to switch them on again.
+	function ns.ForeverCQSkipSay()
+		return ns:L("FCQ_SKIP_SAY") .. " " .. SkipWhere()
+	end
+
+	--- Tooltip of "Skip all" on the card and of the switch on the Class quests page.
+	function ns.ForeverCQSkipTip(owner)
+		if not GameTooltip then
+			return
+		end
+		GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
+		GameTooltip:SetText(ns:L("FCQ_SKIP_SW"), 1, 0.82, 0)
+		GameTooltip:AddLine(ns:L("FCQ_SKIP_TIP"), 1, 1, 1, true)
+		local miss = ns.ForeverCQOnlyByQuest()
+		if miss then
+			GameTooltip:AddLine(miss, 1, 0.69, 0.38, true)
+		end
+		GameTooltip:AddLine(SkipWhere(), 0.8, 0.8, 0.8, true)
+		GameTooltip:Show()
+	end
+
+	--- Every class quest off / on for this character. from = "card" (the card then says what you miss and where to switch
+	--- it on again) or "page" (the page says it itself). The single "Not now" choices stay as they are.
+	function ns.ForeverCQSetAllOff(off, from)
+		local db = ns.ForeverCQCharTable("fcqAllOffChar", "fcqAllOff", true)
+		if not db then
+			return false
+		end
+		ns._fcqParkNote = nil
+		if off then
+			db.off = { at = time and time() or 0, from = from or "?" }
+			local mine = follow == nil -- an arrow without a follow: a later quest's giver
+			for _, c in ipairs(MyChains()) do
+				if not c.general then
+					if cardPrefer == c.key then
+						cardPrefer = nil
+					end
+					mine = mine or Follows(c)
+				end
+			end
+			if mine then
+				LetGo("stopped: you switched all class quests off")
+			end
+			if from == "card" then
+				ns._fcqParkNote = { all = true, key = "ALL class quests", head = ns:L("FOV_TAB_CQ"),
+					title = ns:L("FCQ_SKIP_OFF"), where = SkipWhere(), miss = ns.ForeverCQOnlyByQuest() }
+			end
+		else
+			db.off = nil
+			cqwClosedFor = nil
+			cardWake = "you switched class quests on again"
+		end
+		Tell()
+		return true
+	end
+
+	--- For /mh classquest: on or off, by whom and where (silence rule).
+	function ns.ForeverCQAllOffLine()
+		local t = ns.ForeverCQCharTable("fcqAllOffChar", "fcqAllOff", false)
+		local o = t and t.off
+		if type(o) ~= "table" then
+			return "all class quests: ON for this character (off: Skip all on the card, or the overview, Class quests)"
+		end
+		return ("all class quests: OFF for this character. YOU switched them off on %s, %s. On again: overview, Class quests"):format(
+			o.from == "card" and "the card" or "the Class quests page",
+			date and date("%Y-%m-%d %H:%M", o.at) or tostring(o.at))
 	end
 
 	--- The card as the note "put away": what, where to get it back, what you miss; OK and Put back.
@@ -6046,7 +6210,7 @@ do
 		local f = CQWBuild()
 		f.stepId, f.item, f.need, f.extraKey = nil, nil, nil, nil
 		f.whoHover:EnableMouse(false)
-		f.head:SetText(ns.UTF8Upper(ns:L("FCQ_PARK_HEAD")))
+		f.head:SetText(ns.UTF8Upper(n.head or ns:L("FCQ_PARK_HEAD")))
 		f.title:SetText(n.title)
 		f.who:SetText(n.where)
 		f.where:SetText("")
@@ -6054,7 +6218,8 @@ do
 		f.note:SetText(n.miss or "")
 		f.go:SetText(type(_G.OKAY) == "string" and _G.OKAY or "OK")
 		f.go:Show()
-		f.parkBtn:SetText(ns:L("FCQ_PARK_BACK_BTN"))
+		f.parkBtn:SetText(ns:L(n.all and "FCQ_SKIP_ON_BTN" or "FCQ_PARK_BACK_BTN"))
+		f.skipBtn:Hide()
 		f.lostBtn.key = nil
 		f.lostBtn:Hide()
 		f:Fit()

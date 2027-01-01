@@ -889,7 +889,7 @@ function Collect()
 		local okW, list = pcall(ns.ForeverClassQuestList)
 		local wolfName = ns:L("FCQ_CHAIN_PA_WOLFSBANE")
 		for _, e in ipairs(okW and type(list) == "table" and list or {}) do
-			if e.chain == wolfName and e.state ~= "done" and not e.parked then -- parked: put away with Not now
+			if e.chain == wolfName and e.state ~= "done" and not e.parked and not e.off then -- put away with Not now / Skip all
 				-- Archibald (npc 11870) teaches it in Undercity (map 1458, ForeverWeapons.lua); the client names the city.
 				local info = C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(1458)
 				-- His client name: "Archibald" except ptBR and ruRU (Wowhead Forever npc 11870 per locale, mh-writer 21 Nov).
@@ -952,7 +952,12 @@ function Collect()
 		local horse = SpellN(horseId, "Summon Warhorse")
 		local hasHorse = Knows(13819) or Knows(1279399)
 		local hasCharger = Knows(23214) or Knows(1296534)
-		if level < 40 and cls == "PALADIN" then
+		-- 1 Jan 2027: class quests switched off: nothing about the free mount that only a class quest gives
+		local mountOff = ns.ForeverCQAllOff and ns.ForeverCQAllOff()
+			and ((cls == "PALADIN" and not hasHorse and not hasCharger) or (cls == "WARLOCK" and not Knows(5784)))
+		if mountOff then
+			out.parkedMount = "all"
+		elseif level < 40 and cls == "PALADIN" then
 			out.tips[#out.tips + 1] = ns:L("FDONOW_RIDE_SAVE_PALADIN_FMT"):format(horse, ride)
 			item(out.tips[#out.tips], "classquest", true)
 		elseif cls == "PALADIN" and hasCharger then
@@ -2322,7 +2327,12 @@ function ns.ForeverDoNowSlash(arg)
 			end
 		end
 		print("    quests to turn in: " .. turn)
-		if info.parkedMount then
+		if ns.ForeverCQAllOffLine then
+			print("    " .. ns.ForeverCQAllOffLine())
+		end
+		if info.parkedMount == "all" then
+			print("    your class mount's line is away: you switched all class quests off (overview, Class quests)")
+		elseif info.parkedMount then
 			print("    your class mount's line is away: you put that quest away with Not now (overview, Class quests, Put back)")
 		end
 		print(("    '+ N more' says %d: %d to-do(s) and %d tip(s); %d upgrade(s) have their own line"):format(rest,
