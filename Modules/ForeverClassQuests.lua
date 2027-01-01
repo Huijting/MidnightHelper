@@ -4201,6 +4201,328 @@ local function StepLineOf(c)
 end
 ns.ForeverCQStepLineOf = StepLineOf -- for the scratch test
 
+--------------------------------------------------------------------------------
+-- What a chain pays, as a picture and a tooltip on the card (1 Jan 2027). Rob's Mage saw the class picture (a staff) and
+-- thought the quests paid a staff; they pay a robe. Rob via Sparring, letterlijk: "Ja, doe dat maar en geef me dan gelijk
+-- een tooltip. Dan weet ik of het de moeite waard is om te gaan halen."
+-- RW[quest] = what THAT quest pays: choose = one of these, also = on top of it. Item names and icons GEMETEN in the
+-- Wowhead Forever item tooltips (1 Jan 2027); which quest pays what: docs/forever/CLASSQUEST_REWARDS_2027-01-01.md.
+-- A chain shows what its quests that are not handed in yet still pay. No row = the class picture stays (never guessed).
+-- unsure = the sources disagree whether you get one of these or all of them (the nine Sunken Temple quests: Wowhead lists
+-- the three items under both headings); the tooltip says so. { id, unless = quest }: not for you once that other quest is taken or done (the warlock's two orbs).
+--------------------------------------------------------------------------------
+do
+	local RW = {
+		-- Mage
+		[1861] = { choose = { 7508, 9513 } }, [1884] = { choose = { 7508, 9513 } },
+		[1880] = { choose = { 7507, 9514 } }, [1882] = { choose = { 7507, 9514 } },
+		[93797] = { also = { 263430 } },
+		[1941] = { also = { 7509 } }, [1962] = { also = { 7510 } },
+		[1942] = { choose = { 7511, 9516 } }, [1946] = { choose = { 7512, 9515 } },
+		[1952] = { choose = { 7514, 11263, 7513 } }, [1958] = { choose = { 7515, 9517 } },
+		[82084] = { also = { 221344 } }, [8253] = { unsure = true, choose = { 20035, 20036, 20037 } },
+		-- Warrior
+		[1667] = { choose = { 6979, 6983, 6980, 6985 } }, [1682] = { choose = { 6978, 6982, 6981, 6984 } },
+		[1693] = { choose = { 6966, 6968, 6969, 6967 } }, [1503] = { choose = { 7326, 7328, 7327, 7329 } },
+		[1822] = { choose = { 7115, 7117, 7116, 7118 } }, [1792] = { choose = { 6975, 6977, 6976 } },
+		[8425] = { unsure = true, choose = { 20130, 20517, 20521 } },
+		-- Hunter
+		[8232] = { unsure = true, choose = { 19991, 19992, 20083 } },
+		-- Rogue
+		[2206] = { also = { 7298 } }, [2239] = { also = { 7298 } }, [2242] = { also = { 7298 } },
+		[1858] = { also = { 7298 } }, [1978] = { also = { 7298 } },
+		[2282] = { also = { 5060 } }, [2381] = { also = { 5060 } },
+		[78307] = { also = { 277210 } }, [78699] = { also = { 277246 } }, [8236] = { unsure = true, choose = { 19984, 20255, 19982 } },
+		-- Shaman
+		[1531] = { also = { 5178 } }, [94789] = { also = { 5178 } }, [8413] = { unsure = true, choose = { 20369, 20503, 20556 } },
+		[79442] = { choose = { 280607, 280605, 280604 }, also = { 280696 } },
+		[96016] = { choose = { 280607, 280605, 280604 }, also = { 280696 } },
+		-- Priest (the last quest of each race's robe)
+		[5624] = { also = { 16605 } }, [5625] = { also = { 16605 } }, [5621] = { also = { 16604 } },
+		[5648] = { also = { 16606 } }, [5650] = { also = { 16607 } }, [8257] = { unsure = true, choose = { 19990, 20006, 20082 } },
+		-- Paladin
+		[1806] = { also = { 6953 } }, [8418] = { unsure = true, choose = { 20504, 20505, 20512 }, also = { 20620 } },
+		[91285] = { choose = { 246164, 246165 } }, [91316] = { also = { 246265 } }, [95140] = { also = { 267369 } },
+		-- Warlock
+		[1740] = { choose = { 6898, 15109 } },
+		[4964] = { choose = { { 15108, unless = 4963 }, { 15106, unless = 4963 }, { 15107, unless = 4962 },
+			{ 15105, unless = 4962 } } },
+		[4975] = { choose = { 15107, 15105 } },
+		[8422] = { unsure = true, choose = { 20536, 20534, 20530 } },
+		-- Druid
+		[9053] = { unsure = true, choose = { 22274, 22458, 22272 } },
+	}
+	-- A side chain pays nothing itself: it gets a part for the quest named here, so it shows what that one pays.
+	local AIM = { veriganore = 1806, verigangem = 1806, wolfsbanegem = 95140, items = 1952 }
+	local NO_ICON = 134400 -- the question mark: the client does not know the item (yet)
+	local asked = {} -- item ids asked for once (a load that fails must not ask again and again)
+
+	local function Ask(id)
+		if not asked[id] and C_Item and C_Item.RequestLoadItemDataByID then
+			asked[id] = true
+			pcall(C_Item.RequestLoadItemDataByID, id)
+		end
+	end
+
+	--- What this chain pays you now: { ids = {…}, nChoose = how many of them (the first ones) you pick one from } or
+	--- { spell = id }, or nil plus why there is no picture.
+	function ns.ForeverCQReward(c)
+		if c.optIn then
+			if c.nameItem then
+				return { ids = { c.nameItem }, nChoose = 0 }
+			end
+			return nil, "an extra without a reward item"
+		end
+		if c.note then
+			return nil, "a letter to your trainer pays nothing"
+		end
+		if c.spell then
+			return { spell = c.spell }
+		end
+		local choose, also, known, unsure = {}, {}, false, false
+		local function take(q)
+			local row = RW[q]
+			if not row then
+				return
+			end
+			known, unsure = true, unsure or row.unsure or false
+			for list, out in pairs({ [row.choose or {}] = choose, [row.also or {}] = also }) do
+				for _, e in ipairs(list) do
+					local id, unless = e, nil
+					if type(e) == "table" then
+						id, unless = e[1], e.unless
+					end
+					if not (unless and (Done(unless) or InLog(unless))) then
+						out[#out + 1] = id
+					end
+				end
+			end
+		end
+		if AIM[c.key] then
+			take(AIM[c.key])
+		else
+			for _, e in ipairs(c.quests) do
+				if not AnyDone(e) then
+					take(LogQuest(e) or e.q)
+				end
+			end
+		end
+		if #choose + #also == 0 then
+			return nil, known and "nothing left to get" or "the quests you still have to do pay no item MH knows"
+		end
+		local rw = { ids = {}, nChoose = #choose > 1 and #choose or 0, unsure = unsure }
+		for _, list in ipairs({ choose, also }) do
+			for _, id in ipairs(list) do
+				rw.ids[#rw.ids + 1] = id
+			end
+		end
+		return rw
+	end
+
+	local function ItemIcon(id)
+		local get = (C_Item and C_Item.GetItemIconByID) or GetItemIcon
+		local ok, tex = false, nil
+		if get then
+			ok, tex = pcall(get, id)
+		end
+		return ok and tex and tex ~= NO_ICON and tex or nil
+	end
+
+	--- The pictures for the card (at most 4, side by side = you choose), or nil plus why the class picture stays.
+	function ns.ForeverCQRewardIcons(rw)
+		if not rw then
+			return nil, "no reward"
+		end
+		if rw.spell then
+			local ok, tex = false, nil
+			if C_Spell and C_Spell.GetSpellTexture then
+				ok, tex = pcall(C_Spell.GetSpellTexture, rw.spell)
+			end
+			if ok and tex then
+				return { tex }, "spell " .. rw.spell
+			end
+			return nil, "no picture for spell " .. rw.spell
+		end
+		local out, why = {}, {}
+		for i, id in ipairs(rw.ids) do
+			Ask(id)
+			local tex = ItemIcon(id)
+			why[#why + 1] = id .. (tex and "" or " (no picture yet)")
+			if tex and i <= 4 then
+				out[#out + 1] = tex
+			end
+		end
+		return #out > 0 and out or nil, "item " .. table.concat(why, ", ")
+	end
+
+	-- A Blizzard line template ("%s Armor", "(%.1f damage per second)") as a Lua pattern.
+	local function Pattern(tpl)
+		if type(tpl) ~= "string" then
+			return nil
+		end
+		tpl = tpl:gsub("%%[%d%.%$]*[sdf]", "\1"):gsub("[%(%)%.%+%-%*%?%[%]%^%$%%]", "%%%0"):gsub("\1", "[%%d%%.,]+")
+		return "^" .. tpl .. "$"
+	end
+
+	--- The few tooltip lines that help you choose: slot and kind, the numbers, what it does, and a red line (not for you yet).
+	local function Describe(id)
+		local get = C_TooltipInfo and C_TooltipInfo.GetItemByID
+		local ok, data = false, nil
+		if get then
+			ok, data = pcall(get, id)
+		end
+		if not ok or type(data) ~= "table" or type(data.lines) ~= "table" then
+			return nil
+		end
+		local slotName
+		local info = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+		if info then
+			local okI, _, _, _, loc = pcall(info, id)
+			slotName = okI and type(loc) == "string" and loc ~= "" and _G[loc] or nil
+		end
+		local numbers = { Pattern(ARMOR_TEMPLATE), Pattern(DPS_TEMPLATE), Pattern(SHIELD_BLOCK_TEMPLATE), "^[%+%-]%d" }
+		local d = { stats = {}, does = {}, red = {}, data = data }
+		for i, line in ipairs(data.lines) do
+			local txt, right = line.leftText, line.rightText
+			if i > 1 and type(txt) == "string" and not (issecretvalue and issecretvalue(txt)) and txt ~= "" then
+				if ns.ForeverTipRed and ns.ForeverTipRed({ lines = { line } }) then
+					d.red[#d.red + 1] = txt
+				end
+				if slotName and txt == slotName then
+					right = type(right) == "string" and not (issecretvalue and issecretvalue(right)) and right ~= "" and right
+					table.insert(d.stats, 1, right and (txt .. ", " .. right) or txt)
+				else
+					for n = 1, 4 do
+						if numbers[n] and txt:find(numbers[n]) then
+							d.stats[#d.stats + 1] = txt
+							break
+						end
+					end
+					for _, head in ipairs({ ITEM_SPELL_TRIGGER_ONEQUIP or "Equip:", ITEM_SPELL_TRIGGER_ONUSE or "Use:",
+						ITEM_SPELL_TRIGGER_ONPROC or "Chance on hit:" }) do
+						if txt:sub(1, #head) == head then
+							d.does[#d.does + 1] = txt
+							break
+						end
+					end
+				end
+			end
+		end
+		return d
+	end
+
+	--- MH's verdict against what you wear, as the gear tooltip says it, plus "not better" (only when MH is sure).
+	local function Verdict(id, red)
+		if red or not ns.ForeverGearTipText or (ns.ForeverGearTipOn and not ns.ForeverGearTipOn()) then
+			return nil
+		end
+		local info = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+		local ok, _, link = pcall(info, id)
+		if not ok or type(link) ~= "string" then
+			return nil
+		end
+		local okT, text, _, _, _, _, _, side, spellsLost, enchCost, notBetter = pcall(ns.ForeverGearTipText, link)
+		if not okT then
+			return nil
+		elseif text then
+			return text, 0.37, 1, 0.33
+		elseif spellsLost then
+			return "MH: " .. spellsLost, 1, 0.6, 0.25
+		elseif enchCost then
+			return enchCost, 0.62, 0.62, 0.62
+		elseif side then
+			return side, 1, 0.82, 0.3
+		end
+		return notBetter, 0.62, 0.62, 0.62, true
+	end
+
+	local function AddItem(id)
+		Ask(id)
+		local name = ItemName(id, "")
+		local quality
+		if C_Item and C_Item.GetItemQualityByID then
+			local ok, q = pcall(C_Item.GetItemQualityByID, id)
+			quality = ok and q or nil
+		end
+		local color = quality and ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[quality]
+		local icon = ItemIcon(id)
+		GameTooltip:AddLine(" ")
+		GameTooltip:AddLine((icon and ("|T" .. icon .. ":20:20|t ") or "") .. (name ~= "" and name or RETRIEVING_ITEM_INFO or "…"),
+			color and color.r or 1, color and color.g or 1, color and color.b or 1, true)
+		local d = Describe(id)
+		if d then
+			if #d.stats > 0 then
+				GameTooltip:AddLine(table.concat(d.stats, " · "), 1, 1, 1, true)
+			end
+			for _, txt in ipairs(d.does) do
+				GameTooltip:AddLine(txt, 0.5, 0.9, 0.5, true)
+			end
+			for _, txt in ipairs(d.red) do
+				GameTooltip:AddLine(txt, 1, 0.13, 0.13, true)
+			end
+		end
+		local text, r, g, b = Verdict(id, d and #d.red > 0)
+		if text then
+			GameTooltip:AddLine(text, r, g, b, true)
+		end
+	end
+
+	--- The tooltip on the card's picture. One item or spell = the game's own tooltip (for gear with what you wear beside
+	--- it); more = each of them with its numbers and MH's verdict.
+	function ns.ForeverCQRewardTip(owner, rw)
+		if not (GameTooltip and rw) then
+			return
+		end
+		GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
+		if rw.spell or #rw.ids == 1 then
+			local id = rw.spell or rw.ids[1]
+			local set = rw.spell and GameTooltip.SetSpellByID or GameTooltip.SetItemByID
+			local ok = pcall(set, GameTooltip, id)
+			if not ok or (GameTooltip:NumLines() or 0) == 0 then
+				local name = rw.spell and SpellName(id) or ItemName(id, RETRIEVING_ITEM_INFO)
+				GameTooltip:SetText(name, 1, 0.82, 0, 1, true)
+			end
+			if not rw.spell then
+				Ask(id)
+				local d = Describe(id)
+				local text, r, g, b, onlyHere = Verdict(id, d and #d.red > 0)
+				if text and onlyHere then -- the other verdicts are on every item tooltip already (ForeverQuestHint.lua)
+					GameTooltip:AddLine(text, r, g, b, true)
+				end
+			end
+			GameTooltip:AddLine(" ")
+			GameTooltip:AddLine(ns:L("FCQ_RW_ONE"), 1, 0.82, 0, true)
+			GameTooltip:Show()
+			if not rw.spell and GameTooltip_ShowCompareItem then
+				pcall(GameTooltip_ShowCompareItem, GameTooltip)
+			end
+			return
+		end
+		GameTooltip:SetText(ns:L(rw.nChoose > 0 and not rw.unsure and "FCQ_RW_CHOOSE" or "FCQ_RW_ONE"), 1, 0.82, 0, 1, true)
+		if rw.unsure then
+			GameTooltip:AddLine(ns:L("FCQ_RW_UNSURE"), 0.62, 0.62, 0.62, true)
+		end
+		for i, id in ipairs(rw.ids) do
+			if rw.nChoose > 0 and i == rw.nChoose + 1 then
+				GameTooltip:AddLine(" ")
+				GameTooltip:AddLine(ns:L("FCQ_RW_ALSO"), 1, 0.82, 0, true)
+			end
+			AddItem(id)
+		end
+		GameTooltip:Show()
+	end
+
+	-- An item the client had to fetch first: draw the picture (and an open tooltip) again once it is there.
+	local ev = CreateFrame("Frame")
+	pcall(ev.RegisterEvent, ev, "ITEM_DATA_LOAD_RESULT")
+	pcall(ev.RegisterEvent, ev, "GET_ITEM_INFO_RECEIVED")
+	ev:SetScript("OnEvent", function(_, _, id)
+		if asked[id] and ns.ForeverCQRewardRedraw then
+			ns.ForeverCQRewardRedraw()
+		end
+	end)
+end
+
 local function CardData()
 	-- 6 Dec 2026: an extra (Cozy Sleeping Bag) only once you switched it on (ExtraOn), never before
 	local c, s = nil, nil
@@ -4306,7 +4628,9 @@ local function CardData()
 		end
 	end
 	local at = p and (p.static or p)
+	local rw, rwWhy = ns.ForeverCQReward(c) -- 1 Jan 2027: the picture on the card and its tooltip
 	return {
+		rw = rw, rwWhy = rwWhy,
 		-- Which step this is, whatever the words say (a name or an item that loads late is not a new step).
 		id = table.concat({ c.key, tostring(s.q), s.kind, tostring(s.textKey), p and tostring(p.m) or "-",
 			at and tostring(at.x) or "-", at and tostring(at.y) or "-" }, "|"),
@@ -4733,6 +5057,11 @@ function ns.ForeverClassQuestSlash(arg)
 		print(("  %s (level %d, spell %s known: %s): %s%s"):format(ChainName(c), c.level, tostring(c.spell),
 			c.spell and tostring(Known(c.spell)) or "-", s and (s.kind .. " quest " .. s.q) or why,
 			skip and (" — not in Do this now: " .. skip) or ""))
+		if s then
+			local rw, rwWhy = ns.ForeverCQReward(c) -- 1 Jan 2027: the card's picture, or why it stays the class picture
+			local icons, iconWhy = ns.ForeverCQRewardIcons(rw)
+			print(("    picture on the card: %s (%s)"):format(icons and "the reward" or "your class", rwWhy or iconWhy))
+		end
 		if s and s.place and s.place.src then
 			print(("    place of %s from: %s"):format(NpcName(s.place), s.place.src))
 		end
@@ -4970,8 +5299,8 @@ end
 -- A small window with only the class quest step you are on (Rob, 19 Nov 2026, doing the mage quest: "ik moet heel goed
 -- lezen in Do This Now wat ik precies moet doen. En, ja, het valt een beetje weg. Kunnen we misschien de optie maken
 -- dat we een extra venstertje krijgen wat we los kunnen plaatsen. Al dan niet met een aan- en uitknop in onze
--- settings." → "Doe het nu maar."). Since 22 Nov 2026 a card (Rob via sparring: "b"): class icon and border in the
--- class colour, the quest's own name, who, where, what the step is for, and Show the way.
+-- settings." → "Doe het nu maar."). Since 22 Nov 2026 a card (Rob via sparring: "b"): class icon (since 1 Jan 2027
+-- the picture of the reward, with its tooltip) and border in the class colour, the quest's own name, who, where, what the step is for, and Show the way.
 -- It follows the step by itself; no step = hidden. Movable (place remembered), Shift+scroll = size; since 7 Dec 2026 it
 -- only comes UP for a new step (or Show the way), so the cross and Escape both hide it until the next step. Switch in Quiet helpers, on by default: ns.db.foreverCQWindow ~= false.
 -- Silence rule: /mh classquest prints whether it shows and why.
@@ -5175,6 +5504,60 @@ local function CQWBuild()
 		ns.ForeverCQLostToggle(self.key)
 	end)
 	f.lostBtn:Hide()
+	-- 1 Jan 2027 (Rob): the reward's picture; more than one = small ones side by side, up to 4.
+	f.icons = { f.icon }
+	for i = 2, 4 do
+		f.icons[i] = f:CreateTexture(nil, "ARTWORK")
+		f.icons[i]:Hide()
+	end
+	function f:SetPictures(list)
+		local n = #list
+		local size = n > 1 and (CQW_ICON - 2) / 2 or CQW_ICON
+		for i, tex in ipairs(self.icons) do
+			tex:SetShown(i <= n)
+			if i <= n then
+				local x, y = 0, 0
+				if n > 1 then
+					x = ((i - 1) % 2) * (size + 2)
+					y = i > 2 and size + 2 or 0
+					if n == 2 then
+						y = (CQW_ICON - size) / 2 -- two: one row, in the middle
+					elseif n == 3 and i == 3 then
+						x = (CQW_ICON - size) / 2
+					end
+				end
+				tex:SetSize(size, size)
+				tex:ClearAllPoints()
+				tex:SetPoint("TOPLEFT", 12 + x, -12 - y)
+				tex:SetTexture(list[i])
+			end
+		end
+	end
+	-- 1 Jan 2027: mouse on the picture = what you get (ns.ForeverCQRewardTip). Dragging and right-click go to the card.
+	f.iconHover = CreateFrame("Frame", nil, f)
+	f.iconHover:SetPoint("TOPLEFT", 12, -12)
+	f.iconHover:SetSize(CQW_ICON, CQW_ICON)
+	f.iconHover:SetScript("OnEnter", function(self)
+		ns.ForeverCQRewardTip(self, f.rw)
+	end)
+	f.iconHover:SetScript("OnLeave", function()
+		if GameTooltip then
+			GameTooltip:Hide()
+		end
+	end)
+	f.iconHover:RegisterForDrag("LeftButton")
+	f.iconHover:SetScript("OnDragStart", function()
+		f:StartMoving()
+	end)
+	f.iconHover:SetScript("OnDragStop", function()
+		f:GetScript("OnDragStop")(f)
+	end)
+	f.iconHover:SetScript("OnMouseUp", function(_, button)
+		local up = f:GetScript("OnMouseUp")
+		if up then
+			up(f, button)
+		end
+	end)
 	-- Only the cross keeps it away for this step. Escape (which closes every MH window at once, also when you only
 	-- wanted to close the map) hides it until the next quest update brings it back.
 	f:Hide()
@@ -5186,6 +5569,28 @@ local function CQWHide(why)
 	cqwWhy = why
 	if cqw and cqw:IsShown() then
 		cqw:Hide()
+	end
+end
+
+--- The picture(s) on the card; returns what it shows, for /mh classquest.
+function ns.ForeverCQRewardDraw(f)
+	local icons, why = ns.ForeverCQRewardIcons(f.rw)
+	if not icons then
+		icons = { f.extraIcon or f.classIcon }
+		why = "your class or the extra's own (" .. tostring(f.rwWhy or why) .. ")"
+	end
+	f:SetPictures(icons)
+	f.iconHover:EnableMouse(f.rw ~= nil)
+	return why
+end
+
+--- An item the client fetched: picture and open tooltip again.
+function ns.ForeverCQRewardRedraw()
+	if cqw and cqw:IsShown() and cqw.rw then
+		ns.ForeverCQRewardDraw(cqw)
+		if GameTooltip and GameTooltip.IsOwned and GameTooltip:IsOwned(cqw.iconHover) and GameTooltip:IsShown() then
+			ns.ForeverCQRewardTip(cqw.iconHover, cqw.rw)
+		end
 	end
 end
 
@@ -5252,7 +5657,8 @@ CQWUpdate = function()
 		head = (d.stepLine and (d.stepLine .. " · ") or "") .. (d.title or "")
 		title = d.reward
 	end
-	f.icon:SetTexture(d.extra and d.rewardIcon or f.classIcon)
+	f.rw, f.rwWhy, f.extraIcon = d.rw, d.rwWhy, d.extra and d.rewardIcon or nil
+	local picture = ns.ForeverCQRewardDraw(f)
 	f.head:SetText(head)
 	f.title:SetText(title)
 	f.who:SetText(d.who)
@@ -5276,7 +5682,7 @@ CQWUpdate = function()
 	f.stepId = d.id
 	f:Fit()
 	f:Show()
-	cqwWhy = "shown: " .. d.title .. "; way: " .. tostring(d.way or "none")
+	cqwWhy = "shown: " .. d.title .. "; way: " .. tostring(d.way or "none") .. "; picture: " .. picture
 end
 
 do

@@ -1224,6 +1224,10 @@ local function CannotUse(data)
 	return false
 end
 
+-- 1 Jan 2027: the class quest card's reward tooltip asks the same two questions (ForeverClassQuests.lua).
+ns.ForeverGearTipOn = GearTipEnabled
+ns.ForeverTipRed = CannotUse
+
 local tipLast = "none yet" -- for /mh geartip
 
 --------------------------------------------------------------------------------

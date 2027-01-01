@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 1 jan (class-questkaartje: plaatje van de beloning) — alleen FOREVER, `/reload` is genoeg, op je Mage
+- [ ] Klik bij je class quest op "Show the way"; het kaartje komt. Links staat nu een gewaad, geen staf. De rand heeft nog je class-kleur.
+- [ ] Ga met je muis op het plaatje staan. Je ziet Lesser Spellfire Robes met de cijfers, wat je nu draagt ernaast, en of MH hem beter vindt.
+- [ ] Sleep het kaartje aan het plaatje: het gaat gewoon mee. Rechtsklik op het plaatje: het menu om hem uit te zetten komt.
+- [ ] Heb je een character met een keuze (Mage level 10 of 26, Warrior 10 of 30)? Dan staan er kleine plaatjes naast elkaar en staan ze allemaal in de tooltip. Is dat duidelijk?
+- [ ] Zie je toch je class-plaatje? Typ `/mh classquest` en maak een screenshot.
+
 ## 31 dec (infobalk: quest-XP en rested) — MIDNIGHT en FOREVER, `/reload` is genoeg, op een character onder het hoogste level
 - Gezien 31 dec in Forever (Robs screenshots via Sparring): de "+34% = Level 15" en "+24%" kloppen, de lijst per quest ook, en Prove Your Worth gaf precies wat het spel beloofde (875). Nog open: een quest VER onder je level, rested in beeld, de twee schakelaars, en Midnight.
 - [x] (Forever, 31 dec; Midnight nog niet) Heb je een quest die klaar is om in te leveren? Dan staat op de infobalk achter je percentage bijvoorbeeld "+18%", en het lijntje eronder heeft een lichter stuk.

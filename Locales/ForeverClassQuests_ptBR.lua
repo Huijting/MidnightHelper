@@ -3662,6 +3662,10 @@ for k, v in pairs({
 	FCQ_EXTRA_ST_OFF = "Não começou. Clique em Me ajude com isso, ou aceite você mesmo a primeira missão.",
 	FCQ_EXTRA_NONE = "Nenhum extra para este personagem agora.",
 	FCQ_CARD_EXTRA_HEAD_FMT = "Extra · a partir do nível %d",
+	FCQ_RW_ONE = "É para isto que você faz estas missões",
+	FCQ_RW_CHOOSE = "É para isto que você faz estas missões: escolha um",
+	FCQ_RW_ALSO = "Você também recebe",
+	FCQ_RW_UNSURE = "Você recebe um destes, ou todos: o MH ainda não sabe.",
 	FCQ_CARD_STEP_FMT = "Missão %d de %d",
 	FCQ_CARD_OPEN_TAXI = "Fale uma vez com um mestre de voo e o MH saberá para onde você pode voar. Até lá, o MH não conta nenhum voo.",
 	-- Extras: three bag chains + the free first mount (7 Dec 2026), not by a native speaker. GlobalStrings 71309:

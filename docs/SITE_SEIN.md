@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 1 jan 2027 — class-questkaartje toont de beloning
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Het kaartje van je class quest toont een plaatje van wat je krijgt. Ga er met je muis op staan voor de cijfers, en of het beter is dan wat je draagt.
+- Knoplabels:     FCQ_RW_ONE, FCQ_RW_CHOOSE, FCQ_RW_ALSO, FCQ_RW_UNSURE
+- Commando's:     /mh classquest
+- Spel:           Forever
+
 ## 31 dec 2026 — infobalk: XP van klare quests en rested XP
 - Tag + commit:   geen tag
 - Status:         alleen op main

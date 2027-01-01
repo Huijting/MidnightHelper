@@ -26,6 +26,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Class-questkaartje: plaatje van de beloning met tooltip (Forever; Rob, 1 jan 2027) — ✅ JA · GEBOUWD 1 jan, na 6.3.0 · wacht op Robs test
+- Rob, via Sparring 01-01: *"Ja, doe dat maar en geef me dan gelijk een tooltip. Dan weet ik of het de moeite waard is om te gaan halen."*
+- In plaats van het class-plaatje. Meer beloningen = kleine plaatjes naast elkaar, allemaal in de tooltip. Nog niet zeker: krijg je bij de Sunken Temple-quests (level 50) één ding of alle drie? Test: TESTLIJST "1 jan (class-questkaartje: plaatje van de beloning)".
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### Infobalk: XP van klare quests en rested XP (Midnight + Forever; Rob, 31 dec) — GEBOUWD 31 dec, na 6.3.0 · quest-XP gezien in Forever 31 dec; rested, schakelaars, een heel oude quest en Midnight nog open
 - Rob zegt (via Sparring 31-12, letterlijk): *"Kunnen we hierbij in dit stukje ook vested XP en XP wat we al qua questen klaar hebben bij optellen? Dan moet je ook rekening mee houden dat soms questen die wat ouder zijn, in waarde blijkbaar verminderen. Kan dat?"*
 - Quests worden opgeteld, rested staat er apart naast (die geldt alleen voor monsters). Elk een eigen schakelaar.

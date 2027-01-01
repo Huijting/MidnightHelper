@@ -1,5 +1,16 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 1 jan 2027 (Bouwchat 01-01) — class-questkaartje toont de beloning GEBOUWD (Forever, alleen op main, na 6.3.0)
+- Rob (Mage, via Sparring 01-01) dacht door het class-plaatje (een staf) dat hij een staf kreeg; het is een gewaad. Letterlijk: *"Ja, doe dat maar en geef me dan gelijk een tooltip. Dan weet ik of het de moeite waard is om te gaan halen."* Dit vervangt het class-plaatje van 22 nov. De rand in class-kleur blijft. De vorm is van de bouwchat.
+- **Plaatje** = wat de quests geven die je nog moet doen. Meer dingen = kleine plaatjes naast elkaar (hoogstens 4). Een spell-keten toont de spell.
+- **Tooltip**: bij één ding die van het spel zelf, met wat je draagt ernaast en MH's oordeel (ook "niet beter"). Bij meer dingen elk met zijn cijfers en het oordeel. Slepen en rechtsklikken werken door op het plaatje.
+- **Zijketens** (Verigan-erts en -steen, Wolfsbane-steen, Items of Power) tonen waar ze voor zijn: 6953, 267369 en de toverstokken.
+- **Zonder beloningsplaatje**: de briefjes van level 1 (geven niets), Bandarion Keep zodra wapen en schild binnen zijn. De extra "eerste mount" houdt zijn paard, zonder tooltip.
+- Welke quest wat geeft: `docs/forever/CLASSQUEST_REWARDS_2027-01-01.md` (Wowhead Forever). 🔴 **NIET ZEKER: de negen Sunken Temple-quests (level 50)**: één van de drie, of alle drie? De tooltip zegt dat MH het niet weet. Weet iemand het uit het spel: `unsure` weghalen in `RW`.
+- Overzicht en Do this now gebruiken geen class-plaatje (GEMETEN in de code), dus daar is niets veranderd.
+- `/mh classquest` zegt per keten welk plaatje en waarom.
+- GEMETEN offline: `fcq_check` 1,1 miljoen gevallen, 0 fout; en een losse proef met het echte kaartje en een nagemaakte client. NIET gezien in het spel. Niet gemeten: of het spel elk item meteen kent (de level 50-items staan niet in de lokale tabel); dan staat eerst het class-plaatje er en komt het goede zodra het spel het item stuurt. `/reload` is genoeg. Vertalingen de/fr/es/pt/ru van ons; class quests hebben geen Italiaans.
+
 ## ▶▶▶ 1 jan 2027 (Bouwchat 01-01) — lint [19] kent de nieuwe schrijfwijze van DBM (alleen gereedschap)
 - DBM werd op 1 jan om 21:04 bijgewerkt en schrijft waarschuwingen nu als `mod:Warning({... spellId = N ...})` (GEMETEN in DBM-Core, `modules/objects/Warning.lua`). Onze controle kende alleen `mod:New...` en noemde 26 raidtips "nieuw en fout", terwijl er geen tip veranderd was.
 - HERSTELD in `tools/tip_audit.py`: beide vormen tellen, en 1249017 is een extra proefnummer voor de nieuwe vorm. Geen tip en geen addon-code veranderd.

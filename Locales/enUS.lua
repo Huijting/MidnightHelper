@@ -9633,6 +9633,10 @@ ns._mhLocales.enUS = {
 	FCQ_EXTRA_NONE = "No extras for this character right now.",
 	-- 6 Dec 2026: the small card's head for an extra (every class)
 	FCQ_CARD_EXTRA_HEAD_FMT = "Extra · from level %d",
+	FCQ_RW_ONE = "What these quests are for",
+	FCQ_RW_CHOOSE = "What these quests are for: choose one",
+	FCQ_RW_ALSO = "You also get",
+	FCQ_RW_UNSURE = "You get one of these, or all of them: MH does not know that yet.",
 	FCQ_CARD_STEP_FMT = "Quest %d of %d",
 	FCQ_CARD_OPEN_TAXI = "Talk to a flight master once, so MH knows where you can fly. Until then MH counts no flights.",
 	-- More extras (7 Dec 2026, Rob: "Alles bouwen"). Facts: Tools\verhuizing\extras_tassen_B + extras_data_*_2026-12-07.md.
