@@ -17,6 +17,13 @@ function ns:L(k)
 	return k
 end
 ns.SetBlizzardUserWaypoint = function() return true end
+-- 1 Jan 2027: the module uses ns.UTF8Upper (Core.lua, loaded before it in the game): the real one, cut out of Core.lua.
+do
+	local f = assert(io.open((path:gsub("Modules[/\\][^/\\]+$", "Core.lua")), "r"))
+	local src = f:read("*a"):gsub("\r", ""):match("local UPPER_PAIRS.-\nend\n")
+	f:close()
+	ns.UTF8Upper = assert((loadstring or load)("local ns = {} " .. assert(src, "UTF8Upper not found in Core.lua") .. " return ns.UTF8Upper"))()
+end
 
 C_QuestLog = {
 	IsQuestFlaggedCompleted = function(q) return S.done[q] or false end,

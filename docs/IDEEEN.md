@@ -26,6 +26,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Class quests: tooltip, knoppen en teksten netjes (Forever; opdracht van Sparring na screenshots van Rob, 1 jan 2027) — GEBOUWD 1 jan, na 6.3.0 · wacht op Robs test
+- Losse regels in de tooltip, geen dubbel aantal, hoofdletter aan het begin, rechte knoppen, en alle spells die je mist. Test: TESTLIJST "1 jan (class quests: tooltip, knoppen en teksten netjes)".
+- Nog open: kan een Paladin of Warlock zonder zijn class quest gewoon leren rijden? Waarschijnlijk wel, niet gemeten; MH zegt er niets over. En: de lange regels over rijden in Do this now ook knippen (groter werk, niet gevraagd).
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### Class quests helemaal overslaan, per character (Forever; Rob, 1 jan 2027) — ✅ JA · GEBOUWD 1 jan, na 6.3.0 · wacht op Robs test
 - Rob, via Sparring 01-01: *"Misschien moeten we sowieso wel voor de class quests de optie geven om ze over te slaan. Misschien willen mensen dat soms helemaal niet doen."*
 - "Skip all" op het kaartje en een vinkje op de pagina Class quests. MH zegt welke spells je dan mist. De vorm is van Sparring; Rob mag die nog anders willen. Test: TESTLIJST "1 jan (class quests helemaal overslaan)".

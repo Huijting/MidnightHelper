@@ -3005,6 +3005,49 @@ local function SpellName(id)
 	return "#" .. tostring(id)
 end
 
+--- Every spell a chain's quest teaches, not only the one in c.spell (1 Jan 2027, Sparring: a Warrior of 10 also misses
+--- Taunt and Sunder Armor). GEMETEN in Forever's SpellEffect (build 71619, Effect 36 = learn spell), all teach spells of
+--- all chain spells: 8121 Path of Defense, 8616 Path of the Berserker, 1579 Tame Beast, 5300 Beast Training, 5488/19179
+--- Bear Form, 1309050 Cat Form; the other chains teach one spell. No trainer has them (ns.FOREVER_QUEST_FIRST).
+--- Left out: riding (33388/33391 with the horses, a trainer teaches it too), and what the Skyborne warrior and cat quests
+--- teach besides the stance and the form (not measured). Human hunter: the same six, AFGELEID.
+do
+	local ALSO = {
+		[71] = { 7386, 355 }, [2458] = { 20252 }, -- Sunder Armor, Taunt; Intercept
+		[1515] = { 883, 2641 }, [5149] = { 6991, 982 }, -- Call Pet, Dismiss Pet; Feed Pet, Revive Pet
+		[5487] = { 6795, 6807 }, [768] = { 5215, 1082, 1079 }, -- Growl, Maul; Prowl, Claw, Rip
+	}
+	local NOT_SKYBORNE = { [71] = true, [768] = true }
+
+	--- @param missing only the ones you do not know
+	function ns.ForeverCQSpellList(c, missing)
+		local out = {}
+		local function add(id)
+			if not (missing and Known(id)) then
+				out[#out + 1] = id
+			end
+		end
+		if c.spell then
+			add(c.spell)
+			if not (c.races == SKYBORNE and NOT_SKYBORNE[c.spell]) then
+				for _, id in ipairs(ALSO[c.spell] or {}) do
+					add(id)
+				end
+			end
+		end
+		return out
+	end
+
+	--- Their names, "A, B, C"; nil when there is none.
+	function ns.ForeverCQSpellNames(c, missing)
+		local out = ns.ForeverCQSpellList(c, missing)
+		for i, id in ipairs(out) do
+			out[i] = SpellName(id)
+		end
+		return #out > 0 and table.concat(out, ", ") or nil
+	end
+end
+
 --- The race token, with the two Skyborne races folded into "Skyborne": ChrRaces 95 High Order (Alliance) and 96
 --- Windshaper (Horde) both have ClientFileString "Skyborne" (GEMETEN DB2 70938); that UnitRace returns it = AFGELEID,
 --- so the race id counts too.
@@ -3931,6 +3974,25 @@ local function Where(p)
 	return s
 end
 
+--- 1 Jan 2027 (Rob's screenshot: "You need 3" and then "0/3 Filled Containment Coffer"): a text whose last sentence only
+--- says how many. That sentence is left out once the client's own counter stands next to it; `plain` = no counter shown
+--- there, so always say it. A number inside the instruction itself ("defeat 7 Helboars") stays.
+--- ns.ForeverCQCap: a capital for a text that starts its own line; the texts start small, for after "class quest: ".
+do
+	local NEED = { FCQ_OBJ_MA_COFFERS_A = 3, FCQ_OBJ_MA_COFFERS_H = 3 }
+	function ns.ForeverCQStepWords(s, plain)
+		local t = s.text or ns:L(s.textKey)
+		local n = not s.text and NEED[s.textKey]
+		if n and (plain or not (s.progress and s.progress:find("%d%s*/%s*%d"))) then
+			t = t .. ". " .. ns:L("FCQ_NEED_FMT"):format(n)
+		end
+		return t
+	end
+	function ns.ForeverCQCap(t)
+		return type(t) == "string" and (t:gsub("^[\1-\127\194-\244][\128-\191]*", ns.UTF8Upper)) or t
+	end
+end
+
 --- What to do now, without the chain name ("get the quest from …").
 local function StepWhat(s)
 	local p = s.place
@@ -3944,7 +4006,7 @@ local function StepWhat(s)
 		end
 		return ns:L("FCQ_USE_ITEM_FMT"):format(name or ("#" .. tostring(s.item)))
 	elseif s.kind == "do" or s.kind == "wait" then
-		return (s.text or ns:L(s.textKey)) .. (s.progress and (" (" .. s.progress .. ")") or "")
+		return ns.ForeverCQStepWords(s) .. (s.progress and (" (" .. s.progress .. ")") or "")
 			.. (p and (" — " .. Where(p)) or "")
 	end
 	return ns:L("FCQ_TURN_FMT"):format(NpcName(p), Where(p))
@@ -4227,6 +4289,34 @@ local function NowPick(withExtras)
 	return nil
 end
 
+--- 1 Jan 2027 (Rob's screenshot: the tooltip in Do this now was one white block): the same step as separate lines.
+--- @return { { text, r, g, b }, … }: the quest, what to do, how far you are, the warning (orange), the place
+function ns.ForeverCQTipLines(c, s)
+	local p, what = s.place, nil
+	if s.kind == "get" then
+		what = ns:L(p and p.pickup and "FCQ_CARD_PICKUP_FMT" or "FCQ_CARD_GET_FMT"):format(NpcName(p))
+	elseif s.kind == "turn" then
+		what = ns:L("FOV_CQ_TURN_FMT"):format(NpcName(p))
+	elseif s.kind == "use" then
+		what = StepWhat(s)
+	else
+		what = ns.ForeverCQStepWords(s)
+	end
+	local out = { { ns:L(c.general and "FCQ_GEN_TITLE_FMT" or "FOV_CQ_TITLE_FMT"):format(ChainName(c)) .. " ("
+		.. ns:L("FOV_FROM_LEVEL_FMT"):format(c.level) .. ")", 1, 0.82, 0 }, { ns.ForeverCQCap(what), 1, 1, 1 } }
+	if s.progress and (s.kind == "do" or s.kind == "wait") then
+		out[#out + 1] = { s.progress, 0.5, 1, 0.5 }
+	end
+	local warn = HiddenLine(s) or ns.ForeverCQHeavyLine(s)
+	if warn then
+		out[#out + 1] = { warn, 1, 0.69, 0.38 }
+	end
+	if p and s.kind ~= "use" then
+		out[#out + 1] = { Where(p), 0.75, 0.75, 0.75 }
+	end
+	return out
+end
+
 --- @return line, step, low (true = a low-priority chain: "Do this now" lists it as a tip, after the to-dos)
 function ns.ForeverClassQuestNow()
 	local c, s = NowPick()
@@ -4252,10 +4342,11 @@ function ns.ForeverClassQuestNowParts()
 		out.zone, out.x, out.y = ZoneName(p.m) .. UpNote(p), p.x, p.y
 	end
 	if s.kind == "do" or s.kind == "wait" then
-		out.what = (s.text or ns:L(s.textKey)) .. (s.progress and (" (" .. s.progress .. ")") or "")
+		out.what = ns.ForeverCQCap(ns.ForeverCQStepWords(s)) .. (s.progress and (" (" .. s.progress .. ")") or "")
 	elseif s.kind == "use" then
-		out.what = StepWhat(s)
+		out.what = ns.ForeverCQCap(StepWhat(s))
 	end
+	out.lines = ns.ForeverCQTipLines(c, s)
 	out.item, out.need = s.item, s.need
 	out.salve = SalveLine(s)
 	out.hidden = HiddenLine(s) or ns.ForeverCQHeavyLine(s) -- 27 Dec 2026: no ! above the giver? 1 Jan 2027: too strong?
@@ -4649,7 +4740,7 @@ local function CardData()
 	elseif s.kind == "use" then
 		who = StepWhat(s)
 	else
-		who = s.text or ns:L(s.textKey)
+		who = ns.ForeverCQStepWords(s)
 		-- 23 Nov 2026: how far you are, on its own line in green ("Vile Familiar Head: 4/6"), live from the quest log.
 		if s.progress then
 			who = who .. "\n|cff7fff7f" .. s.progress .. "|r"
@@ -4663,6 +4754,7 @@ local function CardData()
 			who = who .. "\n|cffffb060" .. heavy .. "|r"
 		end
 	end
+	who = ns.ForeverCQCap(who)
 	-- 8 Dec 2026 (Rob, Shaman Call of Water: "dat ze weten dat ze gewoon terug moeten om een nieuw flesje te halen"):
 	-- a one-use item (a sapta, the Symbol of Life, the Divination Scryer) used up or the fight lost -> where to get a new one.
 	-- lost.help: a helper quest that needs that item first (Tiev Mordune, 1103: "Bring me a water sapta from Islen").
@@ -4692,7 +4784,7 @@ local function CardData()
 	elseif c.general then
 		note = ns:L("FCQ_CARD_GEN_FMT"):format(ChainName(c))
 	elseif c.spell then
-		note = ns:L("FCQ_CARD_SPELL_FMT"):format(SpellName(c.spell))
+		note = ns:L("FCQ_CARD_SPELL_FMT"):format(ns.ForeverCQSpellNames(c))
 	else
 		note = ns:L("FCQ_CARD_FOR_FMT"):format(ChainName(c))
 	end
@@ -5264,9 +5356,9 @@ function ns.ForeverClassQuestList()
 			e.quest = s.q
 			e.item = s.kind == "use" and s.item or nil
 			if s.kind == "do" or s.kind == "wait" then
-				e.what = s.text or ns:L(s.textKey)
+				e.what = ns.ForeverCQCap(ns.ForeverCQStepWords(s, true)) -- no counter on that page
 			elseif s.kind == "use" then
-				e.what = StepWhat(s)
+				e.what = ns.ForeverCQCap(StepWhat(s))
 			end
 			local line = StepText(c, s)
 			e.go = function()
@@ -5592,9 +5684,7 @@ local function CQWBuild()
 		self.note:ClearAllPoints()
 		self.note:SetPoint("TOPLEFT", 12, -y)
 		y = y + (self.note:GetStringHeight() or 13) + 8
-		local label = self.go:GetFontString()
-		self.go:SetWidth(math.max(130, (label and label:GetStringWidth() or 0) + 24))
-		self:SetHeight(y + 22 + 10 + (self.FitPark and self:FitPark() or 0))
+		self:SetHeight(y + self:FitPark())
 	end
 	Style.SkinOnShow(f)
 	-- After the skin: its first pass draws a gold border, its late pass (0.1 s) sets the fonts again.
@@ -5619,9 +5709,9 @@ local function CQWBuild()
 		ns.ForeverCQLostToggle(self.key)
 	end)
 	f.lostBtn:Hide()
-	-- 1 Jan 2027: "Not now" (ns.ForeverCQPark), bottom left; above "Get a new one" when that is there too.
+	-- 1 Jan 2027: "Not now" (ns.ForeverCQPark). Where every button stands: f:FitPark.
 	f.parkBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-	f.parkBtn:SetSize(90, 22)
+	f.parkBtn:SetSize(157, 22)
 	f.parkBtn:SetPoint("BOTTOMLEFT", 10, 10)
 	f.parkBtn:SetScript("OnClick", function()
 		if GameTooltip then
@@ -5655,7 +5745,7 @@ local function CQWBuild()
 	end)
 	-- 1 Jan 2027: "Skip all" next to it: every class quest off for this character (ns.ForeverCQSetAllOff). Not on an extra.
 	f.skipBtn = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
-	f.skipBtn:SetSize(90, 22)
+	f.skipBtn:SetSize(157, 22)
 	f.skipBtn:SetPoint("LEFT", f.parkBtn, "RIGHT", 6, 0)
 	f.skipBtn:SetScript("OnClick", function()
 		if GameTooltip then
@@ -5671,22 +5761,35 @@ local function CQWBuild()
 			GameTooltip:Hide()
 		end
 	end)
-	--- Width and place of those buttons; returns the extra height the card needs. With "Skip all" the two get a row of
-	--- their own: the three next to each other do not fit in 340 px.
+	--- The buttons as one block with straight edges (1 Jan 2027, Rob's screenshot: "Show the way" stood askew under the other
+	--- two). Show the way on top: full width, higher and marked. Under it "Get a new one" when it is there, then Not now and
+	--- Skip all, equally wide (157 px: the longest words, de "Alle überspringen", fit). The "put away" note: one row, its
+	--- own button and OK. Returns the height of the block with its margins.
 	function f:FitPark()
-		local label = self.parkBtn:GetFontString()
-		local two = self.skipBtn:IsShown()
-		local right = (not two and self.go:IsShown()) and (self.go:GetWidth() or 130) or 0
-		local w = math.min(CQW_W - 26 - right, math.max(90, (label and label:GetStringWidth() or 0) + 24))
-		self.parkBtn:SetWidth(w)
-		if two then
-			local sl = self.skipBtn:GetFontString()
-			self.skipBtn:SetWidth(math.min(CQW_W - 26 - w, math.max(90, (sl and sl:GetStringWidth() or 0) + 24)))
+		local full, gap, y = CQW_W - 20, 6, 10
+		local function Place(h, one, two)
+			local w = two and (full - gap) / 2 or full
+			for i, b in ipairs({ one, two }) do
+				b:ClearAllPoints()
+				b:SetSize(w, h)
+				b:SetPoint("BOTTOMLEFT", 10 + (i - 1) * (w + gap), y)
+			end
+			y = y + h + gap
 		end
-		local up = (two or self.lostBtn:IsShown()) and 26 or 0
-		self.parkBtn:ClearAllPoints()
-		self.parkBtn:SetPoint("BOTTOMLEFT", 10, 10 + up)
-		return up
+		local note = ns._fcqParkNote ~= nil
+		if note then
+			Place(22, self.parkBtn, self.go)
+		else
+			Place(22, self.parkBtn, self.skipBtn:IsShown() and self.skipBtn or nil)
+			if self.lostBtn:IsShown() then
+				Place(22, self.lostBtn)
+			end
+			if self.go:IsShown() then
+				Place(28, self.go)
+			end
+		end
+		Style.SetMarked(self.go, not note)
+		return y
 	end
 	-- The "put away" note closed with the cross or Escape: the next quest's card waits for its next step. Not when only the
 	-- whole interface was hidden (then the card itself still counts as shown).
@@ -5876,9 +5979,6 @@ CQWUpdate = function()
 	if d.lostBtn then
 		f.lostBtn.key = d.lostBtn.key
 		f.lostBtn:SetText(ns:L(d.lostBtn.on and "FCQ_LOST_BACK_BTN" or "FCQ_LOST_BTN"))
-		local lostLabel = f.lostBtn:GetFontString()
-		-- as wide as its words, but never under the "Show the way" button on the right (card 340 wide)
-		f.lostBtn:SetWidth(math.min(CQW_W - 170, math.max(130, (lostLabel and lostLabel:GetStringWidth() or 0) + 24)))
 		f.lostBtn:Show()
 	else
 		f.lostBtn.key = nil
@@ -6044,8 +6144,8 @@ do
 		local c = Find(key)
 		local where = ns:L("FCQ_PARK_WHERE_FMT"):format(ns:L(c and c.optIn and "FOV_TAB_EXTRAS" or "FOV_TAB_CQ"),
 			ns:L(c and c.optIn and "FCQ_EXTRA_HELP" or "FCQ_PARK_BACK_BTN"))
-		local miss = c and c.spell and not Known(c.spell) and ns:L("FCQ_PARK_MISS_FMT"):format(SpellName(c.spell)) or nil
-		return where, miss
+		local names = c and c.spell and not Known(c.spell) and ns.ForeverCQSpellNames(c, true)
+		return where, names and ns:L("FCQ_PARK_MISS_FMT"):format(names) or nil
 	end
 
 	--- Is the arrow following this chain?
@@ -6109,15 +6209,17 @@ do
 		return true
 	end
 
-	--- The spells of your class quests that you do not know yet: "Bear Form (10), Cat Form (20)", or nil. From the chains
-	--- themselves (c.spell), not a hand-kept list. A quest line that is done is left out: it has nothing more to give.
+	--- The spells of your class quests that you do not know yet: "Bear Form (10), Growl (10), Cat Form (20)", or nil. From
+	--- the chains themselves (ns.ForeverCQSpellList), not a hand-kept list. A quest line that is done is left out: it has nothing more to give.
 	function ns.ForeverCQOnlyByQuest()
 		local level = UnitLevel and UnitLevel("player") or 1
 		local rows, seen = {}, {}
 		for i, c in ipairs(MyChains()) do
 			if c.spell and not seen[c.spell] and Listed(c, level) and not Known(c.spell) and Step(c) then
 				seen[c.spell] = true
-				rows[#rows + 1] = { l = c.level, i = i, t = ("%s (%d)"):format(SpellName(c.spell), c.level) }
+				for j, id in ipairs(ns.ForeverCQSpellList(c, true)) do
+					rows[#rows + 1] = { l = c.level, i = i * 10 + j, t = ("%s (%d)"):format(SpellName(id), c.level) }
+				end
 			end
 		end
 		table.sort(rows, function(a, b)

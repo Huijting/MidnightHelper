@@ -291,8 +291,9 @@ for k, v in pairs({
 	FCQ_OBJ_MA_COFFERCHEST = "toma el Cofre de arcas de contención: está justo detrás del instructor",
 	FCQ_OBJ_MA_CANTATION = "toma el Canto de Manifestación: el pergamino que está justo detrás del instructor",
 	-- not measured: The Blue Recluse
-	FCQ_OBJ_MA_COFFERS_A = "en The Blue Recluse (la taberna, mejor en el sótano) usa el Canto de Manifestación, golpea a una Cría del risco hasta que se quede aturdida, usa en ella el Cofre de arcas de contención y haz clic en el Arca de contención llena del suelo. Necesitas 3",
-	FCQ_OBJ_MA_COFFERS_H = "en el puente delante de la tienda del alquimista usa el Canto de Manifestación, golpea a una Cría del risco hasta que se quede aturdida, usa en ella el Cofre de arcas de contención y haz clic en el Arca de contención llena del suelo. Necesitas 3",
+	FCQ_OBJ_MA_COFFERS_A = "en The Blue Recluse (la taberna, mejor en el sótano) usa el Canto de Manifestación, golpea a una Cría del risco hasta que se quede aturdida, usa en ella el Cofre de arcas de contención y haz clic en el Arca de contención llena del suelo",
+	FCQ_OBJ_MA_COFFERS_H = "en el puente delante de la tienda del alquimista usa el Canto de Manifestación, golpea a una Cría del risco hasta que se quede aturdida, usa en ella el Cofre de arcas de contención y haz clic en el Arca de contención llena del suelo",
+	FCQ_NEED_FMT = "Necesitas %d",
 	-- not measured: Miners' League Crates
 	FCQ_OBJ_MA_RIFTGEMS = "en la Mina de Fuenteplata, abre las pilas altas de Miners' League Crates para conseguir 6 Gema cargada de la falla",
 	FCQ_OBJ_MA_MANAGEMS = "derrota a magos de Dalaran alrededor de Molino Ámbar para conseguir 6 Gema de maná Dalaran",

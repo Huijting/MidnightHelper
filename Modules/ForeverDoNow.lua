@@ -758,18 +758,20 @@ function Collect()
 	if ns.ForeverClassQuestNow then
 		local okC, cq, _, low = pcall(ns.ForeverClassQuestNow)
 		if okC and cq then
+			local okQ, p = pcall(ns.ForeverClassQuestNowParts or type, nil)
+			p = okQ and type(p) == "table" and p or nil
 			if low then
 				out.tips[#out.tips + 1] = cq
 				item(cq, "classquest", true)
 			else
 				out.now[#out.now + 1] = cq
 				item(cq, "classquest")
-				local okQ, p = pcall(ns.ForeverClassQuestNowParts or type, nil)
-				if okQ and type(p) == "table" and p.chain then
+				if p and p.chain then
 					short(ns:L(p.general and "FCQ_GEN_TITLE_FMT" or "FOV_CQ_TITLE_FMT"):format(p.chain))
 					out.items[#out.items].chain = p.key
 				end
 			end
+			out.items[#out.items].lines = p and p.lines or nil -- the tooltip: one line per thing (RowEnter)
 			out.actions.classquest = true
 		end
 	end
@@ -1920,7 +1922,17 @@ local function RowEnter(self)
 		return
 	end
 	GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-	GameTooltip:SetText(tostring(it.text), 1, 1, 1, 1, true)
+	if it.lines then -- 1 Jan 2027: a class quest as separate lines (ns.ForeverCQTipLines), not one white block
+		for i, l in ipairs(it.lines) do
+			if i == 1 then
+				GameTooltip:SetText(l[1], l[2], l[3], l[4], 1, true)
+			else
+				GameTooltip:AddLine(l[1], l[2], l[3], l[4], true)
+			end
+		end
+	else
+		GameTooltip:SetText(tostring(it.text), 1, 1, 1, 1, true)
+	end
 	if it.sub then
 		GameTooltip:AddLine(it.sub, 0.6, 0.6, 0.6, true)
 	end

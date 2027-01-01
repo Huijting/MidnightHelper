@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 1 jan 2027 — class quests: tooltip, knoppen en teksten netjes
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    De uitleg van je class quest in "Do this now" staat in losse regels: wat je doet, hoever je bent, een waarschuwing en de plaats. Sla je class quests over, dan noemt MH alle spells die je mist.
+- Knoplabels:     FCQ_BTN, FCQ_PARK_BTN, FCQ_SKIP_BTN
+- Commando's:     /mh classquest
+- Spel:           Forever
+
 ## 1 jan 2027 — class quests helemaal overslaan
 - Tag + commit:   geen tag
 - Status:         alleen op main

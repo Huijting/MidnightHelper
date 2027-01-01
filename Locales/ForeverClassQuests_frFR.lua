@@ -275,8 +275,9 @@ for k, v in pairs({
 	FCQ_OBJ_MA_COFFERCHEST = "prends la Caisse de coffres de stockage : elle est juste derrière le maître",
 	FCQ_OBJ_MA_CANTATION = "prends les Chants de manifestation : le parchemin juste derrière le maître",
 	-- not measured: The Blue Recluse
-	FCQ_OBJ_MA_COFFERS_A = "dans The Blue Recluse (la taverne, de préférence dans la cave), utilise les Chants de manifestation, frappe un Rejeton de la faille jusqu'à ce qu'il soit étourdi, utilise la Caisse de coffres de stockage sur lui et clique sur le Coffre de stockage rempli au sol. Il t'en faut 3",
-	FCQ_OBJ_MA_COFFERS_H = "sur le pont devant la boutique de l'alchimiste, utilise les Chants de manifestation, frappe un Rejeton de la faille jusqu'à ce qu'il soit étourdi, utilise la Caisse de coffres de stockage sur lui et clique sur le Coffre de stockage rempli au sol. Il t'en faut 3",
+	FCQ_OBJ_MA_COFFERS_A = "dans The Blue Recluse (la taverne, de préférence dans la cave), utilise les Chants de manifestation, frappe un Rejeton de la faille jusqu'à ce qu'il soit étourdi, utilise la Caisse de coffres de stockage sur lui et clique sur le Coffre de stockage rempli au sol",
+	FCQ_OBJ_MA_COFFERS_H = "sur le pont devant la boutique de l'alchimiste, utilise les Chants de manifestation, frappe un Rejeton de la faille jusqu'à ce qu'il soit étourdi, utilise la Caisse de coffres de stockage sur lui et clique sur le Coffre de stockage rempli au sol",
+	FCQ_NEED_FMT = "Il t'en faut %d",
 	-- not measured: Miners' League Crates
 	FCQ_OBJ_MA_RIFTGEMS = "dans la Mine du Ru d'argent, ouvre les hautes piles de Miners' League Crates pour 6 Gemme chargée de la faille",
 	FCQ_OBJ_MA_MANAGEMS = "vaincs des mages de Dalaran autour de Moulin-de-l'Ambre pour 6 Gemme de mana de Dalaran",

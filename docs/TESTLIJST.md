@@ -35,8 +35,16 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 1 jan (class quests: tooltip, knoppen en teksten netjes) — alleen FOREVER, `/reload` is genoeg, op je Mage (level 15, quest 1960)
+- [ ] Ga in Do this now met je muis op de class quest staan. Je ziet losse regels: de naam in goud, wat je moet doen, hoever je bent in groen, de waarschuwing in oranje, en de plaats. Leest dat beter?
+- [ ] Heb je de quest in je log, dan staat er alleen "0/3", niet ook nog "You need 3".
+- [ ] Open het kaartje ("Show the way"). De tekst begint met een hoofdletter.
+- [ ] De knoppen: "Show the way" staat bovenaan over de hele breedte, met goud. Daaronder "Not now" en "Skip all", even breed. Staat alles recht?
+- [ ] Heb je een Warrior, Druid of Hunter die zijn class quest van level 10 nog niet deed? Ga met je muis op "Skip all" staan: alle spells staan erbij, bij de Warrior ook Taunt en Sunder Armor.
+- [ ] Heb je ooit een Paladin of Warlock van level 40 of hoger die de quest voor zijn eigen paard NIET deed? Open dan het venster van de riding trainer van je ras. Staat Apprentice Riding erin? Maak een screenshot, kopen hoeft niet.
+
 ## 1 jan (class quests helemaal overslaan) — alleen FOREVER, `/reload` is genoeg, op een character met een open class quest
-- [ ] Open het kaartje van je class quest ("Show the way"). Naast "Not now" staat "Skip all". Passen de knoppen netjes?
+- [ ] Open het kaartje van je class quest ("Show the way"). Naast "Not now" staat "Skip all".
 - [ ] Ga met je muis op "Skip all" staan: er staat wat het doet, welke spells je dan mist, en waar je het weer aanzet.
 - [ ] Klik erop. Het kaartje zegt "Off for this character". Klik OK. Er staat geen class quest meer in Do this now en de pijl is weg.
 - [ ] Typ `/mh`, ga naar Class quests. Boven aan staat een vinkje bij "Skip all class quests". De quests staan er nog, grijs, met "OFF". Is de tekst goed te lezen en loopt er niets door elkaar?
@@ -46,7 +54,7 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 
 ## 1 jan (class quests: te sterke vijanden en "Nu niet") — alleen FOREVER, `/reload` is genoeg, op je Mage (level 15, quest 1960)
 - [ ] Open het kaartje van je class quest ("Show the way"). Onder de stap staat een oranje regel: de vijanden zijn level 16-17, jij bent 15, kom terug op 18 of neem hulp mee. Klopt dat met wat je zag?
-- [ ] Linksonder staat "Not now". Ga er met je muis op staan: er staat wat hij doet en waar je de quest terugzet.
+- [ ] Onder "Show the way" staat links "Not now". Ga er met je muis op staan: er staat wat hij doet en waar je de quest terugzet.
 - [ ] Klik erop. Het kaartje zegt dat de quest is weggezet en waar je hem terugvindt. Klik OK. De quest staat ook niet meer in Do this now. In je questlog staat hij nog wel.
 - [ ] Typ `/mh`, ga naar Class quests. Daar staat hij met "NOT NOW" en een knop "Put back". Klik die: hij staat weer op het kaartje en in Do this now.
 - [ ] Zie je iets geks? Typ `/mh classquest` en maak een screenshot.

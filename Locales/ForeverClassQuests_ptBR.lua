@@ -267,8 +267,9 @@ for k, v in pairs({
 	FCQ_OBJ_MA_SNAPDRAGONS = "colha as Boca-de-leão de Balnir na horta da fazenda (parecem arbustos; não precisa de Herborismo)",
 	FCQ_OBJ_MA_COFFERCHEST = "pegue o Baú de Cofres de Contenção: ele fica logo atrás do treinador",
 	FCQ_OBJ_MA_CANTATION = "pegue o Cantochão da Manifestação: o pergaminho logo atrás do treinador",
-	FCQ_OBJ_MA_COFFERS_A = "no Recôndito Azulego (a taverna, melhor no porão), use o Cantochão da Manifestação, bata numa Aparição Etérea até ela ficar atordoada, use o Baú de Cofres de Contenção nela e clique no Cofre de Contenção Cheio no chão. Você precisa de 3",
-	FCQ_OBJ_MA_COFFERS_H = "na ponte em frente à Loja de Alquimia, use o Cantochão da Manifestação, bata numa Aparição Etérea até ela ficar atordoada, use o Baú de Cofres de Contenção nela e clique no Cofre de Contenção Cheio no chão. Você precisa de 3",
+	FCQ_OBJ_MA_COFFERS_A = "no Recôndito Azulego (a taverna, melhor no porão), use o Cantochão da Manifestação, bata numa Aparição Etérea até ela ficar atordoada, use o Baú de Cofres de Contenção nela e clique no Cofre de Contenção Cheio no chão",
+	FCQ_OBJ_MA_COFFERS_H = "na ponte em frente à Loja de Alquimia, use o Cantochão da Manifestação, bata numa Aparição Etérea até ela ficar atordoada, use o Baú de Cofres de Contenção nela e clique no Cofre de Contenção Cheio no chão",
+	FCQ_NEED_FMT = "Você precisa de %d",
 	-- not measured: Miners' League Crates
 	FCQ_OBJ_MA_RIFTGEMS = "na Mina da Prata, abra as pilhas altas de Miners' League Crates para conseguir 6 Gema Energizada da Fenda",
 	FCQ_OBJ_MA_MANAGEMS = "derrote magos de Dalaran em volta de Lenhâmbar para conseguir 6 Gema de Mana de Dalaran",
