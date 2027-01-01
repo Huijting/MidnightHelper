@@ -213,6 +213,11 @@ function ns.FlightTripSetup(c)
 		elseif event == "PLAYER_CONTROL_LOST" then
 			C_Timer.After(1, function()
 				flying = UnitOnTaxi and UnitOnTaxi("player") or false
+				-- 1 Jan 2027 (Rob: the countdown came only after a /reload): the panel repaints itself only while it is shown,
+				-- so if something hid it at the take-off, this brings it back. The panel decides itself whether it may show.
+				if flying and trip and not trip.test then
+					TimerChanged()
+				end
 			end)
 		elseif event == "PLAYER_CONTROL_GAINED" and flying then
 			flying = false

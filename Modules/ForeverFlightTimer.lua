@@ -25,6 +25,8 @@ local panel
 local why = "no flight this session"
 local mapSeen = "not hovered yet" -- which flight map's tooltip MH added a line to
 local lastLine = "none yet"
+local selfHide = false -- true while MH itself hides the panel
+local otherHid -- the last time something else hid it: { at = seconds into the flight, n = times this session, back = }
 
 function ns.IsForeverFlightTimerOn()
 	return not (type(ns.db) == "table" and ns.db.foreverFlightTimer == false)
@@ -209,13 +211,22 @@ local function Icon()
 	return "Interface\\Icons\\Ability_Mount_Gryphon_01"
 end
 
+--- MH's own hide, so the OnHide below can tell it from a hide by something else.
+local function HidePanel()
+	if panel then
+		selfHide = true
+		panel:Hide()
+		selfHide = false
+	end
+end
+
 local function Build()
 	if panel then
 		return panel
 	end
 	local Style = ns.ForeverStyle
 	local f = CreateFrame("Frame", "MidnightHelperForeverFlightTimer", UIParent, "BackdropTemplate")
-	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { quiet = "FFLY_SW" }) end -- right-click: switch this off
+	if ns.AttachSwitchOff then ns.AttachSwitchOff(f, { var = "mh_flightTimer", quiet = "FFLY_SW" }) end -- right-click: off (Midnight: var)
 	f:SetSize(W, H)
 	f:SetFrameStrata("MEDIUM")
 	f:SetBackdrop({ bgFile = "Interface\\Buttons\\WHITE8X8", edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = ns.EdgeSize() })
@@ -271,8 +282,23 @@ local function Build()
 		Style.SkinOnShow(f)
 	end
 	if ns.RegisterMidnightDialogPopup then
-		ns.RegisterMidnightDialogPopup(f) -- Shift+scroll = size, Escape closes (as the route panel)
+		-- Shift+scroll = size. NOT in the Escape list (1 Jan 2027, Rob: "Waarom krijg ik die niet op het moment dat ik ga
+		-- vliegen?"): Blizzard can close that list when you lose control of your character, and a take-off is that too.
+		-- Right-click still switches it off.
+		f._mhNoEscape = true
+		ns.RegisterMidnightDialogPopup(f)
 	end
+	f:HookScript("OnHide", function(self)
+		-- IsShown stays true when only the whole interface is hidden (Alt+Z): that is not a hide of this panel.
+		if selfHide or self:IsShown() or not ns.IsForeverFlightTimerOn() then
+			return
+		end
+		local t, elapsed
+		if ns.FlightTripCurrent then
+			t, elapsed = ns.FlightTripCurrent()
+		end
+		otherHid = { at = t and elapsed or nil, n = (otherHid and otherHid.n or 0) + 1 }
+	end)
 	local acc = 0
 	f:SetScript("OnUpdate", function(_, dt)
 		acc = acc + dt
@@ -281,8 +307,8 @@ local function Build()
 			ns.ForeverFlightTimerUpdate()
 		end
 	end)
-	f:Hide()
 	panel = f
+	HidePanel()
 	return f
 end
 
@@ -295,31 +321,23 @@ function ns.ForeverFlightTimerUpdate()
 	end
 	if not t then
 		why = (why:find("^showing") and "landed: panel hidden") or why
-		if panel then
-			panel:Hide()
-		end
+		HidePanel()
 		return
 	end
 	if not ns.IsForeverFlightTimerOn() then
 		why = "switched off (Quiet helpers)"
-		if panel then
-			panel:Hide()
-		end
+		HidePanel()
 		return
 	end
 	if not t.test and ns.PlayerDeadOrGhost and ns.PlayerDeadOrGhost() then
 		why = "you are dead or a ghost: panel hidden"
-		if panel then
-			panel:Hide()
-		end
+		HidePanel()
 		return
 	end
 	local other = QuietFor()
 	if other then
 		why = ("quiet: %s runs and has its own flight timer (/mh flighttimer force on shows MH's too)"):format(other)
-		if panel then
-			panel:Hide()
-		end
+		HidePanel()
 		if t.test and t.est and elapsed > t.est + 3 and ns.FlightTripTest then
 			ns.FlightTripTest(nil)
 		end
@@ -327,9 +345,7 @@ function ns.ForeverFlightTimerUpdate()
 	end
 	if not t.test and elapsed > 8 and not (UnitOnTaxi and UnitOnTaxi("player")) then
 		why = "not on a flight any more: panel hidden"
-		if panel then
-			panel:Hide()
-		end
+		HidePanel()
 		return
 	end
 	if t.test and t.est and elapsed > t.est + 3 then
@@ -363,6 +379,9 @@ function ns.ForeverFlightTimerUpdate()
 	why = ("showing: %s, %s"):format(t.test and "test flight" or ("to node " .. tostring(t.to)),
 		t.est and (("%s %d s, %d s gone"):format(t.learned and "learned" or "estimate", math.floor(t.est + 0.5),
 			math.floor(elapsed))) or ("no time known, counting up (%d s)"):format(math.floor(elapsed)))
+	if otherHid and not f:IsShown() then
+		otherHid.back = true
+	end
 	f:Show()
 end
 
@@ -428,6 +447,12 @@ function ns.ForeverFlightTimerSlash(arg)
 	print(P .. ("flight timer (%s): %s; %s"):format(ns.IS_FOREVER and "Forever" or "Midnight",
 		ns.IsForeverFlightTimerOn() and "on" or (ns.IS_FOREVER and "OFF (Quiet helpers)" or "OFF (settings, Route arrow)"),
 		why))
+	print(("  panel: %s; %s"):format(
+		not panel and "not built yet" or (panel:IsVisible() and "visible" or (panel:IsShown()
+			and "shown, but the whole interface is hidden" or "hidden")),
+		otherHid and ("something else hid it %d time(s) this session, last %s, %s"):format(otherHid.n,
+			otherHid.at and ("%d s into a flight"):format(math.floor(otherHid.at)) or "outside a flight",
+			otherHid.back and "MH showed it again" or "not shown again since") or "nothing else hid it this session"))
 	print(("  FlightGames: %s; force: %s%s"):format(Loaded("FlightGames") and "loaded" or "not loaded",
 		Forced() and "ON" or "off", QuietFor() and " -> MH stays quiet" or ""))
 	print(("  flight map tooltip: last hovered on %s; last line: %s"):format(mapSeen, lastLine))

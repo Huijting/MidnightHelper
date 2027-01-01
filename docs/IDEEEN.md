@@ -26,6 +26,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Vluchtklokje verscheen pas na /reload (Forever en Midnight; fout gemeld door Rob, 1 jan 2027) — GEREPAREERD 1 jan, na 6.3.0 · wacht op Robs test
+- Rob zegt (via Sparring 01-01, letterlijk): *"Waarom krijg ik die niet op het moment dat ik ga vliegen?"*
+- Het klokje blijft nu staan bij het opstijgen. Escape sluit het niet meer; rechtsklik zet het uit. Test: TESTLIJST "1 jan (vluchtklokje bij het opstijgen)".
+- Spel: F en M · Voor wie: N+V (AFGELEID).
+
 ### Class quests: levels van de vijanden uitzoeken, pijlen nalopen (Forever; Rob, 1 jan 2027) — ✅ JA · deel 1, 2 en 3 GEBOUWD 1 jan, na 6.3.0 · wacht op Robs test
 - Rob zegt (via Sparring 01-01, letterlijk): *"Laten we daarna ook de rest maar uitzoeken, want dit is wel belangrijk."*
 - Deel 1, keuzes van Sparring: 42 stappen met een level erbij, drie pijlen verplaatst, goud, potions en biscuits vooraf controleren, de Charger-tip.

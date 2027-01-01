@@ -578,7 +578,9 @@ function ns.RegisterMidnightDialogPopup(frame)
 	if ns.MidnightPageAttach then
 		pcall(ns.MidnightPageAttach, frame)
 	end
-	if not name or type(UISpecialFrames) ~= "table" then
+	-- 1 Jan 2027: frame._mhNoEscape = stays out of the Escape list. Blizzard closes that whole list for other reasons too
+	-- than the Escape key, so a panel that must stay up during a flight does not belong in it (ForeverFlightTimer.lua).
+	if not name or frame._mhNoEscape or type(UISpecialFrames) ~= "table" then
 		return
 	end
 	for i = 1, #UISpecialFrames do
