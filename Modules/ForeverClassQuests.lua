@@ -153,8 +153,8 @@ local CHAINS = {
 					to = P.tajarri },
 				-- Two half pendants (15883 Agility, 15882 Endurance) become the Pendant of the Sea Lion (15885).
 				{ q = 272, from = P.tajarri, objs = {
-					O(P.boxDarkshore, "FCQ_OBJ_LOCKBOX", nil, { 15883, 15885 }),
-					O(P.boxWestfall, "FCQ_OBJ_LOCKBOX", nil, { 15882, 15885 }),
+					O(P.boxDarkshore, "FCQ_OBJ_LOCKBOX_DARKSHORE", nil, { 15883, 15885 }),
+					O(P.boxWestfall, "FCQ_OBJ_LOCKBOX_WESTFALL", nil, { 15882, 15885 }),
 					O(P.shrine, "FCQ_OBJ_PENDANT", 1),
 				}, to = P.dendrite },
 				{ q = 5061, from = P.dendrite, to = P.mathrengyl },
@@ -167,8 +167,8 @@ local CHAINS = {
 				{ q = 28, from = P.dendrite, objs = { O(P.bauble, "FCQ_OBJ_BAUBLE", nil, { 15877 }), O(P.shrine, "FCQ_OBJ_SHRINE", 1) },
 					to = P.tajarri },
 				{ q = 30, from = P.tajarri, objs = {
-					O(P.boxSilverpine, "FCQ_OBJ_LOCKBOX", nil, { 15882, 15885 }),
-					O(P.boxBarrens, "FCQ_OBJ_LOCKBOX", nil, { 15883, 15885 }),
+					O(P.boxSilverpine, "FCQ_OBJ_LOCKBOX_SILVERPINE", nil, { 15882, 15885 }),
+					O(P.boxBarrens, "FCQ_OBJ_LOCKBOX_BARRENS", nil, { 15883, 15885 }),
 					O(P.shrine, "FCQ_OBJ_PENDANT", 1),
 				}, to = P.dendrite },
 				{ q = 31, from = P.dendrite, to = P.turak },
@@ -1109,7 +1109,7 @@ CHAINS.SHAMAN = {
 		{ q = 94500, from = S.hervdana, objs = { O(S.skinBlueA, "FCQ_OBJ_SH_SKIN_BLUE_A", 1) }, to = S.hervdana },
 		{ q = 94501, from = S.hervdana, to = S.norric },
 		-- lost: 94616 "Water Sapta", giver + ender Norric 258043, after 94501 (GEMETEN Polestar Quests.lua:5324).
-		{ q = 94502, from = S.norric, objs = { O(S.shrine, "FCQ_OBJ_SH_BRACERS", 1) }, to = S.shrine,
+		{ q = 94502, from = S.norric, objs = { O(S.shrine, "FCQ_OBJ_SH_BRACERS_A", 1) }, to = S.shrine,
 			lost = { q = 94616, name = "Water Sapta", from = S.norric } },
 		{ q = 94503, from = S.shrine, to = S.waterWestfall },
 		{ q = 94505, from = S.waterWestfall, to = S.norric },
@@ -4031,7 +4031,8 @@ local function StepWhat(s)
 		end
 		return ns:L("FCQ_USE_ITEM_FMT"):format(name or ("#" .. tostring(s.item)))
 	elseif s.kind == "do" or s.kind == "wait" then
-		return ns.ForeverCQStepWords(s) .. (s.progress and (" (" .. s.progress .. ")") or "")
+		-- |n = steps under each other on the card, in the tooltip and on the page (the Dreadsteed ritual); one line here
+		return ns.ForeverCQStepWords(s):gsub("|n", " ") .. (s.progress and (" (" .. s.progress .. ")") or "")
 			.. (p and (" — " .. Where(p)) or "")
 	end
 	return ns:L("FCQ_TURN_FMT"):format(NpcName(p), Where(p))
@@ -4128,6 +4129,7 @@ ns.ForeverCQHiddenLine = HiddenLine -- for the scratch test
 -- Levels: Wowhead Forever npc tooltips, GEMETEN 1 Jan 2027, lowest and highest of all creatures of the step. The limits are
 -- ours (AFGELEID): 3 or more levels under the lowest one; an elite until you are 3 levels above it; `till` = its own limit.
 -- more = several can attack at once (Rift Spawns: one scroll shows all ghosts nearby; Classic players and the quest text, Rob saw 5).
+-- That sentence stays when the level line is gone (Sparring 01-01): more of them at once is no matter of level.
 -- said = the step's own text already names the level or says to bring help. note = what we still do not know.
 -- Summoned enemies are in here too since 1 Jan 2027 (job 6; two research rounds, the second by another helper). A step
 -- that is left out on purpose has its reason in WHY_NOT; /mh classquest prints it, or "level not known".
@@ -4135,12 +4137,14 @@ ns.ForeverCQHiddenLine = HiddenLine -- for the scratch test
 do
 	local LEVELS = {
 		DEER = { 5, 5 }, DEVILSAUR = { 54, 55, elite = true }, GAZELLE = { 3, 3 }, GORISHI = { 51, 56 },
-		HU_ANTLERS = { 52, 60 }, HU_SCALES = { 52, 53 }, HY_MAIL = { 55, 58 }, KODO = { 14, 15 }, LUNACLAW_H = { 12, 12 },
+		HU_ANTLERS = { 52, 60 }, HU_SCALES = { 52, 53 }, HY_MAIL = { 55, 58 }, KODO = { 14, 15 }, LUNACLAW = { 12, 12 }, LUNACLAW_H = { 12, 12 },
+		MA_BRAMBLE = { 38, 39 },
 		MA_CLONES = { 50, 52 }, MA_COFFERS_A = { 16, 17, till = 18, more = true },
 		MA_COFFERS_H = { 16, 17, till = 18, more = true }, MA_CORAL = { 51, 52 },
 		MA_DEMON = { 40, 40, elite = true, said = true }, MA_DUST = { 51, 53 }, MA_MANAGEMS = { 14, 20 }, MA_ORB = { 38, 39 },
-		MA_QUILL = { 44, 45 }, MA_RESIN = { 44, 46 }, MA_SHELL = { 52, 52, elite = true }, MA_SILK = { 25, 26 },
-		MA_SISTERS = { 24, 25 }, MA_STICKS = { 32, 35 }, MA_SURGES = { 40, 40 }, PA_ATTACK_PLANS = { 8, 10 },
+		MA_QUILL = { 44, 45 }, MA_RESIN = { 44, 46 }, MA_SHELL = { 52, 52, elite = true, said = true }, MA_SILK = { 25, 26 },
+		MA_SISTERS = { 24, 25 }, MA_STICKS = { 32, 35 }, MA_SURGES = { 40, 40 }, MA_XAVIAN = { 28, 30, said = true },
+		PA_ATTACK_PLANS = { 8, 10 },
 		PA_DARKIRON_SCRIPT = { 9, 11 }, PA_DEFEND_DAPHNE = { 17, 18, more = true, said = true }, PA_DEFIAS_SCRIPT = { 9, 10 },
 		PA_DRUDGES = { 8, 11 }, PA_FENRIS_KEY = { 18, 19 }, PA_GELHARDT = { 10, 12 },
 		PA_KORGEM = { 20, 22, elite = true, said = true }, PA_OLD_FIREEYE = { 25, 25, elite = true, said = true },
@@ -4148,18 +4152,22 @@ do
 		PA_VILEFIN_SEERS = { 9, 10 }, PA_ZEALOTS = { 8, 11 }, PR_GLANDS = { 52, 60 }, PR_ICHOR = { 54, 56 },
 		RO_ASTOR = { 13, 13 }, RO_AZUREBAG = { 50, 51 }, RO_DRONES = { 25, 25 }, RO_FRAGMENTS = { 52, 53 },
 		RO_GALLYWIX = { 23, 23, elite = true, said = true }, RO_LOOKOUTS = { 23, 23 }, RO_PATROLLERS = { 22, 22 },
-		RO_SOUTHSEA = { 18, 18 }, RO_TAZAN = { 13, 13 }, SH_BRACERS = { 22, 22 }, SH_CLAW = { 50, 52 }, SH_EMBER = { 12, 12 },
+		RO_SOUTHSEA = { 18, 18 }, RO_TAZAN = { 13, 13 }, SAMPLER_A = { 15, 17, said = true },
+		SH_BRACERS = { 22, 22 }, SH_BRACERS_A = { 22, 22, said = true }, SH_CLAW = { 50, 52 }, SH_EMBER = { 12, 12 },
 		SH_FALADIEL = { 10, 10 }, SH_FIRETAR_A = { 12, 13 }, SH_FIRETAR_H = { 10, 14 }, SH_HOOVES = { 3, 4 },
 		SH_KURAMAA = { 10, 10 }, SH_PENDANTS = { 3, 4 }, SH_POUCH_A = { 13, 14, said = true }, SH_POUCH_H = { 10, 11 },
 		SH_SALVE = { 3, 4 }, SH_SIGNET = { 2, 3 }, SH_SPIDEREYE = { 50, 52 },
 		SH_TEMPEST_RITUAL = { 38, 40, elite = true, more = true, said = true, note = "the two elites; the waves before them: not known" }, SH_TWISTED_AIR = { 37, 40, said = true },
-		SH_TWISTED_EARTH = { 34, 39, said = true }, SH_TWISTED_FIRE = { 35, 42, said = true },
+		SH_TWISTED_EARTH = { 34, 39, said = true }, SH_TWISTED_FIRE = { 35, 39, said = true },
 		SH_TWISTED_WATER = { 35, 38, said = true }, URENDRA = { 10, 10 }, WL_AVELINA = { 22, 22 }, WL_BEASTBLOOD = { 56, 59 },
 		WL_BIND_FEL = { 30, 30 }, WL_BIND_INC = { 20, 20 }, WL_BIND_SUCC = { 20, 20 }, WL_BIND_VOID = { 10, 10 },
 		WL_BLOODVENOM = { 51, 52 }, WL_CORMA = { 22, 22 }, WL_DALIN = { 20, 20 }, WL_ESS_AZSHARA = { 51, 53 },
 		WL_ESS_JAEDENAR = { 55, 55 }, WL_ESS_PORTAL = { 54, 55 }, WL_FAMILIARHEAD = { 3, 4 }, WL_FEATHERCHARM = { 3, 4 },
+		WL_GRIMOIRE = { 7, 9, said = true },
 		WL_INFERNAL_ORB = { 38, 39 }, WL_ISAAC = { 22, 22 }, WL_KROSHIUS = { 55, 55, elite = true },
-		WL_ORB_DEMON = { 40, 40, elite = true, said = true }, WL_RATTLESKULL = { 2, 3 }, WL_RODS = { 27, 29 },
+		WL_ORB_DEMON = { 40, 40, elite = true, said = true }, WL_RATTLESKULL = { 2, 3 },
+		WL_RITUAL = { 62, 62, elite = true, said = true, note = "the Dreadsteed and Lord Hel'nurath; the waves: 59-60" },
+		WL_RODS = { 27, 29 },
 		WL_ROTTING_WOOD = { 52, 56 }, WL_SCARF = { 25, 30 }, WL_SURENA = { 9, 9 }, WL_ULATHEK = { 57, 57 },
 		WR_ADEPT = { 52, 53 }, WR_AFFRAY = { 26, 33, till = 31 }, WR_BEATBARTLEBY = { 10, 10 }, WR_CHARM_BURNING = { 38, 39 },
 		WR_CHARM_CRESTING = { 38, 39 }, WR_CHARM_THUNDERING = { 38, 39 }, WR_CULTIST = { 51, 52 },
@@ -4170,7 +4178,6 @@ do
 
 	local WHY_NOT = {
 		PA_ESCORT_LUMINA = "level not known: no source says who attacks Lumina on the way",
-		LUNACLAW = "level not known for the Alliance (the Horde one is 12); the quest starts at 10, so the line would never show",
 		WL_FIGURINE = "no enemy: you take an object",
 	}
 	-- Taming: the beasts are level 5-10 and the quests start at 10.
@@ -4200,11 +4207,33 @@ do
 		local level = UnitLevel and UnitLevel("player") or 1
 		local till = e.till or (e.elite and e[2] + 3) or (e[1] - 2)
 		if level >= till then
+			if e.more then
+				return ns:L("FCQ_HEAVY_MORE"), ("%s: you are %d, so only the 'several at once' sentence"):format(about, level)
+			end
 			return nil, ("%s: you are %d, the line is for below %d"):format(about, level, till)
 		end
 		local text = ns:L(e.elite and "FCQ_HEAVY_ELITE_FMT" or "FCQ_HEAVY_FMT"):format(range, level, till)
 		return e.more and (text .. " " .. ns:L("FCQ_HEAVY_MORE")) or text,
 			("%s: you are %d, shown until %d"):format(about, level, till)
+	end
+end
+
+--- 1 Jan 2027 (quest texts part 2): one tip that several steps share, or that belongs to the walk to someone.
+--- @return line or nil
+do
+	local TAME = {}
+	for _, cls in ipairs(CHAINS.HUNTER or {}) do
+		for _, e in ipairs(cls.key == "tame" and cls.quests or {}) do
+			TAME[e.q] = true
+		end
+	end
+	function ns.ForeverCQHint(s)
+		if s and s.kind == "do" and TAME[s.q] then
+			return ns:L("FCQ_HINT_TAME")
+		elseif s and s.q == 7463 and (s.kind == "get" or s.kind == "turn") then
+			return ns:L("FCQ_HINT_LYDROS") -- behind a locked door in Dire Maul
+		end
+		return nil
 	end
 end
 
@@ -4363,6 +4392,10 @@ function ns.ForeverCQTipLines(c, s)
 	local warn = HiddenLine(s) or ns.ForeverCQHeavyLine(s)
 	if warn then
 		out[#out + 1] = { warn, 1, 0.69, 0.38 }
+	end
+	local hint = ns.ForeverCQHint(s)
+	if hint then
+		out[#out + 1] = { hint, 0.6, 0.8, 1 }
 	end
 	if p and s.kind ~= "use" then
 		out[#out + 1] = { Where(p), 0.75, 0.75, 0.75 }
@@ -4808,6 +4841,10 @@ local function CardData()
 		end
 	end
 	who = ns.ForeverCQCap(who)
+	local hint = ns.ForeverCQHint(s)
+	if hint then
+		who = who .. "\n|cff99ccff" .. hint .. "|r"
+	end
 	-- 8 Dec 2026 (Rob, Shaman Call of Water: "dat ze weten dat ze gewoon terug moeten om een nieuw flesje te halen"):
 	-- a one-use item (a sapta, the Symbol of Life, the Divination Scryer) used up or the fight lost -> where to get a new one.
 	-- lost.help: a helper quest that needs that item first (Tiev Mordune, 1103: "Bring me a water sapta from Islen").
@@ -5396,7 +5433,7 @@ function ns.ForeverClassQuestList()
 			p = s.place
 			e.kind = s.kind
 			e.hidden = HiddenLine(s)
-			e.heavy = ns.ForeverCQHeavyLine(s)
+			e.heavy, e.hint = ns.ForeverCQHeavyLine(s), ns.ForeverCQHint(s)
 			-- 1 Jan 2027: put away with "Not now": the page's button puts it back
 			if ns.ForeverCQParked(c.key) then
 				e.parked = true
@@ -5445,7 +5482,7 @@ function ns.ForeverClassQuestList()
 		-- 1 Jan 2027: all class quests off: still readable, but no arrow, no warning and no "now" (the page's switch)
 		if e.state ~= "done" and ns.ForeverCQAllOff() then
 			e.off = true
-			e.go, e.hidden, e.heavy = nil, nil, nil
+			e.go, e.hidden, e.heavy, e.hint = nil, nil, nil, nil
 		end
 		out[#out + 1] = e
 	end

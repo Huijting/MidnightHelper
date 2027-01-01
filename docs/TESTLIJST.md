@@ -35,6 +35,22 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 1 jan (class quests: questteksten deel 2) — alleen FOREVER, `/reload` is genoeg
+Alleen als je een character hebt dat zo ver is. De tekst staat op het kaartje, en in Do this now als je er met je muis op gaat staan.
+- [ ] 🔴 Mage Horde (1960), op je eigen Mage: op het kaartje staat nu hoe je het aanpakt (sla er maar één, stap terug over de brug). Laten de andere Rift Spawns je dan echt met rust?
+- [ ] Mage Horde of Alliance, level 18 of hoger bij deze quest: de oranje regel zegt alleen nog dat er meer tegelijk kunnen aanvallen, zonder level.
+- [ ] Mage Alliance (1920), kelder van de Blue Recluse in Stormwind: verschijnt daar maar één Rift Spawn tegelijk?
+- [ ] Warlock 60, Dreadsteed-ritueel in Dire Maul West: op het kaartje staan vijf genummerde stappen onder elkaar. Kloppen ze, in deze volgorde? Past alles in beeld?
+- [ ] Hunter level 10, een dier temmen: onder de tekst staat een lichtblauwe tipregel. Klopt "stand still"?
+- [ ] Druid rond 16, de twee kisten onder water: bij elke kist een eigen tekst. Bij Westfall en Silverpine: staan er bubbels naast de kist, en kun je daar ademhalen?
+- [ ] Druid Horde, Lunaclaw verloren: is je poeder weg, en geeft Turak in Thunder Bluff nieuw?
+- [ ] Druid Alliance, Lunaclaw verloren: heb je het poeder nog, en werkt het nog een keer?
+- [ ] Sunken Temple, Atal'alarion: heten de beelden "Atal'ai Statue" als je er met je muis op gaat staan? Werkt zuid, noord, zuidwest, zuidoost, noordwest, noordoost?
+- [ ] Mage 60, Lorekeeper Lydros in Dire Maul: lukt het via de noordingang (62.9, 24.9)? Is de deur daar op slot, en gaat hij open met de Crescent Key? De pijl is niet verplaatst.
+- [ ] Warrior 30, The Affray: gaan de 10 minuten in zodra je de quest aanneemt, of pas op het rooster?
+- [ ] Shaman Dwarf rond 20, het water: lever je in bij de Forgotten Shrine naast de vijver?
+- [ ] Paladin met Warhorse maar zonder rijden: bij de tip in Do this now staat geen knop meer naar de betaalde trainer.
+
 ## 1 jan (class quests: levels, drie pijlen, wat je vooraf nodig hebt) — alleen FOREVER, `/reload` is genoeg
 Alleen als je een character hebt dat zo ver is. Je hoeft er niets voor te levelen. De pijl zet je met "Show the way" op het kaartje.
 - [ ] 🔴 Nog in het spel te zien, Shaman rond 30-40, de vier Twisted Totems: de pijl voor Fire wijst nu naar het kamp in het noordoosten van de Badlands (65.6, 24.4). Staan daar Dustbelcher Warriors en Mystics van 35-37? Laten ze de Twisted Fire Totem vallen? Ga niet ver naar het zuiden: daar staan elites.

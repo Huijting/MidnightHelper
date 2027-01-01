@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 1 jan 2027 — class quests: duidelijkere questteksten (deel 2)
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Bij class quests van Druid, Hunter, Mage, Shaman, Warlock en Warrior staat beter wat je moet doen en waar je op moet letten. Het ritueel voor de Dreadsteed staat in vijf losse stappen. Bij temmen staat een tip.
+- Knoplabels:     geen
+- Commando's:     /mh classquest
+- Spel:           Forever
+
 ## 1 jan 2027 — class quests: meer levels, betere pijlen, controle vooraf
 - Tag + commit:   geen tag
 - Status:         alleen op main

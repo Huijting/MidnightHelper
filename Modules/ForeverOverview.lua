@@ -4181,10 +4181,13 @@ local function FillClassQuestPage(f, level)
 		end
 		-- 1 Jan 2027: enemies too strong for you now; its own lines, or a long step would push it out of view
 		if row.what.SetMaxLines then
-			row.what:SetMaxLines(e.heavy and 6 or 2)
+			row.what:SetMaxLines((e.heavy or e.hint or (e.what and e.what:find("|n", 1, true))) and 12 or 2)
 		end
 		if e.heavy then
 			row.what:SetText((row.what:GetText() or "") .. "\n|cffffb060" .. e.heavy .. "|r")
+		end
+		if e.hint then
+			row.what:SetText((row.what:GetText() or "") .. "\n|cff99ccff" .. e.hint .. "|r")
 		end
 		row.place:SetText(e.state ~= "done" and Place(e.zone, e.x, e.y) or "")
 		row.hover.tipTitle = e.chain

@@ -175,7 +175,7 @@ for k, v in pairs({
 	FCQ_OBJ_WL_FAMILIARHEAD = "derrota a Familiares viles para conseguir 6 Cabeza de familiar vil",
 	FCQ_OBJ_WL_VERGA = "toma la Tablilla de Vergua del Alijo del Filo Ardiente en la cueva (entrada en 55.0, 9.8)",
 	-- not measured: Perrine's Chest
-	FCQ_OBJ_WL_GRIMOIRE = "toma el Grimorio Egalin del Perrine's Chest",
+	FCQ_OBJ_WL_GRIMOIRE = "toma el Grimorio Egalin del Perrine's Chest, dentro de la torre de la Cruzada Escarlata. Allí puede estar el Capitán Perrine (nivel 9) con otros enemigos Escarlata: intenta luchar contra ellos de uno en uno",
 	FCQ_OBJ_WL_BIND_FEL = "usa el Libro del conciliábulo de tus bolsas en el círculo de invocación y luego derrota al Manáfago invocado",
 	-- not measured esMX: Legashi Satyr, Jaedenar Legionnaire, Felguard Sentry (esES names kept)
 	FCQ_OBJ_WL_ESS_AZSHARA = "derrota a Sátiros Legashi para conseguir la Esencia vil impecable (Azshara)",
@@ -191,8 +191,8 @@ for k, v in pairs({
 	FCQ_OBJ_WL_ARCANITE = "trae 3 Barra de arcanita",
 	FCQ_OBJ_WL_STARDUST = "compra Polvo estelar xorothiano a Ur'dan",
 	FCQ_OBJ_WL_IMPJAR = "en el calabozo Scholomance (necesitas un grupo), usa el Diablillo en un tarro en el laboratorio de alquimia",
-	-- not measured esMX: Xorothian Dreadsteed (esES name kept)
-	FCQ_OBJ_WL_RITUAL = "en el calabozo La Masacre, ala oeste (necesitas un grupo), usa los objetos de Gorzeeki Ojovago para el ritual y luego derrota al Corcel de la Muerte Xorothiano",
+	-- not measured esMX: Xorothian Dreadsteed, Dreadsteed Spirit (esES names kept)
+	FCQ_OBJ_WL_RITUAL = "haz el ritual en el calabozo La Masacre, ala oeste. Lleva un grupo completo y unos 15 Fragmentos de alma.|n1. Derrota a Immol'thar.|n2. Usa el Tarro de J'eevee en su plataforma. Aparecen una campana, una rueda y una vela.|n3. Tu grupo lucha contra oleadas de demonios. ¿Se para la campana, la rueda o la vela? Usa en ella la Magnetita negra (1 Fragmento de alma cada vez).|n4. ¿No vienen más oleadas? Usa los Glifos xorothianos y derrota al Corcel de la Muerte Xorothiano (élite de nivel 62). Lord Hel'nurath (también un élite de nivel 62) se une al combate.|n5. Habla con el Espíritu Corcelorror",
 	-- Warrior
 	FCQ_OBJ_WR_ULAG = "haz clic en la piedra con calavera (Mausoleum Trigger) junto al mausoleo y luego derrota a Ulag el Cuchilla",
 	FCQ_OBJ_WR_CHARM_CRESTING = "derrota a Exiliados acuosos para conseguir 8 Talismán blasonado",
@@ -203,30 +203,30 @@ for k, v in pairs({
 	FCQ_OBJ_WR_FEATHER_GREEN = "en el Templo Sumergido, consigue 2 Pluma vudú verde",
 	-- Hunter (Taming Rod = "Fusta de doma" on esMX; trinket = "Abalorio")
 	FCQ_CHAIN_HU_CHARM = "Las misiones de El talismán del cazador (objetos como recompensa)",
-	FCQ_OBJ_HU_WEBWOOD = "usa la Fusta de doma de tus bolsas en un Rondador Tejemadera y quédate cerca hasta que esté domado",
-	FCQ_OBJ_HU_NIGHTSABER = "usa la Fusta de doma de tus bolsas en un Acechador sable de la noche y quédate cerca hasta que esté domado",
-	FCQ_OBJ_HU_SCREECHER = "usa la Fusta de doma de tus bolsas en un Estridador estrígido y quédate cerca hasta que esté domado",
-	FCQ_OBJ_HU_CRAGBOAR = "usa la Fusta de doma de tus bolsas en un Jabalí del risco grande y quédate cerca hasta que esté domado",
-	FCQ_OBJ_HU_SNOWLEOPARD = "usa la Fusta de doma de tus bolsas en un Leopardo de las nieves y quédate cerca hasta que esté domado",
-	FCQ_OBJ_HU_ICECLAW = "usa la Fusta de doma de tus bolsas en un Oso zarpahelada y quédate cerca hasta que esté domado",
-	FCQ_OBJ_HU_ROCKHIDE = "usa la Fusta de doma de tus bolsas en un Jabalí Pielroca y quédate cerca hasta que esté domado",
-	FCQ_OBJ_HU_GRAYWOLF = "usa la Fusta de doma de tus bolsas en un Lobo grisáceo del bosque y quédate cerca hasta que esté domado",
-	FCQ_OBJ_HU_FORESTBEAR = "usa la Fusta de doma de tus bolsas en un Oso del bosque joven y quédate cerca hasta que esté domado",
-	FCQ_OBJ_HU_DIREBOAR = "usa la Fusta de doma de tus bolsas en un Jabalí jaspeado temible y quédate cerca hasta que esté domado",
-	FCQ_OBJ_HU_SURFCRAWLER = "usa la Fusta de doma de tus bolsas en un Reptador de espuma y quédate cerca hasta que esté domado",
-	FCQ_OBJ_HU_SCORPID = "usa la Fusta de doma de tus bolsas en un Escórpido acorazado y quédate cerca hasta que esté domado",
-	FCQ_OBJ_HU_PLAINSTRIDER = "usa la Fusta de doma de tus bolsas en un Zancudo de llanura adulto y quédate cerca hasta que esté domado",
-	FCQ_OBJ_HU_STALKER = "usa la Fusta de doma de tus bolsas en un Acechador de pradera y quédate cerca hasta que esté domado",
-	FCQ_OBJ_HU_SWOOP = "usa la Fusta de doma de tus bolsas en un Aguilón y quédate cerca hasta que esté domado",
+	FCQ_OBJ_HU_WEBWOOD = "usa la Fusta de doma de tus bolsas en un Rondador Tejemadera y quédate quieto hasta que esté domado",
+	FCQ_OBJ_HU_NIGHTSABER = "usa la Fusta de doma de tus bolsas en un Acechador sable de la noche y quédate quieto hasta que esté domado",
+	FCQ_OBJ_HU_SCREECHER = "usa la Fusta de doma de tus bolsas en un Estridador estrígido y quédate quieto hasta que esté domado",
+	FCQ_OBJ_HU_CRAGBOAR = "usa la Fusta de doma de tus bolsas en un Jabalí del risco grande y quédate quieto hasta que esté domado",
+	FCQ_OBJ_HU_SNOWLEOPARD = "usa la Fusta de doma de tus bolsas en un Leopardo de las nieves y quédate quieto hasta que esté domado",
+	FCQ_OBJ_HU_ICECLAW = "usa la Fusta de doma de tus bolsas en un Oso zarpahelada y quédate quieto hasta que esté domado",
+	FCQ_OBJ_HU_ROCKHIDE = "usa la Fusta de doma de tus bolsas en un Jabalí Pielroca y quédate quieto hasta que esté domado",
+	FCQ_OBJ_HU_GRAYWOLF = "usa la Fusta de doma de tus bolsas en un Lobo grisáceo del bosque y quédate quieto hasta que esté domado",
+	FCQ_OBJ_HU_FORESTBEAR = "usa la Fusta de doma de tus bolsas en un Oso del bosque joven y quédate quieto hasta que esté domado",
+	FCQ_OBJ_HU_DIREBOAR = "usa la Fusta de doma de tus bolsas en un Jabalí jaspeado temible y quédate quieto hasta que esté domado",
+	FCQ_OBJ_HU_SURFCRAWLER = "usa la Fusta de doma de tus bolsas en un Reptador de espuma y quédate quieto hasta que esté domado",
+	FCQ_OBJ_HU_SCORPID = "usa la Fusta de doma de tus bolsas en un Escórpido acorazado y quédate quieto hasta que esté domado",
+	FCQ_OBJ_HU_PLAINSTRIDER = "usa la Fusta de doma de tus bolsas en un Zancudo de llanura adulto y quédate quieto hasta que esté domado",
+	FCQ_OBJ_HU_STALKER = "usa la Fusta de doma de tus bolsas en un Acechador de pradera y quédate quieto hasta que esté domado",
+	FCQ_OBJ_HU_SWOOP = "usa la Fusta de doma de tus bolsas en un Aguilón y quédate quieto hasta que esté domado",
 	-- not measured esMX: Windsong Crawler (esES name kept)
-	FCQ_OBJ_HU_WINDSONG = "usa la Fusta de doma de tus bolsas en un Reptador Canzalvaje (un cangrejo, cerca del agua) y quédate cerca hasta que esté domado",
-	FCQ_OBJ_HU_GALESTRIDER = "usa la Fusta de doma de tus bolsas en un Zancavientos enfurruñado (un pájaro grande que camina) y quédate cerca hasta que esté domado",
-	FCQ_OBJ_HU_VULDREN = "usa la Fusta de doma de tus bolsas en un vuldren alfa (un zorro con alas) y quédate cerca hasta que esté domado",
+	FCQ_OBJ_HU_WINDSONG = "usa la Fusta de doma de tus bolsas en un Reptador Canzalvaje (un cangrejo, cerca del agua) y quédate quieto hasta que esté domado",
+	FCQ_OBJ_HU_GALESTRIDER = "usa la Fusta de doma de tus bolsas en un Zancavientos enfurruñado (un pájaro grande que camina) y quédate quieto hasta que esté domado",
+	FCQ_OBJ_HU_VULDREN = "usa la Fusta de doma de tus bolsas en un vuldren alfa (un zorro con alas) y quédate quieto hasta que esté domado",
 	-- not measured esMX: Mosshoof Courser (esES name kept)
 	FCQ_OBJ_HU_ANTLERS = "derrota a Maledictores Pezuñamusgo para conseguir 2 Cornamenta perfecta de trotador",
 	-- not measured esMX: Wavethrasher (esES name kept; the esMX item says "descarnador marino")
 	FCQ_OBJ_HU_SCALES = "derrota a Vándalos marinos en el agua para conseguir 6 Escamas de descarnador marino",
-	FCQ_OBJ_HU_MORPHAZ = "en el calabozo Templo Sumergido (necesitas un grupo), derrota a Morphaz para conseguir el Diente de Morphaz",
+	FCQ_OBJ_HU_MORPHAZ = "en el calabozo Templo Sumergido (necesitas un grupo), derrota a Morphaz para conseguir el Diente de Morphaz. Morphaz solo aparece tarde: derrota primero a Jammal'an el Profeta y luego a los dragones Segasueños y Sastrón",
 	-- Rogue
 	FCQ_CHAIN_RO_BLADE = "Hoja de astucia (una daga)",
 	FCQ_CHAIN_RO_TOOLS = "Herramientas de ladrón (para Ganzúa)",
@@ -237,7 +237,7 @@ for k, v in pairs({
 	FCQ_OBJ_RO_VEENIX = "busca a Veenix: toma las Goblin Lockpicks, usa Robar en un Maderero de Ventura y Cía. para conseguir un Pedido de Ventura y Cía. y entrégalo a cambio de la Carga destructora",
 	-- not measured esMX: Forest Ooze (esES name kept)
 	FCQ_OBJ_RO_FRAGMENTS = "consigue 10 Trozo codificado de Mocos del bosque",
-	FCQ_OBJ_RO_AZUREKEY = "en el calabozo Templo Sumergido (necesitas un grupo), consigue la Llave azur de Morphaz",
+	FCQ_OBJ_RO_AZUREKEY = "en el calabozo Templo Sumergido (necesitas un grupo), consigue la Llave azur de Morphaz. Morphaz solo aparece tarde: derrota primero a Jammal'an el Profeta y luego a los dragones Segasueños y Sastrón",
 	FCQ_WAIT_RO_LETTER = "espera una carta de C en tu buzón y luego vuelve al Punto de entrega",
 	FCQ_WAIT_RO_INVITE = "espera una carta de C en tu buzón y luego ve al Punto de entrega",
 	FCQ_WAIT_RO_EYE = "espera una carta de C: llega cuando eres de nivel 30 y visitas una capital. Léela y luego ve al Punto de entrega",
@@ -251,6 +251,7 @@ for k, v in pairs({
 	-- not measured: Eternal Flame
 	FCQ_OBJ_SH_RITUAL = "espera a que Olariaan Fuegoveloz encienda la Eternal Flame y luego usa la Antorcha de la Llama eterna de tus bolsas (no se mueve de su sitio)",
 	FCQ_OBJ_SH_BRACERS = "bebe aquí la Sapta de agua de tus bolsas y luego derrota a la Manifestación de agua menor corrupta para conseguir los Brazales de manifestación corrupta",
+	FCQ_OBJ_SH_BRACERS_A = "bebe la Sapta de agua de tus bolsas aquí, en el Estanque de Stendel, y derrota a la Manifestación de agua menor corrupta (nivel 22) para conseguir los Brazales de manifestación corrupta. Entrega la misión en el Santuario olvidado, junto al estanque. Tu registro de misiones dice que vuelvas con Norric: eso viene después",
 	FCQ_OBJ_SH_ELEM_AIR = "trae 1 Aire elemental (cae de enemigos, o cómpralo en la Casa de subastas)",
 	FCQ_OBJ_SH_ELEM_AIR_SF = "trae 1 Aire elemental (cae de enemigos)",
 	FCQ_OBJ_SH_ELEM_FIRE = "trae 1 Fuego elemental (cae de enemigos, o cómpralo en la Casa de subastas)",
@@ -268,7 +269,7 @@ for k, v in pairs({
 	FCQ_OBJ_PR_KORJA = "sana a Bruta Kor'ja con Sanación inferior (Rango 2) y luego lánzale Palabra de poder: entereza",
 	FCQ_OBJ_PR_KEL = "sana a Guardia de la Muerte Kel con Sanación inferior (Rango 2) y luego lánzale Palabra de poder: entereza",
 	FCQ_OBJ_PR_GLANDS = "derrota a Maledictores Pezuñamusgo para conseguir 4 Glándula de trotador sano",
-	FCQ_OBJ_PR_MORPHAZ = "en el calabozo Templo Sumergido (necesitas un grupo), derrota a Morphaz para conseguir la Sangre de Morphaz",
+	FCQ_OBJ_PR_MORPHAZ = "en el calabozo Templo Sumergido (necesitas un grupo), derrota a Morphaz para conseguir la Sangre de Morphaz. Morphaz solo aparece tarde: derrota primero a Jammal'an el Profeta y luego a los dragones Segasueños y Sastrón",
 	-- Paladin
 	FCQ_OBJ_PA_RESURRECT = "usa el Símbolo de la vida de tus bolsas en el cuerpo de aquí",
 	FCQ_OBJ_PA_DEFIAS_SCRIPT = "derrota a Zahoríes bribones de Defias para conseguir la Misiva Defias",
@@ -309,8 +310,8 @@ for k, v in pairs({
 	FCQ_OBJ_MA_BOUGH = "recoge del suelo una Rama infundida con el viento junto al santuario del viento (no brilla)",
 	FCQ_OBJ_MA_CANTATION = "toma el Canto de manifestación: el pergamino que está justo detrás del instructor",
 	-- not measured: The Blue Recluse
-	FCQ_OBJ_MA_COFFERS_A = "en The Blue Recluse (la taberna, mejor en el sótano) usa el Canto de manifestación, golpea a un Engendro de falla hasta que se quede aturdido, usa en él el Cofre de arcas de contención y haz clic en el Arca de contención llena del suelo",
-	FCQ_OBJ_MA_COFFERS_H = "en el puente delante de la tienda del alquimista usa el Canto de manifestación, golpea a un Engendro de falla hasta que se quede aturdido, usa en él el Cofre de arcas de contención y haz clic en el Arca de contención llena del suelo",
+	FCQ_OBJ_MA_COFFERS_A = "baja al sótano de The Blue Recluse (la taberna): allí suele aparecer solo un Engendro de falla, arriba hay más. Usa el Canto de manifestación, golpea al Engendro de falla hasta que se quede aturdido, usa en él el Cofre de arcas de contención y haz clic rápido en el Arca de contención llena del suelo",
+	FCQ_OBJ_MA_COFFERS_H = "en el puente delante de la tienda del alquimista usa el Canto de manifestación. Golpea a un solo Engendro de falla hasta que se quede aturdido, usa en él el Cofre de arcas de contención y haz clic rápido en el Arca de contención llena del suelo. Consejo: golpea solo a uno, no uses hechizos que dan a todo un grupo y retrocede por el puente: puede que entonces los demás te dejen en paz",
 	FCQ_OBJ_MA_MANAGEMS = "derrota a magos de Dalaran alrededor de Molino Ámbar para conseguir 6 Gema de maná de Dalaran",
 	-- not measured esMX: Carrion Recluse (esES name kept)
 	FCQ_OBJ_MA_SILK = "derrota a arañas (Ermitaña carroñera) en el Cementerio del Cerro del Cuervo para conseguir 8 Seda prístina de araña",
@@ -399,7 +400,7 @@ for k, v in pairs({
 	FCQ_OBJ_SH_TATTERED_NOTE = "en el calabozo Horado Rajacieno (necesitas un grupo), derrota a Charlga Filonavaja para conseguir la Nota raída",
 	FCQ_OBJ_SH_TWISTED_WATER = "derrota a múrlocs Ancalodo para conseguir 5 Tótem de agua retorcido (son de nivel 35-38)",
 	FCQ_OBJ_SH_TWISTED_EARTH = "derrota a Perdidos para conseguir 5 Tótem de tierra retorcido (son de nivel 34-39)",
-	FCQ_OBJ_SH_TEMPEST_RITUAL = "en las pozas de vapor, ve al pequeño círculo azul con la bolsa e inicia el ritual (haz clic en la bolsa o usa los Tótems corruptos de tus bolsas); derrota a los elementales, luego al Ravaging Tempest CERCA del círculo, y despoja el Ojo de la tempestad (élites de nivel 40: lleva ayuda)",
+	FCQ_OBJ_SH_TEMPEST_RITUAL = "en las pozas de vapor, ve al pequeño círculo azul con la bolsa e inicia el ritual (haz clic en la bolsa o usa los Tótems corruptos de tus bolsas: solo una vez cada 10 minutos). Llegan oleadas de elementales, luego el jabaespín Ailgrha Colmillogrieta y la Tempestad devastadora. Derrota a la Tempestad CERCA del círculo y despoja el Ojo de la tempestad (élites de nivel 40: lleva ayuda)",
 	-- 7 Dec 2026, Extras (bag chains + free mount): esMX GlobalStrings 71309 INVTYPE_TRINKET "Abalorio" (esES Alhaja),
 	-- EXHAUSTION_LABEL "Fatiga" (esES Cansancio), FACTION_STANDING_LABEL6 "Honorable" (esES Honrado). Rest = esES.
 	FCQ_HY_BODY = "%s (una bolsa de 18 huecos) y %s (un abalorio: 5%% más rápido al correr y al nadar). Tres misiones desde el nivel %d, para todas las clases. Empieza en %s, luego %s: allí consigues 4 cartas de los yetis y después vuelves.",
@@ -434,6 +435,7 @@ for k, v in pairs({
 	FDG_SCHOLO_1_D2 = "Opcional: solo viene cuando pones la Sangre inocente en el brasero del porche; la suelta la Administradora de sangre de Kirtonos, un demonio al principio del calabozo.",
 	FDG_RFD_2_D1 = "Opcional: habla con el prisionero Belnistrasz y acepta su misión; Faucepeste aparece al final, mientras proteges a Belnistrasz en el ídolo jabaespín.",
 	FDG_RFD_2_T = "Mantén a todos los enemigos lejos de Belnistrasz; contra Faucepeste, los lanzadores de hechizos y el sanador se quedan a distancia: su hedor impide lanzar hechizos cerca de él.",
+	FDG_ST_1_D1 = "Opcional: solo surge en la charca de La Fosa del Rechazo después de que hagas clic en las seis Estatuas Atal'ai que la rodean en el orden correcto: sur, norte, suroeste, sureste, noroeste, noreste.",
 	FDG_ST_5_D1 = "Aparece con Segasueños en la gran sala central cuando Jammal'an ha muerto.",
 	FDG_ST_5_T = "Sepáralo de Segasueños si puedes; tanquéalo contra una pared, de espaldas al grupo.",
 	FDG_ST_6_D1 = "Aparece con Hazzas en la sala que hay delante de la Sombra de Eranikus cuando Segasueños y Sastrón han muerto.",
@@ -501,20 +503,20 @@ for k, v in pairs({
 	-- esMX: Tarro de J'eevee 18663, Glifos xorothianos 18670 (DB2 70959, measured).
 	FCQ_PRE_WL_RITUAL = "primero compra el Tarro de J'eevee, una Magnetita negra y los Glifos xorothianos a Gorzeeki Ojovago (unos 250 de oro en total): el ritual de La Masacre necesita los tres. No hace falta si te acompaña un brujo que ya los tiene y hace el ritual",
 	FCQ_PRE_PR_HEAL2 = "primero aprende el segundo rango de Sanación inferior con tu instructor (desde el nivel 4): la misión pide ese rango",
-	FCQ_OBJ_MA_BRAMBLE = "acaba con los elementales y luego usa un Palo totémico Secacorteza de tus bolsas en la Piedra de Vínculo Exterior (la piedra del centro del círculo). Espera unos diez segundos y haz clic en la Zarza electrificada",
+	FCQ_OBJ_MA_BRAMBLE = "en el Círculo de Vínculo Exterior, derrota a los Exiliados tronadores de uno en uno. Luego usa un Palo totémico Secacorteza de tus bolsas en la Piedra de Vínculo Exterior (la piedra del centro): esto gasta los 10 palos. Espera unos diez segundos y haz clic en la Zarza electrificada antes de que pase un minuto",
 	FCQ_OBJ_MA_PLUCKY = "selecciona a Johnson el \"Desplumado\" (un pollito), escribe /beckon y luego habla con él y pídele la frase",
 	-- not measured: the wing name "Library"
 	FCQ_OBJ_MA_RITUALS = "en el calabozo Monasterio Escarlata, Biblioteca (necesitas un grupo), toma el libro Rituales de Poder de la estantería de la izquierda en el último pasillo largo",
 	FCQ_OBJ_MA_POWERSOURCE = "en el calabozo Uldaman (necesitas un grupo; esta puerta trasera es la más cercana), derrota a la Centinela obsidiana para conseguir la Fuente de poder obsidiana",
 	-- not measured: Shallow Grave
 	FCQ_OBJ_MA_PAPYRUS = "en el calabozo Zul'Farrak (necesitas un grupo), consigue 8 Papiro farraki de las Shallow Graves y de los zombis que salen de ellas",
-	FCQ_OBJ_MA_SHARD = "en el calabozo Templo Sumergido (necesitas un grupo), consigue el Fragmento arcano de Morphaz",
+	FCQ_OBJ_MA_SHARD = "en el calabozo Templo Sumergido (necesitas un grupo), consigue el Fragmento arcano de Morphaz. Morphaz solo aparece tarde: derrota primero a Jammal'an el Profeta y luego a los dragones Segasueños y Sastrón",
 	-- not measured esMX: Hydrospawn (esES name kept)
 	FCQ_OBJ_MA_HYDROSPAWN = "en el calabozo La Masacre, ala este (necesitas un grupo), derrota a Hidromilecio para conseguir la Esencia de Hidromilecio",
-	-- not measured: Scalebeard; not measured esMX: Warlord Krellian (esES name kept)
-	FCQ_OBJ_MA_SHELL = "derrota a Scalebeard (una tortuga) en su cueva para conseguir la Concha centelleante. Si tu misión se llama Señor de la Guerra Krellian: está en el Templo de Zin-Malor (41.0, 53.1)",
+	-- not measured esMX: Warlord Krellian (esES name kept)
+	FCQ_OBJ_MA_SHELL = "derrota a Barbascamas, una tortuga grande que está en una cueva, para conseguir la Concha centelleante. Es un élite raro de nivel 52, así que puede que no esté: espera o vuelve a mirar más tarde. Si tu misión se llama Señor de la Guerra Krellian: está en el Templo de Zin-Malor (41.0, 53.1)",
 	-- not measured esMX: Polymorph Clone (esES name kept)
-	FCQ_OBJ_MA_CLONES = "guarda la Concha centelleante en tus bolsas, lanza Polimorfia a un naga Látigo de Ira, espera unos segundos y derrota a los Clones polimórficos que aparecen. Repite hasta tener 50 (no en un grupo de banda)",
+	FCQ_OBJ_MA_CLONES = "guarda la Concha centelleante en tus bolsas y lanza Polimorfia a un naga Látigo de Ira. Después de unos segundos aparecen pequeños Clones polimórficos: derrótalos, tienen muy poca salud. El naga se despierta otra vez y te ataca, y matarlo no cuenta. Repite hasta tener 50 clones",
 	-- 17 Nov 2026: the overview (/mh overview, ForeverOverview.lua): FOV_*, FDUNG_IN_ENEMY_FMT
 	-- LEGACY_BUTTON is "Legado" on esMX ("Banda antigua" on esES; LEGACY_VERIFIED ch. 10). Camping (1308027) is
 	-- "Campamento" on esMX ("Acampando" on esES); tab and camp words as in ForeverHowToPlay_esMX.lua ("Campamento",

@@ -26,10 +26,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
-### Class quests: levels van de vijanden uitzoeken, pijlen nalopen (Forever; Rob, 1 jan 2027) — ✅ JA · deel 1 GEBOUWD 1 jan, na 6.3.0 · wacht op Robs test
+### Class quests: levels van de vijanden uitzoeken, pijlen nalopen (Forever; Rob, 1 jan 2027) — ✅ JA · deel 1 en 2 GEBOUWD 1 jan, na 6.3.0 · wacht op Robs test · deel 3 volgt
 - Rob zegt (via Sparring 01-01, letterlijk): *"Laten we daarna ook de rest maar uitzoeken, want dit is wel belangrijk."*
-- Deel 1, keuzes van Sparring: 42 stappen met een level erbij, drie pijlen verplaatst, goud, potions en biscuits vooraf controleren, de Charger-tip. Deel 2 (questteksten) volgt; dat onderzoek loopt bij Sparring.
-- Test: TESTLIJST "1 jan (class quests: levels, drie pijlen, wat je vooraf nodig hebt)".
+- Deel 1, keuzes van Sparring: 42 stappen met een level erbij, drie pijlen verplaatst, goud, potions en biscuits vooraf controleren, de Charger-tip.
+- Deel 2, keuzes van Sparring: betere questteksten voor Druid, Hunter, Mage, Shaman, Warlock en Warrior. Deel 3 (Rogue, Paladin, Priest) volgt; die controle loopt bij Sparring.
+- Test: TESTLIJST "1 jan (class quests: levels, drie pijlen, wat je vooraf nodig hebt)" en "1 jan (class quests: questteksten deel 2)".
 - Spel: F · Voor wie: N+V (AFGELEID).
 
 ### Regels over rijden in Do this now in losse regels (Forever; besluit van Sparring, 1 jan 2027) — GEBOUWD 1 jan, na 6.3.0 · wacht op Robs test

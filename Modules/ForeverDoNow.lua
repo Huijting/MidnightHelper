@@ -1007,7 +1007,7 @@ function Collect()
 			item(out.tips[#out.tips], "riding", true, "free", { 33391 }) -- 1 Jan 2027: was missing, so the list never showed it
 		elseif cls == "PALADIN" and hasHorse then
 			out.tips[#out.tips + 1] = RideText(rideLines, "FDONOW_RIDE_PALADIN_FMT", horse, ride)
-			item(out.tips[#out.tips], "riding", true, nil, { 33388 })
+			item(out.tips[#out.tips], "riding", true, "free", { 33388 }) -- no button: it goes to the paid trainer
 		elseif cls == "PALADIN" and ns.ForeverCQParked and ns.ForeverCQParked("warhorse") then
 			out.parkedMount = "warhorse" -- put away with Not now on its card: no line here (/mh donow check)
 		elseif cls == "PALADIN" then
