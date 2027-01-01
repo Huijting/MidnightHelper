@@ -26,9 +26,13 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Regels over rijden in Do this now in losse regels (Forever; besluit van Sparring, 1 jan 2027) — GEBOUWD 1 jan, na 6.3.0 · wacht op Robs test
+- Zelfde opbouw als de tooltip van de class quest. Alleen geknipt, niets aan de inhoud veranderd. Test: TESTLIJST "1 jan (regels over rijden in losse regels)".
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### Class quests: tooltip, knoppen en teksten netjes (Forever; opdracht van Sparring na screenshots van Rob, 1 jan 2027) — GEBOUWD 1 jan, na 6.3.0 · wacht op Robs test
 - Losse regels in de tooltip, geen dubbel aantal, hoofdletter aan het begin, rechte knoppen, en alle spells die je mist. Test: TESTLIJST "1 jan (class quests: tooltip, knoppen en teksten netjes)".
-- Nog open: kan een Paladin of Warlock zonder zijn class quest gewoon leren rijden? Waarschijnlijk wel, niet gemeten; MH zegt er niets over. En: de lange regels over rijden in Do this now ook knippen (groter werk, niet gevraagd).
+- Nog open: kan een Paladin of Warlock zonder zijn class quest gewoon leren rijden? Waarschijnlijk wel, niet gemeten; MH zegt er niets over. De lange regels over rijden zijn daarna ook geknipt (hierboven).
 - Spel: F · Voor wie: N+V (AFGELEID).
 
 ### Class quests helemaal overslaan, per character (Forever; Rob, 1 jan 2027) — ✅ JA · GEBOUWD 1 jan, na 6.3.0 · wacht op Robs test

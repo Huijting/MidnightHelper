@@ -35,6 +35,13 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 1 jan (regels over rijden in losse regels) — alleen FOREVER, `/reload` is genoeg
+Ga in Do this now met je muis op de regel over rijden staan. Tips staan achter "+ nog N". Eén character is genoeg.
+- [ ] Level 30 tot 39, nog geen rijden: bovenaan in goud dat je op 40 kunt leren rijden. Daaronder in oranje wat het kost. Een Paladin of Warlock ziet hier zijn class quest, geen prijs vooraan.
+- [ ] Level 40 of hoger, nog geen rijden: "Leer rijden" in goud, dan waar je heen gaat, dan de prijs in oranje, dan in groen dat je eerste mount gratis is.
+- [ ] Level 40 of 41, net leren rijden (geen Paladin of Warlock): "Je kunt nu rijden" in goud, daaronder in groen de gratis mount.
+- [ ] Leest het makkelijker dan één lap tekst?
+
 ## 1 jan (class quests: tooltip, knoppen en teksten netjes) — alleen FOREVER, `/reload` is genoeg, op je Mage (level 15, quest 1960)
 - [ ] Ga in Do this now met je muis op de class quest staan. Je ziet losse regels: de naam in goud, wat je moet doen, hoever je bent in groen, de waarschuwing in oranje, en de plaats. Leest dat beter?
 - [ ] Heb je de quest in je log, dan staat er alleen "0/3", niet ook nog "You need 3".

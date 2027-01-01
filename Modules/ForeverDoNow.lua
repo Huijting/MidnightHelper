@@ -649,6 +649,43 @@ function ns.ForeverDoNowSig(info)
 	return table.concat(parts, "\n")
 end
 
+--- 1 Jan 2027 (Sparring): the riding lines were one white block in the tooltip, like the class quest was. Their texts carry
+--- "|n" where the tooltip starts a new line; the to-do itself stays one sentence. What each line is, per text: the head
+--- (gold), what to do (white), a price or a condition (orange), what is free (green), where (grey).
+local RideText
+do
+	local COLOR = { head = { 1, 0.82, 0 }, todo = { 1, 1, 1 }, cond = { 1, 0.69, 0.38 }, free = { 0.5, 1, 0.5 }, where = { 0.75, 0.75, 0.75 } }
+	local ROLES = {
+		FDONOW_RIDE_SAVE_FMT = { "head", "cond" },
+		FDONOW_RIDE_FREEMOUNT = { "head", "free" },
+		FDONOW_RIDE_FMT = { "head", "todo", "cond", "free" },
+		FDONOW_RIDE_ANY_FMT = { "head", "todo", "cond", "free" },
+		FDONOW_RIDE_SAVE_WARLOCK_FMT = { "head", "free" },
+		FDONOW_RIDE_WARLOCK_ONLY_FMT = { "head", "todo", "where", "free" },
+		FDONOW_RIDE_PALADIN_FMT = { "head", "todo", "where" },
+		FDONOW_RIDE_SAVE_PALADIN_FMT = { "head", "where", "cond", "where" },
+		FDONOW_RIDE_PALADIN_ONLY_FMT = { "head", "todo", "where" },
+		FDONOW_RIDE_PALADIN_CHARGER_FMT = { "head", "cond", "where" },
+		FDONOW_RIDE_FELSTEED_FMT = { "head", "todo", "where" },
+	}
+	--- @param into table: into[sentence] = its tooltip lines { { text, r, g, b }, … }
+	--- @return the whole sentence on one line
+	function RideText(into, key, ...)
+		local raw = ns:L(key):format(...)
+		local flat = raw:gsub("|n", " ")
+		local lines = {}
+		for s in (raw .. "|n"):gmatch("(.-)|n") do
+			local c = COLOR[(ROLES[key] or {})[#lines + 1] or "todo"]
+			if #lines == 0 then
+				s = s:gsub("[%s\194\160]*:$", "") -- "Learn to ride:" is a head here
+			end
+			lines[#lines + 1] = { ns.ForeverCQCap and ns.ForeverCQCap(s) or s, c[1], c[2], c[3] }
+		end
+		into[flat] = lines
+		return flat
+	end
+end
+
 function Collect()
 	local level = UnitLevel and UnitLevel("player") or 1
 	-- items: every now- and tip-line in order, { text, kind, tip = true for a tip, key = vendor key for a tool }.
@@ -932,6 +969,7 @@ function Collect()
 	-- Blizzard (interview + guides + one player's 90 g), so the text says "about". Paladin at 40: no Blizzard line and
 	-- players report both, so the text says it is not certain (Sparring: an honest line). From 30 a tip to save up.
 	local riding = Knows(33388) or Knows(33391)
+	local rideLines = {} -- sentence -> its tooltip lines (RideText)
 	if level >= 30 and not riding then
 		local ride = (C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(33388)) or "Apprentice Riding"
 		local cls = select(2, UnitClass("player"))
@@ -960,35 +998,35 @@ function Collect()
 		if mountOff then
 			out.parkedMount = "all"
 		elseif level < 40 and cls == "PALADIN" then
-			out.tips[#out.tips + 1] = ns:L("FDONOW_RIDE_SAVE_PALADIN_FMT"):format(horse, ride)
+			out.tips[#out.tips + 1] = RideText(rideLines, "FDONOW_RIDE_SAVE_PALADIN_FMT", horse, ride)
 			item(out.tips[#out.tips], "classquest", true)
 		elseif cls == "PALADIN" and hasCharger then
 			local charger = SpellN((race == "Scourge") and 1296534 or 23214, "Summon Charger")
-			out.tips[#out.tips + 1] = ns:L("FDONOW_RIDE_PALADIN_CHARGER_FMT"):format(charger)
+			out.tips[#out.tips + 1] = RideText(rideLines, "FDONOW_RIDE_PALADIN_CHARGER_FMT", charger)
 		elseif cls == "PALADIN" and hasHorse then
-			out.tips[#out.tips + 1] = ns:L("FDONOW_RIDE_PALADIN_FMT"):format(horse, ride)
+			out.tips[#out.tips + 1] = RideText(rideLines, "FDONOW_RIDE_PALADIN_FMT", horse, ride)
 			item(out.tips[#out.tips], "riding", true, nil, { 33388 })
 		elseif cls == "PALADIN" and ns.ForeverCQParked and ns.ForeverCQParked("warhorse") then
 			out.parkedMount = "warhorse" -- put away with Not now on its card: no line here (/mh donow check)
 		elseif cls == "PALADIN" then
-			out.now[#out.now + 1] = ns:L("FDONOW_RIDE_PALADIN_ONLY_FMT"):format(horse)
+			out.now[#out.now + 1] = RideText(rideLines, "FDONOW_RIDE_PALADIN_ONLY_FMT", horse)
 			item(out.now[#out.now], "classquest", nil, "warhorse")
 			short(ns:L("FDNS_LEARN_FMT"):format(horse), 4, SpellTex(horseId))
 		elseif level < 40 and cls == "WARLOCK" then
-			out.tips[#out.tips + 1] = ns:L("FDONOW_RIDE_SAVE_WARLOCK_FMT"):format(fel)
+			out.tips[#out.tips + 1] = RideText(rideLines, "FDONOW_RIDE_SAVE_WARLOCK_FMT", fel)
 			item(out.tips[#out.tips], "classquest", true)
 		elseif level < 40 then
-			out.tips[#out.tips + 1] = ns:L("FDONOW_RIDE_SAVE_FMT"):format(ride)
+			out.tips[#out.tips + 1] = RideText(rideLines, "FDONOW_RIDE_SAVE_FMT", ride)
 			item(out.tips[#out.tips], "riding", true)
 		elseif cls == "WARLOCK" and not Knows(5784) and ns.ForeverCQParked and ns.ForeverCQParked("felsteed") then
 			out.parkedMount = "felsteed"
 		elseif cls == "WARLOCK" and not Knows(5784) then
-			out.now[#out.now + 1] = ns:L("FDONOW_RIDE_WARLOCK_ONLY_FMT"):format(fel, ride)
+			out.now[#out.now + 1] = RideText(rideLines, "FDONOW_RIDE_WARLOCK_ONLY_FMT", fel, ride)
 			item(out.now[#out.now], "classquest", nil, "felsteed")
 			short(ns:L("FDNS_LEARN_FMT"):format(fel), 4, SpellTex(5784))
 		elseif cls == "WARLOCK" and Knows(5784) then
 			-- Felsteed known, riding not: Blizzard's own fix (9 Nov) is to summon it once.
-			out.now[#out.now + 1] = ns:L("FDONOW_RIDE_FELSTEED_FMT"):format(fel, ride)
+			out.now[#out.now + 1] = RideText(rideLines, "FDONOW_RIDE_FELSTEED_FMT", fel, ride)
 			item(out.now[#out.now], "riding", nil, "cast", { 5784 })
 			short(ns:L("FDNS_CAST_FMT"):format(fel))
 		else
@@ -996,8 +1034,8 @@ function Collect()
 			local zone = t and C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(t.map)
 			-- No NPC name in the sentence: the data holds Wowhead's English names, the client name wins (CLAUDE.md). The
 			-- zone comes from the client; the button sets the arrow to him.
-			local s = t and ns:L("FDONOW_RIDE_FMT"):format(ride, zone and zone.name or "?")
-				or ns:L("FDONOW_RIDE_ANY_FMT"):format(ride)
+			local s = t and RideText(rideLines, "FDONOW_RIDE_FMT", ride, zone and zone.name or "?")
+				or RideText(rideLines, "FDONOW_RIDE_ANY_FMT", ride)
 			out.now[#out.now + 1] = s
 			item(s, "riding", nil, nil, { 33388 })
 			short(ns:L("FDNS_LEARN_FMT"):format(ride))
@@ -1011,8 +1049,14 @@ function Collect()
 		-- (their own class mount).
 		local cls = select(2, UnitClass("player"))
 		if cls ~= "WARLOCK" and cls ~= "PALADIN" then
-			out.tips[#out.tips + 1] = ns:L("FDONOW_RIDE_FREEMOUNT")
+			out.tips[#out.tips + 1] = RideText(rideLines, "FDONOW_RIDE_FREEMOUNT")
 			item(out.tips[#out.tips], "riding", true)
+		end
+	end
+	do
+		local it = out.items[#out.items]
+		if it and rideLines[it.text] then
+			it.lines = rideLines[it.text]
 		end
 	end
 	if ns.GetForeverMissingBuffs and ns.MissingBuffSentence then

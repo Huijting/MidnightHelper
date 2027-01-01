@@ -6869,23 +6869,23 @@ ns._mhLocales.enUS = {
 	FCITY_SUB_DEMONTRAINER = "The demon trainers of your side, nearest first. They sell the books (Grimoire) that teach your demons their other spells. The ones in the first villages sell only Imp and Voidwalker books, the guides say. Summon the demon, then use the book.",
 	FCITY_CAT_PORTALTRAINER = "Portal Trainer",
 	FCITY_SUB_PORTALTRAINER = "The portal trainers of your side, nearest first. You learn your teleports and portals from them, not from your class trainer: each one teaches the spells of their own city.",
-	FDONOW_RIDE_SAVE_FMT = "At level 40 you can learn to ride (%s). It costs about 100 gold (90 at Honored with your race's faction): start saving now.",
-	FDONOW_RIDE_FREEMOUNT = "You can ride now. Your first mount is free: before you buy one, talk to the mount seller next to your riding trainer, who gives you a quest for it (on Zephras Isle the trainer does both).",
-	FDONOW_RIDE_FMT = "Learn to ride: %s at your race's riding trainer in %s (quest \"Learning to Ride\"). About 100 gold, 90 at Honored with your race's faction. Your first mount is free: the mount seller next to the trainer gives you a quest for it (on Zephras Isle the trainer does both).",
-	FDONOW_RIDE_ANY_FMT = "Learn to ride: %s at a riding trainer. About 100 gold, 90 at Honored with your race's faction. Your first mount is free: the mount seller next to the trainer gives you a quest for it.",
+	FDONOW_RIDE_SAVE_FMT = "At level 40 you can learn to ride (%s).|nIt costs about 100 gold (90 at Honored with your race's faction): start saving now.",
+	FDONOW_RIDE_FREEMOUNT = "You can ride now.|nYour first mount is free: before you buy one, talk to the mount seller next to your riding trainer, who gives you a quest for it (on Zephras Isle the trainer does both).",
+	FDONOW_RIDE_FMT = "Learn to ride: %s|nat your race's riding trainer in %s (quest \"Learning to Ride\").|nAbout 100 gold, 90 at Honored with your race's faction.|nYour first mount is free: the mount seller next to the trainer gives you a quest for it (on Zephras Isle the trainer does both).",
+	FDONOW_RIDE_ANY_FMT = "Learn to ride: %s|nat a riding trainer.|nAbout 100 gold, 90 at Honored with your race's faction.|nYour first mount is free: the mount seller next to the trainer gives you a quest for it.",
 	FDONOW_RIDE_WARLOCK_FMT = "Warlock: do your class quest for %s first. Since Blizzard's fix of 9 Nov it teaches riding too, so you do not pay the trainer.",
 	-- 1 Dec 2026 (controleronde Warlock A F1 + B F3): a Warlock's own riding lines (Blizzard 9 Nov: the Felsteed quest
 	-- teaches riding). SAVE: %s = Summon Felsteed. ONLY: %s = Summon Felsteed, %s = Apprentice Riding (client names).
-	FDONOW_RIDE_SAVE_WARLOCK_FMT = "At level 40 a short class quest gives you %s, your own horse. Since Blizzard's fix of 9 Nov it also teaches riding, so you do not need to save gold for the riding trainer.",
-	FDONOW_RIDE_WARLOCK_ONLY_FMT = "Learn to ride: do your class quest for %s. It starts at your warlock trainer. Since Blizzard's fix of 9 Nov it also teaches %s, so you do not pay the riding trainer.",
+	FDONOW_RIDE_SAVE_WARLOCK_FMT = "At level 40 a short class quest gives you %s, your own horse.|nSince Blizzard's fix of 9 Nov it also teaches riding, so you do not need to save gold for the riding trainer.",
+	FDONOW_RIDE_WARLOCK_ONLY_FMT = "Learn to ride:|ndo your class quest for %s.|nIt starts at your warlock trainer.|nSince Blizzard's fix of 9 Nov it also teaches %s, so you do not pay the riding trainer.",
 	-- 1 Dec 2026 (controleronde Paladin A F1/T1 + B F2/T1-T3): the Paladin's own riding lines. Horse at 40 free, no riding
 	-- skill needed (DB2 MountCapability 555); whether the quest teaches riding: not certain. Charger: Blizzard 25 Nov.
 	-- PALADIN_FMT: %s = Summon Warhorse, %s = Apprentice Riding (client names; shown once you have the horse).
-	FDONOW_RIDE_PALADIN_FMT = "You have %s. For other mounts you need %s: after your class quest, look in your spellbook. Not there? Lord Grayson Shadowbreaker in Stormwind or Danitha Morr in Bandarion Keep gives it to you for free (Blizzard, 18 Dec).",
-	FDONOW_RIDE_SAVE_PALADIN_FMT = "At level 40 a class quest gives you %s, your own horse, for free. It starts at a paladin trainer in a capital city. For other mounts you need %s; whether the class quest teaches that too is not certain (players report both). If it does not, Lord Grayson Shadowbreaker in Stormwind or Danitha Morr in Bandarion Keep gives it to you for free (Blizzard, 18 Dec).",
-	FDONOW_RIDE_PALADIN_ONLY_FMT = "Learn to ride: do your class quest for %s first. It is free and starts at a paladin trainer in a capital city.",
-	FDONOW_RIDE_PALADIN_CHARGER_FMT = "You have %s, but no riding skill yet. Since 25 Nov the Charger quest teaches Journeyman Riding (Blizzard). Did it before that? Lord Grayson Shadowbreaker in Stormwind or Danitha Morr in Bandarion Keep teaches it for free.",
-	FDONOW_RIDE_FELSTEED_FMT = "Use %s once: since Blizzard's fix of 9 Nov that also teaches you %s, so you do not pay the trainer. Still missing? Zevrost in Orgrimmar or Ursula Deline in Stormwind gives it to you for free (Blizzard, 18 Dec).",
+	FDONOW_RIDE_PALADIN_FMT = "You have %s.|nFor other mounts you need %s: after your class quest, look in your spellbook.|nNot there? Lord Grayson Shadowbreaker in Stormwind or Danitha Morr in Bandarion Keep gives it to you for free (Blizzard, 18 Dec).",
+	FDONOW_RIDE_SAVE_PALADIN_FMT = "At level 40 a class quest gives you %s, your own horse, for free.|nIt starts at a paladin trainer in a capital city.|nFor other mounts you need %s; whether the class quest teaches that too is not certain (players report both).|nIf it does not, Lord Grayson Shadowbreaker in Stormwind or Danitha Morr in Bandarion Keep gives it to you for free (Blizzard, 18 Dec).",
+	FDONOW_RIDE_PALADIN_ONLY_FMT = "Learn to ride:|ndo your class quest for %s first.|nIt is free and starts at a paladin trainer in a capital city.",
+	FDONOW_RIDE_PALADIN_CHARGER_FMT = "You have %s, but no riding skill yet.|nSince 25 Nov the Charger quest teaches Journeyman Riding (Blizzard).|nDid it before that? Lord Grayson Shadowbreaker in Stormwind or Danitha Morr in Bandarion Keep teaches it for free.",
+	FDONOW_RIDE_FELSTEED_FMT = "Use %s once:|nsince Blizzard's fix of 9 Nov that also teaches you %s, so you do not pay the trainer.|nStill missing? Zevrost in Orgrimmar or Ursula Deline in Stormwind gives it to you for free (Blizzard, 18 Dec).",
 	FCITY_SUB_CRATES = "Sealed crates and shipping labels go to the trade representative of your side.",
 	FCRATE_SW = "Help with Waylaid Crates",
 	-- 28 Nov 2026: Craftsman's Writs (ForeverWrits.lua). The reward numbers come from Wowhead (Rob: "Ja, op A en B.").

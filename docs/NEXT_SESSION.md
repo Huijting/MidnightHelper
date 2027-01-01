@@ -1,17 +1,26 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 1 jan 2027 (Bouwchat 01-01) — regels over rijden in losse regels GEBOUWD (Forever, alleen op main, na 6.3.0)
+- Besluit van Sparring 01-01, geen uitspraak van Rob. Alleen knippen: woorden, getallen en spelnamen zijn gelijk gebleven.
+- In de teksten `FDONOW_RIDE_*` staat nu `|n` waar de tooltip een nieuwe regel begint: 11 teksten, in alle talen evenveel stukken (ook esMX). `RideText` in ForeverDoNow.lua maakt er twee dingen van: de zin op één regel (lijst, overzicht, `/mh donow`, net als eerst) en de regels voor de tooltip.
+- Kleuren per tekst in de tabel `ROLES`: kop goud, wat je doet wit, prijs of voorwaarde oranje, wat gratis is groen, plaats grijs. **Een stuk erbij of eraf in een tekst = ook die tabel en alle talen.**
+- Niets ingekort: er was geen zin die weg kon zonder iets te verliezen.
+- Niet geknipt: `FDONOW_RIDE_WARLOCK_FMT`, die gebruikt de code niet meer.
+- Gezien, niet veranderd: de tip voor een Paladin met Charger maar zonder rijskill (`FDONOW_RIDE_PALADIN_CHARGER_FMT`) gaat wel in `out.tips`, maar maakt geen regel in `out.items`. Hij krijgt dus ook geen tooltip.
+- GEMETEN offline: het oude en het nieuwe stuk code naast elkaar met een nagemaakte client, 14 gevallen in 8 talen, 1105 controles, 0 fout. De zin, de knop en de korte woorden zijn gelijk aan eerst. De echte tooltipcode (`RowEnter`) draaide mee. check_drift 0. NIETS gezien in het spel. `/reload` is genoeg.
+
 ## ▶▶▶ 1 jan 2027 (Bouwchat 01-01) — class quests: tooltip, knoppen en teksten netjes GEBOUWD (Forever, alleen op main, na 6.3.0)
 - Opdracht van Sparring 01-01, naar aanleiding van twee screenshots van Rob (Mage 15, quest 1960). De punten zijn van Sparring, geen uitspraak van Rob.
-- **Tooltip in Do this now**: bij een class quest nu losse regels (`ns.ForeverCQTipLines`): naam in goud, wat je doet, hoever je bent in groen, de waarschuwing in oranje, de plaats in grijs. Andere regels in Do this now houden hun gewone tooltip.
+- **Tooltip in Do this now**: bij een class quest nu losse regels (`ns.ForeverCQTipLines`): naam in goud, wat je doet, hoever je bent in groen, de waarschuwing in oranje, de plaats in grijs. Andere regels in Do this now houden hun gewone tooltip (die over rijden niet meer, zie hierboven).
 - **Aantal niet meer dubbel**: "You need 3" staat er alleen als er geen teller van het spel bij staat. Die losse zin kwam alleen bij de twee Coffer-stappen van de Mage voor (`FCQ_NEED_FMT`). Staat het aantal midden in de zin ("defeat 7 Helboars"), dan blijft het staan.
 - **Hoofdletter** aan het begin van een eigen regel, ook met accent en in het Russisch (`ns.ForeverCQCap`). Na "class quest:" blijft de kleine letter.
 - **Knoppen**: één blok met rechte randen. "Show the way" bovenaan, over de hele breedte, hoger en met goud. Daaronder "Not now" en "Skip all", even breed. "Get a new one" staat ertussen als hij er is.
 - **Alle spells die je mist** (`ns.ForeverCQSpellList`): ook wat dezelfde quest er nog bij leert. GEMETEN in SpellEffect van Forever (build 71619), alle spell-ketens nagelopen: Defensive Stance + Sunder Armor + Taunt; Berserker Stance + Intercept; Bear Form + Growl + Maul; Cat Form + Prowl + Claw + Rip; Tame Beast + Call Pet + Dismiss Pet; Beast Training + Feed Pet + Revive Pet. De andere ketens leren één spell. Ook op het kaartje bij "teaches you".
 - **Niet beweerd, want niet gemeten**: wat de Skyborne Warrior (Defensive Stance) en Skyborne Druid (Cat Form) er nog bij krijgen; Sense Undead bij Verigan's Fist (1652, alleen Wowhead). Human Hunter: dezelfde zes, AFGELEID.
 - 🔴 **Open: rijden zonder class quest (Paladin, Warlock).** Waarschijnlijk kan het gewoon bij de riding trainer van je ras (AFGELEID, twee onafhankelijke rondes). GEMETEN: de skill heeft in de speldata geen class-eis. Kandidaat (Questie): "Learning to Ride" ook niet. Een Undead Paladin nam die quest aan vóór zijn class quest (forum 2410381, 2 dec), maar deed de class quest daarna toch. Niemand gevonden die hem oversloeg en betaalde. MH zegt er dus NIETS over: met alles uit blijft de regel over rijden weg. **Wat het beslist**: een Paladin of Warlock van 40+ zonder die quest opent het venster van de riding trainer; staat Apprentice Riding erin? Kopen hoeft niet.
-- **Mogelijk later** (groter, niet gebouwd): de regels over rijden in Do this now (`FDONOW_RIDE_*`, 8 stuks) zijn ook zo'n lap, tot vijf zinnen. Die moeten met de hand geknipt worden in acht talen.
+- De regels over rijden in Do this now zijn daarna ook geknipt: zie de sectie hierboven.
 - `tools/fcq_check.lua` haalt nu de echte `ns.UTF8Upper` uit Core.lua.
-- GEMETEN offline: losse proef met het echte kaartje en een nagemaakte client, 0 fout; 2038 stapteksten in alle talen op de hoofdletter; knopbreedte in zeven talen met ons eigen lettertype; `fcq_check` 1.120.149 gevallen, 0 fout. Het tekenen van de tooltip in Do this now is alleen op syntax nagekeken. NIETS gezien in het spel. `/reload` is genoeg. Vertalingen de/fr/es/pt/ru van ons.
+- GEMETEN offline: losse proef met het echte kaartje en een nagemaakte client, 0 fout; 2038 stapteksten in alle talen op de hoofdletter; knopbreedte in zeven talen met ons eigen lettertype; `fcq_check` 1.120.149 gevallen, 0 fout. Het tekenen van de tooltip in Do this now is toen alleen op syntax nagekeken; in de sectie hierboven draaide het mee in de proef. NIETS gezien in het spel. `/reload` is genoeg. Vertalingen de/fr/es/pt/ru van ons.
 
 ## ▶▶▶ 1 jan 2027 (Bouwchat 01-01) — class quests helemaal overslaan, één schakelaar per character GEBOUWD (Forever, alleen op main, na 6.3.0)
 - Rob, via Sparring 01-01: *"Misschien moeten we sowieso wel voor de class quests de optie geven om ze over te slaan. Misschien willen mensen dat soms helemaal niet doen."* De vorm is een voorstel van Sparring; Rob heeft op de vorm nog niet gereageerd.

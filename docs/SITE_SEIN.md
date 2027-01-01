@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 1 jan 2027 — regels over rijden in losse regels
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    De uitleg over leren rijden in "Do this now" staat in losse regels: wat je doet, waar, wat het kost en wat gratis is.
+- Knoplabels:     geen
+- Commando's:     /mh donow
+- Spel:           Forever
+
 ## 1 jan 2027 — class quests: tooltip, knoppen en teksten netjes
 - Tag + commit:   geen tag
 - Status:         alleen op main
