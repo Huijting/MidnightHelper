@@ -46,7 +46,9 @@ Je hebt de Twinmap-app nodig, op je pc. Op een tablet of telefoon komt het tabbl
 - [ ] Staat in "Do this now" verder hetzelfde als in het venster van MH? Doe één ding van de lijst. Na een paar tellen verandert het mee.
 - [ ] Je oude feed "Do this now" in het paneel Feeds is nog zoals hij was.
 - [ ] Kan later: klik in een dungeon op het tabje "Next boss". Je ziet de volgende baas.
-- [ ] Staat Midnight Helper niet in de lijst? Typ `/mh twinmap` en stuur een screenshot. De regel "Ready-made tab" zegt waarom.
+- [ ] Nieuw, na `/reload`: klik weer op "Edit layout" en dan op de +. Onder "From your addons" heten we nu "Midnight Helper Forever". Het tabblad dat je al hebt, houdt waarschijnlijk zijn oude naam. Dat is niet erg: je kunt het weghalen en opnieuw toevoegen.
+- [ ] Nieuw: je oude tabblad werkt na de `/reload` nog gewoon, met alle panelen erin.
+- [ ] Staat Midnight Helper Forever niet in de lijst? Typ `/mh twinmap` en stuur een screenshot. De regel "Ready-made tab" zegt waarom.
 
 ## 1 jan (vluchtklokje bij het opstijgen) — FOREVER, `/reload` is genoeg
 - [x] Doe eerst één keer `/reload`. Ga dan naar een flight master en vlieg ergens heen. Daarna niet meer reloaden. Het kleine donkere paneel met de tijd en "To <plek>" komt als je op het vliegpunt klikt. Blijft het staan als je opstijgt, tot je landt?
@@ -726,7 +728,7 @@ Voor de eerste vijf punten heb je de addon Twinmap én de Twinmap-app op je twee
 ## 23 dec (paneel Volgende baas in Twinmap) — FOREVER (na de herstart voor de infobalk is er niets extra nodig; anders `/reload`)
 Nodig: de addon Twinmap én de Twinmap-app op je tweede scherm.
 - [ ] Typ `/mh bosses`. Onder in het venster staat een extra regel: hoe je het paneel in Twinmap toevoegt. Valt er tekst over elkaar? Stuur een screenshot.
-- [ ] In de Twinmap-app: Edit layout > Add panel > From your addons > "Next boss" van Midnight Helper. Heten die knoppen echt zo? Zo niet: stuur een foto.
+- [ ] In de Twinmap-app: Edit layout > Add panel > From your addons > "Next boss" van Midnight Helper Forever. Heten die knoppen echt zo? Zo niet: stuur een foto.
 - [ ] Je staat niet in een dungeon: in het paneel staat alleen een korte zin dat je een dungeon in moet gaan.
 - [ ] Open `/mh bosses` opnieuw: de extra regel onderin is weg.
 - [ ] Ga een dungeon in. Boven in het paneel staat de dungeon, dan de volgende baas, wat hij doet, een tip en (als die er is) een regel voor jouw rol. Daaronder de lijst met bazen.

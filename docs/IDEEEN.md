@@ -33,6 +33,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Aanleiding: topic 2465900 (2 jan 2027). Dat gaat over een ander probleem, *"it says I already have the item"*. Daar bouwen we niets voor, zie `NEXT_SESSION.md` van 2 jan.
 - Spel: F · Voor wie: N+V (AFGELEID) · Werk: klein, in alle talen (AFGELEID).
 
+### In Forever overal "Midnight Helper Forever" heten (Forever; 2 jan 2027) — Twinmap GEBOUWD 2 jan, na 6.3.0, wacht op Robs test · andere plekken OPEN, wacht op Rob
+- Rob zegt (via Sparring 02-01, letterlijk): *"we noemen onze add-on nog steeds Midnight Helper, maar dit is de Midnight Helper Forever. Dus dat is misschien best wel verwarrend ook. Aangezien deze map, Twinmap, alleen maar voor Forever is, zou dat niet veel mogen uitmaken, denk ik. Oftewel, misschien moeten we die naam aanpassen voor "Midnight Forever Help" of "Midnight Help Forever" of iets."*
+- Rob had het over Twinmap. De andere plekken zijn een vraag van Sparring, nog geen wens van Rob.
+- Advies van de bouwchat: wel bij titels (venster, minimapknop, instellingen, toetsenmenu), niet in chatregels, bij de pijl en in hele zinnen.
+- Spel: F · Voor wie: N+V (AFGELEID) · Werk: klein voor de titels, iets meer voor de instellingen, want teksten in alle talen wijzen daarheen (AFGELEID).
+
 ### Kant-en-klaar Midnight Helper-tabblad in Twinmap (Forever; 2 jan 2027) — ✅ JA · GEBOUWD 2 jan, na 6.3.0 · wacht op Robs test
 - Rob zegt (via Sparring 02-01, letterlijk): *"Ja, begin maar met plan één."* Dat was het antwoord op: "Zal ik de Bouwchat idee 1 laten bouwen, het kant-en-klare MH-tabblad in Twinmap, en daarna laten uitzoeken hoeveel werk idee 2 is?"
 - De kaart, "Do this now", "What to press" en "Next boss" in één tabblad, met één klik erbij. De indeling is een keuze van de bouwchat. Test: TESTLIJST "2 jan (kant-en-klaar tabblad in Twinmap)".

@@ -1,5 +1,13 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 2 jan 2027 (Bouwchat 02-01) — op Twinmap heten we nu "Midnight Helper Forever" GEBOUWD (Forever, alleen op main, na 6.3.0)
+- Rob, via Sparring 02-01, letterlijk: *"we noemen onze add-on nog steeds Midnight Helper, maar dit is de Midnight Helper Forever. Dus dat is misschien best wel verwarrend ook. Aangezien deze map, Twinmap, alleen maar voor Forever is, zou dat niet veel mogen uitmaken, denk ik. Oftewel, misschien moeten we die naam aanpassen voor "Midnight Forever Help" of "Midnight Help Forever" of iets."* De naam "Midnight Helper Forever" is de keuze van Sparring: zo heet de addon al in de addonlijst van Forever.
+- **Veranderd** (`TWIN_TITLE` in `Modules/ForeverTwinmap.lua`): de naam van de addon en van het tabblad in Twinmap, en de uitleg in `/mh twinmap`.
+- **Niet veranderd**: het id "MidnightHelper" en de namen `main`, `donow`, `press`, `nextboss`, `arrow`. Daar maakt Twinmap de paneel-ids van, dus panelen die een speler al heeft blijven werken (AFGELEID uit hun Api.lua 1.17.0). Ook hele zinnen zeggen nog gewoon "Midnight Helper".
+- Een tabblad dat al is toegevoegd houdt waarschijnlijk zijn oude naam (AFGELEID: de app bewaart een eigen kopie).
+- **Nog open, bij Rob via Sparring**: op welke andere plekken in Forever de naam ook "Midnight Helper Forever" moet worden (venstertitel, minimapknop, instellingen, toetsenmenu). Alleen uitgezocht, niets veranderd.
+- GEMETEN offline: onze echte module tegen de echte Api.lua en Lane.lua van Twinmap 1.17.0, 57 van 57 goed. NIET in het spel gezien. `/reload` is genoeg. Geen nieuwe vertalingen; Midnight is niet veranderd.
+
 ## ▶▶▶ 2 jan 2027 (Bouwchat 02-01) — "Nothing urgent" boven tips, en Best stats niet meer dubbel in Twinmap GEBOUWD (Forever, alleen op main, na 6.3.0)
 - Aanleiding: Robs screenshot van het nieuwe Twinmap-tabblad. "Do this now" zei "All caught up" met daaronder nog tips, zoals "2 quests ready to turn in". Opdracht van Sparring 02-01, geen nieuwe uitspraak van Rob.
 - **Kop**: geen taak maar wel tips = "Nothing urgent" (`FDONOW_HEAD_TIPS`). "All caught up" alleen zonder tips. Eén functie, `ns.ForeverDoNowHead` in ForeverDoNow.lua, voor het lange en korte venster, de feed en het paneel. Tips blijven tips: het venster gaat er niet vanzelf door open.

@@ -38,6 +38,8 @@ if not ns.IS_FOREVER then
 end
 
 local PREFIX = "|cffffcc00Midnight Helper:|r "
+-- Our name inside Twinmap (Rob, 2 Jan 2027): Twinmap is for Forever only, so there we carry the name of the Forever addon.
+local TWIN_TITLE = "Midnight Helper Forever"
 local MAX_LINES = 12 -- a feed's `lines` holds 12 at most (api.md)
 local MAX_TEXT = 600 -- signs in a panel's text block (api.md)
 local MARK_ICON = "Interface\\Icons\\INV_Misc_Map_01"
@@ -592,7 +594,8 @@ local function SignUp()
 		why = "TwinmapAPI.v1 changed: Register or Has is gone"
 		return
 	end
-	local ok, got, reason = pcall(api.Register, "MidnightHelper", { title = "Midnight Helper" })
+	-- The id stays "MidnightHelper": Twinmap builds the ids of the panels a player added from it. Only the title may change.
+	local ok, got, reason = pcall(api.Register, "MidnightHelper", { title = TWIN_TITLE })
 	if not ok or type(got) ~= "table" then
 		why = "Twinmap refused us: " .. tostring(ok and reason or got)
 		return
@@ -650,7 +653,7 @@ local function SignUp()
 	})
 	-- Last: Twinmap leaves out a panel that is not there.
 	tab, tabWhy = Make("workspace", "Workspace", "main", {
-		title = "Midnight Helper",
+		title = TWIN_TITLE,
 		about = ns:L("FTWIN_TAB_ABOUT"),
 		columns = TAB_COLUMNS,
 	})
@@ -835,7 +838,7 @@ function ns.ForeverTwinmapSlash()
 
 	-- Twinmap tells no addon whether the player added the tab, so neither can we.
 	if tab then
-		print("  Ready-made tab: offered. Add it in the app on your PC: Edit layout > the + next to the tabs > From your addons > Midnight Helper")
+		print("  Ready-made tab: offered. Add it in the app on your PC: Edit layout > the + next to the tabs > From your addons > " .. TWIN_TITLE)
 		print("    Twinmap does not tell us whether you added it. It holds 6 tabs at most; a tablet or phone does not get the offer.")
 		for _, p in ipairs({ { todo, "Do this now" }, { press, "What to press" }, { panel, "Next boss" } }) do
 			if not p[1] then
