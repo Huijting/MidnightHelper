@@ -6835,6 +6835,7 @@ ns._mhLocales.nlNL = {
 	FDUNG_NONE_MINE = "Er past nog geen dungeon bij je level. Haal het vinkje hierboven weg om ze allemaal te zien.",
 	FDONOW_HEAD_NOW = "Doe dit nu",
 	FDONOW_HEAD_DONE = "Alles bij",
+	FDONOW_HEAD_TIPS = "Niets dringends",
 	FDONOW_HEAD_SOON = "Komt eraan (komende 3 levels)",
 	FDONOW_SOON_LEVEL_FMT = "Level %d: %s",
 	FDONOW_SOON_NONE = "Geen nieuwe trainer-spells in de komende 3 levels.",

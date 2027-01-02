@@ -15,7 +15,7 @@ local _, ns = ...
 	    - weapon skills you can learn now ............... ns.ForeverWeaponsLearnableCount (ForeverWeapons.lua)
 	    - a missing buff ................................ ns.GetForeverMissingBuffs + ns.MissingBuffSentence (ForeverBuffs/MissingBuff)
 	    - a profession without its tool ................. ns.ForeverMissingTools (ForeverVendors.lua)
-	  All caught up — when none of the above.
+	  All caught up — when none of the above and no tip left; "Nothing urgent" when only tips are left (ns.ForeverDoNowHead).
 	  Coming up
 	    - trainer spells of the next 3 levels, by name . ns.ForeverTrainerCompute(level + 3), spells above your level
 	    - with a chosen direction: the next talent spell of that tree and its earliest level
@@ -638,6 +638,20 @@ local Collect -- defined below; ns.ForeverDoNowCollect needs the local
 --- The same lists the window shows, for the overview (pcall'd there).
 function ns.ForeverDoNowCollect()
 	return Collect()
+end
+
+--- 2 Jan 2027 (Sparring 02-01, on Rob's screenshot: "All caught up" right above "2 quests ready to turn in"): the heading
+--- when there is no to-do, for the window (long and short) and for Twinmap. Tips left = "Nothing urgent". The best stats
+--- are nearly always there and nothing you can finish, so they do not count.
+--- @return the text, how many tips count
+function ns.ForeverDoNowHead(info)
+	local n = 0
+	for _, it in ipairs(type(info) == "table" and info.items or {}) do
+		if it.tip and it.kind ~= "stats" then
+			n = n + 1
+		end
+	end
+	return ns:L(n > 0 and "FDONOW_HEAD_TIPS" or "FDONOW_HEAD_DONE"), n
 end
 
 --- 12 Dec 2026 (Rob via Sparring 12-12: "ik heb de tas gewisseld maar dt blijft in het scherm staan, kan dat dynamisch
@@ -2089,7 +2103,7 @@ local function RenderShort(f, info)
 		lines[#lines + 1] = s
 	end
 	if #lines == 0 and #top == 0 then
-		lines[1] = GOOD .. ns:L("FDONOW_HEAD_DONE") .. "|r"
+		lines[1] = GOOD .. ns.ForeverDoNowHead(info) .. "|r"
 	end
 	f.big:SetText(table.concat(lines, "\n"))
 	f.big:SetShown(#lines > 0)
@@ -2182,7 +2196,7 @@ function Render(info)
 			end
 		end
 	else
-		lines[#lines + 1] = GOOD .. ns:L("FDONOW_HEAD_DONE") .. "|r"
+		lines[#lines + 1] = GOOD .. ns.ForeverDoNowHead(info) .. "|r"
 	end
 	for _, s in ipairs(info.tips or {}) do
 		lines[#lines + 1] = "- " .. Q(s)
@@ -2365,6 +2379,8 @@ function ns.ForeverDoNowSlash(arg)
 		local show, why = Decision(info)
 		print(PREFIX .. ("do this now: mode %s; %s - %s"):format(Mode(), show and "shown" or "not shown", why))
 		print(("  to do now: %d; coming up: %d line(s); last update: %s"):format(#info.now, #info.soon, lastWhy))
+		local head, left = ns.ForeverDoNowHead(info)
+		print(("  heading when there is no to-do: %s (%d tip(s) left, best stats not counted)"):format(head, left))
 		print("  text in an info bar: " .. tostring(ns.ForeverBrokerTextWhy and ns.ForeverBrokerTextWhy() or "not loaded"))
 		print("  Now page (overview): " .. tostring(ns.ForeverOverviewNowWhy and ns.ForeverOverviewNowWhy() or "not loaded"))
 		print(("  keep it up in a fight: %s (in combat now: %s; [Wear it] is grey in a fight)"):format(

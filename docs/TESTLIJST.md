@@ -37,10 +37,13 @@ twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen):
 
 ## 2 jan (kant-en-klaar tabblad in Twinmap) — FOREVER, `/reload` is genoeg
 Je hebt de Twinmap-app nodig, op je pc. Op een tablet of telefoon komt het tabblad niet in de lijst. Twinmap kan 6 tabbladen hebben.
-- [ ] Doe `/reload`. Klik in de Twinmap-app op het icoon "Edit layout", rechts van de tabbladen (of Ctrl+E). Achter de tabbladen komt een +. Klik daarop.
-- [ ] Onder "From your addons" staat "Midnight Helper", met een klein schetsje en een regel uitleg. Klik erop. Er komt een tabblad bij en het gaat meteen open. Klik op "Done".
+✅ De eerste twee stappen zijn gelukt: het tabblad staat op Robs screenshot van 2 jan (via Sparring 02-01; Mage, level 16).
+- [x] Doe `/reload`. Klik in de Twinmap-app op het icoon "Edit layout", rechts van de tabbladen (of Ctrl+E). Achter de tabbladen komt een +. Klik daarop.
+- [x] Onder "From your addons" staat "Midnight Helper", met een klein schetsje en een regel uitleg. Klik erop. Er komt een tabblad bij en het gaat meteen open. Klik op "Done".
 - [ ] Je ziet links een grote kaart. Rechtsboven staat "Do this now", met hele zinnen. Rechtsonder staat "What to press", met "Next boss" als tabje erachter. Staat het goed zo, of wil je iets groter of kleiner? Zeg dat nu: heeft een speler het tabblad eenmaal, dan verandert een update van MH er niets meer aan. Stuur een screenshot.
-- [ ] Staat in "Do this now" hetzelfde als in het venster van MH? Doe één ding van de lijst. Na een paar tellen verandert het mee.
+- [ ] Nieuw, na `/reload`: heb je geen taak maar nog wel tips, zoals "2 quests ready to turn in"? Dan staat erboven "Nothing urgent". Dat is zo in het venster van MH (lang en kort) en in Twinmap (paneel en feed). "All caught up" staat er alleen nog als er geen tips zijn. Alleen de regel met je beste stats telt niet mee.
+- [ ] Nieuw: de regel met je beste stats staat in het tabblad alleen nog bij "What to press", niet meer in "Do this now". In het venster van MH staat hij er nog wel.
+- [ ] Staat in "Do this now" verder hetzelfde als in het venster van MH? Doe één ding van de lijst. Na een paar tellen verandert het mee.
 - [ ] Je oude feed "Do this now" in het paneel Feeds is nog zoals hij was.
 - [ ] Kan later: klik in een dungeon op het tabje "Next boss". Je ziet de volgende baas.
 - [ ] Staat Midnight Helper niet in de lijst? Typ `/mh twinmap` en stuur een screenshot. De regel "Ready-made tab" zegt waarom.

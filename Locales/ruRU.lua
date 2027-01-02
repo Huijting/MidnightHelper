@@ -6729,6 +6729,7 @@ ns._mhLocales.ruRU = {
 	FDUNG_NONE_MINE = "Для вашего уровня пока нет подземелий. Снимите галочку выше, чтобы увидеть все.",
 	FDONOW_HEAD_NOW = "Сделайте сейчас",
 	FDONOW_HEAD_DONE = "Всё сделано",
+	FDONOW_HEAD_TIPS = "Ничего срочного",
 	FDONOW_HEAD_SOON = "Скоро (следующие 3 уровня)",
 	FDONOW_SOON_LEVEL_FMT = "Уровень %d: %s",
 	FDONOW_SOON_NONE = "В ближайшие 3 уровня у учителя нет новых заклинаний.",

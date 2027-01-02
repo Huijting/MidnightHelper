@@ -10099,6 +10099,7 @@ ns._mhLocales.enUS = {
 	FDUNG_NONE_MINE = "No dungeon fits your level yet. Untick the box above to see all of them.",
 	FDONOW_HEAD_NOW = "Do this now",
 	FDONOW_HEAD_DONE = "All caught up",
+	FDONOW_HEAD_TIPS = "Nothing urgent",
 	FDONOW_HEAD_SOON = "Coming up (next 3 levels)",
 	FDONOW_SOON_LEVEL_FMT = "Level %d: %s",
 	FDONOW_SOON_NONE = "No new trainer spells in the next 3 levels.",

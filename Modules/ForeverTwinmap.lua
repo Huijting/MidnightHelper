@@ -107,14 +107,15 @@ end
 
 --- The to-dos and the tips of the newest list as plain text, or nil and why. The order of the small window: free talent
 --- point, upgrades, the rest.
-local function Lists()
+--- @param noStats leave the best stats out of the tips
+local function Lists(noStats)
 	if type(lastInfo) ~= "table" then
 		return nil, "Do this now has made no list yet (a few seconds after login)"
 	end
 	local byKind, tips = { {}, {}, {} }, {}
 	for _, it in ipairs(lastInfo.items or {}) do
 		local text = Clean(it.text)
-		if text then
+		if text and not (noStats and it.kind == "stats") then
 			local list = it.tip and tips or byKind[(it.kind == "talent" and 1) or (it.kind == "wear" and 2) or 3]
 			list[#list + 1] = text
 		end
@@ -151,7 +152,7 @@ local function FeedData()
 		out.value, out.tone = all[1], "accent"
 		out.note = #all > 1 and ("+%d"):format(#all - 1) or nil
 	else
-		out.value, out.tone = ns:L("FDONOW_HEAD_DONE"), "good"
+		out.value, out.tone = ns.ForeverDoNowHead(lastInfo), "good"
 	end
 	local function add(text)
 		if text and #lines < MAX_LINES then
@@ -175,10 +176,11 @@ local function FeedData()
 	return out
 end
 
---- The panel "Do this now" as Twinmap blocks: the same list as the feed, but every line whole (a text block wraps).
+--- The panel "Do this now" as Twinmap blocks: the same list as the feed, but every line whole (a text block wraps), and
+--- without the best stats: What to press has them, right under it in our tab (Sparring 02-01, Rob's screenshot).
 --- @return blocks, why they are empty
 local function DoNowBlocks()
-	local all, tips = Lists()
+	local all, tips = Lists(true)
 	if not all then
 		return {}, tips
 	end
@@ -189,7 +191,7 @@ local function DoNowBlocks()
 		end
 	end
 	if #all == 0 then
-		add(ns:L("FDONOW_HEAD_DONE"), "good")
+		add((ns.ForeverDoNowHead(lastInfo)), "good")
 	end
 	for i, text in ipairs(all) do
 		add(text, i == 1 and "accent" or nil)
@@ -825,7 +827,7 @@ function ns.ForeverTwinmapSlash()
 		elseif #blocks == 0 then
 			print("    nothing: " .. tostring(no))
 		else
-			print(("    now: %d block(s), the same list as the feed above"):format(#blocks))
+			print(("    now: %d block(s): the list of the feed above, without the best stats (those are in What to press)"):format(#blocks))
 		end
 	else
 		print("  Panel Do this now: " .. todoWhy)

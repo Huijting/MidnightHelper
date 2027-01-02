@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 2 jan 2027 — Do this now: "Nothing urgent" als er alleen nog tips staan
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Heb je geen taak maar nog wel tips, dan staat erboven "Nothing urgent" in plaats van "All caught up".
+- Knoplabels:     `FDONOW_HEAD_TIPS`, `FDONOW_HEAD_DONE`
+- Commando's:     /mh donow
+- Spel:           Forever
+
 ## 2 jan 2027 — kant-en-klaar Midnight Helper-tabblad in Twinmap
 - Tag + commit:   geen tag
 - Status:         alleen op main

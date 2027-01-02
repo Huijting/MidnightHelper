@@ -36,7 +36,8 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 ### Kant-en-klaar Midnight Helper-tabblad in Twinmap (Forever; 2 jan 2027) — ✅ JA · GEBOUWD 2 jan, na 6.3.0 · wacht op Robs test
 - Rob zegt (via Sparring 02-01, letterlijk): *"Ja, begin maar met plan één."* Dat was het antwoord op: "Zal ik de Bouwchat idee 1 laten bouwen, het kant-en-klare MH-tabblad in Twinmap, en daarna laten uitzoeken hoeveel werk idee 2 is?"
 - De kaart, "Do this now", "What to press" en "Next boss" in één tabblad, met één klik erbij. De indeling is een keuze van de bouwchat. Test: TESTLIJST "2 jan (kant-en-klaar tabblad in Twinmap)".
-- Idee 2 (class quests als gids in Twinmap): eerst moet Rob dit tabblad gezien hebben. Nog niets aan gedaan.
+- 2 jan: het tabblad staat op Robs screenshot en werkt. Daarna twee dingen verbeterd (opdracht van Sparring 02-01): "Nothing urgent" boven tips, en Best stats niet meer dubbel. Of de indeling goed is, moet Rob nog zeggen.
+- Idee 2 (class quests als gids in Twinmap): eerst moet Rob dit tabblad beoordeeld hebben. Nog niets aan gedaan.
 - Spel: F · Voor wie: N+V (AFGELEID), alleen wie Twinmap heeft.
 
 ### Class quests: levels van de vijanden uitzoeken, pijlen nalopen (Forever; Rob, 1 jan 2027) — ✅ JA · deel 1, 2 en 3 GEBOUWD 1 jan, na 6.3.0 · wacht op Robs test
