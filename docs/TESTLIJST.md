@@ -35,6 +35,15 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 2 jan (Travel Form en Dire Bear Form bij de class quests) — FOREVER, `/reload` is genoeg
+Deze twee vormen van de Druid leer je bij je trainer, niet met een quest. Ze staan nu wel in de lijst, zodat je niet denkt dat er iets mist.
+- [ ] Neem een **Druid**. Typ `/mh` en klik op het tabblad "Class quests". Tussen Cat Form (20) en Torwa Pathfinder (50) staan nu **Travel Form (30)** en **Dire Bear Form (40)**.
+- [ ] Ken je de vorm nog niet? Dan staat er "TRAINER" bij en "Not a quest: you learn it at your trainer". Onder je level staat er ook "from level 30" of "from level 40". Er is geen knop "Show the way".
+- [ ] Ken je de vorm al? Dan staat er "DONE", net als bij een quest die af is.
+- [ ] De teller bovenaan ("… of … done") telt alleen de echte quests, dus deze twee niet.
+- [ ] Zet de schakelaar die alle class quests overslaat even aan. De quests staan op "OFF"; deze twee regels blijven zoals ze waren. Zet hem daarna weer uit.
+- [ ] Open How you play (`/mh play`). In het stuk "Your class quests" staan dezelfde twee regels, ook tussen 20 en 50.
+
 ## 2 jan (proc-plaatje) — FOREVER, na een HERSTART van het spel (nieuw bestand)
 Een proc is een extraatje dat vanzelf aangaat terwijl je vecht, vaak door geluk. Bij de Druid heet hij Clearcasting: je volgende spell of aanval kost dan minder. Het plaatje staat standaard uit.
 - [ ] Neem de **Druid (level 34)**. Typ eerst `/mh proctest off`, anders zie je het oude testbalkje er ook bij.

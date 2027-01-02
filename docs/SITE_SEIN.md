@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 2 jan 2027 — Druid: Travel Form en Dire Bear Form in de lijst met class quests
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    In de lijst met class quests van de Druid staan nu ook Travel Form (30) en Dire Bear Form (40), met de uitleg dat je ze bij je trainer leert. Ze tellen niet mee als quest. Nog niet getest door Rob.
+- Knoplabels:     `FOV_TAB_CQ`, `FOV_CHIP_TRAINER`
+- Commando's:     /mh classquest
+- Spel:           Forever
+
 ## 2 jan 2027 — proc-plaatje: een groot icoon zolang je een proc hebt
 - Tag + commit:   geen tag
 - Status:         alleen op main

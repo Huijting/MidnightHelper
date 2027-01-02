@@ -1,5 +1,19 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 2 jan 2027 (Bouwchat 02-01) — Travel Form en Dire Bear Form in de class-questlijst van de Druid GEBOUWD (Forever, alleen op main, na 6.3.0)
+- Rob, via Sparring 02-01, letterlijk: *"Ja, laat die regels maar toe voegen"*. Geen ja voor een release. Aanleiding: hij zocht Travel Form tussen Cat Form (20) en Torwa (50) en dacht dat er iets ontbrak.
+- **Wat**: twee regels op de pagina Class quests en in How you play: Travel Form (783, level 30) en Dire Bear Form (9634, level 40). Vakje "TRAINER", tekst "Not a quest: you learn it at your trainer", geen plek en geen knop. Ken je de spell, dan "DONE".
+- **Hoe**: `ns.ForeverCQTrainerRows` in ForeverClassQuests.lua. Bewust niet in `CHAINS` en niet in `ns.ForeverClassQuestList`, dus nooit in Do this now, op de kaart, in de telling, bij "Not now" of in de schakelaar die class quests overslaat.
+- **Keuze van de bouwchat**: staan alle class quests uit, dan blijven de twee regels op de pagina gewoon staan. In How you play is het hele stuk dan weg, zoals het al was.
+- Ook: elk vakje op die pagina krimpt nu als het woord te breed is (Spaans "INSTRUCTOR"). `/mh classquest` noemt de twee regels en of je ze kent.
+- GEMETEN: levels in DB2 SpellLevels 1.60.1.71619. Dat de trainer ze leert: `FOREVER_DRUID_SPELLS_2026-11-05.md` (build 70790), vandaag niet opnieuw gemeten.
+- GEMETEN offline met de echte module en de echte paginacode (nagemaakte vensters): 2833 van 2833 goed, Night Elf, Tauren en beide Skyborne, level 1 tot 60. `fcq_check` OK. NIET in het spel gezien. `/reload` is genoeg. Vertalingen de/fr/es/pt/ru van ons.
+- **Zelfde soort verwarring bij andere classes, NIET gebouwd** (levels en trainer uit `ForeverTrainerData.lua`; dat spelers daar een quest verwachten is AFGELEID, geen volledige lijst):
+  - Warrior, Whirlwind (36, trainer): onze lijst heeft op 30 "The Whirlwind weapon", maar die quest geeft een wapen, niet de spell.
+  - Paladin, Judgement (4, trainer): Rob dacht zelf op 11 nov dat er een quest voor nodig was.
+  - Rogue, Pick Lock (16, trainer): staat naast Poisons (20), dat wel een quest is.
+  - Shaman, Windfury Totem (32, trainer): de quest op 30 geeft alleen de Air Totem, het voorwerp dat je ervoor nodig hebt.
+
 ## ▶▶▶ 2 jan 2027 (Bouwchat 02-01) — proc-plaatje GEBOUWD, standaard UIT (Forever, alleen op main, na 6.3.0)
 - Rob, via Sparring 02-01, letterlijk: *"Bij Clearcasting zag ik inderdaad ook dat icoontje tussen alle andere icoontjes komen die World of Warcraft zelf al standaard geeft, waarbij je dan ook ziet dat je Fortitude hebt gekregen, of Intellect, Blessing of Might, dat soort dingen allemaal. Daar kwam die wel tussen, daar zag ik hem wel. Ik volg je advies. Maak er wat echt van."* Geen ja voor een release. Het blijft uit tot Rob het mooi en handig vindt.
 - **Wat**: nieuw bestand `Modules/ForeverProc.lua` (Camelot-toc, dus een herstart). Een groot icoon zolang je een proc hebt, met de seconden eronder, ook in een gevecht. Aan: Quiet helpers, gevechtsgroep, kaart "Other", "Proc icon"; of `/mh proc on`. Neerzetten met een voorbeeld: knop "Place the proc icon", `/mh proc move` of `/mh move`; Shift+scroll = grootte. Alleen buiten een gevecht.

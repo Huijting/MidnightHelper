@@ -5385,6 +5385,11 @@ function ns.ForeverClassQuestSlash(arg)
 				#objs > 0 and (", steps " .. table.concat(objs, " ")) or ""))
 		end
 	end
+	-- 2 Jan 2027: the trainer rows on the Class quests page (no quest, never counted)
+	for _, t in ipairs(ns.ForeverCQTrainerRows()) do
+		print(("  trainer row: %s (level %d, spell %d known: %s), no quest, only on the Class quests page and How you play")
+			:format(t.chain, t.level, t.spell, tostring(t.state == "done")))
+	end
 	local line = ns.ForeverClassQuestNow()
 	print("  line in Do this now: " .. (line or "none"))
 	-- 30 Nov 2026 (klus 10): the last door decision (a place inside a cave: door first, then the place)
@@ -5566,6 +5571,25 @@ function ns.ForeverExtrasList()
 	return out
 end
 
+--- Spells players look for between the class quests, while the trainer teaches them (2 Jan 2027, Rob missed Travel Form
+--- between Cat Form (20) and Torwa (50): "Ja, laat die regels maar toe voegen"). On purpose NOT in CHAINS and not in
+--- ns.ForeverClassQuestList: so they are never in Do this now, on the card, in a count, in Not now or in the skip switch.
+--- Only the Class quests page and How you play draw them. GEMETEN: levels in SpellLevels 1.60.1.71619; trainer spells:
+--- docs/FOREVER_DRUID_SPELLS_2026-11-05.md.
+--- @return { { chain, level, spell, trainer = true, state = "done"|"trainer" }, … } in level order
+do
+	local TRAINER_ROWS = { DRUID = { { level = 30, spell = 783 }, { level = 40, spell = 9634 } } } -- Travel, Dire Bear Form
+
+	function ns.ForeverCQTrainerRows()
+		local out = {}
+		for _, t in ipairs(TRAINER_ROWS[select(2, UnitClass("player")) or ""] or {}) do
+			out[#out + 1] = { chain = SpellName(t.spell), level = t.level, spell = t.spell, trainer = true,
+				state = Known(t.spell) and "done" or "trainer" }
+		end
+		return out
+	end
+end
+
 --- For "How you play": every class quest of this character, with where it stands. nil when the class has none.
 function ns.ForeverClassQuestOverview()
 	local chains = MyChains()
@@ -5586,7 +5610,18 @@ function ns.ForeverClassQuestOverview()
 	if ns.ForeverCQAllOff() then
 		return ns.ForeverCQSkipSay()
 	end
+	-- 2 Jan 2027: the trainer's spells in between, after the quests of the same level (`listed` is in level order)
+	local trainer, nextT = ns.ForeverCQTrainerRows(), 1
+	local function TrainerLines(below)
+		while trainer[nextT] and trainer[nextT].level < below do
+			local t = trainer[nextT]
+			lines[#lines + 1] = ("- **%d: %s**. %s"):format(t.level, t.chain,
+				t.state == "done" and ns:L("FCQ_ST_DONE") or (ns:L("FCQ_TRAINER_ROW") .. "."))
+			nextT = nextT + 1
+		end
+	end
 	for _, c in ipairs(listed) do
+		TrainerLines(c.level)
 		local s = Step(c)
 		local state
 		if not s then
@@ -5599,6 +5634,7 @@ function ns.ForeverClassQuestOverview()
 		end
 		lines[#lines + 1] = ("- **%d: %s**. %s"):format(c.level, ChainName(c), state)
 	end
+	TrainerLines(math.huge)
 	lines[#lines + 1] = ns:L("FCQ_HOWTO_BTN")
 	return table.concat(lines, "\n")
 end

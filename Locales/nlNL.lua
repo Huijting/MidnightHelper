@@ -5312,6 +5312,9 @@ ns._mhLocales.nlNL = {
 	FOV_TIP_CHIP_DONE = "Deze class-quest heb je af.",
 	FOV_TIP_CQP_NOW = "Deze kun je nu doen. De regel zegt de volgende stap; de knop zet de pijl daarheen.",
 	FOV_TIP_CQP_LATER_FMT = "Gaat open op level %d. De knop zet de pijl naar wie hem begint.",
+	FCQ_TRAINER_ROW = "Geen quest: je leert hem bij je trainer",
+	FOV_CHIP_TRAINER = "TRAINER",
+	FOV_TIP_CQP_TRAINER = "Voor deze spell is er geen class-quest. Je class-trainer leert hem je. Hij telt niet mee als class-quest.",
 	-- 17 nov 2026: de pagina's Kamperen en Legacy in het overzicht (stap 3 van de huisstijl).
 	FOV_LABEL_CAMP = "JE KAMP NU",
 	FOV_LABEL_CAMP_HOW = "ZO WERKT KAMPEREN",

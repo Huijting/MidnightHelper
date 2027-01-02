@@ -6488,6 +6488,10 @@ ns._mhLocales.enUS = {
 	FOV_TIP_CHIP_DONE = "You finished this class quest.",
 	FOV_TIP_CQP_NOW = "You can do this one now. The line says the next step; the button sets the arrow there.",
 	FOV_TIP_CQP_LATER_FMT = "Opens at level %d. The button sets the arrow to whoever starts it.",
+	-- 2 Jan 2027: a spell from the trainer, between the class quests (Druid: Travel Form, Dire Bear Form)
+	FCQ_TRAINER_ROW = "Not a quest: you learn it at your trainer",
+	FOV_CHIP_TRAINER = "TRAINER",
+	FOV_TIP_CQP_TRAINER = "There is no class quest for this spell. Your class trainer teaches it. It does not count as a class quest.",
 	-- 17 Nov 2026: the Camping and Legacy pages of the overview (step 3 of the house style).
 	FOV_LABEL_CAMP = "YOUR CAMP NOW",
 	FOV_LABEL_CAMP_HOW = "HOW CAMPING WORKS",

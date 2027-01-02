@@ -4082,6 +4082,14 @@ local function FillClassQuestPage(f, level)
 		local ok, l = pcall(ns.ForeverClassQuestList)
 		list = ok and type(l) == "table" and l or {}
 	end
+	-- 2 Jan 2027: the trainer's spells in between (Druid: Travel Form, Dire Bear Form); `quests` = the real quests only
+	local quests = #list
+	if ns.ForeverCQTrainerRows then
+		local ok, l = pcall(ns.ForeverCQTrainerRows)
+		for _, e in ipairs(ok and type(l) == "table" and l or {}) do
+			list[#list + 1] = e
+		end
+	end
 	-- Level order; at the same level the table order stays (sort with the index as tie-break: table.sort is not stable).
 	for i, e in ipairs(list) do
 		e._i = i
@@ -4094,20 +4102,20 @@ local function FillClassQuestPage(f, level)
 	end)
 	local done = 0
 	for _, e in ipairs(list) do
-		if e.state == "done" then
+		if e.state == "done" and not e.trainer then
 			done = done + 1
 		end
 	end
-	card.count:SetText(#list > 0 and ns:L("FOV_CQP_COUNT_FMT"):format(done, #list) or "")
+	card.count:SetText(quests > 0 and ns:L("FOV_CQP_COUNT_FMT"):format(done, quests) or "")
 	local off = ns.ForeverCQAllOff and ns.ForeverCQAllOff() or false
-	local intro = ns:L(#list > 0 and "FOV_CQP_INTRO" or "FOV_CQP_NONE")
-	if off and #list > 0 then
+	local intro = ns:L(quests > 0 and "FOV_CQP_INTRO" or "FOV_CQP_NONE")
+	if off and quests > 0 then
 		local miss = ns.ForeverCQOnlyByQuest()
 		intro = ns:L("FCQ_SKIP_PAGE") .. (miss and ("\n|cffffb060" .. miss .. "|r") or "")
 	end
 	card.intro:SetText(intro)
-	card.skip:SetShown(#list > 0)
-	card.skip.words:SetShown(#list > 0)
+	card.skip:SetShown(quests > 0)
+	card.skip.words:SetShown(quests > 0)
 	card.skip:SetChecked(off)
 	card.skip:SetHitRectInsets(0, -((card.skip.words:GetStringWidth() or 0) + 4), 0, 0) -- a click on the words counts too
 	card.sf.SetTop(54 + math.ceil(card.intro:GetStringHeight() or 16) + 8)
@@ -4147,8 +4155,22 @@ local function FillClassQuestPage(f, level)
 			row.num:SetTextColor(A.done[1], A.done[2], A.done[3])
 			row.chip.t:SetText(ns:L("FOV_CHIP_DONE"))
 			row.chip:SetColor(A.done[1], A.done[2], A.done[3])
-			row.chip.tipTitle, row.chip.tipBody = ns:L("FOV_CHIP_DONE"), ns:L("FOV_TIP_CHIP_DONE")
+			row.chip.tipTitle = ns:L("FOV_CHIP_DONE")
+			row.chip.tipBody = ns:L(e.trainer and "FOV_TIP_CQP_TRAINER" or "FOV_TIP_CHIP_DONE")
 			row.what:SetText(ns:L("FOV_CQ_ST_DONE"))
+			row.what:SetTextColor(A.dim[1], A.dim[2], A.dim[3])
+		elseif e.trainer then
+			-- 2 Jan 2027: no quest, so no step, no place and no button; from its level on the trainer page has it too
+			row.ring:SetColorTexture(A.later[1], A.later[2], A.later[3], 1)
+			row.num:SetTextColor(A.text[1], A.text[2], A.text[3])
+			row.chip.t:SetText(ns:L("FOV_CHIP_TRAINER"))
+			row.chip:SetColor(A.later[1], A.later[2], A.later[3])
+			row.chip.tipTitle, row.chip.tipBody = ns:L("FOV_CHIP_TRAINER"), ns:L("FOV_TIP_CQP_TRAINER")
+			local said = ns:L("FCQ_TRAINER_ROW")
+			if (level or 1) < e.level then
+				said = said .. " · " .. ns:L("FOV_FROM_LEVEL_FMT"):format(e.level)
+			end
+			row.what:SetText(said)
 			row.what:SetTextColor(A.dim[1], A.dim[2], A.dim[3])
 		elseif e.off and e.state == "now" then
 			-- 1 Jan 2027: all class quests off: what the quest is, no "now"
@@ -4187,6 +4209,7 @@ local function FillClassQuestPage(f, level)
 			row.what:SetText(step and (step .. " · " .. from) or from)
 			row.what:SetTextColor(A.dim[1], A.dim[2], A.dim[3])
 		end
+		row.chip:SetFit(row.chip.t:GetText()) -- "INSTRUCTOR" is wider than the chip; rows are reused, so always
 		-- 1 Jan 2027: enemies too strong for you now; its own lines, or a long step would push it out of view
 		if row.what.SetMaxLines then
 			row.what:SetMaxLines((e.heavy or e.hint or (e.what and e.what:find("|n", 1, true))) and 12 or 2)

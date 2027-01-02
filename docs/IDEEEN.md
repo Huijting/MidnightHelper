@@ -33,6 +33,12 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Aanleiding: topic 2465900 (2 jan 2027). Dat gaat over een ander probleem, *"it says I already have the item"*. Daar bouwen we niets voor, zie `NEXT_SESSION.md` van 2 jan.
 - Spel: F · Voor wie: N+V (AFGELEID) · Werk: klein, in alle talen (AFGELEID).
 
+### Travel Form en Dire Bear Form in de class-questlijst van de Druid (Forever; Sparring 02-01, 2 jan 2027) — ✅ JA · GEBOUWD 2 jan, na 6.3.0 · wacht op Robs test
+- Rob zegt (via Sparring 02-01, letterlijk): *"Ja, laat die regels maar toe voegen"*. Dat was het antwoord op: "Mijn advies is een regel in de lijst: 'Level 30: Travel Form, leer je bij je trainer', en net zo een voor Dire Bear Form op 40. Zal ik de Bouwchat die twee regels laten toevoegen?"
+- Aanleiding: Rob zocht Travel Form tussen de class quests en dacht dat er iets ontbrak. Test: TESTLIJST "2 jan (Travel Form en Dire Bear Form bij de class quests)".
+- Zelfde soort verwarring bij andere classes, alleen genoteerd, niet gebouwd: zie NEXT_SESSION, 2 jan.
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### In Forever "Midnight Helper Forever" heten (Forever; 2 jan 2027) — ✅ JA · GEBOUWD 2 jan, na 6.3.0 (Twinmap en vier plekken in het spel) · wacht op Robs test
 - Rob zegt (via Sparring 02-01, letterlijk): *"we noemen onze add-on nog steeds Midnight Helper, maar dit is de Midnight Helper Forever. Dus dat is misschien best wel verwarrend ook. Aangezien deze map, Twinmap, alleen maar voor Forever is, zou dat niet veel mogen uitmaken, denk ik. Oftewel, misschien moeten we die naam aanpassen voor "Midnight Forever Help" of "Midnight Help Forever" of iets."*
 - Rob over de andere plekken (via Sparring 02-01, letterlijk): *"Ja de naam mag op meerdere plekken in het spel voorkomen."*
