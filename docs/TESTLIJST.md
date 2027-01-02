@@ -35,6 +35,14 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 2 jan (de naam Midnight Helper Forever) — FOREVER, begin met `/reload`
+- [ ] Typ `/mh`. Boven in het grote venster staat "MIDNIGHT HELPER FOREVER". Het regeltje "for WoW Forever" eronder is weg. De zoekbalk begint netjes rechts van de naam en er valt niets over elkaar. Ziet het er niet goed uit? Stuur een screenshot.
+- [ ] De minimapknop staat nog op dezelfde plek. Ga er met de muis op staan: bovenaan staat "Midnight Helper Forever".
+- [ ] Druk op Escape en kies Options > AddOns. In de lijst staat "Midnight Helper Forever". Klik erop: je instellingen staan er nog zoals je ze had.
+- [ ] Ga in Options naar Keybindings. Het kopje boven onze toetsen heet "Midnight Helper Forever". Staat er nog de oude naam? Start WoW dan één keer helemaal opnieuw.
+- [ ] Kijk daar of je toetsen er nog zijn, zoals Alt+M. Druk op Alt+M: het grote venster gaat open.
+- [ ] Kan later, in MIDNIGHT: daar heet alles nog gewoon "Midnight Helper".
+
 ## 2 jan (kant-en-klaar tabblad in Twinmap) — FOREVER, `/reload` is genoeg
 Je hebt de Twinmap-app nodig, op je pc. Op een tablet of telefoon komt het tabblad niet in de lijst. Twinmap kan 6 tabbladen hebben.
 ✅ De eerste twee stappen zijn gelukt: het tabblad staat op Robs screenshot van 2 jan (via Sparring 02-01; Mage, level 16).

@@ -353,11 +353,15 @@ ns.RefreshVaultSettingsControls = RefreshVaultSettingsControls
 ns.AttachBetaTabsSettings = AttachBetaTabsSettings
 ns.RefreshBetaTabsSettingsControls = RefreshBetaTabsSettingsControls
 
+-- The name on the minimap button and in info bars. Only what the player reads: the object and the button stay registered
+-- as `addonName`, so a bar or a saved button place never loses us (2 Jan 2027).
+local NAME_KEY = ns.IS_FOREVER and "HOME_FOREVER_TITLE" or "MAIN_TITLE"
+
 --- Refresh LDB label when shell locale changes (wrapped below).
 function ns:RefreshBrokerLocale()
 	local obj = self._mhLDBObject
 	if obj then
-		obj.label = self:L("MAIN_TITLE")
+		obj.label = self:L(NAME_KEY)
 	end
 end
 
@@ -463,7 +467,7 @@ function ns:InitMinimapBroker()
 
 	local obj = ldb:NewDataObject(addonName, {
 		type = "launcher",
-		label = self:L("MAIN_TITLE"),
+		label = self:L(NAME_KEY),
 		icon = MINIMAP_ICON,
 		OnClick = function(_, btn)
 			--- Shift+left = reload. Borrowed from `!Pig`, where Rob found it and called it
@@ -508,7 +512,7 @@ function ns:InitMinimapBroker()
 			end
 		end,
 		OnTooltipShow = function(tt)
-			tt:AddLine(ns:L("MAIN_TITLE"), 1, 1, 1)
+			tt:AddLine(ns:L(NAME_KEY), 1, 1, 1)
 			local ver = ns.GetAddonVersion and ns.GetAddonVersion() or "?"
 			tt:AddLine(ns:L("BROKER_TOOLTIP_VERSION_FMT"):format(ver), 0.72, 0.82, 0.95)
 			-- Forever: the left click opens the overview and the middle click "Do this now" (17 Nov 2026).

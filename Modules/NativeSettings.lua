@@ -52,7 +52,9 @@ function ns.RegisterNativeSettings()
 	registered = true
 
 	local ok, err = pcall(function()
-		local category, layout = Settings.RegisterVerticalLayoutCategory("Midnight Helper")
+		-- Only a label: we open the page by category:GetID(), and every setting is saved under its own variable. The texts
+		-- FBAR_NEVER_CHAT_FMT, FDIR_NEVER_CHAT_FMT and FDONOW_OFF_HOW name the Forever one: change them together.
+		local category, layout = Settings.RegisterVerticalLayoutCategory(ns.IS_FOREVER and "Midnight Helper Forever" or "Midnight Helper")
 		ns.settingsCategory = category
 
 		----------------------------------------------------------------

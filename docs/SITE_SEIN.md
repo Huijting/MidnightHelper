@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 2 jan 2027 — in Forever heet de addon op meer plekken "Midnight Helper Forever"
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    De naam "Midnight Helper Forever" boven het grote venster, op de minimapknop, in Options > AddOns en in het toetsenmenu. Het regeltje "for WoW Forever" onder de titel is weg. Let op na de release: schermfoto's van het grote venster tonen dan nog de oude titel.
+- Knoplabels:     `HOME_FOREVER_TITLE`
+- Commando's:     geen
+- Spel:           Forever
+
 ## 2 jan 2027 — Do this now: "Nothing urgent" als er alleen nog tips staan
 - Tag + commit:   geen tag
 - Status:         alleen op main
@@ -2196,7 +2205,7 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 - Mag op de site: ja (staat in de releasetekst van 5.7.0; Robs go staat in dat blok) *(getest door Rob)*
 - Speler ziet:    klik op een schakelaar in de zoekresultaten: Quiet helpers gaat open en die schakelaar licht op.
                   Onder de naam van het overzicht staat "for WoW Forever".
-- Knoplabels:     `FOV_SUBTITLE`
+- Knoplabels:     geen (het regeltje "for WoW Forever" is op 2 jan 2027 weggehaald, zie dat blok; in 6.3.0 staat het er nog)
 - Commando's:     —
 - Spel:           Forever
 

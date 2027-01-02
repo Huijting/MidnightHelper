@@ -2917,12 +2917,9 @@ local function Build()
 	-- Header: title, tabs, close.
 	f.title = Text(f, "head", 22, A.gold)
 	f.title:SetPoint("TOPLEFT", 22, -14)
-	f.title:SetText("MIDNIGHT HELPER")
-	-- 21 Nov 2026 (Rob via sparring: "waarom staat er niet onder Forever versie ... Iets dat duidelijk maakt dat het echt
-	-- voor Forever is"): "for WoW Forever" under the name, in both layouts (the title row is the same in both).
-	f.subtitle = Text(f, "textB", 11, A.dim)
-	f.subtitle:SetPoint("TOPLEFT", f.title, "BOTTOMLEFT", 1, -1)
-	f.subtitle:SetText(ns:L("FOV_SUBTITLE"))
+	-- 2 Jan 2027 (Rob via Sparring 02-01: "Ja de naam mag op meerdere plekken in het spel voorkomen"): the name of the
+	-- Forever addon itself. It replaces the line "for WoW Forever" that stood under "MIDNIGHT HELPER" since 21 Nov 2026.
+	f.title:SetText("MIDNIGHT HELPER FOREVER")
 	-- No Dock button here. Rob, 17 Nov 2026 (via sparring, verbatim): "het knopje dock en undock is eigenlijk nergens
 	-- meer nodig. Want waar gaan we het in godsnaam aan vastplakken?" - the overview IS the main window in Forever. A
 	-- window that was docked before is undocked once.
@@ -2989,7 +2986,8 @@ local function Build()
 	do
 		local WHITE8 = "Interface\\Buttons\\WHITE8X8"
 		local sb = CreateFrame("Frame", nil, f, "BackdropTemplate")
-		sb:SetPoint("TOPLEFT", 270, -14)
+		-- Starts where the title ends, whatever font the client draws it in (was a fixed 270, too narrow for "FOREVER").
+		sb:SetPoint("TOPLEFT", f.title, "TOPRIGHT", 20, 0)
 		sb:SetPoint("TOPRIGHT", tourBtn, "TOPLEFT", -10, 1)
 		sb:SetHeight(24)
 		sb:SetBackdrop({ bgFile = WHITE8, edgeFile = WHITE8, edgeSize = ns.EdgeSize() })

@@ -1,11 +1,20 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 2 jan 2027 (Bouwchat 02-01) — in Forever heten we op vier plekken "Midnight Helper Forever" GEBOUWD (alleen op main, na 6.3.0)
+- Rob, via Sparring 02-01, letterlijk: *"Ja de naam mag op meerdere plekken in het spel voorkomen."* Dat was het antwoord op: "mag "Midnight Helper Forever" ook op die vier plekken in het spel komen?" Geen ja voor een release.
+- **1. Het grote venster** (ForeverOverview.lua): titel "MIDNIGHT HELPER FOREVER", zelfde stijl. Het regeltje "for WoW Forever" (21 nov, `FOV_SUBTITLE`) is weg, in alle talen. De titel is 297 breed in plaats van 196, dus de zoekbalk begint nu waar de titel eindigt. In het smalste venster (920) is de balk 437 breed; de langste zoekhint vraagt 346 (GEMETEN met onze eigen fonts, niet in het spel).
+- **2. Minimapknop en infobalken** (Broker.lua, `NAME_KEY`): alleen het label en de bovenste regel van de tooltip. Object en knop blijven aangemeld als "MidnightHelper", dus de plek van de knop blijft.
+- **3. Instellingen van het spel** (NativeSettings.lua): de naam in Options > AddOns. Wij openen de pagina met het nummer, niet met de naam. Meeveranderd in alle talen: `FBAR_NEVER_CHAT_FMT`, `FDIR_NEVER_CHAT_FMT`, `FDONOW_OFF_HOW`.
+- **4. Toetsenmenu** (Bindings_Camelot.xml): alleen het kopje. De namen van de vier toetsen zijn niet veranderd, dus gekozen toetsen blijven (AFGELEID; het spel bewaart ze op die naam).
+- **Bewust zo gelaten**: chatregels, de routepijl en gewone zinnen. Midnight blijft "Midnight Helper". `SET_LAUNCH_HINT` noemt ook het oude pad, maar staat op een pagina die Forever niet opent.
+- GEMETEN offline: de echte Broker.lua en NativeSettings.lua, als Forever en als Midnight, 12 van 12 goed. Het grote venster is niet nagespeeld. NIET in het spel gezien. `/reload` is genoeg voor 1 tot en met 3; voor 4 waarschijnlijk ook (AFGELEID), anders WoW herstarten.
+
 ## ▶▶▶ 2 jan 2027 (Bouwchat 02-01) — op Twinmap heten we nu "Midnight Helper Forever" GEBOUWD (Forever, alleen op main, na 6.3.0)
 - Rob, via Sparring 02-01, letterlijk: *"we noemen onze add-on nog steeds Midnight Helper, maar dit is de Midnight Helper Forever. Dus dat is misschien best wel verwarrend ook. Aangezien deze map, Twinmap, alleen maar voor Forever is, zou dat niet veel mogen uitmaken, denk ik. Oftewel, misschien moeten we die naam aanpassen voor "Midnight Forever Help" of "Midnight Help Forever" of iets."* De naam "Midnight Helper Forever" is de keuze van Sparring: zo heet de addon al in de addonlijst van Forever.
 - **Veranderd** (`TWIN_TITLE` in `Modules/ForeverTwinmap.lua`): de naam van de addon en van het tabblad in Twinmap, en de uitleg in `/mh twinmap`.
 - **Niet veranderd**: het id "MidnightHelper" en de namen `main`, `donow`, `press`, `nextboss`, `arrow`. Daar maakt Twinmap de paneel-ids van, dus panelen die een speler al heeft blijven werken (AFGELEID uit hun Api.lua 1.17.0). Ook hele zinnen zeggen nog gewoon "Midnight Helper".
 - Een tabblad dat al is toegevoegd houdt waarschijnlijk zijn oude naam (AFGELEID: de app bewaart een eigen kopie).
-- **Nog open, bij Rob via Sparring**: op welke andere plekken in Forever de naam ook "Midnight Helper Forever" moet worden (venstertitel, minimapknop, instellingen, toetsenmenu). Alleen uitgezocht, niets veranderd.
+- De andere plekken in Forever: dezelfde dag gebouwd, zie de sectie hierboven.
 - GEMETEN offline: onze echte module tegen de echte Api.lua en Lane.lua van Twinmap 1.17.0, 57 van 57 goed. NIET in het spel gezien. `/reload` is genoeg. Geen nieuwe vertalingen; Midnight is niet veranderd.
 
 ## ▶▶▶ 2 jan 2027 (Bouwchat 02-01) — "Nothing urgent" boven tips, en Best stats niet meer dubbel in Twinmap GEBOUWD (Forever, alleen op main, na 6.3.0)

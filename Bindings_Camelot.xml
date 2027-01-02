@@ -6,18 +6,20 @@
 		"Camelot" (MidnightHelper_Camelot.toc is what Forever loads, measured). Retail has no Bindings_Mainline.xml here, so
 		it keeps reading Bindings.xml exactly as before.
 		Only what exists in Forever. Names must equal Bindings.xml's, so a key the player already set (ALT-M) stays.
+		The category is only the heading in the key list (2 Jan 2027: the Forever name). A key is saved under the binding's
+		name, so those names never change. The space at the end is on purpose, see Bindings.xml.
 		If Forever still shows the Midnight keys after a full restart, this file does nothing: delete it.
 	-->
-	<Binding name="MIDNIGHTHELPER_TOGGLEMAIN" category="Midnight Helper " runOnUp="false" default="ALT-M">
+	<Binding name="MIDNIGHTHELPER_TOGGLEMAIN" category="Midnight Helper Forever " runOnUp="false" default="ALT-M">
 		MidnightHelper_KeybindToggleMain()
 	</Binding>
-	<Binding name="MIDNIGHTHELPER_CLEARROUTE" category="Midnight Helper " runOnUp="false">
+	<Binding name="MIDNIGHTHELPER_CLEARROUTE" category="Midnight Helper Forever " runOnUp="false">
 		MidnightHelper_KeybindClearRoute()
 	</Binding>
-	<Binding name="MIDNIGHTHELPER_TAB_HOME" category="Midnight Helper " runOnUp="false">
+	<Binding name="MIDNIGHTHELPER_TAB_HOME" category="Midnight Helper Forever " runOnUp="false">
 		MidnightHelper_KeybindTab("home")
 	</Binding>
-	<Binding name="MIDNIGHTHELPER_ALTS" category="Midnight Helper " runOnUp="false">
+	<Binding name="MIDNIGHTHELPER_ALTS" category="Midnight Helper Forever " runOnUp="false">
 		MidnightHelper_KeybindAlts()
 	</Binding>
 </Bindings>
