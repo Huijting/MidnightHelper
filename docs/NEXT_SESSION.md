@@ -7,7 +7,11 @@
   - Robs tests van 21, 23 en 24 dec: zie `TESTLIJST.md`, de blokken met die datums. Niet per punt nagelopen of elk open punt daar staat.
   - "Fallen Warden" (npc 281400) is in de/fr/es/esMX/pt/ru niet gemeten; `FDEATH_BARROW_WARDEN` heeft daar de Engelse naam. Zoek in het archief op "Open regel-punt".
   - Lege balken op je tweede talentenset (Forever): set 2 is nog niet gemeten (`/mh barspec`).
-- **Call of Fire** (Forever, Shaman; melding van een speler, "already have the item"): wordt uitgezocht, nog niets veranderd. Zie het Notion-kaartje.
+- **Call of Fire** (Forever; melding van een Skyborne op het Blizzard-forum, topic 2465900: *"it says I already have the item and will not complete"*): UITGEZOCHT, niets veranderd aan MH.
+  - Hoogstwaarschijnlijk de laatste stap, 97257 bij Sessaria Skystride (AFGELEID; de melder noemt geen stap, NPC of class). GEMETEN (DB2, 1.60.1.71619): de Fire Totem (5176) mag je maar één keer hebben. Dat 97257 hem geeft komt van Wowhead. Voor die fout bij het inleveren heeft het spel een eigen tekst (GlobalStrings 12814).
+  - Topic 2405329: dezelfde fout op 7 nov bij Kranal Fiss. Een Skyborne schreef daar op 14 nov "same issue" bij Sessaria, maar beschrijft iets anders: quest af, geen beloning, na opnieuw inloggen mislukt, na opgeven weg. Geen oplossing en geen antwoord van Blizzard in die draad.
+  - Onze tekst veroorzaakt het niet en voorkomt het niet. Waar de eerste totem vandaan komt: niet te herleiden. Advies aan Sparring: niets bouwen.
+  - Los idee, nog niet gewogen: waarschuwen dat je deze quest na opgeven soms niet terugkrijgt. Eerst nakijken of dat nog speelt.
 
 ## ▶▶▶ 1 jan 2027 (Bouwchat 01-01) — vluchtklokje verdween bij het opstijgen: GEREPAREERD en in Forever door Rob getest (alleen op main, na 6.3.0)
 - Rob, via Sparring 01-01, letterlijk: *"Ik heb toch nog een vraagje. Deze screenshot, die kreeg ik pas toen ik reloadde. Waarom krijg ik die niet op het moment dat ik ga vliegen? Polestar staat op dit moment niet aan, dus daar kan het niet aan liggen."*
