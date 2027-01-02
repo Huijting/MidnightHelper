@@ -92,6 +92,8 @@ ns.MH_UNLISTED_ON_PURPOSE = {
 	"socket", "souls", "spell", "stat", "stop", "surges", "survey why", "survey popup", "camera on", "camera off", "maxlevel", "maxlevel popup", "classquest", "classquest go", "camp", "legacy", "blesstip", "blesstip on", "blesstip off", "blesstip reset", "sparkle", "sparkle on", "sparkle off", "rest", "rest go", "fireworks", "fireworks test", "fireworks on", "fireworks off", "calm", "survival", "tier", "tierread", "tierscan", "tips", "uinames", "aggro", "threat", "group", "grouptab", "keyblock", "block why", "block place", "block go", "block undo", "block slots", "block restore", "block look", "block layout", "block update", "block export", "achlist why",
 	"presses why", "presses on", "presses off", "presses reset",
 	"proctest", -- 30 Dec 2026: measurement for a proc sign (ForeverProcProbe.lua, Forever only, off by default)
+	-- 2 Jan 2027: the proc icon (ForeverProc.lua, Forever only); the switch and the place button are in Quiet helpers.
+	"proc", "proc on", "proc off", "proc move", "proc reset",
 	"food", -- 30 Dec 2026: diagnosis of the "eat something, more XP" tip (ForeverFoodXP.lua, Forever only)
 	"scrolls", -- 30 Dec 2026: diagnosis of the mage's scroll button (ForeverProfGuide.lua, Forever only)
 	"blockicons", -- 4 Dec 2026: diagnosis of the empty block squares in a form/stance (ForeverBlock.lua IconRule)

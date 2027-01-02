@@ -43,7 +43,9 @@ local ELEMENTS = {
 	-- cast bars" ran right through the middle bar).
 	{ name = "MidnightHelperCombatSafetyBars", label = "MOVE_EL_SAFETY_BARS", preview = "CombatSafetyBarsPreview",
 		labelAbove = true },
-	{ name = "MidnightHelperCombatLogLamp", label = "MOVE_EL_LAMP" },
+	-- 2 Jan 2027: Forever's proc icon, with example pictures (ForeverProc.lua); only when it is switched on.
+	{ name = "MidnightHelperForeverProc", label = "FPROC_SW", preview = "ForeverProcPreview", labelAbove = true },
+	{ name = "MidnightHelperCombatLogLamp",label = "MOVE_EL_LAMP" },
 	{ name = "MidnightHelperFpsPanel", label = "MOVE_EL_FPS" },
 	{ name = "MidnightHelperGoldRate", label = "GOLDRATE_TITLE" }, -- 31 Dec 2026 (GoldRate.lua)
 }

@@ -3487,6 +3487,18 @@ SlashCmdList["MIDNIGHTHELPER"] = function(msg)
 		return
 	end
 
+	-- /mh proc [on | off | move | reset] — WoW Forever: a large icon while you have a proc (ForeverProc.lua; Rob via
+	-- Sparring 02-01, 2 Jan 2027: "Maak er wat echt van."). Off by default; without a word = what it does and why.
+	local procIconArg = msg:lower() == "proc" and "" or msg:lower():match("^proc%s+(.+)$")
+	if procIconArg then
+		if ns.ForeverProcSlash then
+			ns.ForeverProcSlash(procIconArg)
+		else
+			print("|cffffcc00Midnight Helper:|r /mh proc is for WoW: Forever (a new file: restart the game once).")
+		end
+		return
+	end
+
 	-- /mh proctest [on | off | clear] — WoW Forever: measure what a proc sign would need (ForeverProcProbe.lua; Rob via
 	-- Sparring 30-12, 30 Dec 2026). Diagnosis only, off by default, writes ns.db.procProbe.
 	local procArg = msg:lower() == "proctest" and "" or msg:lower():match("^proctest%s+(.+)$")
