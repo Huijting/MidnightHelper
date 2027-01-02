@@ -18350,3 +18350,169 @@ Elke regel: `- [JJJJ-MM-DD]` + emoji + vette kop, met de code-toetsing erin
     `#914` uit [2026-12-15]; en de `#911`-regel uit [2026-12-13]. **Afgevoerd vandaag:** de zeven SuperTrack-`pcall`s
     (dicht in `7c3e094`) en de kale `GetMacroInfo` op `Modules/ForeverHardcore.lua:307` (gemeten: Blizzard doet het in de
     Forever-client zelf net zo).
+- [2027-01-02] 📄 **API-wachter: NUL nieuwe [MOET GEFIKST] — maar wel één echte bronvondst, en die kwam boven omdat ik
+  mijn eigen zoekvorm verbreed heb: de wiki heeft `TOC format` op 31 dec bewerkt en `ExcludeLoadGameType` tot
+  "limited support" verklaard.** Venster 26 dec t/m 2 jan. Alles hieronder is eerstehands opgehaald met `curl`,
+  `git ls-remote`, de Blizzard version-service, `api.php` en `gh api`; cache-buster `?nocache=20270102` achter elke URL.
+  Exa staat op **dag 6** van 402 (zie onderaan).
+  - 📄 **[RAAKT ONS NIET] — `TOC format` tweemaal bewerkt op 31 dec (Zeal): `ExcludeLoadGameType` werkt NIET op de
+    Classic-takken.** GEMETEN via `prop=revisions` op `TOC format`: revisie **7022513** (31 dec **20:15:36Z**, 35065 B,
+    *"/* ExcludeLoadGameType */ Marked as limited support, and change example to be re…"*) en revisie **7022516**
+    (31 dec **20:17:36Z**, 35385 B, *"/* Patch changes */ Corrected for missing ExcludeLoadGameType addon directive in…"*).
+    Beide diffs letterlijk gelezen met `action=compare`. Wat erin staat: (1) de sectie krijgt een
+    `{{supports|…{{API LatestExpansion}}… and …forever}}`-regel, dus de directive bestaat alleen op de nieuwste
+    retail-patch én Forever; (2) het voorbeeld verandert van `## ExcludeLoadGameType: vanilla, wrath` naar
+    `## ExcludeLoadGameType: standard, forever`; (3) in *Patch changes* krijgen **vier** Classic-takken er een
+    uitzondering bij — Classic Progression `5.5.4`, Classic Era `1.15.9`, Titan Reforged `3.80.2` en Classic Anniversary
+    `2.5.6` lezen nu *"Includes all Modern changes up to 12.0.7, except for the ExcludeLoadGameType addon directive."*
+    **Toets aan de code:** `grep -rn "ExcludeLoadGameType\|AllowLoadGameType" --exclude-dir={.git,dist} .` geeft
+    **nul** treffers op `ExcludeLoadGameType` in welk `.toc`-bestand dan ook (de enige treffers staan in `docs/` als
+    aantekening over Dominos, en in dit logboek zelf). Wij gebruiken uitsluitend de andere: `MidnightHelper.toc:3`
+    `## AllowLoadGameType: standard` en `MidnightHelper_Camelot.toc:2` `## AllowLoadGameType: camelot`, plus dezelfde
+    twee regels in `tools/testlist_addon/MidnightHelper_Testlist/MidnightHelper_Testlist.toc:2` en
+    `…_Testlist_Camelot.toc:2`. ✅ Positieve controle op exact dezelfde grep-vorm over de `.toc`-bestanden: `## Interface`,
+    `## Version`, `## Title`, `## Notes`, `## SavedVariables` en `## Author` raken alle vier de bestanden,
+    `## Category` en `## IconTexture` de twee hoofdbestanden, `## Interface-Camelot` alleen `MidnightHelper.toc` — en
+    `## AllowAddOnTableAccess`, `## LoadSavedVariablesFirst`, `## DefaultState` en `## Dependencies` geven nul. Het
+    patroon onderscheidt dus aanwezig van afwezig.
+    ⚠️ **EERLIJK OVER MIJN EIGEN GEMIS: deze bewerking lag gisteren al binnen mijn venster en ik heb hem niet gezien.**
+    Mijn vaste query was `list=search&srsearch=intitle:API&srsort=last_edit_desc`, en `TOC format` heeft geen "API" in
+    de titel, dus hij kón er niet in staan. Vandaag heb ik daar zes titelfamilies naast gezet (`intitle:Event`,
+    `intitle:Widget`, `intitle:Secret`, `intitle:AddOn`, `intitle:Taint`, `intitle:Macro`) en dáár kwam hij boven, op
+    `intitle:AddOn`. Dat is een **correctie op mijn methode**, geen nieuwe bewerking van de wiki. De verbrede query
+    blijft staan.
+    📌 **Twee dingen die ik er expliciet NIET van maak.** (a) De waarschuwing op diezelfde pagina — *"If at least 1 game
+    type is specified and none of the game types are recognized by the client, the condition will be satisfied. For this
+    reason, you should additionally use ExcludeLoadGameType…"* — is **niet nieuw**; die staat hier al sinds de
+    drie-bewerkingen-dag (`docs/API_WATCH.md:2113`–`:2119`). Ik meld hem niet opnieuw als nieuws. (b) De nieuwe
+    voorbeeldtekst `standard, forever` maakt ons `camelot` **niet** fout: GEMETEN in `Template:GameTypes`
+    (`action=parse&prop=wikitext`), waar de Forever-rij **beide** tokens noemt, `forever` én `camelot`, met de suffixen
+    `AddOnName_Forever.toc` en `AddOnName_Camelot.toc`. Het kopcommentaar van `MidnightHelper_Camelot.toc:20` klopt dus
+    nog steeds. En wij hebben sowieso geen inline `[AllowLoadGameType …]`-condities: `grep -n "\[" ` over beide toc's
+    geeft **één** treffer, en die zit in een comment (`MidnightHelper.toc:26`) — ✅ positieve controle op dezelfde twee
+    bestanden: **347** en **241** regels met `.lua`.
+  - 📚 **[RAAKT ONS NIET] — API-getitelde wikipagina's: derde week op rij nul bewerkingen in het venster.** GEMETEN met
+    `intitle:API&srsort=last_edit_desc&srnamespace=0&srlimit=30`: de nieuwst bewerkte blijft **`Patch 1.60.2/API changes`**
+    op **2026-12-19T22:48:22Z** — **14 dagen oud**, buiten het venster. Daarna `World of Warcraft API` (18 dec),
+    `Patch 12.2.0/API changes` (16 dec), `ScriptObject HousingCatalogSearcher` (16 dec),
+    `World of Warcraft API/Classic` (16 dec), `Events` (16 dec), `Widget API` (14 dec), `Patch 12.1.7/API changes`
+    (14 dec), `Macro commands` (12 dec). ✅ Positieve controle in dezelfde run: de query geeft **30** pagina's mét
+    tijdstempel, aflopend gesorteerd (1.60.2 van 19 dec bovenaan, de 12.1.5-notes van 8 dec onderaan). De zes extra
+    titelfamilies gaven, buiten `TOC format` hierboven, niets binnen het venster: `Events` 16 dec, `Widget API` 14 dec,
+    `Widget script handlers` 10 dec, `Macro commands` 12 dec; de treffers op `intitle:Secret` en `intitle:Taint`
+    (`Medivh`, `Fel Tainted Journal`, `Tainted Shipments`) zijn spelinhoud, geen API-pagina's.
+  - 🗣️ **[RAAKT ONS NIET] — UI-and-Macro: nul nieuwe draden én nul nieuwe posts sinds mijn vorige run.** GEMETEN uit
+    `ui-macro/35.json` (**56219 bytes**, 30 draden): de hoogste `bumped_at` is onveranderd **`1460707`** *"Druid action
+    bars resetting"* op **2026-12-31T18:44:18.286Z** — exact hetzelfde tijdstempel als gisteren, en post 5 daarvan heb
+    ik gisteren al voluit gelezen en afgehandeld. Geen enkel nieuw draad-id t.o.v. gisteren; de zes draden binnen het
+    venster (`1460707` 31 dec, `2463829` 31 dec, `2464033` 30 dec, `2462944` 29 dec, `2436176` en `2462470` 28 dec)
+    staan hier allemaal al. ✅ Positieve controle dat ik de héle categorie zie: de 30 draden lopen van `bumped_at`
+    **31 dec 18:44:18Z** tot **9 dec 06:18:38Z**, inclusief vastgepinde draden uit 2018. 📌 Het bestandsformaat is
+    **28 bytes** groter dan gisteren (56191 → 56219) zonder nieuw draad-id; dat zijn tellers op de vastgepinde draden,
+    geen nieuwe inhoud.
+  - 💬 **[RAAKT ONS NIET] — blue posts en artikelen: niets nieuws, en het nieuwste is nu 11 dagen oud.** GEMETEN: de
+    blue-postgroep (**31849 bytes**, 20 posts) geeft als nieuwste **2026-12-22T20:05:29.322Z** (Linxy, *"Midnight:
+    Eclipse PTR Development Notes"*) — **vierde dag op rij exact hetzelfde tijdstempel**. `offset=20` geeft een
+    **byte-identiek** bestand (md5 `466b5e20f9258e6b65e5b6d9a1a4c3f2` voor allebei), dus dit eindpunt negeert
+    paginering en ik zie alleen de 20 nieuwste — dat is een **grens van mijn meting**, geen bewijs dat er niets achter
+    ligt, en ik zeg het liever dan het weg te laten. De artikelindex (**3348821 bytes**, HTTP 200 na redirect) heeft als
+    nieuwste *"Hotfixes: December 21, 2026"* en *"WoW: Forever Hotfixes - December 18, 2026"*; **0** treffers op
+    `December 2[5-9], 2026`, `December 3[01], 2026` én `January <n>, 2027`. De Forever-hotfixdraad `2403040` staat
+    onveranderd op `last_posted_at` **2026-12-19T01:17:20.721Z** met **27** posts, de dev-notes `2453136` op
+    **16 dec 21:18:34.986Z** met **1** post.
+    ⚠️ **Cache-controle, en deze keer uit een DERDE richting.** Het nieuwste dat ik zie is niet ouder dan wat dit
+    logboek gisteren noemde — het is exact hetzelfde. En omdat "exact hetzelfde formaat, vier dagen lang" ook een cache
+    kán zijn, heb ik het los nagezocht met **WebSearch**: die geeft als nieuwste hotfix-artikel
+    `news.blizzard.com/article/24315749/2026-12-22` *"Hotfixes: December 21, 2026"* en **geen enkel** januari-2027-artikel.
+    Drie onafhankelijke kanalen (index, forum-bluetracker, zoekmachine) zeggen hetzelfde: er is sinds 21/22 december
+    niets verschenen.
+  - 🧱 **[RAAKT ONS NIET] — elfde dag op rij geen nieuwe clientbuild, DRIE keer onafhankelijk bevestigd.** GEMETEN, alle
+    drie vandaag: (1) de Blizzard version-service geeft `wow` **12.1.7.71586**, `wowt` **12.1.7.71238**, `wowxptr`
+    **12.2.0.71601**, `wowv2` en `wownev1` **12.2.0.71643**, `wowf` **1.60.1.71619**, `wow_classic_beta`
+    **1.60.2.71567** — **identiek aan gisteren**; `wownev12` gaf opnieuw alléén een `cn`-rij (**1.60.1.71619**), en ik
+    heb er vandaag `wow_classic_era` naast gemeten: **1.15.9.71313**. (2) `wago.tools/builds` staat onveranderd op
+    **2926** builds over **118** pagina's van 25; de nieuwste rij over álle producten blijft `id` **3994** = `wowf`
+    **1.60.1.71619**, daarna `wowxptr` **12.2.0.71601** (`id` 3993) en `wow_classic_beta` **1.60.2.71567** (`id` 3991) —
+    **nul builds in het venster**. (3) `git ls-remote --heads Gethe/wow-ui-source` geeft **14** takken en geen enkele
+    SHA is bewogen: `live` = **`1b7e7107`**, `ptr` = **`81c2cff5`**, `ptr2` = **`a8c7d240`**, `beta` = **`078d0cf7`**,
+    `forever` = **`2b3f0932`**, `forever_ptr` = **`3b81db76`** — dezelfde zes als op [2026-12-29] t/m [2027-01-01].
+  - 🐞 **[AL AFGEDEKT] — WoWUIBugs: precies één issue in het venster, en dat staat hier al.** GEMETEN met
+    `gh api -X GET search/issues -f q='repo:Stanzilla/WoWUIBugs is:issue updated:>=2026-12-26'` → `total_count` **1**:
+    `#917` *"[Forever] CHAT_MSG_OPENING for mining or herbing not firing"*, bijgewerkt **2026-12-26T04:33:24Z**, nog
+    steeds `open`. Dat issue staat sinds [2026-12-27] in dit logboek. ✅ Positieve controle in dezelfde run:
+    `updated:>=2026-12-01` geeft **14** — de query kán dus meer teruggeven dan één.
+  - 🧰 **[RAAKT ONS NIET] — SimC-addon: geen nieuwe release sinds `12.1.7-01`.** GEMETEN via `git ls-remote --tags --heads`
+    (`gh api` en `api.github.com` weigeren deze repo, buiten het GitHub-bereik van deze sessie): **297** refs, waarvan
+    **293** onder `refs/tags/` (inclusief **33** `^{}`-peelings, dus **260** echte tags) en **4** heads. De hoogste
+    12.x-tag blijft **`12.1.7-01`** = **`52b37fef19ff1eba6eaf6336d93efdd735489459`**, en `refs/heads/master` staat op
+    **exact diezelfde commit** — die van **7 dec**, **26 dagen oud**, niets in het venster. `ItemString` en
+    `ns.BuildSimcProfile` in `Modules/SimcExport.lua` hoeven dus niets te volgen; de kopregel van dat bestand (release
+    `12.1.0-04`) blijft kloppen. ✅ Positieve controle op dezelfde taglijst: `v9.2.5` geeft **1** treffer.
+  - 🔎 **Leescontrole op de code die sinds mijn vorige run veranderde — [AL AFGEDEKT], en de nieuwe tooltiplezer doet de
+    secret-value-poort precies zoals CLAUDE.md hem vraagt.** `git diff --name-status 7e07de1 HEAD -- '*.lua' '*.toc'`
+    geeft **geen** nieuw modulebestand, wel **1324** toegevoegde en **114** verwijderde regels in negen modules
+    (`ForeverClassQuests.lua` alleen al +1173). Uit die toegevoegde regels haalt
+    `grep -oE '\bC_[A-Za-z]+\.[A-Za-z]+'` **acht** nieuwe aanroepplekken, en alle acht staan achter een volledige guard,
+    vaak dubbel: `Modules/ForeverClassQuests.lua:4539` `if not asked[id] and C_Item and C_Item.RequestLoadItemDataByID then`
+    met `pcall` op `:4541`; `:4601` en `:4906` `local get = (C_Item and C_Item.GetItemIconByID) or GetItemIcon` met daarna
+    `if get then … pcall(get, id)`; `:4616` `if C_Spell and C_Spell.GetSpellTexture then` + `pcall` op `:4617`; `:4647`
+    `local get = C_TooltipInfo and C_TooltipInfo.GetItemByID` + `if get then` + `pcall` + `type(data) ~= "table"`-controle;
+    `:4656` `(C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant`; `:4721` `if C_Item and C_Item.GetItemQualityByID then`
+    + `pcall`. Hetzelfde beeld in `Modules/ForeverDoNow.lua:567` en `:578`, `Modules/ForeverOverview.lua:4126`,
+    `Modules/ForeverQuestHint.lua:784` en `:1255`, `Modules/ForeverTrainer.lua:499`.
+    ⭐ **Wat ik expliciet wél noem omdat het góed is:** de nieuwe `Describe()` in `Modules/ForeverClassQuests.lua:4646`
+    leest `line.leftText` en `line.rightText` uit `C_TooltipInfo.GetItemByID` en zet er op **twee** plekken een poort
+    voor — `not (issecretvalue and issecretvalue(txt))` en dezelfde vorm op `right`. Dat is precies de regel uit
+    CLAUDE.md (*"Other units' aura spellId/tooltip leftText can be secret"*) en hier hoeft dus niets bij. ⚠️ Dit is mijn
+    eigen leesoordeel uit de code, geen bronvondst, en Robs `/reload` blijft het laatste woord.
+  - 🔴 **[MOET GEFIKST] #2 van [2026-12-20] — ONVERANDERD OPEN, en niet verergerd: de TOC staat nog op 16001 terwijl de
+    wiki 16002 geeft voor 1.60.2.** Vandaag opnieuw in de bestanden gemeten met `grep -rn --include=*.toc "1600[0-9]" .`:
+    **drie** treffers, onveranderd — `MidnightHelper_Camelot.toc:1` `## Interface: 16001`, `MidnightHelper.toc:2`
+    `## Interface-Camelot: 16001` en `tools/testlist_addon/MidnightHelper_Testlist/MidnightHelper_Testlist_Camelot.toc:1`
+    `## Interface: 16001`. ✅ Positieve controle op dezelfde grep-vorm: `120107` raakt wél
+    `MidnightHelper.toc:1` en de retail-testlist-toc. Beide hoofdbestanden staan nog op `## Version: 6.3.0`, dus er is
+    **geen nieuwe release** langs deze fout gegaan. De wikibewering zelf is ongewijzigd (`Patch 1.60.2/API changes` is
+    sinds 19 dec niet bewerkt, zie hierboven). 📌 Nog steeds niet fout in het spel: het bijt pas als 1.60.2 live gaat, en
+    die datum staat nergens — `wowf` blijft **1.60.1.71619** en `wow_classic_beta` **1.60.2.71567**.
+  - **Forever:** de Forever-kant leverde vandaag één ding op dat de moeite waard is en verder een gemeten nul.
+    • **Het `TOC format`-nieuws hierboven raakt juist Forever**: `ExcludeLoadGameType` bestaat volgens de nieuwe
+    `{{supports}}`-regel wél op Forever (en op de nieuwste retail-patch) en níét op de vier Classic-takken. Voor MH
+    verandert dat niets — wij gebruiken de directive nergens — maar het is wél een gemeten feit over ónze twee
+    speltypes, en `Template:GameTypes` bevestigt `camelot` als geldig token naast `forever`.
+    • **Geen nieuwe Forever-build**, drievoudig gemeten (`wowf` 1.60.1.71619, wago `id` 3994, Gethe-tak `forever`
+    `2b3f0932`). Gevolg voor de opdracht uit `docs/WATCHER_FOREVER.md` (*"when there is a NEW Forever client build,
+    compare the DB2 rows"*): de vergelijking van `SkillRaceClassInfo`, `SpellLevels`, `SpellEquippedItems`,
+    `ChrClasses`, `SpellShapeshiftForm` en `ItemDamageTwoHand/OneHand` heeft **geen tweede punt om tegen te meten** —
+    een gemeten "niet van toepassing", geen overgeslagen stap.
+    • **Forever-bugdraden op het forum zijn vandaag spelinhoud, geen API.** Uit `latest.json?order=created` (30 draden,
+    2 jan 03:02–04:31Z): `2465916` *"Forever Bug: dual spec issue"* en `2465915` *"Forever Bug: Permanence does not
+    affect Trueshot Aura"*. Geen functienaam, geen UI- of addonkant; buiten mijn terrein en geen blue post.
+  - ⚔️ **Wapenadvies: niets dat het register raakt — en de reden is vandaag harder dan "ik heb niets gevonden": er is
+    binnen het venster GÉÉN nieuwe Blizzard-tekst.** GEMETEN, vier bronnen naast elkaar: de blue-postgroep staat op
+    **22 dec 20:05:29.322Z** (vierde dag identiek), de artikelindex op *"Hotfixes: December 21, 2026"* en *"WoW: Forever
+    Hotfixes - December 18, 2026"*, de Forever-hotfixdraad `2403040` op **19 dec 01:17:20.721Z** met **27** posts en de
+    dev-notes `2453136` op **16 dec 21:18:34.986Z** met **1** post, en UI-and-Macro heeft sinds mijn vorige run nul
+    nieuwe posts. De **48** trefwoorden onderaan `docs/forever/WAPENADVIES_FEITEN.md` hebben dus **niets nieuws om
+    tegen gemeten te worden** — dat is een gemeten nul, geen overgeslagen stap, en het is iets anders dan de nul van
+    gisteren (toen waren er nog 298 bytes nieuwe tekst om doorheen te lopen). De **7** 🟠-rijen (BETWIST / NIET GEMETEN)
+    blijven onveranderd open; er is deze week geen Blizzard-woord over bijgekomen.
+  - 🚫 **Gereedschap: Exa staat dag 6 op 402.** Letterlijk vandaag: *"No API credits available. Add a card or top up to
+    keep using Exa"*, met *"Not retryable"*. Vervangend kanaal was **WebSearch**, en die deed vandaag wél nuttig werk:
+    hij bevestigde onafhankelijk dat er geen januari-2027-artikel bestaat (zie de cache-controle hierboven). Inhoudelijk
+    gaf hij binnen het venster niets — de pagina's die hij opleverde (`Patch 12.1.7/API changes`,
+    `Patch 12.1.7 (undocumented changes)`, de oudere 12.0.x- en 12.1.x-API-pagina's) zijn dezelfde die ik hierboven via
+    `api.php` op tijdstempel buiten het venster heb gemeten. ⚠️ Label voor de inhoud van die samenvatting:
+    **AFGELEID uit een samenvatting**, niet zelf op de wiki gelezen — warcraft.wiki.gg blijft EGRESS_BLOCKED op
+    WebFetch; de `api.php`-route (search, revisions, compare, parse) is wat ik wél eerstehands heb gemeten, en daar komt
+    de `TOC format`-vondst hierboven vandaan.
+  - 🔧 **Repo-staat: alleen `docs/API_WATCH.md` aangeraakt.** ⚠️ Wat elders hoort en door een mens moet — onveranderd
+    t.o.v. gisteren, geen punt erbij en geen punt eraf: de TOC-bump naar **16002** op **drie** plekken (zie hierboven);
+    de in-game-controle van commit `7c3e094` (de pin-terugkoppeling, *"Not seen in game yet"*); het draadnummer
+    **`2360696`** in `docs/WATCHER_FOREVER.md` dat **404** geeft (ik raak dat bestand niet aan) — dat nummer wordt
+    trouwens nog als bron aangehaald in `docs/forever/WAPENADVIES_FEITEN.md` bij de Wand-regel; de build
+    **12.2.0.71643** doorzetten naar `docs/PTR_12.1_WATCH.md` (als Rob dat wil); de twee [MOET GEFIKST] van
+    [2026-12-19] (de Camping-"Clashes"-tekst en de gratis Apprentice Riding bij vier NPC's); de wapenadvies-regel over
+    Mortal Strike uit [2026-12-16]; de voetangel bij `#914` uit [2026-12-15]; en de `#911`-regel uit [2026-12-13].
+    📌 `docs/NEXT_SESSION.md` heb ik bewust NIET bijgewerkt: mijn opdracht zegt letterlijk één bestand, en CLAUDE.md
+    vraagt het in dezelfde commit — die twee botsen hier. Ik kies voor de opdracht en meld het, in plaats van het stil
+    te laten.
