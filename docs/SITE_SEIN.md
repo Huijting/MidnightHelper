@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 2 jan 2027 — kant-en-klaar Midnight Helper-tabblad in Twinmap
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Heeft hij de addon Twinmap, dan kan hij daar met één klik een tabblad van MH toevoegen: de kaart, met "Do this now", "What to press" en "Next boss" ernaast. "Do this now" is nu ook een los paneel.
+- Knoplabels:     FDONOW_TITLE, FORDER_BTN, FTWIN_BOSS_TITLE (toevoegen gaat in Twinmap zelf)
+- Commando's:     /mh twinmap (diagnose)
+- Spel:           Forever
+
 ## 1 jan 2027 — class quests: duidelijkere questteksten (deel 3, Rogue en Paladin)
 - Tag + commit:   geen tag
 - Status:         alleen op main

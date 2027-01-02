@@ -6848,6 +6848,7 @@ ns._mhLocales.nlNL = {
 	FTWIN_PRESS_EMPTY = "Nog niets te laten zien: Midnight Helper vond geen spell uit je volgorde met een toets.",
 	FTWIN_BTN_AUTO = "Automatisch",
 	FTWIN_BOSS_HINT_FMT = "Twinmap kan dit op je tweede scherm laten zien: Edit layout > Add panel > From your addons > %s.",
+	FTWIN_TAB_ABOUT = "De kaart met Doe dit nu, Wat druk je in en Volgende baas ernaast. Heb je het toegevoegd, dan kun je het aanpassen zoals je wilt.",
 	FDONOW_TALENT_FMT = "Voor %s: %s (een talent, op zijn vroegst op level %d)",
 	FDONOW_TALENTED_HINT = ", tot 5 levels eerder met de Legacy-perk Talented",
 	FHOWTO_TALENTED_NOTE = "De talent-levels hierboven rekenen met je eerste talentpunt op level 10. De Legacy-perk Talented geeft talentpunten eerder: tot 5 levels eerder.",

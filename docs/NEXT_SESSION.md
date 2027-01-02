@@ -1,5 +1,14 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 2 jan 2027 (Bouwchat 02-01) — kant-en-klaar MH-tabblad in Twinmap GEBOUWD (Forever, alleen op main, na 6.3.0)
+- Rob, via Sparring 02-01, letterlijk: *"Ja, begin maar met plan één."* Alleen een ja voor bouwen, niet voor een release. Idee 2 (class quests als gids in Twinmap) wacht tot Rob dit tabblad zag.
+- **Tabblad** (`TAB_COLUMNS` in `Modules/ForeverTwinmap.lua`, workspace `main`): links de kaart (65%), rechts "Do this now" (35% hoog) en daaronder "What to press" met "Next boss" als tabje erachter. Keuze van de bouwchat: een derde kolom wordt smal in een klein venster, en "Next boss" is leeg buiten een dungeon.
+- ⚠️ **Heeft een speler het tabblad toegevoegd, dan verandert een latere MH-versie het niet meer.** Wil Rob een andere indeling, dan moet dat vóór de release. De paneelnamen `donow`, `press` en `nextboss` daarna ook niet meer hernoemen.
+- **Nieuw paneel "Do this now"** (`my:donow`), met dezelfde lijst als de feed. Waarom: een tabblad kan alleen panelen bevatten, en welke feed er in het paneel Feeds staat kiest de speler zelf (GEMETEN in hun Api.lua 1.17.0). De feed is niet veranderd.
+- Een Twinmap zonder "workspace", een weigering of een fout: geen tabblad, de rest werkt door. **`/mh twinmap`** zegt "Ready-made tab: offered" of "not offered" met de reden. Of de speler het toevoegde, vertelt Twinmap ons niet.
+- Gelezen door een helper in de broncode van de app (de versie op GitHub; Robs app kan ouder zijn): het voorstel staat alleen in de app op de pc, niet op een tablet of telefoon; hoogstens 6 tabbladen; de knopteksten in de testlijst.
+- GEMETEN offline: eigen proef met onze echte module tegen de echte Api.lua en Lane.lua van Twinmap 1.17.0 en een nagemaakt spel, 23 van 23 goed. NIETS gezien in het spel of in de app. `/reload` is genoeg. Eén nieuwe tekst, `FTWIN_TAB_ABOUT`; de/fr/es/pt/ru van ons. Geen code van Twinmap overgenomen (GPL).
+
 ## ▶▶▶ 2 jan 2027 (Bouwchat 02-01) — ochtendronde; dit bestand gesplitst (alleen docs, geen code)
 - Ochtendronde: geen nieuwe MOET GEFIKST, geen nieuwe build, geen open vraag op GitHub. Twee Forever-addons die uitstaan kregen een update: HIVECombat 1.12.2 en MageKit 2.0.2.
 - **Gesplitst** (opdracht van Sparring 02-01): alles van 24 dec en ouder staat nu bovenaan het archief. De vaste regels over tegoed sparen zijn hier gebleven, onderaan.

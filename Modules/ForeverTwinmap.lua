@@ -4,7 +4,7 @@ local _, ns = ...
 	ForeverTwinmap.lua — WoW Forever: MH on the second screen of Twinmap (only when the player has that addon).
 	Rob via Sparring 21-12, 23 Dec 2026, letterlijk: "Doe de kleine dingen nu. Ik moet de hele dag werken".
 
-	Four things, through Twinmap's own door for other addons (TwinmapAPI.v1, beta; docs/api.md of catubba/twinmap-forever):
+	Six things, through Twinmap's own door for other addons (TwinmapAPI.v1, beta; docs/api.md of catubba/twinmap-forever):
 	  - a feed "Do this now": the first to-do of ForeverDoNow.lua, the rest when the player opens it;
 	  - one mark on Twinmap's map: the place our route arrow points at now (NativeArrow.lua ns.GetActiveArrowLead);
 	  - a panel "Next boss" (Rob via Sparring 21-12, 23 Dec 2026: "Ik volg sowieso jouw advies, dus ga voorlopig maar door
@@ -12,8 +12,12 @@ local _, ns = ...
 	    of bosses with what is dead (ForeverDungeonGuide.lua ns.ForeverGuideNextInfo);
 	  - a panel "What to press" (Rob via Sparring 21-12, 23 Dec 2026: "ja, Do this now staat er nu bij zie screen, ik zou
 	    graag what to press erbij willen :)"): our own panel's content (ForeverHowToPlay.lua ns.ForeverOrderInfo), as a
-	    cheat sheet: it stands still in a fight, so Keep on is the whole list there, and the role's name is on it.
-	Both panels have buttons (Rob via Sparring 21-12, 23 Dec 2026: with our own panel off "dan kan ik niet meer kiezen
+	    cheat sheet: it stands still in a fight, so Keep on is the whole list there, and the role's name is on it;
+	  - a panel "Do this now": the same list as the feed, with whole sentences. It is there for the tab below: a tab can only
+	    hold panels, and which feed the Feeds panel shows is the player's pick (Api.lua, read 2 Jan 2027);
+	  - a ready-made tab (a "workspace") with the map and our three panels, added with one click (Rob via Sparring 02-01,
+	    2 Jan 2027: "Ja, begin maar met plan één."). TAB_COLUMNS below.
+	Next boss and What to press have buttons (Rob via Sparring 21-12, 23 Dec 2026: with our own panel off "dan kan ik niet meer kiezen
 	tussen beer, kat, healer en die andere vorm ... Kunnen wij dat ook?"): your role, through the same doors as our own
 	buttons (ns.ForeverOrderRoleClick, ns.ForeverGuideRoleClick; no second store), and "to my trainer" when he can teach you
 	something now. Same rule as our own buttons: the switch "Role buttons" off = none here either (then a pick does nothing).
@@ -22,8 +26,8 @@ local _, ns = ...
 	text block wraps. So a sentence never goes in a note here. A button has no pressed look: the shown role gets a tick.
 	Twinmap is GPL-3.0-only and MH is MIT: only its documented functions are called, no code of it is in here.
 
-	The player chooses all four in Twinmap itself (the feed under Feeds > Choose, the mark under the map's Filters, the
-	panels under Edit layout > Add panel > From your addons), so MH has no switch of its own. How to add the panel stands at
+	The player chooses all of it in Twinmap itself (the feed under Feeds > Choose, the mark under the map's Filters, the
+	panels under Edit layout > Add panel > From your addons, the tab under Edit layout > + > From your addons), so MH has no switch of its own. How to add the panel stands at
 	the foot of our boss guide, only while Twinmap is loaded and the panel was never opened (ns.ForeverTwinmapPanelHint). Twinmap sends nothing of other addons in a fight; what changed goes after it.
 	Without Twinmap, or with an API that changed, this file does nothing and raises no error: every call is fenced.
 	/mh twinmap = is Twinmap there, are we signed up, what goes out now, and why nothing does.
@@ -42,9 +46,18 @@ local why = "not signed up yet (that happens at login)"
 local MAX_SAY = 200 -- signs in what act gives back when it did not go (as a row's note)
 local MAX_BLOCKS = 30 -- how many blocks a panel may have, says api.md
 local TICK = "\226\156\147 " -- in front of the role that is shown now
-local PRESS_EVERY = 5 -- seconds: keys on your bars have no signal of ours, so then we look again (as our own panel does)
-local api, me, feed, marks, panel, press
+--- The ready-made tab. Once the player added it, it is theirs and a later version changes nothing in it: get it right here.
+--- Two columns, for a third gets too narrow in a small app window (it does not stack them). Next boss is a tab behind What
+--- to press: it is empty outside a dungeon, and What to press is long.
+local TAB_COLUMNS = {
+	{ width = 65, "map" },
+	{ width = 35, { height = 35, "my:donow" }, { height = 65, "my:press", "my:nextboss" } },
+}
+local PRESS_EVERY = 5-- seconds: keys on your bars have no signal of ours, so then we look again (as our own panel does)
+local api, me, feed, marks, panel, press, todo, tab
 local feedWhy, marksWhy, panelWhy, pressWhy = "not made", "not made", "not made", "not made"
+local todoWhy, tabWhy = "not made", "not made"
+local todoBuilds = 0 -- how often Twinmap asked for the panel Do this now
 local lastInfo -- the newest list of ForeverDoNow.lua, handed over by its Update
 local lastTarget -- the arrow target Twinmap was last told about
 local lastSign -- the state of the dungeon Twinmap was last told about
@@ -80,22 +93,34 @@ local function Clean(s)
 	return s ~= "" and s or nil
 end
 
+--- At most `most` signs (MAX_TEXT), cut on a whole UTF-8 sign.
+local function Cut(s, most)
+	local n = 0
+	for at in s:gmatch("()[\1-\127\194-\244]") do
+		n = n + 1
+		if n == (most or MAX_TEXT) then
+			return s:find("[\1-\127\194-\244]", at + 1) and (s:sub(1, at - 1) .. "…") or s
+		end
+	end
+	return s
+end
+
 --- The to-dos and the tips of the newest list as plain text, or nil and why. The order of the small window: free talent
 --- point, upgrades, the rest.
 local function Lists()
 	if type(lastInfo) ~= "table" then
 		return nil, "Do this now has made no list yet (a few seconds after login)"
 	end
-	local todo, tips = { {}, {}, {} }, {}
+	local byKind, tips = { {}, {}, {} }, {}
 	for _, it in ipairs(lastInfo.items or {}) do
 		local text = Clean(it.text)
 		if text then
-			local list = it.tip and tips or todo[(it.kind == "talent" and 1) or (it.kind == "wear" and 2) or 3]
+			local list = it.tip and tips or byKind[(it.kind == "talent" and 1) or (it.kind == "wear" and 2) or 3]
 			list[#list + 1] = text
 		end
 	end
 	local all = {}
-	for _, list in ipairs(todo) do
+	for _, list in ipairs(byKind) do
 		for _, text in ipairs(list) do
 			all[#all + 1] = text
 		end
@@ -150,6 +175,38 @@ local function FeedData()
 	return out
 end
 
+--- The panel "Do this now" as Twinmap blocks: the same list as the feed, but every line whole (a text block wraps).
+--- @return blocks, why they are empty
+local function DoNowBlocks()
+	local all, tips = Lists()
+	if not all then
+		return {}, tips
+	end
+	local blocks = {}
+	local function add(text, tone, room)
+		if text and #blocks < MAX_BLOCKS - (room or 0) then
+			blocks[#blocks + 1] = { type = "text", text = Cut(text), tone = tone }
+		end
+	end
+	if #all == 0 then
+		add(ns:L("FDONOW_HEAD_DONE"), "good")
+	end
+	for i, text in ipairs(all) do
+		add(text, i == 1 and "accent" or nil)
+	end
+	for _, text in ipairs(tips) do
+		add(text, "dim")
+	end
+	-- "Coming up" only when its heading and at least one line fit, as in the feed.
+	if #blocks <= MAX_BLOCKS - 2 and #(lastInfo.soon or {}) > 0 then
+		blocks[#blocks + 1] = { type = "heading", text = Clean(ns:L("FDONOW_HEAD_SOON")) }
+		for _, s in ipairs(lastInfo.soon) do
+			add(Clean(s))
+		end
+	end
+	return blocks
+end
+
 --- Where our arrow points now as { map, x, y (0-1), name }, or nil and why.
 local function Target()
 	local lead = ns.GetActiveArrowLead and ns.GetActiveArrowLead()
@@ -169,18 +226,6 @@ local function BuildMarks(map)
 		return {}
 	end
 	return { { key = "arrow", x = t.x, y = t.y, title = t.name } }
-end
-
---- At most `most` signs (MAX_TEXT), cut on a whole UTF-8 sign.
-local function Cut(s, most)
-	local n = 0
-	for at in s:gmatch("()[\1-\127\194-\244]") do
-		n = n + 1
-		if n == (most or MAX_TEXT) then
-			return s:find("[\1-\127\194-\244]", at + 1) and (s:sub(1, at - 1) .. "…") or s
-		end
-	end
-	return s
 end
 
 --- Buttons as one block. No block at all when there are none, or when this Twinmap does not know buttons.
@@ -442,6 +487,7 @@ end
 function ns.ForeverTwinmapDoNow(info)
 	lastInfo = info
 	Ask(feed, "Changed")
+	Ask(todo, "Changed")
 	if ns.RefreshBrokerText then
 		ns.RefreshBrokerText() -- the same first to-do for an info bar (Broker.lua)
 	end
@@ -591,6 +637,20 @@ local function SignUp()
 			return PressBlocks(pressInfo)
 		end,
 		act = canAct and ActPress or nil,
+	})
+	todo, todoWhy = Make("panel", "Panel", "donow", {
+		title = ns:L("FDONOW_TITLE"),
+		about = ns:L("FTWIN_FEED_ABOUT"),
+		build = function()
+			todoBuilds = todoBuilds + 1
+			return (DoNowBlocks())
+		end,
+	})
+	-- Last: Twinmap leaves out a panel that is not there.
+	tab, tabWhy = Make("workspace", "Workspace", "main", {
+		title = "Midnight Helper",
+		about = ns:L("FTWIN_TAB_ABOUT"),
+		columns = TAB_COLUMNS,
 	})
 	if (marks or panel or press) and C_Timer and C_Timer.NewTicker then
 		-- The arrow has no event of its own; its target is a cached table, so a look a second costs next to nothing. The
@@ -755,6 +815,33 @@ function ns.ForeverTwinmapSlash()
 		end
 	else
 		print("  Panel What to press: " .. pressWhy)
+	end
+	if todo then
+		print("  Panel Do this now: " .. open(todo, "add it in the app, Edit layout > Add panel > From your addons"))
+		print(("    Twinmap asked for it %d time(s) this session"):format(todoBuilds))
+		local ok, blocks, no = pcall(DoNowBlocks)
+		if not ok then
+			print("    error: " .. tostring(blocks))
+		elseif #blocks == 0 then
+			print("    nothing: " .. tostring(no))
+		else
+			print(("    now: %d block(s), the same list as the feed above"):format(#blocks))
+		end
+	else
+		print("  Panel Do this now: " .. todoWhy)
+	end
+
+	-- Twinmap tells no addon whether the player added the tab, so neither can we.
+	if tab then
+		print("  Ready-made tab: offered. Add it in the app on your PC: Edit layout > the + next to the tabs > From your addons > Midnight Helper")
+		print("    Twinmap does not tell us whether you added it. It holds 6 tabs at most; a tablet or phone does not get the offer.")
+		for _, p in ipairs({ { todo, "Do this now" }, { press, "What to press" }, { panel, "Next boss" } }) do
+			if not p[1] then
+				print("    missing in it: " .. p[2])
+			end
+		end
+	else
+		print("  Ready-made tab: not offered: " .. tabWhy)
 	end
 	print("  What Twinmap itself has of us: /twinmap api")
 end

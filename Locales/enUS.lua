@@ -10113,6 +10113,7 @@ ns._mhLocales.enUS = {
 	FTWIN_PRESS_EMPTY = "Nothing to show yet: Midnight Helper found no spell of your order with a key.",
 	FTWIN_BTN_AUTO = "Automatic",
 	FTWIN_BOSS_HINT_FMT = "Twinmap can show this on your second screen: Edit layout > Add panel > From your addons > %s.",
+	FTWIN_TAB_ABOUT = "The map with Do this now, What to press and Next boss beside it. Once you add it, you can change it as you like.",
 	FDONOW_TALENT_FMT = "For %s: %s (a talent, at the earliest at level %d)",
 	-- 17 Nov 2026: shown after FDONOW_TALENT_FMT when MH cannot read the Legacy perk Talented (it gives talent points sooner).
 	FDONOW_TALENTED_HINT = ", up to 5 levels sooner with the Legacy perk Talented",
