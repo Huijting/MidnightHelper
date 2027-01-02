@@ -33,6 +33,11 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Aanleiding: topic 2465900 (2 jan 2027). Dat gaat over een ander probleem, *"it says I already have the item"*. Daar bouwen we niets voor, zie `NEXT_SESSION.md` van 2 jan.
 - Spel: F · Voor wie: N+V (AFGELEID) · Werk: klein, in alle talen (AFGELEID).
 
+### Zichtbare knoppen in Do this now, in MH en op Twinmap (Forever; Sparring 02-01, 2 jan 2027) — ✅ JA · venster van MH GEBOUWD 2 jan, na 6.3.0 · wacht op Robs test
+- Rob zegt (via Sparring 02-01, letterlijk): *"ja doe maar, en sowieso in dothisnow moeten er klikbare knoppen kunnen komen ook in onze addon"*. Dat was het antwoord op: "Zal ik de Bouwchat de knop 'Wijs de weg' en het class-questpaneel laten bouwen?"
+- Test: TESTLIJST "2 jan (knoppen in Do this now)".
+- Spel: F · Voor wie: N+V (AFGELEID).
+
 ### Travel Form en Dire Bear Form in de class-questlijst van de Druid (Forever; Sparring 02-01, 2 jan 2027) — ✅ JA · GEBOUWD 2 jan, na 6.3.0 · wacht op Robs test
 - Rob zegt (via Sparring 02-01, letterlijk): *"Ja, laat die regels maar toe voegen"*. Dat was het antwoord op: "Mijn advies is een regel in de lijst: 'Level 30: Travel Form, leer je bij je trainer', en net zo een voor Dire Bear Form op 40. Zal ik de Bouwchat die twee regels laten toevoegen?"
 - Aanleiding: Rob zocht Travel Form tussen de class quests en dacht dat er iets ontbrak. Test: TESTLIJST "2 jan (Travel Form en Dire Bear Form bij de class quests)".

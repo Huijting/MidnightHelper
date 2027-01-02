@@ -542,6 +542,37 @@ function ns.ForeverDoNowAct(kind, key)
 	return a.fn, a.label
 end
 
+-- 2 Jan 2027 (Rob via Sparring 02-01: "sowieso in dothisnow moeten er klikbare knoppen kunnen komen ook in onze addon").
+-- The long version has its buttons at the bottom, one per kind below; a line whose action has none there (riding, Dual
+-- Spec, Legacy, camping, a tool) gets it as a link behind its sentence, like [Wear it].
+local BOTTOM = { level60 = true, classquest = true, trainer = true, ranks = true, weapons = true, profs = true,
+	dungeons = true, turnin = true, zonetip = true, stuck = true }
+
+--- " [Show the way]" for such a line of the long version, or nil.
+function ns.ForeverDoNowLink(it, actions)
+	if it.kind == "wear" or (BOTTOM[it.kind] and not it.key and actions and actions[it.kind]) then
+		return nil -- an upgrade has its own links; the others have their button at the bottom
+	end
+	local fn, label = ns.ForeverDoNowAct(it.kind, it.key)
+	if not (fn and label) then
+		return nil
+	end
+	return ("  |Hmhdonow:%s:%s|h%s[%s]|r|h"):format(it.kind, tostring(it.key or ""), GOOD, ns:L(label))
+end
+
+--- A click on such a link. true = it was ours.
+function ns.ForeverDoNowLinkClick(link)
+	local kind, key = tostring(link):match("^mhdonow:(%w+):(.*)$")
+	if not kind then
+		return false
+	end
+	local fn = ns.ForeverDoNowAct(kind, key ~= "" and key or nil)
+	if fn then
+		fn()
+	end
+	return true
+end
+
 -- 14 Dec 2026 (Rob via Sparring 14-12, on "Mogen ze in de addon?": "ja dat mag"): Rob's own icons (ComfyUI; trainer 1,
 -- beroep 1, dungeon 3) in front of the trainer, profession and dungeon lines, here and on the overview's Now card.
 -- Rob's test (Sparring 14-12, Rob: "2 iets groter"): at text height the dungeon icon was a green blur. Now about 1.5x
@@ -1542,6 +1573,10 @@ local function Build()
 			if ns.ForeverWiwLinkEnter and ns.ForeverWiwLinkEnter(self, link) then
 				return
 			end
+			if tostring(link):find("^mhdonow:") then -- our own button link says what it does; the game does not know it
+				GameTooltip:Hide()
+				return
+			end
 			GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
 			pcall(GameTooltip.SetHyperlink, GameTooltip, link)
 			GameTooltip:Show()
@@ -1556,6 +1591,9 @@ local function Build()
 				return
 			end
 			if ns.ForeverWiwLinkClick and ns.ForeverWiwLinkClick(link) then
+				return
+			end
+			if ns.ForeverDoNowLinkClick(link) then
 				return
 			end
 			local id = type(link) == "string" and tonumber(link:match("^spell:(%d+)"))
@@ -2009,6 +2047,56 @@ local function RowLeave(self)
 	end
 end
 
+--- Only when the button went down on the line it goes up on: the list can change in between, and then the click was meant
+--- for another line.
+local function RowClick(row)
+	local it = row.it
+	if not it or row._down ~= it.text then
+		return
+	end
+	local fn = ns.ForeverDoNowAct(it.kind, it.key)
+	if fn then
+		RowLeave(row)
+		fn()
+	end
+end
+
+local ROW_W, ROW_TEXT_X, ROW_GO_MAX = W - 16, 28, 100
+
+--- 2 Jan 2027: the button you see on a line, with the words of its action (before, only the glow under the mouse told).
+--- Short words: right of the sentence. Long ones (most translations of "Take me to my trainer"): under it. Sets the height.
+local function RowLayout(b)
+	local it = b.it
+	local fn, label = ns.ForeverDoNowAct(it.kind, it.key)
+	local has = fn ~= nil and label ~= nil
+	local goW, under = 0, false
+	if has then
+		b.go:SetText(ns:L(label))
+		local fs = b.go:GetFontString()
+		goW = math.min(ROW_W - ROW_TEXT_X, math.max(44, math.ceil((fs and fs:GetStringWidth()) or 70) + 16))
+		under = goW > ROW_GO_MAX
+	end
+	b.go:SetShown(has)
+	b.text:SetWidth(ROW_W - ROW_TEXT_X - 2 - ((has and not under) and (goW + 6) or 0))
+	local textH = math.ceil(b.text:GetStringHeight())
+	b:SetHeight(under and (math.max(20, textH) + 6 + 22) or math.max(24, textH + 6))
+	local up = under and 11 or 0 -- half of what the button takes under the sentence
+	b.icon:ClearAllPoints()
+	b.icon:SetPoint("LEFT", 2, up)
+	b.text:ClearAllPoints()
+	b.text:SetPoint("LEFT", ROW_TEXT_X, up)
+	if has then
+		b.go:SetWidth(goW)
+		b.go:ClearAllPoints()
+		if under then
+			b.go:SetPoint("BOTTOMLEFT", ROW_TEXT_X, 2)
+		else
+			b.go:SetPoint("RIGHT", -2, 0)
+		end
+	end
+	b.hl:SetAlpha(has and 1 or 0) -- only what you can click lights up
+end
+
 local function Row(f, i)
 	f.rows = f.rows or {}
 	local b = f.rows[i]
@@ -2018,31 +2106,34 @@ local function Row(f, i)
 	b = LineButton(f)
 	b.icon = b:CreateTexture(nil, "ARTWORK")
 	b.icon:SetSize(20, 20)
-	b.icon:SetPoint("LEFT", 2, 0)
 	b.text = BigText(b, 14)
-	b.text:SetPoint("LEFT", 28, 0)
-	b.text:SetWidth(W - 16 - 30)
 	if b.text.SetMaxLines then
 		b.text:SetMaxLines(2)
 	end
 	b:SetScript("OnEnter", RowEnter)
 	b:SetScript("OnLeave", RowLeave)
-	-- The list can change while the button is down: then the click was meant for another line.
 	b:SetScript("OnMouseDown", function(self)
 		self._down = self.it and self.it.text
 	end)
-	b:SetScript("OnClick", function(self)
-		local it = self.it
-		if not it or self._down ~= it.text then
-			return
-		end
-		local fn = ns.ForeverDoNowAct(it.kind, it.key)
-		if fn then
-			RowLeave(self)
-			fn()
-		end
+	b:SetScript("OnClick", RowClick)
+	-- The button does what the line does, and shows the line's tooltip.
+	b.go = Btn(b, 0, function()
+		RowClick(b)
+	end)
+	b.go:SetScript("OnMouseDown", function()
+		b._down = b.it and b.it.text
+	end)
+	b.go:SetScript("OnEnter", function()
+		RowEnter(b)
+	end)
+	b.go:SetScript("OnLeave", function()
+		RowLeave(b)
 	end)
 	f.rows[i] = b
+	-- Made while the window is up: the window's look comes on the next showing, and this button is there now.
+	if f:IsShown() and ns.ForeverStyle and ns.ForeverStyle.SkinWindow then
+		ns.ForeverStyle.SkinWindow(f, f.title)
+	end
 	return b
 end
 
@@ -2117,8 +2208,7 @@ local function RenderShort(f, info)
 		b.icon:SetTexture(it.icon or KIND_ICON[it.kind] or (it.spells and SpellTex(it.spells[1])) or SHORT_ICON[it.kind]
 			or "Interface\\Icons\\INV_Misc_Gear_01")
 		b.text:SetText(it.short or it.text)
-		b.hl:SetAlpha(ns.ForeverDoNowAct(it.kind, it.key) and 1 or 0) -- only what you can click lights up
-		b:SetHeight(math.max(24, math.ceil(b.text:GetStringHeight()) + 6))
+		RowLayout(b)
 		b:ClearAllPoints()
 		b:SetPoint("TOPLEFT", 8, -y)
 		b:Show()
@@ -2165,8 +2255,14 @@ function Render(info)
 			end
 		end
 	end
+	local act = {}
+	for _, it in ipairs(info.items or {}) do
+		if type(it.text) == "string" then
+			act[it.text] = ns.ForeverDoNowLink(it, info.actions)
+		end
+	end
 	local function Q(s)
-		return (ico[s] or "") .. s .. (wiw[s] or "")
+		return (ico[s] or "") .. s .. (wiw[s] or "") .. (act[s] or "")
 	end
 	local lines = {}
 	local wear = info.wear or {}
@@ -2389,9 +2485,18 @@ function ns.ForeverDoNowSlash(arg)
 		print(("  short version: %s%s"):format(ShortOn() and "on" or "off (gear on the window, or /mh donow short on)",
 			ShortOn() and (openAll and ", opened now" or ", folded in") or ""))
 		local top, rest, all, todo = ShortPick(info)
+		local function button(it)
+			local fn, label = ns.ForeverDoNowAct(it.kind, it.key)
+			return fn and label and (" -- button [" .. ns:L(label) .. "]") or " -- no button (this line has no action)"
+		end
 		for i, x in ipairs(all) do
 			print(("    %d. [order %d, %s] %s%s%s"):format(i, x.p, tostring(x.it.kind), tostring(x.it.short or x.it.text),
-				i > todo and " -- behind '+ N more'" or "", ns.ForeverDoNowAct(x.it.kind, x.it.key) and "" or " (no click)"))
+				i > todo and " -- behind '+ N more'" or "", button(x.it)))
+		end
+		for _, it in ipairs(info.items) do
+			if ns.ForeverDoNowLink(it, info.actions) then
+				print(("    long version, button behind the line (none at the bottom): [%s]%s"):format(it.kind, button(it)))
+			end
 		end
 		local turn = "no finished quest with a known place (/mh questiedb why)"
 		for _, it in ipairs(info.items) do

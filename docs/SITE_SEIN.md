@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 2 jan 2027 — Do this now: een zichtbare knop per regel
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    In de korte stand van Do this now heeft elke regel waar MH iets voor je kan doen een knop. In de volle stand staat er achter sommige regels een klikbaar woord. Nog niet getest door Rob.
+- Knoplabels:     `HOME_FOREVER_BTN_GO`, `FCQ_BTN`, `FZONE_BTN`, `FQDB_BTN_TURNIN`
+- Commando's:     /mh donow, /mh donow short on, /mh donow check
+- Spel:           Forever
+
 ## 2 jan 2027 — Druid: Travel Form en Dire Bear Form in de lijst met class quests
 - Tag + commit:   geen tag
 - Status:         alleen op main

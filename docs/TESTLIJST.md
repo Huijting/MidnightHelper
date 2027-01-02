@@ -35,6 +35,14 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 2 jan (knoppen in Do this now) — FOREVER, `/reload` is genoeg
+- [ ] Typ `/mh donow short on`. Je ziet de korte stand. Bij elke regel waar MH iets voor je kan doen, staat nu een knop, zoals "Show the way". Past hij niet naast de zin, dan staat hij eronder.
+- [ ] Klik op zo'n knop. De pijl of het juiste venster komt. Klik daarna op de zin zelf: dat doet hetzelfde.
+- [ ] Een regel waar niets te klikken valt, zoals een talentpunt of een enchant, heeft geen knop. Dat is expres.
+- [ ] Valt er tekst over een knop, of steekt iets buiten het venster? Stuur een screenshot.
+- [ ] Ga terug naar het volle venster (`/mh donow short off`). Onderaan staan de knoppen zoals je ze kent. Achter sommige regels staat nu een woord tussen haken, bijvoorbeeld bij leren rijden. Klik daarop: het werkt als een knop.
+- [ ] Mis je ergens een knop? Typ `/mh donow check` en stuur een screenshot. Daar staat per regel welke knop erbij hoort.
+
 ## 2 jan (Travel Form en Dire Bear Form bij de class quests) — FOREVER, `/reload` is genoeg
 Deze twee vormen van de Druid leer je bij je trainer, niet met een quest. Ze staan nu wel in de lijst, zodat je niet denkt dat er iets mist.
 - [ ] Neem een **Druid**. Typ `/mh` en klik op het tabblad "Class quests". Tussen Cat Form (20) en Torwa Pathfinder (50) staan nu **Travel Form (30)** en **Dire Bear Form (40)**.

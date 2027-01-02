@@ -1,5 +1,15 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 2 jan 2027 (Bouwchat 02-01) — zichtbare knop per regel in Do this now GEBOUWD (Forever, alleen op main, na 6.3.0)
+- Rob, via Sparring 02-01, letterlijk: *"ja doe maar, en sowieso in dothisnow moeten er klikbare knoppen kunnen komen ook in onze addon"*. Geen ja voor een release. Dit is klus 1 van 3; klus 2 (knoppen in Twinmap) en klus 3 (paneel Class quests) volgen in eigen commits.
+- **Korte stand** (`/mh donow short on`, standaard uit): elke regel met een actie heeft nu een knop met de bestaande korte tekst. Past de knop niet naast de zin, dan staat hij eronder. Klikken op de regel zelf werkt nog. Een regel zonder actie heeft geen knop.
+- **Lange stand**: een regel met een actie die onderaan geen eigen knop had, heeft nu een klikbaar woord tussen haken erachter. Dat gold voor rijden, Dual Spec, Legacy, camping, gereedschap, two-hand en de class quest van de Warhorse en Felsteed. De knoppen onderaan zijn niet veranderd.
+- **Bewust geen knop** voor talent en enchant (taint). Die regels zijn niet aangeraakt.
+- **Veilig klikken**: verandert de regel tussen indrukken en loslaten, dan gebeurt er niets.
+- De kaart in `/mh overview` had al een knop per regel met een actie (gelezen in ForeverOverview.lua, niet in het spel gezien). Niets veranderd.
+- `/mh donow check` zegt per regel welke knop erbij hoort, of dat er geen is.
+- GEMETEN offline met de echte module in een nagemaakt spel: 1292 van 1292 goed, 7 talen. De breedte van letters is daarin een schatting, dus lange vertalingen kunnen in het spel anders uitvallen. NIET in het spel gezien. `/reload` is genoeg. Geen nieuwe vertalingen; Midnight is niet veranderd.
+
 ## ▶▶▶ 2 jan 2027 (Bouwchat 02-01) — Travel Form en Dire Bear Form in de class-questlijst van de Druid GEBOUWD (Forever, alleen op main, na 6.3.0)
 - Rob, via Sparring 02-01, letterlijk: *"Ja, laat die regels maar toe voegen"*. Geen ja voor een release. Aanleiding: hij zocht Travel Form tussen Cat Form (20) en Torwa (50) en dacht dat er iets ontbrak.
 - **Wat**: twee regels op de pagina Class quests en in How you play: Travel Form (783, level 30) en Dire Bear Form (9634, level 40). Vakje "TRAINER", tekst "Not a quest: you learn it at your trainer", geen plek en geen knop. Ken je de spell, dan "DONE".
