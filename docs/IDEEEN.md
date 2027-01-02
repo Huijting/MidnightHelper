@@ -26,6 +26,13 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 
 ## Open — wacht op Rob
 
+### Call of Fire: waarschuwen dat je de quest na opgeven misschien niet terugkrijgt (Forever; idee van de bouwchat, 2 jan 2027) — OPEN, nu niet bouwen (Sparring 02-01) · Rob heeft er nog niets over gezegd
+- **Voorwaarde**: eerst nakijken of dit nog speelt. Daar is nog geen onderzoek voor gestart.
+- Idee: één korte zin bij de laatste stap van de Skyborne-Shaman (97257, `FCQ_OBJ_SH_ETERNAL`). Die stap heeft een timer, dus hij kan mislukken en dan geef je hem snel op.
+- Bronnen, US-forum van Blizzard: topic 2405329 (14 nov 2026, Skyborne bij Sessaria Skystride): na opgeven *"it is no longer available"*. Topic 2461634 (26 dec 2026): zelfde soort melding, niet zeker een Skyborne; gelezen door de helper, niet door de bouwchat zelf.
+- Aanleiding: topic 2465900 (2 jan 2027). Dat gaat over een ander probleem, *"it says I already have the item"*. Daar bouwen we niets voor, zie `NEXT_SESSION.md` van 2 jan.
+- Spel: F · Voor wie: N+V (AFGELEID) · Werk: klein, in alle talen (AFGELEID).
+
 ### Class quests: levels van de vijanden uitzoeken, pijlen nalopen (Forever; Rob, 1 jan 2027) — ✅ JA · deel 1, 2 en 3 GEBOUWD 1 jan, na 6.3.0 · wacht op Robs test
 - Rob zegt (via Sparring 01-01, letterlijk): *"Laten we daarna ook de rest maar uitzoeken, want dit is wel belangrijk."*
 - Deel 1, keuzes van Sparring: 42 stappen met een level erbij, drie pijlen verplaatst, goud, potions en biscuits vooraf controleren, de Charger-tip.
