@@ -33,6 +33,15 @@ dropteller van 23 dec staan op main en zitten niet in v6.0.0.
 
 ---
 
+## 2 jan 2027 — proc-plaatje: een groot icoon zolang je een proc hebt
+- Tag + commit:   geen tag
+- Status:         alleen op main
+- Mag op de site: nee
+- Speler ziet:    Staat standaard uit. Zet je het aan, dan zie je een groot icoon met de seconden eronder zolang je een proc hebt, ook in een gevecht. Je zet het zelf neer met een voorbeeld. Nog niet getest door Rob.
+- Knoplabels:     `FPROC_SW`, `FPROC_MOVE`
+- Commando's:     /mh proc, /mh proc on, /mh proc off, /mh proc move, /mh proc reset
+- Spel:           Forever
+
 ## 2 jan 2027 — in Forever heet de addon op meer plekken "Midnight Helper Forever"
 - Tag + commit:   geen tag
 - Status:         alleen op main

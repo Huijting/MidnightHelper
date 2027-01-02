@@ -35,6 +35,17 @@ punt 3 testte: *"ja maar weet alleen niet wat je met polestar bedoeld"*). Het ga
 gelaten: Polestar ronde 2 (Rob weet niet wat het is), het randje "level 36+ met muis-over blijft ?" (Rob is 21) en de
 twee controles in "4 dec" (Rogue met een beter wapen, richting + passend wapen): die noemde Sparring niet; navraag loopt.
 
+## 2 jan (proc-plaatje) — FOREVER, na een HERSTART van het spel (nieuw bestand)
+Een proc is een extraatje dat vanzelf aangaat terwijl je vecht, vaak door geluk. Bij de Druid heet hij Clearcasting: je volgende spell of aanval kost dan minder. Het plaatje staat standaard uit.
+- [ ] Neem de **Druid (level 34)**. Typ eerst `/mh proctest off`, anders zie je het oude testbalkje er ook bij.
+- [ ] Typ `/mh`, klik op het tandwiel, dan Quiet helpers. Kijk in de groep over gevechten, op de kaart "Other", en zet **"Proc icon"** aan. Er mag nu **niets** op je scherm bij komen, ook geen leeg vakje of rand.
+- [ ] Klik daar op **"Place the proc icon"**. Je ziet twee voorbeeldplaatjes (Clearcasting en Eclipse) met "12" eronder. Sleep ze waar je wilt. Met Shift en het muiswiel maak je ze groter of kleiner. Klik op "Done": het voorbeeld is weg.
+- [ ] Vecht een paar keer. Krijg je Clearcasting, dan komt het plaatje groot in beeld, met aftellende seconden. Is de proc op of gebruikt, dan is het meteen weg, **ook midden in het gevecht**. Een screenshot is fijn.
+- [ ] Doe `/reload` en klik weer op "Place the proc icon". Staat het voorbeeld nog op jouw plek, even groot?
+- [ ] Typ `/mh proc`. In de chat staat of het aan is en waarom je nu niets ziet.
+- [ ] Vind je het mooi en handig? Of te groot, te klein, of op de verkeerde plek? Zeg het; daarna kiezen we of het voor iedereen aan gaat.
+- [ ] Kan later, met een andere class: alleen Clearcasting op de Druid is ooit in het spel gezien. Een Warrior vanaf level 20 die Victory Rush leerde, hoort na een kill ook een plaatje te krijgen.
+
 ## 2 jan (de naam Midnight Helper Forever) — FOREVER, begin met `/reload`
 - [ ] Typ `/mh`. Boven in het grote venster staat "MIDNIGHT HELPER FOREVER". Het regeltje "for WoW Forever" eronder is weg. De zoekbalk begint netjes rechts van de naam en er valt niets over elkaar. Ziet het er niet goed uit? Stuur een screenshot.
 - [ ] De minimapknop staat nog op dezelfde plek. Ga er met de muis op staan: bovenaan staat "Midnight Helper Forever".
@@ -259,11 +270,12 @@ Dit is een meting. Je ziet niets nieuws op je scherm; het gaat om wat `/mh arrow
 
 ## 30 dec (proc-meting) — FOREVER, na een HERSTART van het spel (nieuw bestand), geen haast
 Een proc is een gratis extraatje dat soms vanzelf komt na een klap of een spell. Bij de Druid heet hij Clearcasting: je volgende spell kost dan niets.
-- [ ] Neem de **Druid (level 34)** en typ `/mh proctest on`. Bovenin komt een balkje met zes vakjes. Je kunt het slepen.
+✅ Gedaan op 2 jan (Robs screenshot en SavedVariables, via Sparring 02-01). De twee open punten hieronder hoeven niet meer: kijk bij "2 jan (proc-plaatje)".
+- [x] Neem de **Druid (level 34)** en typ `/mh proctest on`. Bovenin komt een balkje met zes vakjes. Je kunt het slepen.
 - [ ] Heb je Mark of the Wild of Thorns op jezelf? Dan staat daar een plaatje in het vakje, met de tijd eronder. Blijft dat zo **tijdens een gevecht**, en loopt de tijd door?
-- [ ] Vecht een paar keer. Vult het vakje **Clearcasting** zich af en toe, met aftellende seconden (vanaf 15)?
-- [ ] Zie je op dat moment nog iets anders, van het spel zelf: een plaatje naast je poppetje, een gloed om een knop, of een icoontje van de Cooldown Manager? Een screenshot is genoeg.
-- [ ] Typ daarna `/mh proctest` en doe `/reload`. Dan kan de bouwchat het nalezen. Uitzetten: `/mh proctest off`.
+- [x] Vecht een paar keer. Vult het vakje **Clearcasting** zich af en toe, met aftellende seconden (vanaf 15)?
+- [x] Zie je op dat moment nog iets anders, van het spel zelf: een plaatje naast je poppetje, een gloed om een knop, of een icoontje van de Cooldown Manager? Een screenshot is genoeg.
+- [x] Typ daarna `/mh proctest` en doe `/reload`. Dan kan de bouwchat het nalezen. Uitzetten: `/mh proctest off`.
 - [ ] Op de **Mage van level 10** kan ook: daar zie je alleen Frost Armor en Arcane Intellect. Procs heeft hij nog niet, dus die vakjes blijven leeg. Dat is goed.
 
 ## 30 dec (tip "eet iets, meer XP") — FOREVER, na een HERSTART van het spel (nieuw bestand), geen haast

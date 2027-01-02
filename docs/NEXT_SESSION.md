@@ -1,5 +1,17 @@
 # Midnight Helper — waar we staan
 
+## ▶▶▶ 2 jan 2027 (Bouwchat 02-01) — proc-plaatje GEBOUWD, standaard UIT (Forever, alleen op main, na 6.3.0)
+- Rob, via Sparring 02-01, letterlijk: *"Bij Clearcasting zag ik inderdaad ook dat icoontje tussen alle andere icoontjes komen die World of Warcraft zelf al standaard geeft, waarbij je dan ook ziet dat je Fortitude hebt gekregen, of Intellect, Blessing of Might, dat soort dingen allemaal. Daar kwam die wel tussen, daar zag ik hem wel. Ik volg je advies. Maak er wat echt van."* Geen ja voor een release. Het blijft uit tot Rob het mooi en handig vindt.
+- **Wat**: nieuw bestand `Modules/ForeverProc.lua` (Camelot-toc, dus een herstart). Een groot icoon zolang je een proc hebt, met de seconden eronder, ook in een gevecht. Aan: Quiet helpers, gevechtsgroep, kaart "Other", "Proc icon"; of `/mh proc on`. Neerzetten met een voorbeeld: knop "Place the proc icon", `/mh proc move` of `/mh move`; Shift+scroll = grootte. Alleen buiten een gevecht.
+- **Geen proc = niets op het scherm.** AFGELEID uit Blizzards code (branch forever, `Blizzard_CustomAuraButton.lua`): het vakje gaat vanzelf weg zonder de buff, zonder uitzondering voor een gevecht, en alles wat wij tekenen hangt aan dat vakje. Nog niet in het spel gezien.
+- **Bewust niet**: geen geluid en geen koppeling met What to press. GEMETEN op Robs Druid (2 jan, build 71619): in een gevecht zijn al je buffs geheim, dus MH weet zelf nooit dat je een proc hebt.
+- **Welke procs** (`PROCS`; id's, namen en teksten GEMETEN in DB2 1.60.1.71619): Mage Missile Barrage, Clearcasting, Heating Up, Fingers of Frost; Warlock Shadow Trance, Decimation; Warrior Bloodthrill, Victorious; Paladin Infusion of Light; Hunter Expose Prey, Rapid Killing; Rogue Remorseless, Boot Knife; Priest Holy Purpose; Shaman Clearcasting, Maelstrom Weapon; Druid Clearcasting, Eclipse.
+  - **In het spel gezien: alleen Clearcasting op de Druid**, en dat met de proc-test, niet met dit plaatje. `/mh proc` zegt dat per proc.
+  - Keuze van de bouwchat: procs die je alleen sterker maken (Flurry, Enrage, Vengeance, Redoubt, Spirit Tap, Quick Shots, Nature's Grace en zo) staan er niet in, want daar hoef je niets voor te drukken. Ook Poised niet (komt buiten een gevecht). Er kunnen nog procs ontbreken: er is op de tekst van de buffs gezocht.
+  - Niet elke proc is geluk: Victorious, Remorseless en Rapid Killing komen na een kill, Eclipse na Wrath (GEMETEN, buffteksten). Daarom zegt de uitleg "often by luck".
+- **`/mh proc`** zegt aan of uit, waarom er niets staat, per proc of het vakje klaar is, en of Blizzards Cooldown Manager aan staat (die kan dezelfde proc tonen). `/mh proc reset` = standaardplek. `/mh proctest` blijft als meetknop.
+- GEMETEN offline met de echte module en een nagemaakte client die in een gevecht weigert: 61 van 61 goed (9 classes, aan en uit, slepen, grootte, `/reload` midden in een gevecht). Een echte AuraContainer kan dat niet nadoen. In Midnight laadt dit bestand niet. Uitleg van "proc" door twee onafhankelijke helpers nagekeken. Vertalingen de/fr/es/pt/ru van ons.
+
 ## ▶▶▶ 2 jan 2027 (Bouwchat 02-01) — in Forever heten we op vier plekken "Midnight Helper Forever" GEBOUWD (alleen op main, na 6.3.0)
 - Rob, via Sparring 02-01, letterlijk: *"Ja de naam mag op meerdere plekken in het spel voorkomen."* Dat was het antwoord op: "mag "Midnight Helper Forever" ook op die vier plekken in het spel komen?" Geen ja voor een release.
 - **1. Het grote venster** (ForeverOverview.lua): titel "MIDNIGHT HELPER FOREVER", zelfde stijl. Het regeltje "for WoW Forever" (21 nov, `FOV_SUBTITLE`) is weg, in alle talen. De titel is 297 breed in plaats van 196, dus de zoekbalk begint nu waar de titel eindigt. In het smalste venster (920) is de balk 437 breed; de langste zoekhint vraagt 346 (GEMETEN met onze eigen fonts, niet in het spel).
@@ -327,7 +339,8 @@
 - Niet gemeten en dus niet beloofd: hoeveel je van Arcane Missiles verliest als je geraakt wordt.
 - Punt 1 en 3 zijn later op 30 dec GEBOUWD, zie het blok hierboven; punt 2 blijft zo. Toen nagekeken: (1) level 1-3 met richting Frost: de pagina zegt "Frostbolt (1) or Fireball (1)", twee keer dezelfde toets; de rij zelf is goed (alleen Fireball). (2) Frost vanaf 26 zonder het talent Ice Lance: Cone of Cold is stap 2 tegen één vijand; dat is op 4 dec bewust zo gelaten (`skipNeeds`). (3) De Arcane-tekst noemt Arcane Missiles alleen bij Missile Barrage, terwijl de rij hem vanaf level 10 altijd als stap toont.
 
-## ▶▶▶ 30 dec (Bouwchat 30-12) — proc-teken: ALLEEN EEN METING gebouwd (Forever, alleen op main), wacht op Robs test en keuze
+## ▶▶▶ 30 dec (Bouwchat 30-12) — proc-teken: EEN METING gebouwd (Forever, alleen op main); Rob testte en koos op 2 jan
+- **Uitkomst 2 jan** (Robs SavedVariables, Druid 34, build 71619, gelezen door Sparring 02-01): het vakje Clearcasting vulde zich en telde af, en de vakjes bleven staan in een gevecht. Het spel zelf gaf geen plaatje en geen gloed. Buffs lezen in een gevecht gaf niets terug. De Cooldown Manager stond uit. Daarna is het echte plaatje gebouwd, zie 2 jan bovenaan.
 - Rob, 30 dec via Sparring: *"Ja, de twee en daarna één."* Dit is de tweede klus: eerst meten, niets voor spelers. Idee gezien in MageKit; geen code of gegevens overgenomen.
 - Nieuw bestand `Modules/ForeverProcProbe.lua` (Camelot-toc, dus een herstart). `/mh proctest on|off|clear`, zonder woord = verslag. Staat bij iedereen UIT. Schrijft `ns.db.procProbe[class]`.
 - **A. Laat Forever een proc zelf zien?**

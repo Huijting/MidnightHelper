@@ -1682,6 +1682,13 @@ local QUIET = {
 	Q("FSHIELD_SW", "FSHIELD_SW_DESC", {
 		get = function() return ns.IsForeverShieldOn and ns.IsForeverShieldOn() end,
 		set = function(on) if ns.SetForeverShield then ns.SetForeverShield(on) end end }),
+	-- 2 Jan 2027 (Rob via Sparring 02-01: "Maak er wat echt van."): a large icon while you have a proc (ForeverProc.lua).
+	-- OFF until Rob likes it. The button shows an example to drag.
+	Q("FPROC_SW", "FPROC_SW_DESC", {
+		get = function() return ns.IsForeverProcOn and ns.IsForeverProcOn() end,
+		set = function(on) if ns.SetForeverProc then ns.SetForeverProc(on) end end }),
+	{ action = true, title = "FPROC_MOVE", tip = "FPROC_MOVE_DESC",
+		fn = function() if ns.ForeverProcPlace then ns.ForeverProcPlace() end end },
 	-- 16 Dec 2026 (Rob via Sparring 16-12: "en over dat ander je advies"): the tour is offered ONCE per account at the
 	-- first opening (ForeverTour.lua). On by default; off = never asked. The tour itself stays on "? Tour".
 	Q("FTOUR_OFFER_SW", "FTOUR_OFFER_SW_DESC", {
@@ -1830,6 +1837,8 @@ local QUIET = {
 local QUIET_WORDS = {
 	SET_FOREVER_DONOW_TITLE = "do this now donow window popup list todo to do gone missing show hide always auto",
 	SET_FOREVER_DONOW_COMBAT_TITLE = "do this now donow window fight combat keep hide",
+	FPROC_SW = "proc procs clearcasting free spell icon buff bonus talent",
+	FPROC_MOVE = "proc procs icon move place drag size",
 	FROLL_SW = "loot roll rolls need greed pass dice upgrade better group dungeon raid",
 	FTCARD_SW = "talent talents point points build level up ding card popup",
 	WINTER_SW = "winter christmas xmas holly snow hat theme look decoration",
@@ -1892,7 +1901,8 @@ local QUIET_GROUPS = {
 			"SET_CS_SPEAK_TITLE", "SET_CS_PREVIEW" },
 		{ "FOV_TAB_DUNG", "dungeons", "FDG_CARD_SW", "FROLL_SW", "FTHREAT_SW", "FTANKALARM_SW", "SET_FOREVER_PARTY_TITLE",
 			"FPARTY_DUR_SW", "SET_MARK_TOGGLE_TITLE" },
-		{ "SETWIN_C_OTHER", "tier", "FPULL_SW", "FRANGE_SW", "FSHIELD_SW", "FTOUR_OFFER_SW" } },
+		{ "SETWIN_C_OTHER", "tier", "FPROC_SW", "FPROC_MOVE", "FPULL_SW", "FRANGE_SW", "FSHIELD_SW",
+				"FTOUR_OFFER_SW" } },
 	{ "FOV_Q_HEAD_BUFFS", "academy", { "FOV_Q_HEAD_BUFFS", "FCLICK_HEAD" },
 		{ "FOV_Q_HEAD_BUFFS", "academy", "SET_MBUFF_TOGGLE_TITLE", "FFOOD_BTN_SW", "FSCROLL_BTN_SW", "SET_BLESSTIP_TITLE",
 			"FBLESS_BTN_SW", "FSBUFF_SW",

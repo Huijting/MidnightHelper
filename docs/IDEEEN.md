@@ -246,7 +246,9 @@ Kolom *Voor wie*: N = nieuweling, V = veteraan. Kolom *Spel*: M = Midnight, F = 
 - Level 8 en 9 elke richting, Frost 10 t/m 13, Fire 10 en 11. Test: TESTLIJST "30 dec (Mage op laag level)".
 - Spel: F · Voor wie: N (AFGELEID), elke Mage onder level 14 · Werk: klein.
 
-### Proc-teken: zien dat je proc klaar is (Forever; Sparring 30-12, 30 dec) — METING GEBOUWD 30 dec · wacht op Robs test en keuze
+### Proc-teken: zien dat je proc klaar is (Forever; Sparring 30-12, 30 dec) — PLAATJE GEBOUWD 2 jan, standaard uit · wacht op Robs test
+- Rob zegt (2 jan, via Sparring 02-01): *"Bij Clearcasting zag ik inderdaad ook dat icoontje tussen alle andere icoontjes komen die World of Warcraft zelf al standaard geeft, waarbij je dan ook ziet dat je Fortitude hebt gekregen, of Intellect, Blessing of Might, dat soort dingen allemaal. Daar kwam die wel tussen, daar zag ik hem wel. Ik volg je advies. Maak er wat echt van."* Dus keuze 2 hieronder. Test: TESTLIJST "2 jan (proc-plaatje)". Uitwerking: NEXT_SESSION, 2 jan.
+- Nog te kiezen na de test: standaard aan of uit laten.
 - Rob via Sparring 30-12: *"Ja, de twee en daarna één."* Eerst alleen meten, nog niets voor spelers.
 - GEMETEN: Blizzards eigen Cooldown Manager volgt in Forever bij alle 9 classes bijna alle procs, standaard zichtbaar. Zelf iets bouwen zou dat vooral overdoen.
 - Keuzes, na de test: (1) MH bouwt geen eigen teken, maar legt de Cooldown Manager uit en zegt het als hij uit staat; (2) MH toont zelf een groot icoon met de tijd; (3) niets doen. Advies van de bouwchat: 1.
